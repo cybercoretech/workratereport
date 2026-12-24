@@ -337,7 +337,7 @@ def make_og():
     im.alpha_composite(mark, (440, 40))
     B = Art(1200, 630, 2)
     B.text('WORKRATE REPORT WRESTLING', 600, 497, 38, '#ffffff', .46)
-    B.text('EVERY MATCH. EVERY ERA. RATED.', 600, 563, 25, '#ffcf6b', .34)
+    B.text('BY A FAN. FOR THE FANS. SINCE 1980.', 600, 563, 25, '#ffcf6b', .34)
     im.alpha_composite(B.image())
     fit(im, (1200, 630)).convert('RGB').save(PUB / 'brand/og-card.png', optimize=True)
 

@@ -164,7 +164,7 @@ New repo (`cybercoretech`), 2026-10-21/22:
 
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
-0. **WRW rebrand:** done on `feat/wrw-rebrand`. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
+0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
 1. **Title history** for every major promotion, current and defunct, with a picture of each title (free photo, or our own drawing). Reference for checking names and dates, not copying: https://www.thesmackdownhotel.com/title-history/
 2. **Tribute section** for wrestlers who died this year, with a career highlight on Bronson Reed (Jermaine Haley, November 2026) and a special section for Bray Wyatt (Windham Rotunda, August 24, 2023). Confirm every name, date and age with two sources. Report a cause of death only as officials stated it, and never as entertainment.
 3. **Promotions:** new pages for Dragon Gate and All Japan Pro Wrestling. CZW, GCW, RevPro, PWG and Mid-South/UWF have short pages that need filling out.
