@@ -1,6 +1,6 @@
 ---
 name: "Terry Funk"
-promotions: [jcp-nwa, wcw, wwf, ecw]
+promotions: [jcp-nwa, wcw, wwf, ecw, ajpw]
 eras: [classic]
 featured: false
 breakout: "Winning the NWA World title from Jack Brisco in 1975 made the second-generation Amarillo star world champion, like his brother Dory Funk Jr."

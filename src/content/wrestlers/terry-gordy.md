@@ -1,6 +1,6 @@
 ---
 name: "Terry Gordy"
-promotions: [world-class, mid-south, jcp-nwa, wcw]
+promotions: [world-class, mid-south, jcp-nwa, wcw, ajpw]
 eras: [classic]
 featured: false
 breakout: "Joining Michael Hayes as the Fabulous Freebirds in 1979, while still a teenager, made the big, agile Tennessean a star of the territories."

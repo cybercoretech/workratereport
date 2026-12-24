@@ -242,6 +242,15 @@
       0.75
     ]
   },
+  "kento-miyahara": {
+    "file": "20230701miyahara2.jpg",
+    "crop": [
+      0.1,
+      0.07,
+      0.62,
+      0.52
+    ]
+  },
   "kevin-owens": {
     "file": "Kevin Owens at IGN Live 2026.jpg"
   },

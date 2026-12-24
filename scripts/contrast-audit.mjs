@@ -12,11 +12,18 @@ const MASHUPS = [...themeSrc.matchAll(/\{ id: '([\w-]+)', label: '([^']+)', base
 const BUILTIN = JSON.parse(themeSrc.match(/'ten-pounds-of-gold': (\{[^}]+\})/)[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"'));
 const SURFACE = ['bg', 'white', 'panel', 'line', 'muted'];
 
-const grid = await (await fetch(`${DATA}/cybergrid.json`)).json();
+// The theme site sometimes answers with an error page; ask again before giving up.
+async function load3(url) {
+  for (let i = 1; ; i++) {
+    try { const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.json(); }
+    catch (e) { if (i === 3) throw new Error(`${url}: ${e.message}`); await new Promise((ok) => setTimeout(ok, 1500 * i)); }
+  }
+}
+const grid = await load3(`${DATA}/cybergrid.json`);
 const families = grid.families || grid;
 const fam = (n) => Object.keys(families).find((f) => families[f].includes(n));
 const cache = {};
-const pal = async (n) => (cache[n] ??= await (await fetch(`${DATA}/themes/${fam(n)}/${n}.json`)).json());
+const pal = async (n) => (cache[n] ??= await load3(`${DATA}/themes/${fam(n)}/${n}.json`));
 
 const themes = [{ id: 'ten-pounds-of-gold', p: BUILTIN }];
 for (const m of MASHUPS) { const [b, a] = await Promise.all([pal(m.base), pal(m.accent)]); const p = { ...a }; SURFACE.forEach((k) => { p[k] = b[k]; }); themes.push({ id: m.id, p }); }

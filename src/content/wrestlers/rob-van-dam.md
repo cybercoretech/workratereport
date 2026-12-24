@@ -1,6 +1,6 @@
 ---
 name: "Rob Van Dam"
-promotions: [wwf, wwe, tna, ecw]
+promotions: [wwf, wwe, tna, ecw, ajpw]
 eras: [classic, modern]
 featured: false
 breakout: "His acrobatic, martial-arts-inspired style in ECW from 1996, and a nearly two-year Television title reign, made \"Mr. Monday Night\" the breakout star of the extreme era."

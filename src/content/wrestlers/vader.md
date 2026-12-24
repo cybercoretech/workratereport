@@ -1,6 +1,6 @@
 ---
 name: "Vader"
-promotions: [wcw, wwf, njpw]
+promotions: [wcw, wwf, njpw, ajpw]
 eras: [classic]
 featured: false
 breakout: "His 1987 debut in New Japan as the masked Big Van Vader, a 400-pound monster who moved like a junior heavyweight, made him an instant star in Japan."

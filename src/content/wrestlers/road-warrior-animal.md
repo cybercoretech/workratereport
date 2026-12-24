@@ -1,6 +1,6 @@
 ---
 name: "Road Warrior Animal"
-promotions: [jcp-nwa, awa, wwf]
+promotions: [jcp-nwa, awa, wwf, ajpw]
 eras: [classic]
 featured: false
 breakout: "Paul Ellering put Joe Laurinaitis and Mike Hegstrand together in Georgia in 1983 as the Road Warriors, and their face paint, spiked pads and power style made them instant stars."

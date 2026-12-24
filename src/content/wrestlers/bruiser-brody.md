@@ -1,6 +1,6 @@
 ---
 name: "Bruiser Brody"
-promotions: [world-class]
+promotions: [world-class, ajpw]
 eras: [classic]
 featured: false
 breakout: "His wild-haired, chain-swinging brawling as a traveling special attraction in the 1970s made him one of the most sought-after free agents in wrestling, in Texas, the AWA and above all in Japan."

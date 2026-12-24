@@ -56,7 +56,7 @@ test('official photos are small, only used where no free one exists, and never c
     assert.ok(!facts[slug]?.photo, `${slug}: has a free photo, use that`);
     assert.ok(existsSync(`dist${p.src}`), slug);
     assert.ok(p.width <= 400 && p.height <= 500, `${slug}: size`);
-    assert.match(p.source, /^https:\/\/([a-z]+\.)?(wwe|mlw|luchalibreaaa|nationalwrestlingalliance)\.com\//, slug);
+    assert.match(p.source, /^https:\/\/([a-z]+\.)?(wwe|mlw|luchalibreaaa|nationalwrestlingalliance|trillertv)\.com\//, slug);
     const html = page(`/wrestlers/${slug}/`);
     const credit = html.split('class="photo-credit"')[1]?.split('</p>')[0] ?? '';
     for (const words of [p.src]) assert.ok(html.includes(words), `${slug}: shown`);

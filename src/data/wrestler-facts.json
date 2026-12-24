@@ -3081,6 +3081,40 @@
     "retired_wp": null,
     "legal_name_wp": "Tyson Smith"
   },
+  "kento-miyahara": {
+    "qid": "Q11453386",
+    "wikidata_label": "Kento Miyahara",
+    "birth_name": null,
+    "born": "1989-02-27",
+    "died": null,
+    "birthplace": "Fukuoka",
+    "height_cm": null,
+    "debut": "2008",
+    "photo": {
+      "src": "/wrestlers/kento-miyahara.jpg",
+      "width": 400,
+      "height": 503,
+      "credit": "Yuzunet",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20230701miyahara2.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Kento_Miyahara",
+    "wikipedia_title": "Kento Miyahara",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Kento Miyahara",
+      "Miyahara"
+    ],
+    "trained_by": [
+      "Katsuhiko Nakajima",
+      "Kensuke Sasaki",
+      "Masa Saito"
+    ],
+    "debut_wp": "2008",
+    "retired_wp": null,
+    "legal_name_wp": "Kento Miyahara"
+  },
   "kerry-von-erich": {
     "qid": "Q2412965",
     "wikidata_label": "Kerry Von Erich",
@@ -6519,6 +6553,29 @@
     "debut_wp": "1985",
     "retired_wp": null,
     "legal_name_wp": "Rodney Agatupu Anoaʻi"
+  },
+  "yoshiki-kato": {
+    "qid": "Q123406179",
+    "wikidata_label": "Yoshiki Kato",
+    "birth_name": null,
+    "born": "1996-12-12",
+    "died": null,
+    "birthplace": "Mizunami",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Yoshiki_Kato",
+    "wikipedia_title": "Yoshiki Kato",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Yoshiki Kato"
+    ],
+    "trained_by": [
+      "Dragongate Dojo"
+    ],
+    "debut_wp": "2022",
+    "retired_wp": null,
+    "legal_name_wp": "Yoshiki Kato"
   },
   "zack-sabre-jr": {
     "qid": "Q137195",

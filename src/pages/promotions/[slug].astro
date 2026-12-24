@@ -65,6 +65,11 @@ const isVault = d.group !== 'modern';
         <SectionHead eyebrow="Standout stars" title="Who made it" />
         <ul class="chips">{d.standouts.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
       </>)}
+      {d.roster.length > 0 && (<div style="margin-top:44px">
+        <SectionHead eyebrow="Right now" title="The roster" />
+        <ul class="chips" data-roster>{d.roster.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
+        {d.roster_source && <p class="photo-credit">From the <a href={d.roster_source} rel="noopener" target="_blank">official roster</a>, December 2026. Guests come and go.</p>}
+      </div>)}
     </article>
     <aside class="panel">
       <p class="eyebrow">At a glance</p>

@@ -94,5 +94,13 @@
     "owner": "National Wrestling Alliance",
     "source": "https://www.nationalwrestlingalliance.com/tiffany-nieves",
     "site": "NWA site"
+  },
+  "yoshiki-kato": {
+    "src": "/wrestlers/yoshiki-kato.jpg",
+    "width": 240,
+    "height": 300,
+    "owner": "Dragongate",
+    "source": "https://www.trillertv.com/fighter/yoshiki-kato/40907/",
+    "site": "TrillerTV"
   }
 }

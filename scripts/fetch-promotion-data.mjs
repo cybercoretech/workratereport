@@ -17,19 +17,19 @@ const IMG = 'public/promotions';
 const PROMOS = {
   wwe: 'Q35339', wwf: 'Q35339', aew: 'Q60324825', njpw: 'Q1150494', tna: 'Q131728', roh: 'Q588459', nxt: 'Q35903',
   mlw: 'Q1488298', gcw: 'Q85762606', hog: 'Q25000598', 'west-coast-pro': 'Q138004957', pwg: 'Q592276', revpro: 'Q21006854',
-  progress: 'Q7248581', czw: 'Q1113590', cmll: 'Q1207955', nwa: 'Q1068680', evolve: 'Q4921457', aaa: 'Q730713', noah: 'Q1209832',
+  progress: 'Q7248581', czw: 'Q1113590', cmll: 'Q1207955', nwa: 'Q1068680', evolve: 'Q4921457', aaa: 'Q730713', noah: 'Q1209832', ajpw: 'Q1359107', 'dragon-gate': 'Q717248',
   'jcp-nwa': 'Q1931754', wcw: 'Q130171', ecw: 'Q73002', 'mid-south': 'Q4520528', memphis: 'Q1128866', awa: 'Q467330', 'world-class': 'Q1817448',
 };
 // Free logos checked by hand, where Wikidata links to none or an old one (WWF would get
 // WWE's, TNA the Impact mark). ON_WIKIPEDIA files are hosted on English Wikipedia,
 // which tags them public domain in the US (PD-textlogo). Left out on purpose: CMLL's
-// (it has a drawn mask, so it isn't plain lettering) and AAA's 2026 file (its uploader
+// (it has a drawn mask, so it isn't plain lettering), Dragon Gate's (not free) and AAA's 2026 file (its uploader
 // limits it to Wikipedia).
 const LOGO_FILE = { nxt: 'WWE NXT 2024 Logo.svg', hog: 'House of Glory wrestling logo.png', mlw: 'Major League Wrestling (logo).png', evolve: 'WWE Evolve transparent logo.png',
   tna: 'TNA-logo-June-2024-v2.png', wwf: 'World Wrestling Federation block logo.svg', ecw: 'ECW logo 2001.svg', czw: 'CZW 2008 logo.png',
   progress: 'Progress Wrestling 2021 logo.png', 'west-coast-pro': 'West Coast Pro Wrestling logo.png', 'mid-south': 'Universal Wrestling Federation (Bill Watts) logo.png',
-  aaa: 'Lucha Libre AAA Worldwide logo.png', revpro: 'Rev Pro logo.png' };
-const ON_WIKIPEDIA = new Set(['mlw', 'evolve', 'ecw', 'progress', 'west-coast-pro']);
+  aaa: 'Lucha Libre AAA Worldwide logo.png', revpro: 'Rev Pro logo.png', ajpw: 'All Japan Pro Wrestling Logo.png' };
+const ON_WIKIPEDIA = new Set(['mlw', 'evolve', 'ecw', 'progress', 'west-coast-pro', 'ajpw']);
 const FREE = /^(cc0|public domain|pd\b|pd-|cc by(-sa)?(\s|-)?\d|cc-by(-sa)?-\d|cc by(-sa)?$|attribution)/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url, params) {

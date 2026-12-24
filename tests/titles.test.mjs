@@ -104,7 +104,7 @@ test('titles are linked from the menu, drawer, footer, promotions, champions and
 test('every title shows its real belt, credited on its page and on the credits page', () => {
   const belts = json('src/data/title-belts.json');
   const credits = main('/credits/');
-  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['uwf-heavy']);
+  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['ajpw-tag', 'uwf-heavy']);
   for (const [id, b] of Object.entries(belts)) {
     const h = main(`/titles/${id}/`), fig = h.slice(h.indexOf('<figure class="belt-big"'), h.indexOf('</figure>'));
     assert.ok(fig.includes(`src="/titles/${id}.webp"`) && existsSync(`dist/titles/${id}.webp`), `${id}: belt`);

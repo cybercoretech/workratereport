@@ -79,6 +79,9 @@ const promotions = defineCollection({
     based: z.string().optional(),
     website: z.string().url().optional(),
     standouts: z.array(z.string()).default([]),
+    // Names on the promotion's own roster page, and that page.
+    roster: z.array(z.string()).default([]),
+    roster_source: z.string().url().optional(),
   }),
 });
 

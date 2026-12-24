@@ -29,6 +29,8 @@ VOID = {'br', 'img', 'hr', 'link', 'meta', 'input', 'wbr', 'col'}
 TODAY = datetime.now().strftime('%Y-%m-%d')
 RECENT = (datetime.now() - timedelta(days=45)).strftime('%Y-%m-%d')
 SKIP = {'style', 'script', 'sup'}
+# Dates Wikipedia has wrong, checked on the promotion's own site: (title, number) -> date.
+FIX = {('ajpw-gaora', 35): '2026-11-03'}  # all-japan.co.jp/champ/
 
 
 class Tables(HTMLParser):
@@ -231,6 +233,8 @@ def main():
         if len(found) < 1:
             print('✖', p['id'], 'no table of reigns on', d['parse']['title'], flush=True)
             continue
+        for r in found:
+            r['date'] = FIX.get((p['id'], r['no']), r['date'])
         if p.get('retired'):
             # Stop at the vacancy that closed the title: later claims are not reigns.
             last = max((i for i, r in enumerate(found) if r['no']), default=len(found))
