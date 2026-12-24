@@ -735,6 +735,7 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 .tron-copy { display: grid; gap: 28px 48px; padding: 14px 0 clamp(40px, 6vw, 72px); }
 .tron-copy h1 { font-size: clamp(44px, 6vw, 88px); margin: 0; }
 .tron-copy h1 em { font-style: normal; color: var(--gold); }
+.tron-copy h1 > * { display: block; }
 .tron-copy .lede { margin-top: 0; }
 @media (min-width: 900px) { .tron-copy { grid-template-columns: 1.1fr 1fr; } .tron-picker { grid-column: 1 / -1; } }
 .tron-picker { display: flex; gap: 8px; overflow-x: auto; padding: 5px; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }

@@ -46,3 +46,11 @@ test('brand images stay light', () => {
   assert.ok(kb('dist/brand/belt.webp') < 12);
   for (const a of AVATARS) assert.ok(kb(`dist/avatars/${a}.webp`) < 40, a);
 });
+
+test('the tagline is about fans, not only ratings', () => {
+  const home = html('/');
+  const h1 = home.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.equal(h1, 'By a fan. For the fans. Since 1980.');
+  assert.match(home, /<title>The Workrate Report: By a fan\. For the fans\. Since 1980\.<\/title>/);
+  assert.doesNotMatch(home, /Every match\. <em>|Match ratings from a fan|Pro wrestling match reviews/);
+});

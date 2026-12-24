@@ -22,10 +22,10 @@ interface Props {
   /** Include this page in site search (Pagefind), filed under this type */
   search?: 'Match' | 'Wrestler' | 'Promotion' | 'Territory DNA' | 'Column' | 'List' | 'Faction' | 'Event' | 'Feud' | 'Starter path';
 }
-const { title, description = 'Pro wrestling match reviews, then and now: modern classics and the NWA, WCW, WWF and ECW vault, rated out of five stars by a fan since 1980.', section, vault = false, noindex = false, search } = Astro.props;
-const pageTitle = title === 'Home' ? 'The Workrate Report: Then & Now' : `${title} · The Workrate Report`;
+const { title, description = 'A pro wrestling fan site: current champions, wrestler profiles, promotions, match reviews and the NWA, WCW, WWF and ECW vault, from a fan since 1980.', section, vault = false, noindex = false, search } = Astro.props;
+const pageTitle = title === 'Home' ? 'The Workrate Report: By a fan. For the fans. Since 1980.' : `${title} · The Workrate Report`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = new URL('/brand/og-card.png?v=wrw', Astro.site);
+const og = new URL('/brand/og-card.png?v=fans', Astro.site);
 
 // Ticker: newest reviews + anything with a Meltzer rating
 const all = await matches();
@@ -188,7 +188,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="/brand/wrw-logo.webp" alt="WRW: Workrate Report Wrestling" width="740" height="460" loading="lazy" />
-          <p>Then &amp; Now. Match ratings from a fan who's watched since 1980.</p>
+          <p>By a fan. For the fans. Since 1980.</p>
         </div>
         {SECTIONS.filter((s) => ['/matches/', '/wrestlers/', '/vault/'].includes(s.href)).map((s) => (
           <div>
