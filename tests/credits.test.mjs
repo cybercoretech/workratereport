@@ -38,13 +38,39 @@ test('every wrestler photo has a free license, a credit, a source and a file', (
   }
 });
 
-// Nobody has shared a freely licensed photo of these people (searched December 2026).
-const NO_FREE_PHOTO = ['big-mami', 'harlem-lewis', 'izzi-dame', 'jackson-drake', 'jevon-evans', 'josh-bishop', 'kendal-grey', 'la-catalina', 'la-parka', 'nino-hamburguesa', 'tatum-paxley', 'tiffany-nieves'];
+// Nobody has shared a freely licensed photo of these people (searched December 2026),
+// so they have one small official picture each, shown as fair use.
+const official = json('src/data/official-photos.json');
 
-test('every wrestler has a photo, unless no free one exists', () => {
+test('every wrestler has a photo', () => {
   const facts = json('src/data/wrestler-facts.json');
   const slugs = readdirSync('src/content/wrestlers').map((f) => f.slice(0, -3));
-  assert.deepEqual(slugs.filter((s) => !facts[s]?.photo).sort(), [...NO_FREE_PHOTO].sort());
+  assert.deepEqual(slugs.filter((s) => !facts[s]?.photo && !official[s]), []);
+});
+
+test('official photos are small, only used where no free one exists, and never called free', () => {
+  const facts = json('src/data/wrestler-facts.json');
+  const credits = page('/credits/');
+  assert.ok(Object.keys(official).length > 0);
+  for (const [slug, p] of Object.entries(official)) {
+    assert.ok(!facts[slug]?.photo, `${slug}: has a free photo, use that`);
+    assert.ok(existsSync(`dist${p.src}`), slug);
+    assert.ok(p.width <= 400 && p.height <= 500, `${slug}: size`);
+    assert.match(p.source, /^https:\/\/([a-z]+\.)?(wwe|mlw|luchalibreaaa|nationalwrestlingalliance)\.com\//, slug);
+    const html = page(`/wrestlers/${slug}/`);
+    const credit = html.split('class="photo-credit"')[1]?.split('</p>')[0] ?? '';
+    for (const words of [p.src]) assert.ok(html.includes(words), `${slug}: shown`);
+    for (const words of [`© ${p.owner}`, 'fair use', p.source]) assert.ok(credit.includes(words), `${slug}: ${words}`);
+    assert.ok(!credit.includes('Wikimedia'), slug);
+    assert.ok(!(html.match(/<meta property="og:image"[^>]*>/)?.[0] ?? '').includes(p.src), `${slug}: not in share images`);
+    assert.ok(credits.split('id="official"')[1]?.includes(p.source), `${slug}: on the credits page`);
+  }
+});
+
+test('the footer does not claim that every photo is free', () => {
+  const f = footer('/');
+  assert.ok(!f.includes('Every photo is used under its free license'));
+  assert.ok(f.includes('href="/credits/#official"'));
 });
 
 test('every current champion has a full profile', () => {

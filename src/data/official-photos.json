@@ -1,0 +1,98 @@
+{
+  "big-mami": {
+    "src": "/wrestlers/big-mami.jpg",
+    "width": 226,
+    "height": 282,
+    "owner": "WWE / AAA",
+    "source": "https://www.wwe.com/article/lucha-libre-aaa-results-nov-28-2026",
+    "site": "WWE.com"
+  },
+  "harlem-lewis": {
+    "src": "/wrestlers/harlem-lewis.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/harlem-lewis",
+    "site": "WWE.com"
+  },
+  "izzi-dame": {
+    "src": "/wrestlers/izzi-dame.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/izzi-dame",
+    "site": "WWE.com"
+  },
+  "jackson-drake": {
+    "src": "/wrestlers/jackson-drake.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/jackson-drake",
+    "site": "WWE.com"
+  },
+  "jevon-evans": {
+    "src": "/wrestlers/jevon-evans.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/jevon-evans",
+    "site": "WWE.com"
+  },
+  "josh-bishop": {
+    "src": "/wrestlers/josh-bishop.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "MLW",
+    "source": "https://mlw.com/josh-bishop/",
+    "site": "MLW.com"
+  },
+  "kendal-grey": {
+    "src": "/wrestlers/kendal-grey.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/kendal-grey",
+    "site": "WWE.com"
+  },
+  "la-catalina": {
+    "src": "/wrestlers/la-catalina.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/la-catalina",
+    "site": "WWE.com"
+  },
+  "la-parka": {
+    "src": "/wrestlers/la-parka.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "AAA",
+    "source": "https://tienda.luchalibreaaa.com/collections/la-parka",
+    "site": "AAA store"
+  },
+  "nino-hamburguesa": {
+    "src": "/wrestlers/nino-hamburguesa.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE / AAA",
+    "source": "https://www.wwe.com/article/lucha-libre-aaa-results-nov-28-2026",
+    "site": "WWE.com"
+  },
+  "tatum-paxley": {
+    "src": "/wrestlers/tatum-paxley.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/tatum-paxley",
+    "site": "WWE.com"
+  },
+  "tiffany-nieves": {
+    "src": "/wrestlers/tiffany-nieves.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "National Wrestling Alliance",
+    "source": "https://www.nationalwrestlingalliance.com/tiffany-nieves",
+    "site": "NWA site"
+  }
+}

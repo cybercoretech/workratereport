@@ -1,8 +1,8 @@
 ---
-import { factsFor, initials } from '../lib/facts';
+import { pictureFor, initials } from '../lib/facts';
 interface Props { slug: string; name: string; size?: 'card' | 'hero'; eager?: boolean }
 const { slug, name, size = 'card', eager = false } = Astro.props;
-const photo = factsFor(slug).photo;
+const photo = pictureFor(slug);
 ---
 <figure class:list={['wphoto', `is-${size}`, !photo && 'no-photo']}>
   {photo ? (
