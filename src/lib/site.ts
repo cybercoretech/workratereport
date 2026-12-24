@@ -85,6 +85,12 @@ export const byRatingDesc = (a: Match, b: Match) =>
   value(b.data.meltzer_rating) - value(a.data.meltzer_rating) ||
   byDateDesc(a, b);
 
+// Best of a year: my rating, then how many critics picked it, then Meltzer.
+export const byBest = (a: Match, b: Match) =>
+  value(b.data.my_rating) - value(a.data.my_rating) ||
+  b.data.picked_by.length - a.data.picked_by.length ||
+  byRatingDesc(a, b);
+
 export async function matches() {
   return (await getCollection('matches')).sort(byDateDesc);
 }

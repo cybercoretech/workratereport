@@ -257,6 +257,9 @@
   "kofi-kingston": {
     "file": "Kofi GalaxyCon Oklahoma City 052026-3.jpg"
   },
+  "konosuke-takeshita": {
+    "file": "KONOSUKE TAKESHITA,2026年8月16日撮影 (cropped).jpg"
+  },
   "kota-ibushi": {
     "file": "Kota Ibushi 2023 07 19-0001 (cropped).jpg"
   },
@@ -343,6 +346,9 @@
   },
   "roman-reigns": {
     "file": "Roman Reigns RR25 (1) (headshot).jpg"
+  },
+  "ryohei-oiwa": {
+    "file": "Ryohei Oiwa 20260816 (cropped).jpg"
   },
   "sami-zayn": {
     "file": "Sami Zayn, April 2024.jpg",
@@ -454,6 +460,15 @@
       1,
       0.7
     ]
+  },
+  "willow-nightingale": {
+    "file": "Willow Nightingale, Jan 2023 02 (cropped).jpg"
+  },
+  "yota-tsuji": {
+    "file": "Yota Tsuji 20250105 (cropped).jpg"
+  },
+  "yuya-uemura": {
+    "file": "Yuya Uemura 20260816 (cropped).jpg"
   },
   "zack-sabre-jr": {
     "file": "Zack Sabre Jr. 20260105 (cropped).jpg"

@@ -10,8 +10,6 @@
       const r = await WRMember.json('/api/me');
       if (!r.google) {
         $('#googleBtn').hidden = true; $('#googleOff').hidden = false;
-        // Preview copies have no Google keys: send people to the real site.
-        if (/\.workrate-report\.pages\.dev$/.test(location.hostname)) $('#googleOff').innerHTML = 'This is a preview copy, so sign-in is off here. <a href="https://workrate-report.pages.dev/account/">Sign in on the real site</a>.';
       }
       return;
     }

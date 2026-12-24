@@ -257,6 +257,10 @@
       "at": "aew",
       "text": "AEW"
     },
+    "kelani-jordan": {
+      "at": "nxt",
+      "text": "WWE, on NXT"
+    },
     "kendal-grey": {
       "at": "nxt",
       "text": "NXT"
@@ -276,6 +280,10 @@
     "kofi-kingston": {
       "at": "aew",
       "text": "AEW"
+    },
+    "konosuke-takeshita": {
+      "at": "aew",
+      "text": "AEW, and New Japan"
     },
     "kota-ibushi": {
       "at": "aew",
@@ -385,6 +393,10 @@
       "at": "wwe",
       "text": "WWE"
     },
+    "ryohei-oiwa": {
+      "at": "njpw",
+      "text": "New Japan Pro-Wrestling"
+    },
     "sami-zayn": {
       "at": "wwe",
       "text": "WWE"
@@ -477,9 +489,21 @@
       "at": "aew",
       "text": "AEW"
     },
+    "willow-nightingale": {
+      "at": "aew",
+      "text": "AEW"
+    },
     "yoshiki-kato": {
       "at": "dragon-gate",
       "text": "Dragon Gate"
+    },
+    "yota-tsuji": {
+      "at": "njpw",
+      "text": "New Japan Pro-Wrestling"
+    },
+    "yuya-uemura": {
+      "at": "njpw",
+      "text": "New Japan Pro-Wrestling"
     },
     "zack-sabre-jr": {
       "at": "njpw",

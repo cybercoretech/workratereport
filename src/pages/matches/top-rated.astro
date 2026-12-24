@@ -1,8 +1,29 @@
 ---
-import ListPage from '../../components/ListPage.astro';
-import { matches, byRatingDesc } from '../../lib/site';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import MatchGrid from '../../components/MatchGrid.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { matches, byBest, year } from '../../lib/site';
 import { value } from '../../lib/ratings';
-const list = (await matches()).filter((m) => value(m.data.my_rating) >= 4.75 || value(m.data.meltzer_rating) >= 5).sort(byRatingDesc);
+const list = (await matches()).filter((m) => value(m.data.my_rating) >= 4.75 || value(m.data.meltzer_rating) >= 5 || m.data.picked_by.length > 0).sort(byBest);
+const years = [...new Set(list.map(year))].sort((a, b) => b - a);
+const lede = 'The best matches of each year: ours at ★★★★¾ or higher, Meltzer’s five-star matches, and the ones critics and awards agree on. Until we rate a match, the order is how many of them picked it.';
 ---
-<ListPage title="Top rated" eyebrow="Match Guide" lede="Everything at ★★★★¾ or higher on our scale, plus every match Meltzer gave five stars or more."
-  list={list} trail={[['Match Guide', '/matches/'], ['Top rated']]} />
+<Base title="Top rated" section="/matches/" description={lede}>
+  <Crumbs trail={[['Match Guide', '/matches/'], ['Top rated']]} />
+  <section class="section wrap" style="padding-bottom:24px">
+    <p class="eyebrow">Match Guide</p>
+    <h1>Top rated</h1>
+    <p class="lede">{lede}</p>
+    <ul class="chips" aria-label="Jump to a year">{years.map((y) => <li><a href={`#y${y}`}>{y}</a></li>)}</ul>
+  </section>
+  {years.map((y) => {
+    const best = list.filter((m) => year(m) === y);
+    return (
+      <section class="section wrap" id={`y${y}`} style="scroll-margin-top:90px">
+        <SectionHead eyebrow={`${best.length} ${best.length === 1 ? 'match' : 'matches'}`} title={`Best of ${y}`} href={`/matches/year/${y}/`} cta={`Everything from ${y}`} />
+        <MatchGrid list={best} />
+      </section>
+    );
+  })}
+</Base>

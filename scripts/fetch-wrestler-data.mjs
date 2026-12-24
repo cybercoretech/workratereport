@@ -42,7 +42,8 @@ const LOOKUP = {
   'diamond-dallas-page': 'Diamond Dallas Page', 'raven': 'Raven',
 };
 // Records checked by hand whose occupation isn't tagged "professional wrestler" on Wikidata.
-const PIN = { 'seth-rollins': 'Q715014', 'rey-mysterio': 'Q44152', 'steve-williams': 'Q1364352',
+const PIN = { 'konosuke-takeshita': 'Q11598665', 'yota-tsuji': 'Q52320073', 'yuya-uemura': 'Q52320070', 'ryohei-oiwa': 'Q115802415', 'willow-nightingale': 'Q111170869', 'kelani-jordan': 'Q123677815',
+  'seth-rollins': 'Q715014', 'rey-mysterio': 'Q44152', 'steve-williams': 'Q1364352',
   // Current champions, matched by their Wikipedia article.
   'liv-morgan': 'Q20807289', 'tiffany-stratton': 'Q112123744', 'chad-gable': 'Q5087022', 'damian-priest': 'Q28963127', 'jacy-jayne': 'Q109279345',
   'penta': 'Q18686112', 'jevon-evans': 'Q126870821', 'alexa-bliss': 'Q16525974', 'tatum-paxley': 'Q115497389', 'tama-tonga': 'Q4726815',

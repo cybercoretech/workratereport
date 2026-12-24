@@ -89,7 +89,10 @@ result: "Okada retained"
 my_rating: 4.89                # max 5, up to two decimals (4.89), "dud", negatives, or null
 meltzer_rating: 6              # as he gave it; null if he never rated it
 youtube: null                  # official upload ID only, e.g. "dQw4w9WgXcQ"
+video_note: "Official highlights, two minutes."   # what the video is, shown under it
 where_to_watch: ["NJPW World"]
+picked_by:                     # critics and awards that named it among the year's best
+  - { who: "WhatCulture", note: "No. 1 match of the year", url: "https://…" }
 featured: true                 # shows in homepage/hub highlights
 summary: "One line for cards and social previews."
 verify: []                     # facts still to check before launch

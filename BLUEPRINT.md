@@ -36,7 +36,7 @@ Status: **Blueprint v1.1** (2026-10-16). Phase 0 (brand) merged; Phase 1 (Astro 
 
 /matches/                           Match Guide hub: Match of the Week, newest, top rated, browse links
   /matches/all/                     Every match, filterable (promotion · era · wrestler · rating · year · type)
-  /matches/top-rated/               All ★★★★★ and ★★★★¾ matches
+  /matches/top-rated/               The best of each year, newest first: ours at ★★★★¾ or higher, Meltzer five-stars, and matches with `picked_by`
   /matches/modern/                  Modern-era matches
   /matches/classic/                 Classic-era matches
   /matches/year/<yyyy>/             One year, plus best match of that year

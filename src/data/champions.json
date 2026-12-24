@@ -449,9 +449,8 @@
   {
    "title": "IWGP Heavyweight Champion",
    "promotion": "njpw",
-   "holders": [],
-   "also": [
-    "Yota Tsuji"
+   "holders": [
+    "yota-tsuji"
    ],
    "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
   },
