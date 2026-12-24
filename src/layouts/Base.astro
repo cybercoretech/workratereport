@@ -40,6 +40,12 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
 <!doctype html>
 <html lang="en" class="pyro" data-theme="ten-pounds-of-gold">
 <head>
+  {/* One forum, one sign-in: test copies (<branch>.workrate-report.pages.dev) send these pages to the real site. */}
+  <script is:inline data-one-site>
+    if (/\.workrate-report\.pages\.dev$/.test(location.hostname) && /^\/(forum|account|u)(\/|$)/.test(location.pathname)) {
+      location.replace('https://workrate-report.pages.dev' + location.pathname + location.search + location.hash);
+    }
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{pageTitle}</title>

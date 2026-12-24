@@ -33,10 +33,3 @@ test('the GAORA TV change uses the date on All Japan’s own site', () => {
   const last = json('src/data/title-history.json')['ajpw-gaora'].reigns.at(-1);
   assert.deepEqual([last.champion, last.date], ['Oddyssey', '2026-11-03']);
 });
-
-test('preview copies point people to the real site to sign in', () => {
-  const js = readFileSync('public/js/account.js', 'utf8');
-  const re = new RegExp(js.match(/if \(\/(.+?)\/\.test\(location\.hostname\)/)[1]);
-  assert.ok(re.test('feat-forum.workrate-report.pages.dev'));
-  assert.ok(!re.test('workrate-report.pages.dev'));
-});

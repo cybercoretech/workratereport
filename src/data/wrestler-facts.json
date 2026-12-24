@@ -3020,6 +3020,31 @@
     "retired_wp": "2023",
     "legal_name_wp": "Keiji Muto"
   },
+  "kelani-jordan": {
+    "qid": "Q123677815",
+    "wikidata_label": "Kelani Jordan",
+    "birth_name": "Lea Mitchell",
+    "born": "1998-10-22",
+    "died": null,
+    "birthplace": "Boynton Beach",
+    "height_cm": null,
+    "debut": "2022",
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kelani_Jordan",
+    "wikipedia_title": "Kelani Jordan",
+    "birth_name_wp": "Lea Mitchell",
+    "ring_names": [
+      "Kelani Jordan",
+      "Lea Mitchell"
+    ],
+    "trained_by": [
+      "WWE Performance Center",
+      "Sara Del Rey"
+    ],
+    "debut_wp": "2022",
+    "retired_wp": null,
+    "legal_name_wp": "Lea Brigham"
+  },
   "kendal-grey": {
     "qid": "Q128228001",
     "wikidata_label": "Kendal Grey",
@@ -3289,6 +3314,42 @@
     "debut_wp": "2006",
     "retired_wp": null,
     "legal_name_wp": "Kofi Nahaje Sarkodie-Mensah"
+  },
+  "konosuke-takeshita": {
+    "qid": "Q11598665",
+    "wikidata_label": "Kōnosuke Takeshita",
+    "birth_name": null,
+    "born": "1995-05-29",
+    "died": null,
+    "birthplace": "Osaka",
+    "height_cm": null,
+    "debut": "2012",
+    "photo": {
+      "src": "/wrestlers/konosuke-takeshita.jpg",
+      "width": 400,
+      "height": 557,
+      "credit": "結牙",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:KONOSUKE_TAKESHITA,2026%E5%B9%B48%E6%9C%8816%E6%97%A5%E6%92%AE%E5%BD%B1_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Konosuke_Takeshita",
+    "wikipedia_title": "Konosuke Takeshita",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Konosuke Takeshita",
+      "The Nishinaritaker",
+      "Takeshita=Pehlwan"
+    ],
+    "trained_by": [
+      "Atsushi Maruyama",
+      "DDT Pro-Wrestling",
+      "Hub",
+      "Yasu Urano"
+    ],
+    "debut_wp": "2012",
+    "retired_wp": null,
+    "legal_name_wp": "Konosuke Takeshita"
   },
   "kota-ibushi": {
     "qid": "Q3201317",
@@ -5029,6 +5090,41 @@
     "retired_wp": "2014",
     "legal_name_wp": "Roger Barnes"
   },
+  "ryohei-oiwa": {
+    "qid": "Q115802415",
+    "wikidata_label": "Ryohei Oiwa",
+    "birth_name": null,
+    "born": "1998-11-07",
+    "died": null,
+    "birthplace": "Kōnan-shi",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/ryohei-oiwa.jpg",
+      "width": 400,
+      "height": 549,
+      "credit": "結牙",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryohei_Oiwa_20260816_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Ryohei_Oiwa",
+    "wikipedia_title": "Ryohei Oiwa",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Ryohei Oiwa"
+    ],
+    "trained_by": [
+      "Hiroyoshi Tenzan",
+      "Kaito Kiyomiya",
+      "NJPW Dojo",
+      "Yoshinari Ogawa",
+      "Zack Sabre Jr."
+    ],
+    "debut_wp": "2021",
+    "retired_wp": null,
+    "legal_name_wp": "Ryohei Oiwa"
+  },
   "sabu": {
     "qid": "Q445365",
     "wikidata_label": "Sabu",
@@ -6516,6 +6612,41 @@
     "retired_wp": null,
     "legal_name_wp": "William Peter Charles Ospreay"
   },
+  "willow-nightingale": {
+    "qid": "Q111170869",
+    "wikidata_label": "Willow Nightingale",
+    "birth_name": null,
+    "born": "1994-01-25",
+    "died": null,
+    "birthplace": "North Valley Stream",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/willow-nightingale.jpg",
+      "width": 400,
+      "height": 601,
+      "credit": "ZekeDane",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Willow_Nightingale,_Jan_2023_02_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Willow_Nightingale",
+    "wikipedia_title": "Willow Nightingale",
+    "birth_name_wp": "Danielle Paultre",
+    "ring_names": [
+      "Eye Candy",
+      "Willa Monet",
+      "Willow Monet",
+      "Willow Nightingale"
+    ],
+    "trained_by": [
+      "Bull James",
+      "Mike Mondo"
+    ],
+    "debut_wp": "2015",
+    "retired_wp": null,
+    "legal_name_wp": "Danielle Paultre"
+  },
   "yokozuna": {
     "qid": "Q314633",
     "wikidata_label": "Yokozuna",
@@ -6576,6 +6707,79 @@
     "debut_wp": "2022",
     "retired_wp": null,
     "legal_name_wp": "Yoshiki Kato"
+  },
+  "yota-tsuji": {
+    "qid": "Q52320073",
+    "wikidata_label": "Yota Tsuji",
+    "birth_name": null,
+    "born": "1993-09-08",
+    "died": null,
+    "birthplace": "Yokohama",
+    "height_cm": null,
+    "debut": "2018",
+    "photo": {
+      "src": "/wrestlers/yota-tsuji.jpg",
+      "width": 400,
+      "height": 550,
+      "credit": "結牙",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yota_Tsuji_20250105_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Yota_Tsuji",
+    "wikipedia_title": "Yota Tsuji",
+    "birth_name_wp": "Yota Tsuji",
+    "ring_names": [
+      "Yota Tsuji",
+      "Yota",
+      "Mascara Kantansu Tomato",
+      "Philip Marlowe Jr."
+    ],
+    "trained_by": [
+      "Animal Hamaguchi",
+      "Hiroshi Tanahashi",
+      "NJPW Dojo",
+      "Tetsuya Naito",
+      "Ultimo Guerrero"
+    ],
+    "debut_wp": "2018",
+    "retired_wp": null,
+    "legal_name_wp": "Yota Tsuji"
+  },
+  "yuya-uemura": {
+    "qid": "Q52320070",
+    "wikidata_label": "Yuya Uemura",
+    "birth_name": null,
+    "born": "1994-11-18",
+    "died": null,
+    "birthplace": "Imabari",
+    "height_cm": null,
+    "debut": "2018",
+    "photo": {
+      "src": "/wrestlers/yuya-uemura.jpg",
+      "width": 400,
+      "height": 553,
+      "credit": "結牙",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yuya_Uemura_20260816_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Yuya_Uemura",
+    "wikipedia_title": "Yuya Uemura",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Yuya Uemura"
+    ],
+    "trained_by": [
+      "Katsuyori Shibata",
+      "NJPW Dojo",
+      "NJPW LA Dojo",
+      "Tiger Mask IV",
+      "Yuji Nagata"
+    ],
+    "debut_wp": "2018",
+    "retired_wp": null,
+    "legal_name_wp": "Yuya Uemura"
   },
   "zack-sabre-jr": {
     "qid": "Q137195",

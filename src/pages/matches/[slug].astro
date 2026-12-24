@@ -67,14 +67,20 @@ const typeLabel = m.type.replace(/-/g, ' ');
 
   <section class="section wrap match-layout">
     <article>
-      {m.youtube ? <Video id={m.youtube} title={m.title} /> : (
+      {m.youtube ? <><Video id={m.youtube} title={m.title} />{m.video_note && <p class="video-note muted" style="font-size:14px">{m.video_note}</p>}</> : (
         <div class="panel watch-box">
           <p class="eyebrow">Where to watch</p>
           {m.where_to_watch.length ? <ul>{m.where_to_watch.map((w) => <li>{w}</li>)}</ul> : <p class="muted">Legal viewing options are being checked.</p>}
           <p class="muted" style="font-size:14px;margin:0">We only embed official uploads and link to licensed services. <a href="/copyright/">Our policy</a></p>
         </div>
       )}
-      <div class="section" style="padding-bottom:0">
+      {m.picked_by.length > 0 && (
+        <div class="section" style="padding-bottom:0">
+          <h2>Who picked it</h2>
+          <ul class="prose" data-picks>{m.picked_by.map((p) => <li><a href={p.url} rel="noopener" target="_blank">{p.who}</a>: {p.note}</li>)}</ul>
+        </div>
+      )}
+      <div class="section" style="padding-bottom:0;margin-top:28px">
         <h2>The review</h2>
         {hasReview ? <div class="prose"><Content /></div> : <p class="placeholder">The review for this match is being written.</p>}
       </div>

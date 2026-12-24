@@ -32,7 +32,11 @@ const matches = defineCollection({
     my_rating: myRating,
     meltzer_rating: meltzerRating,
     youtube: z.string().regex(/^[\w-]{11}$/).nullable().default(null),
+    // What the video is, when it isn't simply the match ("Highlights, 2 minutes").
+    video_note: z.string().optional(),
     where_to_watch: z.array(z.string()).default([]),
+    // Critics, awards and polls that named it among the best of its year.
+    picked_by: z.array(z.object({ who: z.string(), note: z.string(), url: z.string().url() })).default([]),
     dna: z.array(reference('dna')).default([]),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),

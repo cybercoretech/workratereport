@@ -1,9 +1,9 @@
 ---
 import ListPage from '../../../components/ListPage.astro';
-import { matches, year, byRatingDesc } from '../../../lib/site';
+import { matches, year, byBest } from '../../../lib/site';
 export async function getStaticPaths() {
   const all = await matches();
-  return [...new Set(all.map(year))].map((y) => ({ params: { year: String(y) }, props: { list: all.filter((m) => year(m) === y).sort(byRatingDesc) } }));
+  return [...new Set(all.map(year))].map((y) => ({ params: { year: String(y) }, props: { list: all.filter((m) => year(m) === y).sort(byBest) } }));
 }
 const { year: y } = Astro.params;
 const { list } = Astro.props;

@@ -47,6 +47,14 @@
     "source": "https://mlw.com/josh-bishop/",
     "site": "MLW.com"
   },
+  "kelani-jordan": {
+    "src": "/wrestlers/kelani-jordan.jpg",
+    "width": 400,
+    "height": 500,
+    "owner": "WWE",
+    "source": "https://www.wwe.com/superstars/kelani-jordan",
+    "site": "WWE.com"
+  },
   "kendal-grey": {
     "src": "/wrestlers/kendal-grey.jpg",
     "width": 400,
