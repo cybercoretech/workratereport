@@ -8,6 +8,9 @@
   "alexa-bliss": {
     "file": "Alexa Bliss RR25 (1) (cropped).jpg"
   },
+  "angelo-dawkins": {
+    "file": "Angelo Dawkins Army 250 Celebration (headshot).jpg"
+  },
   "asuka": {
     "file": "Asuka, WrestleMania XL.jpg"
   },
@@ -22,6 +25,15 @@
   },
   "austin-creed": {
     "file": "Austin Creed GalaxyCon Oklahoma City 052026-1.jpg"
+  },
+  "bandido": {
+    "file": "Bandido ROH.jpg",
+    "crop": [
+      0.1,
+      0.08,
+      0.9,
+      0.75
+    ]
   },
   "batista": {
     "file": "Dave Bautista 2023.png"
@@ -122,6 +134,9 @@
       0.75
     ]
   },
+  "gabe-kidd": {
+    "file": "ゲイブ・キッド20241104 (cropped).png"
+  },
   "gail-kim": {
     "file": "Gail Kim referee 2019.jpg",
     "crop": [
@@ -145,6 +160,9 @@
   },
   "hiromu-takahashi": {
     "file": "Hiromu Takahashi Collision in Philadelphia.jpg"
+  },
+  "hirooki-goto": {
+    "file": "Hirooki Goto 2024.jpg"
   },
   "hiroshi-tanahashi": {
     "file": "20240426 hiroshi tanahashi.jpg",
@@ -266,11 +284,17 @@
   "kurt-angle": {
     "file": "Kurt Angle Photo Op GalaxyCon Richmond 2025.jpg"
   },
+  "kyle-fletcher": {
+    "file": "Kyle Fletcher International Champion (cropped).jpg"
+  },
   "lita": {
     "file": "Lita GalaxyCon Columbus 2024.jpg"
   },
   "liv-morgan": {
     "file": "Liv Morgan at Greater Together 2026 (cropped).jpg"
+  },
+  "mariah-may": {
+    "file": "Mariah May in August 2024 (cropped).jpg"
   },
   "mark-briscoe": {
     "file": "Mark Briscoe (cropped).jpg"
@@ -305,6 +329,15 @@
   "mickie-james": {
     "file": "Mickie James (cropped).jpg"
   },
+  "mistico": {
+    "file": "Jueves de glamour Noviembre por CMLL en Ags 173.jpg",
+    "crop": [
+      0.05,
+      0.1,
+      0.9,
+      0.75
+    ]
+  },
   "mjf": {
     "file": "MJF AEW World Champion.png",
     "crop": [
@@ -314,11 +347,20 @@
       0.73
     ]
   },
+  "montez-ford": {
+    "file": "Montez Ford Army 250 Celebration (headshot).jpg"
+  },
+  "natalia-markova": {
+    "file": "Natalia Markova.jpg"
+  },
   "nick-jackson": {
     "file": "WMC AEWBUCKS-CHAMP.jpg"
   },
   "nigel-mcguinness": {
     "file": "Nigel McGuinness AEW (cropped).jpg"
+  },
+  "oba-femi": {
+    "file": "Oba Femi 2024 (cropped).jpg"
   },
   "penta": {
     "file": "Penta RR25.jpg"
@@ -434,6 +476,9 @@
       0.75
     ]
   },
+  "trick-williams": {
+    "file": "Trick Williams FOS 2026 version 3 (cropped).png"
+  },
   "trish-stratus": {
     "file": "Trish Stratus Elimination Chamber.jpg",
     "crop": [
@@ -451,6 +496,9 @@
       0.5,
       1
     ]
+  },
+  "volador-jr": {
+    "file": "Volador Jr. 2016.jpg"
   },
   "will-ospreay": {
     "file": "Will Ospreay AEW International Champion.jpg",

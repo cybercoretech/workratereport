@@ -25,6 +25,10 @@
       "at": "wwe",
       "text": "WWE, on Raw, and AAA"
     },
+    "angelo-dawkins": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
     "asuka": {
       "at": "wwe",
       "text": "WWE, on Raw"
@@ -36,6 +40,10 @@
     "austin-creed": {
       "at": "aew",
       "text": "AEW"
+    },
+    "bandido": {
+      "at": "aew",
+      "text": "AEW and Ring of Honor"
     },
     "batista": {
       "at": null,
@@ -145,6 +153,10 @@
       "at": "wwe",
       "text": "WWE, on SmackDown"
     },
+    "gabe-kidd": {
+      "at": "aew",
+      "text": "AEW and New Japan"
+    },
     "gail-kim": {
       "at": null,
       "text": "Retired. TNA Hall of Famer"
@@ -176,6 +188,10 @@
     "hiromu-takahashi": {
       "at": "wwe",
       "text": "WWE, as Kyoki"
+    },
+    "hirooki-goto": {
+      "at": "njpw",
+      "text": "New Japan"
     },
     "hiroshi-tanahashi": {
       "at": "njpw",
@@ -293,6 +309,10 @@
       "at": null,
       "text": "Retired. WWE Hall of Famer"
     },
+    "kyle-fletcher": {
+      "at": "aew",
+      "text": "AEW"
+    },
     "la-catalina": {
       "at": "aaa",
       "text": "AAA and WWE"
@@ -308,6 +328,10 @@
     "liv-morgan": {
       "at": "wwe",
       "text": "WWE, on Raw"
+    },
+    "mariah-may": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown, as Blake Monroe"
     },
     "mark-briscoe": {
       "at": "aew",
@@ -337,9 +361,21 @@
       "at": "wwe",
       "text": "WWE ambassador"
     },
+    "mistico": {
+      "at": "cmll",
+      "text": "CMLL, AEW and MLW"
+    },
     "mjf": {
       "at": "aew",
       "text": "AEW"
+    },
+    "montez-ford": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "natalia-markova": {
+      "at": "nwa",
+      "text": "NWA"
     },
     "nick-jackson": {
       "at": "aew",
@@ -360,6 +396,10 @@
     "noam-dar": {
       "at": "nxt",
       "text": "NXT"
+    },
+    "oba-femi": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
     },
     "penta": {
       "at": "wwe",
@@ -473,6 +513,10 @@
       "at": "aew",
       "text": "AEW"
     },
+    "trick-williams": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
     "triple-h": {
       "at": "wwe",
       "text": "Retired. WWE's chief content officer"
@@ -484,6 +528,10 @@
     "undertaker": {
       "at": "wwe",
       "text": "Retired. WWE ambassador, and part of the AAA creative team"
+    },
+    "volador-jr": {
+      "at": "cmll",
+      "text": "CMLL"
     },
     "will-ospreay": {
       "at": "aew",

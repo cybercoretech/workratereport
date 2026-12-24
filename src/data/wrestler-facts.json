@@ -263,6 +263,37 @@
     "retired_wp": null,
     "legal_name_wp": "Humberto Garza Solano"
   },
+  "angelo-dawkins": {
+    "qid": "Q17161649",
+    "wikidata_label": "Angelo Dawkins",
+    "birth_name": null,
+    "born": "1990-07-24",
+    "died": null,
+    "birthplace": "Cincinnati",
+    "height_cm": 196,
+    "debut": "2012",
+    "photo": {
+      "src": "/wrestlers/angelo-dawkins.jpg",
+      "width": 400,
+      "height": 492,
+      "credit": "U.S. Army photo by Sgt. Austin Robertson",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Angelo_Dawkins_Army_250_Celebration_(headshot).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Angelo_Dawkins",
+    "wikipedia_title": "Angelo Dawkins",
+    "birth_name_wp": "Gary Gordon",
+    "ring_names": [
+      "Angelo Dawkins"
+    ],
+    "trained_by": [
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2012",
+    "retired_wp": null,
+    "legal_name_wp": "Gary Gordon"
+  },
   "arn-anderson": {
     "qid": "Q690063",
     "wikidata_label": "Arn Anderson",
@@ -436,6 +467,41 @@
     "debut_wp": "1985",
     "retired_wp": null,
     "legal_name_wp": "Scott Charles Bigelow"
+  },
+  "bandido": {
+    "qid": "Q57259907",
+    "wikidata_label": "Bandido",
+    "birth_name": null,
+    "born": "1995-04-17",
+    "died": null,
+    "birthplace": "Torreón",
+    "height_cm": 170,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/bandido.jpg",
+      "width": 400,
+      "height": 500,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bandido_ROH.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Bandido_(wrestler)",
+    "wikipedia_title": "Bandido (wrestler)",
+    "birth_name_wp": null,
+    "ring_names": [
+      "(El) Bandido",
+      "Cielito",
+      "Magnífico II"
+    ],
+    "trained_by": [
+      "Franco Columbo",
+      "Hijo del Gladiador",
+      "Último Guerrero"
+    ],
+    "debut_wp": "2011",
+    "retired_wp": null,
+    "legal_name_wp": "Bandido"
   },
   "barry-windham": {
     "qid": "Q734682",
@@ -1752,6 +1818,44 @@
     "retired_wp": null,
     "legal_name_wp": "Fergal Devitt"
   },
+  "gabe-kidd": {
+    "qid": "Q101199248",
+    "wikidata_label": "Gabe Kidd",
+    "birth_name": "Gabriel Michael McMenamin",
+    "born": "1997-04-24",
+    "died": null,
+    "birthplace": "Nottingham",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/gabe-kidd.jpg",
+      "width": 400,
+      "height": 465,
+      "credit": "ハイエナジー",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%82%B2%E3%82%A4%E3%83%96%E3%83%BB%E3%82%AD%E3%83%83%E3%83%8920241104_(cropped).png"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Gabe_Kidd",
+    "wikipedia_title": "Gabe Kidd",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Gabriel Kidd",
+      "Gabe Kidd",
+      "Kid Danger"
+    ],
+    "trained_by": [
+      "HOP Wrestling Academy",
+      "Joseph Conners",
+      "Katsuyori Shibata",
+      "Marty Jones",
+      "NJPW L.A. Dojo",
+      "Paul Grint"
+    ],
+    "debut_wp": "2011",
+    "retired_wp": null,
+    "legal_name_wp": "Gabriel Michael McMenamin"
+  },
   "gail-kim": {
     "qid": "Q233896",
     "wikidata_label": "Gail Kim",
@@ -2068,6 +2172,39 @@
     "debut_wp": "2010",
     "retired_wp": null,
     "legal_name_wp": "Hiromu Takahashi"
+  },
+  "hirooki-goto": {
+    "qid": "Q1997769",
+    "wikidata_label": "Hirooki Goto",
+    "birth_name": null,
+    "born": "1979-06-25",
+    "died": null,
+    "birthplace": "Kuwana",
+    "height_cm": 182,
+    "debut": "2003",
+    "photo": {
+      "src": "/wrestlers/hirooki-goto.jpg",
+      "width": 400,
+      "height": 600,
+      "credit": "ゾーヒョー",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Hirooki_Goto_2024.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Hirooki_Goto",
+    "wikipedia_title": "Hirooki Goto",
+    "birth_name_wp": null,
+    "ring_names": [
+      "C.T.U Ranger Red",
+      "Goto",
+      "Hirooki Goto"
+    ],
+    "trained_by": [
+      "Hiroyoshi Tenzan"
+    ],
+    "debut_wp": "2003",
+    "retired_wp": null,
+    "legal_name_wp": "Hirooki Goto"
   },
   "hiroshi-tanahashi": {
     "qid": "Q1189750",
@@ -3418,6 +3555,44 @@
     "retired_wp": "2019",
     "legal_name_wp": "Kurt Steven Angle"
   },
+  "kyle-fletcher": {
+    "qid": "Q108761177",
+    "wikidata_label": "Kyle Fletcher",
+    "birth_name": null,
+    "born": "1998-12-24",
+    "died": null,
+    "birthplace": "Sydney",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/kyle-fletcher.jpg",
+      "width": 400,
+      "height": 516,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyle_Fletcher_International_Champion_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Kyle_Fletcher",
+    "wikipedia_title": "Kyle Fletcher",
+    "birth_name_wp": "Kyle Thompson",
+    "ring_names": [
+      "Colin Klein",
+      "Detective Inspector",
+      "InstaGraham",
+      "Kyle Fletcher"
+    ],
+    "trained_by": [
+      "PWA Academy",
+      "Madison Eagles",
+      "Ryan Eagles",
+      "Robbie Eagles",
+      "Travis Banks"
+    ],
+    "debut_wp": "2014",
+    "retired_wp": null,
+    "legal_name_wp": "Kyle Thompson"
+  },
   "la-catalina": {
     "qid": "Q82925716",
     "wikidata_label": "La Catalina",
@@ -3636,6 +3811,41 @@
     "debut_wp": "1981",
     "retired_wp": "1986",
     "legal_name_wp": "Terry Wayne Allen"
+  },
+  "mariah-may": {
+    "qid": "Q112669126",
+    "wikidata_label": "Blake Monroe",
+    "birth_name": null,
+    "born": "1998-08-04",
+    "died": null,
+    "birthplace": "London Borough of Islington",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/mariah-may.jpg",
+      "width": 400,
+      "height": 621,
+      "credit": "McPhail",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Mariah_May_in_August_2024_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Mariah_May",
+    "wikipedia_title": "Mariah May",
+    "birth_name_wp": "Mariah May Mead",
+    "ring_names": [
+      "Blake Monroe",
+      "Mariah Eagan",
+      "Mariah May"
+    ],
+    "trained_by": [
+      "CACC Snake Pit Japan",
+      "Knucklelocks",
+      "Shigeo Miyato"
+    ],
+    "debut_wp": "2019",
+    "retired_wp": null,
+    "legal_name_wp": "Mariah May Mead"
   },
   "mark-briscoe": {
     "qid": "Q13411563",
@@ -4005,6 +4215,47 @@
     "retired_wp": null,
     "legal_name_wp": "Mickie Laree James"
   },
+  "mistico": {
+    "qid": "Q317717",
+    "wikidata_label": "Místico",
+    "birth_name": null,
+    "born": "1982-12-22",
+    "died": null,
+    "birthplace": "Mexico City",
+    "height_cm": 178,
+    "debut": "1998",
+    "photo": {
+      "src": "/wrestlers/mistico.jpg",
+      "width": 400,
+      "height": 500,
+      "credit": "Ferfive",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jueves_de_glamour_Noviembre_por_CMLL_en_Ags_173.jpg"
+    },
+    "birth_name_wp": null,
+    "legal_name_wp": null,
+    "ring_names": [
+      "Astro Boy",
+      "Carístico",
+      "Dr. Karonte, Jr.",
+      "Komachi (III)",
+      "Místic 2.0",
+      "Místico (I)",
+      "Myzteziz",
+      "Sin Cara (I)",
+      "Sin Cara Azul"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/M%C3%ADstico",
+    "wikipedia_title": "Místico",
+    "trained_by": [
+      "Tony Salazar",
+      "Dr. Karonte",
+      "Fray Tormenta"
+    ],
+    "debut_wp": "1998",
+    "retired_wp": null
+  },
   "mjf": {
     "qid": "Q61102628",
     "wikidata_label": "Maxwell Jacob Friedman",
@@ -4041,6 +4292,71 @@
     "debut_wp": "2015",
     "retired_wp": null,
     "legal_name_wp": "Maxwell Tyler Friedman"
+  },
+  "montez-ford": {
+    "qid": "Q24867184",
+    "wikidata_label": "Montez Ford",
+    "birth_name": null,
+    "born": "1990-05-31",
+    "died": null,
+    "birthplace": "Chicago",
+    "height_cm": 185,
+    "debut": "2015",
+    "photo": {
+      "src": "/wrestlers/montez-ford.jpg",
+      "width": 400,
+      "height": 531,
+      "credit": "Sgt. Austin Robertson",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Montez_Ford_Army_250_Celebration_(headshot).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Montez_Ford",
+    "wikipedia_title": "Montez Ford",
+    "birth_name_wp": "Kenneth Crawford",
+    "ring_names": [
+      "Kenneth Crawford",
+      "Montez Ford"
+    ],
+    "trained_by": [
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2015",
+    "retired_wp": null,
+    "legal_name_wp": "Kenneth Crawford"
+  },
+  "natalia-markova": {
+    "qid": "Q111525646",
+    "wikidata_label": "Natalia Markova",
+    "birth_name": null,
+    "born": "1989-01-11",
+    "died": null,
+    "birthplace": "Moscow",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/natalia-markova.jpg",
+      "width": 400,
+      "height": 604,
+      "credit": "Mikeywhatnow",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Natalia_Markova.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Natalia_Markova",
+    "wikipedia_title": "Natalia Markova",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Natalia Markova"
+    ],
+    "trained_by": [
+      "Vadim Koryagin",
+      "IWF Wrestling School",
+      "{{endplainlist"
+    ],
+    "debut_wp": "2007",
+    "retired_wp": null,
+    "legal_name_wp": "Natalia Markova"
   },
   "nick-bockwinkel": {
     "qid": "Q1560090",
@@ -4284,6 +4600,38 @@
     "debut_wp": "2008",
     "retired_wp": null,
     "legal_name_wp": "Noam Dar"
+  },
+  "oba-femi": {
+    "qid": "Q124109792",
+    "wikidata_label": "Oba Femi",
+    "birth_name": null,
+    "born": "1998-04-22",
+    "died": null,
+    "birthplace": "Lagos",
+    "height_cm": null,
+    "debut": "2022",
+    "photo": {
+      "src": "/wrestlers/oba-femi.jpg",
+      "width": 400,
+      "height": 515,
+      "credit": "Jonathan Rivera",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oba_Femi_2024_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Oba_Femi",
+    "wikipedia_title": "Oba Femi",
+    "birth_name_wp": "Torioluwa Oshiumi Isaac Odugbesan",
+    "ring_names": [
+      "Isaac Odugbesan",
+      "Oba Femi"
+    ],
+    "trained_by": [
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2022",
+    "retired_wp": null,
+    "legal_name_wp": "Torioluwa Oshiumi Isaac Odugbesan"
   },
   "ole-anderson": {
     "qid": "Q240582",
@@ -6323,6 +6671,45 @@
     "retired_wp": null,
     "legal_name_wp": "Toni Rossall"
   },
+  "trick-williams": {
+    "qid": "Q109669685",
+    "wikidata_label": "Trick Williams",
+    "birth_name": null,
+    "born": "1994-05-26",
+    "died": null,
+    "birthplace": "Columbia",
+    "height_cm": null,
+    "debut": "2021",
+    "photo": {
+      "src": "/wrestlers/trick-williams.jpg",
+      "width": 400,
+      "height": 490,
+      "credit": "Front Office Sports",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Trick_Williams_FOS_2026_version_3_(cropped).png"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Trick_Williams",
+    "wikipedia_title": "Trick Williams",
+    "birth_name_wp": "Matrick Mondre Belton",
+    "ring_names": [
+      "Sweet Daddy Trick",
+      "Trick Williams"
+    ],
+    "trained_by": [
+      "CZW Academy",
+      "DJ Hyde",
+      "KnokX Academy",
+      "Matt Bloom",
+      "Norman Smiley",
+      "Robbie Brookside",
+      "Shawn Michaels",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2020",
+    "retired_wp": null,
+    "legal_name_wp": "Matrick Mondre Belton"
+  },
   "triple-h": {
     "qid": "Q44567",
     "wikidata_label": "Triple H",
@@ -6544,6 +6931,40 @@
     "debut_wp": "1985",
     "retired_wp": "2017",
     "legal_name_wp": "Leon Allen White"
+  },
+  "volador-jr": {
+    "qid": "Q5969742",
+    "wikidata_label": "Volador Jr.",
+    "birth_name": null,
+    "born": "1981-01-26",
+    "died": null,
+    "birthplace": "Monclova",
+    "height_cm": null,
+    "debut": "1996",
+    "photo": {
+      "src": "/wrestlers/volador-jr.jpg",
+      "width": 400,
+      "height": 500,
+      "credit": "ゾーヒョー",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volador_Jr._2016.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Volador_Jr.",
+    "wikipedia_title": "Volador Jr.",
+    "birth_name_wp": "Ramón Ibarra Rivera",
+    "ring_names": [
+      "Volador Jr.",
+      "Volador",
+      "Komachi"
+    ],
+    "trained_by": [
+      "Super Parka",
+      "El Satánico"
+    ],
+    "debut_wp": "1996",
+    "retired_wp": null,
+    "legal_name_wp": "Ramón Ibarra Rivera"
   },
   "wahoo-mcdaniel": {
     "qid": "Q360247",
