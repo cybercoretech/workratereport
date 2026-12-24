@@ -74,5 +74,20 @@
   {"id": "mid-south-na", "promotion": "mid-south", "name": "Mid-South North American Championship", "page": "Mid-South North American Heavyweight Championship", "kind": "world", "plate": "NORTH AMERICAN", "retired": true},
   {"id": "uwf-heavy", "promotion": "mid-south", "name": "UWF Heavyweight Championship", "page": "UWF Heavyweight Championship", "kind": "world", "plate": "WORLD", "retired": true},
   {"id": "memphis-southern", "promotion": "memphis", "name": "AWA Southern Heavyweight Championship", "page": "AWA Southern Heavyweight Championship", "kind": "world", "plate": "SOUTHERN", "retired": true},
-  {"id": "uswa-world", "promotion": "memphis", "name": "USWA Unified World Heavyweight Championship", "page": "USWA Unified World Heavyweight Championship", "kind": "world", "plate": "UNIFIED WORLD", "retired": true}
+  {"id": "uswa-world", "promotion": "memphis", "name": "USWA Unified World Heavyweight Championship", "page": "USWA Unified World Heavyweight Championship", "kind": "world", "plate": "UNIFIED WORLD", "retired": true},
+  {"id": "czw-world", "promotion": "czw", "name": "CZW World Heavyweight Championship", "page": "List of CZW World Heavyweight Champions", "kind": "world", "current": "CZW World Heavyweight Champion", "plate": "WORLD"},
+  {"id": "czw-tag", "promotion": "czw", "name": "CZW World Tag Team Championship", "page": "List of CZW World Tag Team Champions", "kind": "tag", "current": "CZW World Tag Team Champions", "plate": "TAG TEAM"},
+  {"id": "czw-ultraviolent", "promotion": "czw", "name": "CZW Ultraviolent Championship", "page": "CZW Ultraviolent Underground Championship", "kind": "second", "current": "CZW Ultraviolent Champion", "plate": "ULTRAVIOLENT"},
+  {"id": "gcw-world", "promotion": "gcw", "name": "GCW World Championship", "page": "GCW World Championship", "kind": "world", "current": "GCW World Champion", "plate": "WORLD"},
+  {"id": "gcw-tag", "promotion": "gcw", "name": "GCW Tag Team Championship", "page": "GCW Tag Team Championship", "kind": "tag", "current": "GCW Tag Team Champions", "plate": "TAG TEAM"},
+  {"id": "gcw-ultraviolent", "promotion": "gcw", "name": "GCW Ultraviolent Championship", "page": "GCW Ultraviolent Championship", "kind": "second", "current": "GCW Ultraviolent Champion", "plate": "ULTRAVIOLENT"},
+  {"id": "revpro-heavy", "promotion": "revpro", "name": "Undisputed British Heavyweight Championship", "page": "Undisputed British Heavyweight Championship", "kind": "world", "current": "Undisputed British Heavyweight Champion", "plate": "BRITISH"},
+  {"id": "revpro-women", "promotion": "revpro", "name": "Undisputed British Women's Championship", "page": "Undisputed British Women's Championship", "kind": "women", "current": "Undisputed British Women's Champion", "plate": "WOMEN"},
+  {"id": "revpro-tag", "promotion": "revpro", "name": "Undisputed British Tag Team Championship", "page": "British Tag Team Championship (RevPro)", "kind": "tag", "current": "Undisputed British Tag Team Champions", "plate": "TAG TEAM"},
+  {"id": "revpro-cruiser", "promotion": "revpro", "name": "Undisputed British Cruiserweight Championship", "page": "Undisputed British Cruiserweight Championship", "kind": "junior", "current": "Undisputed British Cruiserweight Champion", "plate": "CRUISER"},
+  {"id": "pwg-world", "promotion": "pwg", "name": "PWG World Championship", "page": "List of PWG World Champions", "kind": "world", "plate": "WORLD", "retired": true},
+  {"id": "pwg-tag", "promotion": "pwg", "name": "PWG World Tag Team Championship", "page": "List of PWG World Tag Team Champions", "kind": "tag", "plate": "TAG TEAM", "retired": true},
+  {"id": "uwf-tag", "promotion": "mid-south", "name": "UWF World Tag Team Championship", "page": "UWF Tag Team Championship", "kind": "tag", "plate": "TAG TEAM", "retired": true},
+  {"id": "uwf-tv", "promotion": "mid-south", "name": "UWF World Television Championship", "page": "UWF Television Championship", "kind": "second", "plate": "TELEVISION", "retired": true},
+  {"id": "mid-south-la", "promotion": "mid-south", "name": "Mid-South Louisiana Heavyweight Championship", "page": "Mid-South Louisiana Heavyweight Championship", "kind": "second", "plate": "LOUISIANA", "retired": true}
 ]

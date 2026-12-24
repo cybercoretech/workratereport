@@ -31,7 +31,7 @@ const past = roster.filter((w) => !here.some((h) => h.id === w.id));
 const count = (id: string) => all.filter((m) => m.data.wrestlers.some((x) => x.id === id)).length;
 const byName = new Map((await getCollection('wrestlers')).map((w) => [w.data.name.replace(/"/g, '').toLowerCase(), w.id]));
 const linkFor = (n: string) => byName.get(n.replace(/"/g, '').toLowerCase());
-const status = f?.dissolved ? `Closed ${fmtFactDate(f.dissolved)?.replace(/^\w+ \d+, /, '') ?? f.dissolved.slice(0, 4)}` : d.group === 'modern' ? 'Active' : 'Closed';
+const status = d.status ? d.status : f?.dissolved ? `Closed ${fmtFactDate(f.dissolved)?.replace(/^\w+ \d+, /, '') ?? f.dissolved.slice(0, 4)}` : d.group === 'modern' ? 'Active' : 'Closed';
 const rows = ([
   ['Founded', d.founded ?? (f?.founded ? f.founded.slice(0, 4) : null)],
   ['Founders', (d.founders.length ? d.founders : f?.founders ?? []).join(', ') || null],
@@ -61,14 +61,14 @@ const isVault = d.group !== 'modern';
     <article>
       <SectionHead eyebrow="The company" title="History" />
       <div class="prose"><Content /></div>
-      {d.standouts.length > 0 && (<>
+      {d.standouts.length > 0 && (<div style="margin-top:44px">
         <SectionHead eyebrow="Standout stars" title="Who made it" />
         <ul class="chips">{d.standouts.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
-      </>)}
+      </div>)}
       {d.roster.length > 0 && (<div style="margin-top:44px">
         <SectionHead eyebrow="Right now" title="The roster" />
         <ul class="chips" data-roster>{d.roster.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
-        {d.roster_source && <p class="photo-credit">From the <a href={d.roster_source} rel="noopener" target="_blank">official roster</a>, December 2026. Guests come and go.</p>}
+        {d.roster_source && <p class="photo-credit">{d.roster_note ? <><a href={d.roster_source} rel="noopener" target="_blank">{d.roster_note}</a>.</> : <>From the <a href={d.roster_source} rel="noopener" target="_blank">official roster</a>, December 2026.</>} Guests come and go.</p>}
       </div>)}
     </article>
     <aside class="panel">
@@ -83,6 +83,11 @@ const isVault = d.group !== 'modern';
   {champs.length > 0 && <section class="section wrap"><SectionHead eyebrow={`Checked ${fmtFactDate(checked)}`} title="Current champions" />
     <TitleList promotion={p.id} /></section>}
   {titlesIn(p.id).length > 0 && <section class="section wrap"><SectionHead eyebrow="Every champion" title="Title history" href="/titles/" cta="All titles" /><div class="belt-grid">{titlesIn(p.id).map((t) => <TitleCard t={t} />)}</div></section>}
+  {d.tournaments.map((t) => <section class="section wrap" data-tournament={t.name}><SectionHead eyebrow="Every winner" title={t.name} />
+    <p class="muted">{t.note}</p>
+    <table class="facts winners"><tbody>{t.winners.map(([year, n]) => <tr><th scope="row">{year}</th><td>{linkFor(n) ? <a href={`/wrestlers/${linkFor(n)}/`}>{n}</a> : n}</td></tr>)}</tbody></table>
+    <p class="photo-credit">Checked against {t.sources.map((s, i) => <>{i > 0 && ', '}<a href={s} rel="noopener" target="_blank">{prettyUrl(s).split('/')[0]}</a></>)}.</p>
+  </section>)}
   {here.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={`With ${d.short} now`} /><div class="grid">{here.map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
   {past.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={here.length > 0 ? `Worked in ${d.short} before` : `${d.short} wrestlers`} /><div class="grid">{past.slice(0, 12).map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
   {list.length > 0 && <section class="section wrap"><SectionHead eyebrow="Reviewed" title="Matches, best first" href={`/matches/promotion/${p.id}/`} /><MatchGrid list={list.slice(0, 6)} /></section>}

@@ -25,7 +25,9 @@ P={
 'roh-womens':[[(6,15),(14,13),(22,16),(30,12),(38,7),(46,3),(52,1),(60,4),(68,10),(76,19),(84,23),(92,25),(99,27),(98,58),(90,65),(81,65),(76,70),(70,79),(62,85),(52,89),(42,86),(34,80),(29,70),(22,62),(10,55),(5,45)]],
 'iwgp-heavy':[[(0,60),(4,27),(10,26),(20,28),(32,28),(34,10),(42,10),(49,4),(56,9),(64,8),(67,16),(66,30),(75,27),(83,26),(92,24),(100,28),(100,70),(90,70),(76,72),(62,73),(58,86),(49,96),(42,88),(38,73),(25,70),(10,68),(0,67)]],
 'aew-womens-tag':[[(0,58),(10,56),(20,50),(32,49),(45,51),(52,55),(62,59),(72,61),(82,66),(82,78),(80,88),(74,92),(60,91),(50,87),(40,84),(28,88),(16,86),(8,82),(0,78)],[(30,45),(36,27),(41,18),(50,14),(60,7),(70,5),(78,9),(84,12),(92,12),(100,14),(100,41),(90,41),(76,42),(65,43),(50,42),(40,41),(30,42)]]}
-FADE={'aew-trios','ajpw-all-asia'}; FRAME={'nwa-womens'}
+# Belts photographed on a champion: only this part of the photo is used (left, top, right, bottom in %).
+CROP={'czw-world':(56,28,88,56),'gcw-ultraviolent':(40,8,84,38),'revpro-heavy':(28,56,88,84),'revpro-tag':(57,27,77,51),'revpro-cruiser':(38,38,72,70),'pwg-tag':(62,46,92,86)}
+FADE={'aew-trios','ajpw-all-asia','gcw-world','revpro-women','pwg-world',*CROP}; FRAME={'nwa-womens'}
 def poly(a,p):
     h,w=a.shape[:2]; q=np.int32([[x*w/100,y*h/100] for x,y in p]); m=np.zeros((h,w),np.uint8); cv2.fillPoly(m,[q],255)
     k=max(3,int(w*.022))|1; el=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); pad=cv2.copyMakeBorder(m,k,k,k,k,cv2.BORDER_REPLICATE)
@@ -35,7 +37,9 @@ def poly(a,p):
     r=np.where(cv2.GaussianBlur(r.astype(np.float32),(0,0),w*.004)>135,255,0).astype(np.uint8); n,l,s,_=cv2.connectedComponentsWithStats(r); r=np.where(l==1+s[1:,4].argmax(),255,0).astype(np.float32)
     return cv2.GaussianBlur(r,(0,0),1.3)[k:-k,k:-k]
 def one(k):
-    im=Image.open(meta[k]['path']).convert('RGBA'); a0=np.array(im)[:,:,3]; clear=(a0<20).mean()>.05
+    im=Image.open(meta[k]['path']).convert('RGBA')
+    if k in CROP: im=im.crop([round(v*d/100) for v,d in zip(CROP[k],im.size*2)]); im.thumbnail((1200,1200))
+    a0=np.array(im)[:,:,3]; clear=(a0<20).mean()>.05
     z=1 if clear else 3 if im.width<700 else 2; im=im.resize((im.width*z,im.height*z),Image.LANCZOS); a=np.array(im); parts=[]
     if clear:
         # drop soft baked-in floor shadows, keep the belt's own edge

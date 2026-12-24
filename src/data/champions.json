@@ -549,6 +549,99 @@
     "alex-windsor"
    ],
    "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "CZW World Heavyweight Champion",
+   "promotion": "czw",
+   "holders": [],
+   "also": [
+    "AKIRA"
+   ],
+   "source": "https://czwrestling.com/roster/"
+  },
+  {
+   "title": "CZW World Tag Team Champions",
+   "promotion": "czw",
+   "holders": [],
+   "also": [
+    "Vacant"
+   ],
+   "source": "https://czwrestling.com/roster/"
+  },
+  {
+   "title": "CZW Ultraviolent Champion",
+   "promotion": "czw",
+   "holders": [],
+   "also": [
+    "SHLAK"
+   ],
+   "source": "https://czwrestling.com/roster/"
+  },
+  {
+   "title": "GCW World Champion",
+   "promotion": "gcw",
+   "holders": [],
+   "also": [
+    "Atticus Cogar"
+   ],
+   "source": "https://en.wikipedia.org/wiki/GCW_World_Championship"
+  },
+  {
+   "title": "GCW Tag Team Champions",
+   "promotion": "gcw",
+   "holders": [],
+   "also": [
+    "KJ Orso",
+    "Sam Stackhouse"
+   ],
+   "source": "https://en.wikipedia.org/wiki/GCW_Tag_Team_Championship"
+  },
+  {
+   "title": "GCW Ultraviolent Champion",
+   "promotion": "gcw",
+   "holders": [],
+   "also": [
+    "Vipress"
+   ],
+   "source": "https://en.wikipedia.org/wiki/GCW_Ultraviolent_Championship"
+  },
+  {
+   "title": "Undisputed British Heavyweight Champion",
+   "promotion": "revpro",
+   "holders": [],
+   "also": [
+    "Connor Mills"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Undisputed_British_Heavyweight_Championship"
+  },
+  {
+   "title": "Undisputed British Women's Champion",
+   "promotion": "revpro",
+   "holders": [],
+   "also": [
+    "Kanji"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Undisputed_British_Women%27s_Championship"
+  },
+  {
+   "title": "Undisputed British Tag Team Champions",
+   "promotion": "revpro",
+   "holders": [],
+   "also": [
+    "Dax Harwood",
+    "Cash Wheeler"
+   ],
+   "team": "FTR",
+   "source": "https://en.wikipedia.org/wiki/British_Tag_Team_Championship_(RevPro)"
+  },
+  {
+   "title": "Undisputed British Cruiserweight Champion",
+   "promotion": "revpro",
+   "holders": [],
+   "also": [
+    "Cameron Khai"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Undisputed_British_Cruiserweight_Championship"
   }
  ]
 }

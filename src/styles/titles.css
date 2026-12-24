@@ -80,3 +80,8 @@
 .held b { display: block; font-size: 16px; line-height: 1.25; }
 .held a:hover b { text-decoration: underline; }
 .held small { display: block; margin-top: 3px; font-size: 14px; color: var(--soft); }
+
+/* Tournament winners: columns on wide screens, one list on a phone. */
+.winners tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 0 28px; }
+.winners tr { display: grid; grid-template-columns: 112px minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.winners th, .winners td { width: auto; border: 0; }

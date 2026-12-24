@@ -86,6 +86,12 @@ const promotions = defineCollection({
     // Names on the promotion's own roster page, and that page.
     roster: z.array(z.string()).default([]),
     roster_source: z.string().url().optional(),
+    // Said instead of "official roster" when the names come from somewhere else.
+    roster_note: z.string().optional(),
+    // Shown instead of "Active" or "Closed".
+    status: z.string().optional(),
+    // Yearly tournaments: [year, winner], oldest first.
+    tournaments: z.array(z.object({ name: z.string(), note: z.string(), sources: z.array(z.string().url()).min(1), winners: z.array(z.tuple([z.string(), z.string()])) })).default([]),
   }),
 });
 
