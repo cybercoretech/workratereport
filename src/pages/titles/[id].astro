@@ -8,13 +8,14 @@ import SectionHead from '../../components/SectionHead.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
 import Champion from '../../components/Champion.astro';
 import TitleCard from '../../components/TitleCard.astro';
-import { titles, titlesIn, beltSrc, reignsOf, recordsOf, holderOf, photosOf, wikiUrl } from '../../lib/titles';
+import { titles, titlesIn, beltOf, beltSrc, reignsOf, recordsOf, holderOf, photosOf, wikiUrl } from '../../lib/titles';
 import { checked } from '../../lib/champions';
 import { fmtFactDate } from '../../lib/facts';
 export const getStaticPaths = () => titles.map((t) => ({ params: { id: t.id }, props: { t } }));
 const { t } = Astro.props;
 const promo = (await getEntry('promotions', t.promotion))!.data;
 const reigns = reignsOf(t.id), rec = recordsOf(t.id), holder = holderOf(t), photos = photosOf(t.id);
+const belt = beltOf(t.id);
 const final = reigns.findLast((r) => !r.vacant)!;
 const others = titlesIn(t.promotion).filter((x) => x.id !== t.id);
 const num = (n: number) => n.toLocaleString('en-US');
@@ -34,7 +35,9 @@ const firstOf = new Map(decades.map((d) => [reigns.find((r) => decade(r.date) ==
       <p class="lede">{holder ? <>Held by <b><Champion name={holder.champion} date={holder.date} /></b> since {fmtFactDate(holder.date)}.</> : t.retired ? <>Retired. The last champion was <b><Champion name={final.champion} date={final.date} /></b>.</> : `Vacant since ${fmtFactDate(reigns.at(-1)!.date)}.`}</p>
       <a class="belt-promo" href={`/promotions/${t.promotion}/`}><PromoLogo slug={t.promotion} short={promo.short} size="xs" /> <span>{promo.name}</span></a>
     </div>
-    <figure class="belt-big"><img src={beltSrc(t.id)} alt={`A drawing of a championship belt reading ${t.plate}`} width="720" height="380" /><figcaption>Our own artwork, not the real belt.</figcaption></figure>
+    {belt ? <figure class="belt-big"><img src={beltSrc(t.id)!} alt={`The ${t.name} belt`} width="720" height="380" />
+      <figcaption>Belt design © {belt.owner}, shown to identify the title. {belt.license ? <>Photo: {belt.credit}, {belt.license_url ? <a href={belt.license_url} rel="license noopener" target="_blank">{belt.license}</a> : belt.license}, background changed.</> : belt.image && `Image: ${belt.image}.`} <a href={belt.source} rel="noopener" target="_blank">Source</a></figcaption></figure>
+    : <p class="belt-big belt-none">{t.plate}<small>We have no picture of this belt yet. <a href="/contact/">Got one?</a></small></p>}
   </div></section>
   <section class:list={['section wrap belt-facts', photos.length > 0 && 'has-photo']}>
     <dl class="belt-records">

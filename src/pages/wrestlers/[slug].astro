@@ -9,7 +9,8 @@ import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import ChampPlates from '../../components/ChampPlates.astro';
 import { nowFor } from '../../lib/champions';
-import { titlesWonBy, beltSrc } from '../../lib/titles';
+import BeltPic from '../../components/BeltPic.astro';
+import { titlesWonBy } from '../../lib/titles';
 import '../../styles/titles.css';
 import { FEATURES } from '../../lib/tributes';
 import { factsFor, fmtFactDate, fmtHeight, ageAt, realName } from '../../lib/facts';
@@ -88,7 +89,7 @@ const factRows = ([
     </p>
   </section>
   {won.length > 0 && <section class="section wrap"><SectionHead eyebrow="The gold" title="Titles held" href="/titles/" cta="All titles" />
-    <ul class="held">{won.map((x) => <li><a href={`/titles/${x.t.id}/`}><img src={beltSrc(x.t.id)} alt="" width="720" height="380" loading="lazy" /><span><b>{x.t.name}</b><small>{x.n === 1 ? '1 reign' : `${x.n} reigns`} · {x.now ? `${x.first === x.last ? 'since ' + x.first : `${x.first} to today`}` : x.first === x.last ? x.first : `${x.first}–${x.last}`}</small></span></a></li>)}</ul>
+    <ul class="held">{won.map((x) => <li><a href={`/titles/${x.t.id}/`}><BeltPic t={x.t} /><span><b>{x.t.name}</b><small>{x.n === 1 ? '1 reign' : `${x.n} reigns`} · {x.now ? `${x.first === x.last ? 'since ' + x.first : `${x.first} to today`}` : x.first === x.last ? x.first : `${x.first}–${x.last}`}</small></span></a></li>)}</ul>
     <p class="belt-note">Only the titles in our <a href="/titles/">title history</a>, counted as the record books list them.</p></section>}
   <section class="section wrap"><SectionHead eyebrow="Signature matches" title="Best first" /><MatchGrid list={list} /></section>
 </Base>

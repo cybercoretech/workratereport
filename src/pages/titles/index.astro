@@ -19,7 +19,7 @@ const reigns = titles.reduce((n, t) => n + reignsOf(t.id).filter((r) => !r.vacan
     <h1>Title history</h1>
     <p class="lede">Who held it, for how long, and where it changed hands. {titles.length} titles and {reigns.toLocaleString('en-US')} reigns, from the territories to last week.</p>
     <nav class="belt-jump" aria-label="Jump to a promotion"><ul class="chips">{[...active, ...retired.filter((g) => !active.some((a) => a.id === g.id))].map((g) => <li><a href={`#${active.includes(g) ? 'now' : 'then'}-${g.id}`}>{g.short}</a></li>)}</ul></nav>
-  </div><img class="belt-hub" src="/brand/belt-large.webp" alt="" width="1000" height="600" /></div></section>
+  </div><img class="belt-hub" src="/brand/belt-large.webp" alt="The Workrate Report Wrestling championship belt" width="1400" height="649" /></div></section>
   <section class="section wrap" id="active">
     <SectionHead eyebrow="Still defended" title="Current titles" />
     {active.map((g) => <div class="belt-group" id={`now-${g.id}`}><h3><a href={`/promotions/${g.id}/`}>{g.name}</a></h3><div class="belt-grid">{g.list.map((t) => <TitleCard t={t} />)}</div></div>)}
@@ -27,6 +27,6 @@ const reigns = titles.reduce((n, t) => n + reignsOf(t.id).filter((r) => !r.vacan
   <section class="section wrap" id="retired">
     <SectionHead eyebrow="In the vault" title="Retired titles" />
     {retired.map((g) => <div class="belt-group" id={`then-${g.id}`}><h3><a href={`/promotions/${g.id}/`}>{g.name}</a></h3><div class="belt-grid">{g.list.map((t) => <TitleCard t={t} />)}</div></div>)}
-    <p class="belt-note">The belts are our own artwork, not the real designs. Dates and places come from each title's Wikipedia list; the link is on every page. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
+    <p class="belt-note">Belt designs belong to their promotions and are shown to identify each title; <a href="/credits/#belts">see the credits</a>. The WRW belt at the top is our own. Dates and places come from each title's Wikipedia list; the link is on every page. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
   </section>
 </Base>

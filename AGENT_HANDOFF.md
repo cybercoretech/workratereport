@@ -64,6 +64,8 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **Photos only from Wikimedia Commons under free licenses**, credited per profile and on `/credits/`. Facts from Wikidata (CC0). Bios were written by Claude as drafts for the user to edit; they were fact-checked and 16 claims corrected before shipping.
 - **Desk publishing goes live right away** (user, 2026-10-16): commits to `main` via the GitHub API, limited to `src/content/matches|wrestlers/`. This is the only exception to branch + PR.
 - **Cloudflare resources:** the user approved Claude creating them with wrangler (D1 created 2026-10-16).
+- **Real belts, not drawings** (user, 2026-12-24): title pages show the real belts under fair use, credited, with a takedown contact on `/credits/#belts`. Prefer Wikipedia's pictures. Do not bulk-copy TheSmackDownHotel. Missing: UWF. European and Mid-South only have a photo with the champion.
+- **Forum is next** (user, 2026-12-24): Google login, member accounts and avatars, including **uploading your own**. Presets exist; uploads do not.
 - **Forum = option C** (user, 2026-10-16): NCV-style D1 forum + an automatic "Discuss this match" thread per review, with fan ratings. Build it in Phase 3B.
 - **Roster:** 138 wrestlers (user, 2026-10-16: "top stars and some mid-card guys that pushed to the top; no generic wrestlers, jobbers or crappy gimmicks"). Chris Benoit and Jimmy Snuka are **permanently excluded** (user confirmed 2026-10-16: sensitive, avoid blowback). For any of their matches, ask the user: skip / name-only / case by case.
 - **Stack:** Astro 7.3.8 static, plain JS in `public/js` (no framework, no animation library), Google Fonts (Anton, Inter, Source Serif 4).

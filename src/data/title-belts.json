@@ -1,0 +1,345 @@
+{
+ "wwe-championship": {
+  "owner": "WWE",
+  "file": "Undisputed WWE Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:Undisputed_WWE_Championship.png"
+ },
+ "world-heavyweight-2023": {
+  "owner": "WWE",
+  "file": "World Heavyweight Championship WWE 2023.png",
+  "source": "https://en.wikipedia.org/wiki/File:World_Heavyweight_Championship_WWE_2023.png"
+ },
+ "universal": {
+  "owner": "WWE",
+  "file": "Universal Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:Universal_Championship.png"
+ },
+ "world-heavyweight-2002": {
+  "owner": "WWE",
+  "file": "World Heavyweight Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:World_Heavyweight_Championship.png"
+ },
+ "intercontinental": {
+  "owner": "WWE",
+  "file": "WWE Intercontinental Championship (2024).png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Intercontinental_Championship_(2024).png"
+ },
+ "united-states": {
+  "owner": "WWE",
+  "file": "United States Championship WWE (2026).png",
+  "source": "https://en.wikipedia.org/wiki/File:United_States_Championship_WWE_(2026).png"
+ },
+ "wwe-womens": {
+  "owner": "WWE",
+  "file": "WWE Women's Championship (2023).jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Women%27s_Championship_(2023).jpeg"
+ },
+ "womens-world": {
+  "owner": "WWE",
+  "file": "Women's World Championship (WWE) 2023.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:Women%27s_World_Championship_(WWE)_2023.jpeg"
+ },
+ "womens-ic": {
+  "owner": "WWE",
+  "file": "WWE Women's Intercontinental Championship.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Women%27s_Intercontinental_Championship.jpeg"
+ },
+ "womens-us": {
+  "owner": "WWE",
+  "file": "WWE Women's United States Championship 2026.png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Women%27s_United_States_Championship_2026.png"
+ },
+ "world-tag-wwe": {
+  "owner": "WWE",
+  "file": "WWE World Tag Team Championship 2024.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_World_Tag_Team_Championship_2024.jpeg"
+ },
+ "wwe-tag": {
+  "owner": "WWE",
+  "file": "WWE Tag Team Championship 2024.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Tag_Team_Championship_2024.jpeg"
+ },
+ "womens-tag": {
+  "owner": "WWE",
+  "file": "WWE Women's Tag Team Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Women%27s_Tag_Team_Championship.png"
+ },
+ "wwf-womens": {
+  "owner": "WWE",
+  "file": "WWE Women's Championship (1956-2010).png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Women%27s_Championship_(1956-2010).png"
+ },
+ "divas": {
+  "owner": "WWE",
+  "file": "Divas Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:Divas_Championship.png"
+ },
+ "wwf-tag": {
+  "owner": "WWE",
+  "file": "WWE World Tag Team Championship belt.png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_World_Tag_Team_Championship_belt.png"
+ },
+ "european": {
+  "owner": "WWE",
+  "file": "Matt European Champ.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Matt_European_Champ.jpg"
+ },
+ "hardcore": {
+  "owner": "WWE",
+  "file": "WWE Hardcore Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Hardcore_Championship.png"
+ },
+ "nxt-championship": {
+  "owner": "WWE",
+  "file": "NXT Championship 2024.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:NXT_Championship_2024.jpeg"
+ },
+ "nxt-womens": {
+  "owner": "WWE",
+  "file": "NXT Women's Championship 2024.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:NXT_Women%27s_Championship_2024.jpeg"
+ },
+ "nxt-na": {
+  "owner": "WWE",
+  "file": "NXT North American Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:NXT_North_American_Championship.png"
+ },
+ "nxt-womens-na": {
+  "owner": "WWE",
+  "file": "NXT Womens North American Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:NXT_Womens_North_American_Championship.png"
+ },
+ "nxt-tag": {
+  "owner": "WWE",
+  "file": "NXT Tag Team Championship 2017.png",
+  "source": "https://en.wikipedia.org/wiki/File:NXT_Tag_Team_Championship_2017.png"
+ },
+ "evolve-mens": {
+  "owner": "WWE",
+  "file": "WWE Evolve Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Evolve_Championship.png"
+ },
+ "evolve-womens": {
+  "owner": "WWE",
+  "file": "WWE Evolve Women's Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:WWE_Evolve_Women%27s_Championship.png"
+ },
+ "aaa-mega": {
+  "owner": "Lucha Libre AAA Worldwide",
+  "file": "AAA Mega Championship.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:AAA_Mega_Championship.jpg"
+ },
+ "aaa-reina": {
+  "owner": "Lucha Libre AAA Worldwide",
+  "file": "AAA Reina.png",
+  "source": "https://en.wikipedia.org/wiki/File:AAA_Reina.png"
+ },
+ "aaa-tag": {
+  "owner": "Lucha Libre AAA Worldwide",
+  "file": "AAA World Tag Team Championship.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:AAA_World_Tag_Team_Championship.jpg"
+ },
+ "aew-world": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW World Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_World_Championship.png"
+ },
+ "aew-womens": {
+  "owner": "All Elite Wrestling",
+  "file": "AEWWomensWorldTitle.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:AEWWomensWorldTitle.jpg"
+ },
+ "aew-international": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW International Championship.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_International_Championship.jpg"
+ },
+ "aew-continental": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW Continental Title.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_Continental_Title.jpg"
+ },
+ "aew-tnt": {
+  "owner": "All Elite Wrestling",
+  "file": "New AEW TNT Title.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:New_AEW_TNT_Title.jpg"
+ },
+ "aew-tbs": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW TBS Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_TBS_Championship.png"
+ },
+ "aew-national": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW National Title.png",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_National_Title.png"
+ },
+ "aew-tag": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW Tag.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_Tag.jpg"
+ },
+ "aew-womens-tag": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW Women's World Tag Team Championship belts.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_Women%27s_World_Tag_Team_Championship_belts.jpeg"
+ },
+ "aew-trios": {
+  "owner": "All Elite Wrestling",
+  "file": "AEW Trios Titles.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:AEW_Trios_Titles.jpg"
+ },
+ "mlw-world": {
+  "owner": "Major League Wrestling",
+  "file": "MLW World Championship belt.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:MLW_World_Championship_belt.jpg",
+  "image": "Wildcat Belts"
+ },
+ "nwa-world": {
+  "owner": "National Wrestling Alliance",
+  "file": "NWA Worlds Heavyweight Championship.webp",
+  "source": "https://en.wikipedia.org/wiki/File:NWA_Worlds_Heavyweight_Championship.webp",
+  "image": "Hellfire Designs"
+ },
+ "nwa-womens": {
+  "owner": "National Wrestling Alliance",
+  "file": "Nwa-womens-2019.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:Nwa-womens-2019.jpg",
+  "image": "Belts by Dan"
+ },
+ "tna-world": {
+  "owner": "TNA Wrestling",
+  "file": "TNA World Championship Belt.png",
+  "source": "https://en.wikipedia.org/wiki/File:TNA_World_Championship_Belt.png"
+ },
+ "tna-knockouts": {
+  "owner": "TNA Wrestling",
+  "file": "TNA KO Title.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:TNA_KO_Title.jpg"
+ },
+ "tna-x": {
+  "owner": "TNA Wrestling",
+  "file": "TNA X Title.webp",
+  "source": "https://en.wikipedia.org/wiki/File:TNA_X_Title.webp"
+ },
+ "tna-tag": {
+  "owner": "TNA Wrestling",
+  "file": "TNA Tag Titles.webp",
+  "source": "https://en.wikipedia.org/wiki/File:TNA_Tag_Titles.webp"
+ },
+ "roh-world": {
+  "owner": "Ring of Honor",
+  "file": "ROH World Championship.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:ROH_World_Championship.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Mannie56"
+ },
+ "roh-womens": {
+  "owner": "Ring of Honor",
+  "file": "ROH Women's World Title.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:ROH_Women%27s_World_Title.jpg"
+ },
+ "roh-tag": {
+  "owner": "Ring of Honor",
+  "file": "ROH World Tag Team Championship.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:ROH_World_Tag_Team_Championship.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Mannie56"
+ },
+ "iwgp-heavy": {
+  "owner": "New Japan Pro-Wrestling",
+  "file": "IWGP World Heavyweight Championship.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:IWGP_World_Heavyweight_Championship.jpg",
+  "image": "Tokyo Sports"
+ },
+ "iwgp-junior": {
+  "owner": "New Japan Pro-Wrestling",
+  "file": "IWGP Junior Heavyweight Championship.PNG",
+  "source": "https://en.wikipedia.org/wiki/File:IWGP_Junior_Heavyweight_Championship.PNG"
+ },
+ "iwgp-tag": {
+  "owner": "New Japan Pro-Wrestling",
+  "file": "IWGP Tag Team Championship.PNG",
+  "source": "https://en.wikipedia.org/wiki/File:IWGP_Tag_Team_Championship.PNG"
+ },
+ "ghc-heavy": {
+  "owner": "Pro Wrestling Noah",
+  "file": "GHC Heavyweight Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:GHC_Heavyweight_Championship.png"
+ },
+ "cmll-heavy": {
+  "owner": "Consejo Mundial de Lucha Libre",
+  "file": "CMLL World Championship Belt.png",
+  "source": "https://en.wikipedia.org/wiki/File:CMLL_World_Championship_Belt.png"
+ },
+ "wcw-world": {
+  "owner": "WWE",
+  "file": "WCW World Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:WCW_World_Championship.png"
+ },
+ "wcw-tag": {
+  "owner": "WWE",
+  "file": "WCW Tag Team Title.png",
+  "source": "https://en.wikipedia.org/wiki/File:WCW_Tag_Team_Title.png"
+ },
+ "wcw-tv": {
+  "owner": "WWE",
+  "file": "WCWworldtvbelt.JPG",
+  "source": "https://en.wikipedia.org/wiki/File:WCWworldtvbelt.JPG"
+ },
+ "wcw-cruiser": {
+  "owner": "WWE",
+  "file": "Cruiserweight Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:Cruiserweight_Championship.png"
+ },
+ "ecw-world": {
+  "owner": "WWE",
+  "file": "ECW World Heavyweight Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:ECW_World_Heavyweight_Championship.png"
+ },
+ "ecw-tv": {
+  "owner": "WWE",
+  "file": "ECW World Television Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:ECW_World_Television_Championship.png"
+ },
+ "ecw-tag": {
+  "owner": "WWE",
+  "file": "ECW Tag Team Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:ECW_Tag_Team_Championship.png"
+ },
+ "awa-world": {
+  "owner": "the promotion or its successor",
+  "file": "AWAchampbelt.JPG",
+  "source": "https://en.wikipedia.org/wiki/File:AWAchampbelt.JPG"
+ },
+ "awa-tag": {
+  "owner": "the promotion or its successor",
+  "file": "AWA World Tag Team Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:AWA_World_Tag_Team_Championship.png"
+ },
+ "wcwa-world": {
+  "owner": "the promotion or its successor",
+  "file": "WCWA World Heavyweight Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:WCWA_World_Heavyweight_Championship.png"
+ },
+ "mid-south-na": {
+  "owner": "the promotion or its successor",
+  "file": "Magnum T. A. holding up North American Championship belt.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Magnum_T._A._holding_up_North_American_Championship_belt.jpg",
+  "license": "Public domain",
+  "license_url": null,
+  "credit": "Unknown"
+ },
+ "memphis-southern": {
+  "owner": "the promotion or its successor",
+  "file": "AWA Southern Heavyweight hampionship.png",
+  "source": "https://en.wikipedia.org/wiki/File:AWA_Southern_Heavyweight_hampionship.png"
+ },
+ "uswa-world": {
+  "owner": "the promotion or its successor",
+  "file": "USWA-UH.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:USWA-UH.jpg"
+ }
+}

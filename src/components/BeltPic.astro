@@ -1,0 +1,8 @@
+---
+// The real belt on a lit stage, or the title's lettering when we have no picture.
+import { beltSrc, type TitlePick } from '../lib/titles';
+interface Props { t: TitlePick }
+const { t } = Astro.props;
+const src = beltSrc(t.id);
+---
+{src ? <img class="belt-pic" src={src} alt="" width="720" height="380" loading="lazy" decoding="async" /> : <i class="belt-pic belt-none" aria-hidden="true">{t.plate}</i>}
