@@ -5,6 +5,7 @@ eras: [modern]
 featured: false
 breakout: "Winning the WWE title from The Rock at SummerSlam 2002, at 25, only months after debuting, made him the youngest WWE champion at the time."
 signature_match: "vs. Kurt Angle for the WWE title, WrestleMania XIX (March 30, 2003)"
+official: "https://www.wwe.com/superstars/brock-lesnar"
 ---
 Brock Lesnar won the NCAA Division I heavyweight title for the University of Minnesota in 2000 and signed with the WWF right after. He debuted on the main roster in 2002 as "The Next Big Thing" with Paul Heyman, won King of the Ring, and beat The Rock for the WWE title that August.
 

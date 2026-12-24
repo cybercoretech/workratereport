@@ -6,6 +6,7 @@ featured: false
 breakout: "The Young Bucks' rise in PWG and ROH around 2010, and their Bullet Club run in New Japan from 2013, made them the most influential tag team of the independent era."
 signature_match: "the Young Bucks vs. the Lucha Brothers, steel cage for the AEW tag titles, All Out (September 5, 2021)"
 gimmicks: "Generation Me in TNA (2009–10), then the Young Bucks."
+official: "https://www.allelitewrestling.com/roster/128"
 ---
 Nick Massie started wrestling with his older brother Matt on the California independents in 2004, after building a ring in their backyard. Nick, the faster high-flyer, and Matt became the Young Bucks, champions in PWG, ROH and New Japan's junior tag division.
 

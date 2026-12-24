@@ -10,4 +10,4 @@ Daniel Solwold Jr. joined Ring of Honor in 2004 as part of the Generation Next f
 
 In TNA he rebuilt himself as the cocky "Greatest Man That Ever Lived". He won the X Division title, traded it in for a world title shot, and won the TNA World Heavyweight title in 2012, and between ROH and TNA held 14 championships.
 
-He later had a run in WWE's cruiserweight division and returned to the independents and MLW, where he won the MLW National Openweight title and the Opera Cup.
+He later had a run in WWE's cruiserweight division and returned to the independents and MLW, where he won the MLW National Openweight title and the Opera Cup. He is still signed to MLW, and has been its National Openweight champion again since June 2026.

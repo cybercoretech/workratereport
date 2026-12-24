@@ -7,6 +7,8 @@ import MatchGrid from '../../components/MatchGrid.astro';
 import { matches, byRatingDesc } from '../../lib/site';
 import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
+import ChampPlates from '../../components/ChampPlates.astro';
+import { nowFor } from '../../lib/champions';
 import { factsFor, fmtFactDate, fmtHeight, ageAt, realName } from '../../lib/facts';
 export async function getStaticPaths() {
   return (await getCollection('wrestlers')).map((w) => ({ params: { slug: w.id }, props: { w } }));
@@ -25,14 +27,19 @@ const real = realName(f);
 const plainName = w.data.name.replace(/"/g, '');
 // Other names worn, minus the current one and plain variants of it.
 const aka = (f.ring_names ?? []).filter((n) => n.replace(/"/g, '').toLowerCase() !== plainName.toLowerCase() && n !== real);
+const now = nowFor(w.id);
+// Wikidata sometimes lists a style where a trainer should be.
+const trainers = (f.trained_by ?? []).filter((n) => !/^((professional|greco-roman|amateur|freestyle|sambo) ?(wrestling)?|MMA|mixed martial arts)$/i.test(n));
 const factRows = ([
+  ['Now', now?.text],
+  ['Career', promos.map((p) => p.data.short).join(' · ')],
   ['Real name', real && real.toLowerCase() !== plainName.toLowerCase() ? real : null],
   ['Born', f.born && `${fmtFactDate(f.born)}${f.birthplace ? `, ${f.birthplace}` : ''}${!f.died && age !== null ? ` (age ${age})` : ''}`],
   ['Died', f.died && `${fmtFactDate(f.died)}${age !== null ? ` (aged ${age})` : ''}`],
   ['Height', fmtHeight(f.height_cm)],
   ['Debut', f.debut ?? f.debut_wp],
   ['Retired', f.retired_wp],
-  ['Trained by', f.trained_by?.length ? f.trained_by.join(', ') : null],
+  ['Trained by', trainers.join(', ') || null],
 ] as [string, string | null | undefined][]).filter(([, v]) => v);
 ---
 <Base title={w.data.name} section="/wrestlers/" vault={legend && !w.data.eras.includes('modern')} search="Wrestler">
@@ -43,8 +50,9 @@ const factRows = ([
       <PhotoCredit slug={w.id} />
     </div>
     <div>
-      <p class="eyebrow">{legend ? 'Legend' : 'Modern'} · {promos.map((p) => p.data.short).join(' · ')}</p>
+      <p class="eyebrow">{legend ? 'Legend' : 'Modern'}</p>
       <h1>{w.data.name}</h1>
+      <div class="champ-row"><ChampPlates slug={w.id} /></div>
       <div class="badges">
         {factions.map((fa) => <a class="badge classic" href={`/wrestlers/factions/${fa.id}/`}>{fa.data.name}</a>)}
         {dna.map((d) => <a class="badge dna" href={`/dna/${d.id}/`}>DNA: {d.data.title}</a>)}
@@ -69,6 +77,7 @@ const factRows = ([
   <section class="section wrap">
     <p class="eyebrow">Career</p>
     {hasBio ? <div class="prose"><Content /></div> : <p class="placeholder">A full profile is being written.</p>}
+    {w.data.official && <p><a class="btn" href={w.data.official} rel="noopener" target="_blank">Official bio on {new URL(w.data.official).hostname.replace('www.', '')} ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>}
     <p class="muted" style="font-size:13px;margin-top:18px">
       Written for The Workrate Report.{f.wikipedia && <> Sources: <a href={f.wikipedia} rel="noopener" target="_blank">Wikipedia</a></>}{f.qid && <>{f.wikipedia ? ', ' : ' Sources: '}<a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a></>}.
     </p>

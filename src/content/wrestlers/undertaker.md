@@ -6,6 +6,7 @@ featured: false
 breakout: "Debuting at Survivor Series 1990 as Ted DiBiase's mystery partner, a towering mortician managed by Paul Bearer, made him one of wrestling's most enduring characters."
 signature_match: "vs. Shawn Michaels, the first Hell in a Cell, Badd Blood (October 5, 1997)"
 gimmicks: "Texas Red, the Master of Pain, the Punisher and Mean Mark Callous before 1990; The Undertaker, the Deadman; the \"American Badass\" biker (2000–03)."
+official: "https://www.wwe.com/superstars/undertaker"
 ---
 Mark Calaway started in 1987 in World Class and other territories under several names, and wrestled in WCW in 1989–90 as Mean Mark Callous. The WWF debuted him at Survivor Series 1990 as the Undertaker.
 

@@ -47,11 +47,11 @@
     "photo": {
       "src": "/wrestlers/aj-styles.jpg",
       "width": 400,
-      "height": 625,
-      "credit": "Miguel Discart",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:AJ_Styles_WrestleMania_32_Axxess.jpg"
+      "height": 422,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:AJ_Styles_RR25_(1)_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/AJ_Styles",
     "wikipedia_title": "AJ Styles",
@@ -80,11 +80,11 @@
     "photo": {
       "src": "/wrestlers/alberto-del-rio.jpg",
       "width": 400,
-      "height": 635,
-      "credit": "Megan Elice Meadows",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Alberto_Del_Rio_RAW_2012.jpg"
+      "height": 578,
+      "credit": "Luisito Rey",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alberto_Del_Rio,_Nov_2025_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Alberto_Del_Rio",
     "wikipedia_title": "Alberto Del Rio",
@@ -118,6 +118,74 @@
     "debut_wp": "2000",
     "retired_wp": null,
     "legal_name_wp": "José Alberto Rodríguez Chucuan"
+  },
+  "alex-windsor": {
+    "qid": "Q115273183",
+    "wikidata_label": "Alex Windsor",
+    "birth_name": null,
+    "born": "1993-11-09",
+    "died": null,
+    "birthplace": "Norfolk",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/alex-windsor.jpg",
+      "width": 400,
+      "height": 535,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alex_Windsor_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Alex_Windsor",
+    "wikipedia_title": "Alex Windsor",
+    "birth_name_wp": "Alice Olivia Walker",
+    "ring_names": [
+      "Liberty",
+      "Alex Windsor"
+    ],
+    "trained_by": [
+      "Jason Cross",
+      "Ricky Knight",
+      "Sweet Saraya",
+      "Zak Zodiac"
+    ],
+    "debut_wp": "2009",
+    "retired_wp": null,
+    "legal_name_wp": "Alice Olivia Ospreay"
+  },
+  "alexa-bliss": {
+    "qid": "Q16525974",
+    "wikidata_label": "Alexa Bliss",
+    "birth_name": "Alexis Kaufman",
+    "born": "1991-08-09",
+    "died": null,
+    "birthplace": "Columbus",
+    "height_cm": 155,
+    "debut": "2013",
+    "photo": {
+      "src": "/wrestlers/alexa-bliss.jpg",
+      "width": 400,
+      "height": 598,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alexa_Bliss_RR25_(1)_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Alexa_Bliss",
+    "wikipedia_title": "Alexa Bliss",
+    "birth_name_wp": "Alexis Kaufman",
+    "ring_names": [
+      "Alexa Bliss",
+      "La Luchadora"
+    ],
+    "trained_by": [
+      "Mike Quackenbush",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2013",
+    "retired_wp": null,
+    "legal_name_wp": "Alexis Cabrera"
   },
   "andre-the-giant": {
     "qid": "Q44368",
@@ -158,6 +226,42 @@
     "debut_wp": "1966",
     "retired_wp": null,
     "legal_name_wp": "André René Roussimoff"
+  },
+  "angel": {
+    "qid": "Q29452484",
+    "wikidata_label": "Angel Garza",
+    "birth_name": null,
+    "born": "1992-09-23",
+    "died": null,
+    "birthplace": "Monterrey",
+    "height_cm": 180,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/angel.jpg",
+      "width": 400,
+      "height": 599,
+      "credit": "Mike Kalasnik from Charlotte, USA",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Garza_Jr_BFG_17_crop.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Angel_Garza",
+    "wikipedia_title": "Angel Garza",
+    "birth_name_wp": "Humberto Garza Solano",
+    "ring_names": [
+      "Angel",
+      "Angel Garza",
+      "El Hijo del Ninja",
+      "Garza Jr.",
+      "Humberto Garza"
+    ],
+    "trained_by": [
+      "Arturo Beristain",
+      "Mario Segura"
+    ],
+    "debut_wp": "2008",
+    "retired_wp": null,
+    "legal_name_wp": "Humberto Garza Solano"
   },
   "arn-anderson": {
     "qid": "Q690063",
@@ -205,11 +309,11 @@
     "photo": {
       "src": "/wrestlers/asuka.jpg",
       "width": 400,
-      "height": 526,
-      "credit": "Goddess of Cats on Flickr",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:SHIMMER_Volume_61_-_KANA_04_(cropped).jpg"
+      "height": 508,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Asuka,_WrestleMania_XL.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Asuka_(wrestler)",
     "wikipedia_title": "Asuka (wrestler)",
@@ -242,11 +346,11 @@
     "photo": {
       "src": "/wrestlers/austin-aries.jpg",
       "width": 400,
-      "height": 302,
-      "credit": "shawnsavior",
+      "height": 443,
+      "credit": "Miguel Discart",
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:A-U-S-T-I-N_ARIES.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Austin_Aries_NXT.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Austin_Aries",
     "wikipedia_title": "Austin Aries",
@@ -263,6 +367,42 @@
     "debut_wp": "2000",
     "retired_wp": null,
     "legal_name_wp": "Daniel Healy Solwold Jr."
+  },
+  "austin-creed": {
+    "qid": "Q2026559",
+    "wikidata_label": "Xavier Woods",
+    "birth_name": "Austin Watson",
+    "born": "1986-09-04",
+    "died": null,
+    "birthplace": "Columbus",
+    "height_cm": 175,
+    "debut": "2005",
+    "photo": {
+      "src": "/wrestlers/austin-creed.jpg",
+      "width": 400,
+      "height": 500,
+      "credit": "John Manard",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Austin_Creed_GalaxyCon_Oklahoma_City_052026-1.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Xavier_Woods",
+    "wikipedia_title": "Xavier Woods",
+    "birth_name_wp": "Austin Watson",
+    "ring_names": [
+      "The Batman",
+      "Austin Creed",
+      "Consequences Creed",
+      "Rasheed Lucius Creed",
+      "King Woods",
+      "Xavier Woods"
+    ],
+    "trained_by": [
+      "Rob Adonis"
+    ],
+    "debut_wp": "2005",
+    "retired_wp": null,
+    "legal_name_wp": "Austin Watson"
   },
   "bam-bam-bigelow": {
     "qid": "Q447661",
@@ -348,11 +488,11 @@
     "photo": {
       "src": "/wrestlers/batista.jpg",
       "width": 400,
-      "height": 489,
-      "credit": "Gage Skidmore",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dave_Bautista_by_Gage_Skidmore_2.jpg"
+      "height": 506,
+      "credit": "Mortal Kombat",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dave_Bautista_2023.png"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Dave_Bautista",
     "wikipedia_title": "Dave Bautista",
@@ -387,11 +527,11 @@
     "photo": {
       "src": "/wrestlers/bayley.jpg",
       "width": 400,
-      "height": 602,
-      "credit": "Petty Officer 1st Class Joseph Rolfe",
-      "license": "Public domain",
-      "license_url": null,
-      "source": "https://commons.wikimedia.org/wiki/File:Bayley_2018.jpg"
+      "height": 500,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bayley_RR25_(2).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Bayley_(wrestler)",
     "wikipedia_title": "Bayley (wrestler)",
@@ -445,6 +585,41 @@
     "retired_wp": null,
     "legal_name_wp": "Rebecca Quin"
   },
+  "berto": {
+    "qid": "Q60655517",
+    "wikidata_label": "Humberto Carrillo",
+    "birth_name": null,
+    "born": "1995-10-20",
+    "died": null,
+    "birthplace": "Monterrey",
+    "height_cm": 185,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/berto.jpg",
+      "width": 400,
+      "height": 593,
+      "credit": "Diego Serrano",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Berto,_WrestleMania_XL.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Humberto_Carrillo",
+    "wikipedia_title": "Humberto Carrillo",
+    "birth_name_wp": "Humberto Solano Carrillo",
+    "ring_names": [
+      "Berto",
+      "Humberto",
+      "Humberto Carrillo",
+      "Último Ninja"
+    ],
+    "trained_by": [
+      "Mario Segura",
+      "Mr. Lince"
+    ],
+    "debut_wp": "2012",
+    "retired_wp": null,
+    "legal_name_wp": "Humberto Solano Carrillo"
+  },
   "bianca-belair": {
     "qid": "Q30647464",
     "wikidata_label": "Bianca Belair",
@@ -457,11 +632,11 @@
     "photo": {
       "src": "/wrestlers/bianca-belair.jpg",
       "width": 400,
-      "height": 527,
-      "credit": "US Air Force / Jason Wilkinson",
-      "license": "Public domain",
-      "license_url": null,
-      "source": "https://commons.wikimedia.org/wiki/File:Bianca_Belair_Texas_2023.jpg"
+      "height": 559,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bianca_Belair_RR25_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Bianca_Belair",
     "wikipedia_title": "Bianca Belair",
@@ -491,11 +666,11 @@
     "photo": {
       "src": "/wrestlers/big-e.jpg",
       "width": 400,
-      "height": 470,
-      "credit": "Shared Account",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Big_E_HOF_2018.jpg"
+      "height": 489,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Big_E,_Liv_Morgan_%26_Tyler_Breeze_(2).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Big_E_(wrestler)",
     "wikipedia_title": "Big E (wrestler)",
@@ -511,6 +686,30 @@
     "debut_wp": "2009",
     "retired_wp": "2025",
     "legal_name_wp": "Ettore Ewen"
+  },
+  "big-mami": {
+    "qid": "Q66283781",
+    "wikidata_label": "Big Mami",
+    "birth_name": null,
+    "born": "1989-12-25",
+    "died": null,
+    "birthplace": "Mexico City",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Big_Mami",
+    "wikipedia_title": "Big Mami",
+    "birth_name_wp": "Alejandra Montes Luna",
+    "ring_names": [
+      "Big Mami",
+      "Big Mama"
+    ],
+    "trained_by": [
+      "Panchito Villalobos"
+    ],
+    "debut_wp": "2006",
+    "retired_wp": null,
+    "legal_name_wp": "Alejandra Montes Luna"
   },
   "big-show": {
     "qid": "Q44378",
@@ -622,11 +821,11 @@
     "photo": {
       "src": "/wrestlers/bobby-lashley.jpg",
       "width": 400,
-      "height": 517,
-      "credit": "Shared Account",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lashley_Raw_April_2018_(cropped).jpg"
+      "height": 598,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bobby_Lashley,_WrestleMania_XL_2024_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Bobby_Lashley",
     "wikipedia_title": "Bobby Lashley",
@@ -655,11 +854,11 @@
     "photo": {
       "src": "/wrestlers/booker-t.jpg",
       "width": 400,
-      "height": 670,
+      "height": 534,
       "credit": "Super Festivals from Ft. Lauderdale, USA",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Booker_T_2018.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Booker_T_(54429142260).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Booker_T_(wrestler)",
     "wikipedia_title": "Booker T (wrestler)",
@@ -798,7 +997,15 @@
     "birthplace": "Webster",
     "height_cm": 196,
     "debut": "2000",
-    "photo": null,
+    "photo": {
+      "src": "/wrestlers/brock-lesnar.jpg",
+      "width": 400,
+      "height": 572,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brock_Lesnar_At_SummerSlam_2023_(cropped2).jpg"
+    },
     "wikipedia": "https://en.wikipedia.org/wiki/Brock_Lesnar",
     "wikipedia_title": "Brock Lesnar",
     "birth_name_wp": "Brock Edward Lesnar",
@@ -864,11 +1071,11 @@
     "photo": {
       "src": "/wrestlers/bryan-danielson.jpg",
       "width": 400,
-      "height": 532,
-      "credit": "Megan Elice Meadows",
+      "height": 400,
+      "credit": "zuko1312",
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Bryan_in_April_2014.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Bryan_Danielson,_AEW_Champ_Sept_2024_(cropped2).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Bryan_Danielson",
     "wikipedia_title": "Bryan Danielson",
@@ -895,6 +1102,48 @@
     "retired_wp": null,
     "legal_name_wp": "Bryan Lloyd Danielson"
   },
+  "chad-gable": {
+    "qid": "Q5087022",
+    "wikidata_label": "Chas Betts",
+    "birth_name": null,
+    "born": "1986-03-08",
+    "died": null,
+    "birthplace": "Minneapolis",
+    "height_cm": 173,
+    "debut": "2014",
+    "photo": {
+      "src": "/wrestlers/chad-gable.jpg",
+      "width": 202,
+      "height": 403,
+      "credit": "Miguel Discart",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpha_Academy_(professional_wrestling).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Chad_Gable",
+    "wikipedia_title": "Chad Gable",
+    "birth_name_wp": "Charles Edward Betts",
+    "ring_names": [
+      "Chas Betts",
+      "Chad Gable",
+      "El Grande Americano (I)",
+      "Shorty G",
+      "Shorty Gable"
+    ],
+    "trained_by": [
+      "Arik Cannon",
+      "Bill DeMott",
+      "Billy Gunn",
+      "Dusty Rhodes",
+      "Joey Mercury",
+      "Matt Bloom",
+      "Mike Quackenbush",
+      "Norman Smiley"
+    ],
+    "debut_wp": "2003",
+    "retired_wp": null,
+    "legal_name_wp": "Charles Edward Betts"
+  },
   "charlotte-flair": {
     "qid": "Q2891336",
     "wikidata_label": "Charlotte Flair",
@@ -907,11 +1156,11 @@
     "photo": {
       "src": "/wrestlers/charlotte-flair.jpg",
       "width": 400,
-      "height": 534,
-      "credit": "Super Festivals",
+      "height": 599,
+      "credit": "Diego Serrano",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Charlotte_Flair_Photo_Op_GalaxyCon_Raleigh_2019.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Charlotte_Flair_RR25_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Charlotte_Flair",
     "wikipedia_title": "Charlotte Flair",
@@ -983,11 +1232,11 @@
     "photo": {
       "src": "/wrestlers/christian.jpg",
       "width": 400,
-      "height": 602,
-      "credit": "Super Festivals",
+      "height": 465,
+      "credit": "zuko1312",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Christian_Photo_Op_GalaxyCon_Richmond_2020.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Christian_Cage_AEW_Grand_Slam.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Christian_Cage",
     "wikipedia_title": "Christian Cage",
@@ -1020,11 +1269,11 @@
     "photo": {
       "src": "/wrestlers/cm-punk.jpg",
       "width": 400,
-      "height": 559,
-      "credit": "Steve Wright Jr.",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:CM_Punk_on_ring_apron.jpg"
+      "height": 500,
+      "credit": "Kevin Paul",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:CM_Punk_at_San_Diego_Comic_Con_2026.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/CM_Punk",
     "wikipedia_title": "CM Punk",
@@ -1057,12 +1306,12 @@
     "debut": "2006",
     "photo": {
       "src": "/wrestlers/cody-rhodes.jpg",
-      "width": 400,
-      "height": 510,
-      "credit": "Diego Serrano",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cody_Rhodes,_April_2024_(cropped).jpg"
+      "width": 335,
+      "height": 539,
+      "credit": "HHH Pedrigree",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cody_Rhodes_and_Danhausen_in_2026_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Cody_Rhodes",
     "wikipedia_title": "Cody Rhodes",
@@ -1121,6 +1370,78 @@
     "retired_wp": null,
     "legal_name_wp": "Curtis Michael Hennig"
   },
+  "daga": {
+    "qid": "Q5797462",
+    "wikidata_label": "Daga",
+    "birth_name": "Miguel Ángel Olivo",
+    "born": "1988-06-19",
+    "died": null,
+    "birthplace": "Coacalco de Berriozábal Municipality",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/daga.jpg",
+      "width": 400,
+      "height": 670,
+      "credit": "ExtraTNA",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Daga-AAA.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Daga_(wrestler)",
+    "wikipedia_title": "Daga (wrestler)",
+    "birth_name_wp": "Miguel Ángel Olivo Castro",
+    "ring_names": [
+      "Daga",
+      "Leyenda Americana",
+      "Roco"
+    ],
+    "trained_by": [
+      "Negro Navarro",
+      "Black Terry",
+      "Ringo Mendoza",
+      "Justiciero"
+    ],
+    "debut_wp": "2008",
+    "retired_wp": null,
+    "legal_name_wp": "Miguel Ángel Olivo Castro"
+  },
+  "damian-priest": {
+    "qid": "Q28963127",
+    "wikidata_label": "Damian Priest",
+    "birth_name": null,
+    "born": "1982-09-26",
+    "died": null,
+    "birthplace": "The Bronx",
+    "height_cm": 196,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/damian-priest.jpg",
+      "width": 400,
+      "height": 545,
+      "credit": "TaurusEmerald",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Damien_Priest_Las_Vegas_Fall_20925.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Damian_Priest",
+    "wikipedia_title": "Damian Priest",
+    "birth_name_wp": "Luis Martinez",
+    "ring_names": [
+      "Damian Martinez",
+      "Damian Priest",
+      "Luis Martinez",
+      "Punisher Martinez",
+      "Punishment Martinez"
+    ],
+    "trained_by": [
+      "Monster Factory",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2005",
+    "retired_wp": null,
+    "legal_name_wp": "Luis Martínez"
+  },
   "darby-allin": {
     "qid": "Q60194617",
     "wikidata_label": "Darby Allin",
@@ -1133,11 +1454,11 @@
     "photo": {
       "src": "/wrestlers/darby-allin.jpg",
       "width": 400,
-      "height": 599,
-      "credit": "West Smith",
-      "license": "CC0",
-      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "https://commons.wikimedia.org/wiki/File:Darby_Allin_in_2019_(cropped).jpg"
+      "height": 518,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Darby_Allin_AEW_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Darby_Allin",
     "wikipedia_title": "Darby Allin",
@@ -1198,11 +1519,11 @@
     "photo": {
       "src": "/wrestlers/drew-mcintyre.jpg",
       "width": 400,
-      "height": 538,
+      "height": 574,
       "credit": "Diego Serrano",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Drew_McIntyre,_WrestleMania_XL_(cropped).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Drew_McIntyre_RR25_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Drew_McIntyre",
     "wikipedia_title": "Drew McIntyre",
@@ -1306,12 +1627,12 @@
     "debut": "2002",
     "photo": {
       "src": "/wrestlers/eddie-kingston.jpg",
-      "width": 375,
-      "height": 500,
-      "credit": "shstrng",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Eddie_Kingston_in_Chikara.jpg"
+      "width": 400,
+      "height": 534,
+      "credit": "All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eddie_Kingston_Worlds_End_2023_12_30_004_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Eddie_Kingston",
     "wikipedia_title": "Eddie Kingston",
@@ -1346,11 +1667,11 @@
     "photo": {
       "src": "/wrestlers/edge.jpg",
       "width": 400,
-      "height": 429,
-      "credit": "Keith McDuffee from Northborough, MA, USA",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Adam_Copeland_2013.jpg"
+      "height": 549,
+      "credit": "Gage Skidmore",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Adam_Copeland_by_Gage_Skidmore.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Edge_(wrestler)",
     "wikipedia_title": "Edge (wrestler)",
@@ -1375,6 +1696,25 @@
     "retired_wp": null,
     "legal_name_wp": "Adam Joseph Copeland"
   },
+  "el-grande-americano": {
+    "qid": "Q134839736",
+    "wikidata_label": "El Grande Americano",
+    "birth_name": null,
+    "born": null,
+    "died": null,
+    "birthplace": null,
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/el-grande-americano.jpg",
+      "width": 400,
+      "height": 726,
+      "credit": "Mechanical Elephant",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Grande_Americano_-_August_2025.jpg"
+    }
+  },
   "finn-balor": {
     "qid": "Q984334",
     "wikidata_label": "Finn Bálor",
@@ -1387,11 +1727,11 @@
     "photo": {
       "src": "/wrestlers/finn-balor.jpg",
       "width": 400,
-      "height": 600,
-      "credit": "Dvtsource (original)Cropped by User:NiciVampireHeart",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Finn_B%C3%A1lor_Backstage_cropped.jpg"
+      "height": 469,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Finn_B%C3%A1lor_RR25.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Finn_B%C3%A1lor",
     "wikipedia_title": "Finn Bálor",
@@ -1424,11 +1764,11 @@
     "photo": {
       "src": "/wrestlers/gail-kim.jpg",
       "width": 400,
-      "height": 617,
-      "credit": "Gage Skidmore",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Gail_Kim_by_Gage_Skidmore.jpg"
+      "height": 386,
+      "credit": "Brandon Oliver",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gail_Kim_referee_2019.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Gail_Kim",
     "wikipedia_title": "Gail Kim",
@@ -1445,6 +1785,40 @@
     "debut_wp": "2000",
     "retired_wp": "2019",
     "legal_name_wp": "Gail Kim-Irvine"
+  },
+  "galeno": {
+    "qid": "Q117350958",
+    "wikidata_label": "Galeno del Mal",
+    "birth_name": null,
+    "born": "2001-08-20",
+    "died": null,
+    "birthplace": "Mexico City",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/galeno.jpg",
+      "width": 400,
+      "height": 600,
+      "credit": "Yuzunet",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20230416GalenoDelMal2.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Galeno_del_Mal",
+    "wikipedia_title": "Galeno del Mal",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Galeno del Mal",
+      "Galeno"
+    ],
+    "trained_by": [
+      "Último Guerrero",
+      "Bandido",
+      "Diva Salvaje"
+    ],
+    "debut_wp": "2018",
+    "retired_wp": null,
+    "legal_name_wp": "Galeno del Mal"
   },
   "goldberg": {
     "qid": "Q115547",
@@ -1479,6 +1853,39 @@
     "debut_wp": "1997",
     "retired_wp": "2025",
     "legal_name_wp": "William Scott Goldberg"
+  },
+  "grayson-waller": {
+    "qid": "Q109120783",
+    "wikidata_label": "Grayson Waller",
+    "birth_name": "Matthew Farrelly",
+    "born": "1990-03-21",
+    "died": null,
+    "birthplace": "Sydney",
+    "height_cm": 187,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/grayson-waller.jpg",
+      "width": 400,
+      "height": 670,
+      "credit": "Diego Serrano",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A-Town_Down_Under_win_WWE_SmackDown_Tag_Team_Championship,_WrestleMania_XL_Night_One_(cropped)_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Grayson_Waller",
+    "wikipedia_title": "Grayson Waller",
+    "birth_name_wp": "Matthew Farrelly",
+    "ring_names": [
+      "Grayson Waller",
+      "Matty Wahlberg"
+    ],
+    "trained_by": [
+      "Robbie Eagles",
+      "Madison Eagles"
+    ],
+    "debut_wp": "2017",
+    "retired_wp": null,
+    "legal_name_wp": "Matthew Farrelly"
   },
   "gunther": {
     "qid": "Q11330762",
@@ -1531,11 +1938,11 @@
     "photo": {
       "src": "/wrestlers/hangman-adam-page.jpg",
       "width": 400,
-      "height": 534,
-      "credit": "Super Festivals",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Adam_Page,_July_2022_2_(headshot).jpg"
+      "height": 644,
+      "credit": "/u/MassiveBush on Reddit",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hangman_Page,_All_in_2025_(croppedvertical).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Adam_Page",
     "wikipedia_title": "Adam Page",
@@ -1590,6 +1997,42 @@
     "retired_wp": "1990",
     "legal_name_wp": "Harley Leland Race"
   },
+  "hijo-de-dr-wagner-jr": {
+    "qid": "Q16212582",
+    "wikidata_label": "El Hijo de Dr. Wagner Jr.",
+    "birth_name": null,
+    "born": "1991-12-04",
+    "died": null,
+    "birthplace": "Mexico",
+    "height_cm": null,
+    "debut": "2009",
+    "photo": {
+      "src": "/wrestlers/hijo-de-dr-wagner-jr.jpg",
+      "width": 400,
+      "height": 622,
+      "credit": "Ferfive",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Hijo_del_Dr._Wagner_Jr._2026.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Hijo_de_Dr._Wagner_Jr.",
+    "wikipedia_title": "El Hijo de Dr. Wagner Jr.",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Dr. Wagner III",
+      "El Hijo de Dr. Wagner Jr.",
+      "Hijo de Dr. Wagner Jr.",
+      "Hijo del Dr. Wagner Jr."
+    ],
+    "trained_by": [
+      "El Oriental",
+      "Esther Moreno",
+      "Rossy Moreno"
+    ],
+    "debut_wp": "2009",
+    "retired_wp": null,
+    "legal_name_wp": "El Hijo de Dr. Wagner Jr."
+  },
   "hiromu-takahashi": {
     "qid": "Q11671227",
     "wikidata_label": "Hiromu Takahashi",
@@ -1602,11 +2045,11 @@
     "photo": {
       "src": "/wrestlers/hiromu-takahashi.jpg",
       "width": 400,
-      "height": 543,
-      "credit": "ゾーヒョー",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hiromu_Takahashi.jpg"
+      "height": 492,
+      "credit": "Ian D'Andrea from Philadelphia, PA",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiromu_Takahashi_Collision_in_Philadelphia.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Hiromu_Takahashi",
     "wikipedia_title": "Hiromu Takahashi",
@@ -1637,12 +2080,12 @@
     "debut": "1999",
     "photo": {
       "src": "/wrestlers/hiroshi-tanahashi.jpg",
-      "width": 286,
-      "height": 374,
-      "credit": "User:STB-1 (original); User:Moe Epsilon (cropped)",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hiroshi_Tanahashi_(cropped).jpg"
+      "width": 400,
+      "height": 465,
+      "credit": "ハイエナジー",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20240426_hiroshi_tanahashi.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Hiroshi_Tanahashi",
     "wikipedia_title": "Hiroshi Tanahashi",
@@ -1705,6 +2148,40 @@
     "retired_wp": "2012",
     "legal_name_wp": "Terry Gene Bollea"
   },
+  "ilja-dragunov": {
+    "qid": "Q72743507",
+    "wikidata_label": "Ilja Dragunov",
+    "birth_name": null,
+    "born": "1993-10-10",
+    "died": null,
+    "birthplace": "Moscow",
+    "height_cm": 178,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/ilja-dragunov.jpg",
+      "width": 400,
+      "height": 423,
+      "credit": "Photos N Effect from Germany",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ilja_Dragunov_16_Carat_Gold_2020_N3_(2).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Ilja_Dragunov",
+    "wikipedia_title": "Ilja Dragunov",
+    "birth_name_wp": "Ilja Rukober",
+    "ring_names": [
+      "Ilja Dragunov"
+    ],
+    "trained_by": [
+      "Axel Tischer",
+      "GWF Training School",
+      "Rick Baxxter",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2012",
+    "retired_wp": null,
+    "legal_name_wp": "Ilja Rukober"
+  },
   "iron-sheik": {
     "qid": "Q289781",
     "wikidata_label": "The Iron Sheik",
@@ -1753,11 +2230,11 @@
     "photo": {
       "src": "/wrestlers/iyo-sky.jpg",
       "width": 400,
-      "height": 500,
+      "height": 469,
       "credit": "Diego Serrano",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Iyo_Sky,_WrestleMania_XL.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Iyo_Sky_RR25.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Iyo_Sky",
     "wikipedia_title": "Iyo Sky",
@@ -1780,6 +2257,89 @@
     "debut_wp": "2007",
     "retired_wp": null,
     "legal_name_wp": "Masami Odate"
+  },
+  "izzi-dame": {
+    "qid": "Q124987917",
+    "wikidata_label": "Izzi Dame",
+    "birth_name": "Franki Carissa Strefling",
+    "born": "1999-07-13",
+    "died": null,
+    "birthplace": "Buchanan",
+    "height_cm": null,
+    "debut": "2023",
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Izzi_Dame",
+    "wikipedia_title": "Izzi Dame",
+    "birth_name_wp": "Franki Carissa Strefling",
+    "ring_names": [
+      "Franki Carissa",
+      "Izzi Dame"
+    ],
+    "trained_by": [
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2023",
+    "retired_wp": null,
+    "legal_name_wp": "Franki Carissa Strefling"
+  },
+  "jackson-drake": {
+    "qid": "Q134710359",
+    "wikidata_label": "Jackson Drake",
+    "birth_name": null,
+    "born": "2003-08-30",
+    "died": null,
+    "birthplace": "Greensboro",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Jackson_Drake",
+    "wikipedia_title": "Jackson Drake",
+    "birth_name_wp": "Jackson Drake",
+    "ring_names": [
+      "Drake Thompson",
+      "Jackson Drake"
+    ],
+    "trained_by": [
+      "Cam Carter",
+      "LaBron Kozone"
+    ],
+    "debut_wp": "2024",
+    "retired_wp": null,
+    "legal_name_wp": "Jackson Drake"
+  },
+  "jacy-jayne": {
+    "qid": "Q109279345",
+    "wikidata_label": "Jacy Jayne",
+    "birth_name": null,
+    "born": "1996-06-02",
+    "died": null,
+    "birthplace": "Clearwater",
+    "height_cm": 168,
+    "debut": "2018",
+    "photo": {
+      "src": "/wrestlers/jacy-jayne.jpg",
+      "width": 400,
+      "height": 482,
+      "credit": "Jonathan Rivera",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jacy_Jayne_2023.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Jacy_Jayne",
+    "wikipedia_title": "Jacy Jayne",
+    "birth_name_wp": "Taylor Grado",
+    "ring_names": [
+      "Avery Taylor",
+      "Jacy Jayne"
+    ],
+    "trained_by": [
+      "Jay Lethal",
+      "Matt Sydal",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2018",
+    "retired_wp": null,
+    "legal_name_wp": "Taylor Grado"
   },
   "jake-roberts": {
     "qid": "Q919492",
@@ -1818,6 +2378,35 @@
     "debut_wp": "1975",
     "retired_wp": "2018",
     "legal_name_wp": "Aurelian Smith Jr."
+  },
+  "jamie-hayter": {
+    "qid": "Q67499163",
+    "wikidata_label": "Jamie Hayter",
+    "birth_name": "Paige Wooding",
+    "born": "1995-04-23",
+    "died": null,
+    "birthplace": "Southampton",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/jamie-hayter.jpg",
+      "width": 400,
+      "height": 534,
+      "credit": "All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jamie_Hayter,_March_2023_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamie_Hayter",
+    "wikipedia_title": "Jamie Hayter",
+    "birth_name_wp": "Paige Wooding",
+    "ring_names": [
+      "Jamie Hayter"
+    ],
+    "trained_by": [],
+    "debut_wp": "2015",
+    "retired_wp": null,
+    "legal_name_wp": "Paige Wooding"
   },
   "jay-briscoe": {
     "qid": "Q13411562",
@@ -1864,12 +2453,12 @@
     "debut": null,
     "photo": {
       "src": "/wrestlers/jay-lethal.jpg",
-      "width": 293,
-      "height": 606,
-      "credit": "daysofthundr46",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jay_Lethal_-_2005.jpg"
+      "width": 400,
+      "height": 519,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jay_Lethal_ROH_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Jay_Lethal",
     "wikipedia_title": "Jay Lethal",
@@ -1905,11 +2494,11 @@
     "photo": {
       "src": "/wrestlers/jay-white.jpg",
       "width": 400,
-      "height": 534,
+      "height": 417,
       "credit": "All Elite Wrestling",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jay_White_-_AEW_Dynamite_-_2023-04-26050_(cropped).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Jay_White_-_AEW_Dynamite_-_2023-04-26050.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Jay_White",
     "wikipedia_title": "Jay White",
@@ -1939,11 +2528,11 @@
     "photo": {
       "src": "/wrestlers/jbl.jpg",
       "width": 400,
-      "height": 602,
-      "credit": "Sgt. Kani Ronningen",
-      "license": "Public domain",
-      "license_url": null,
-      "source": "https://commons.wikimedia.org/wiki/File:John_Bradshaw_Layfield_081204-A-5049R-108.jpg"
+      "height": 534,
+      "credit": "Super Festivals",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Bradshaw_Layfield,_Dec_2022.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/John_Layfield",
     "wikipedia_title": "John Layfield",
@@ -1979,11 +2568,11 @@
     "photo": {
       "src": "/wrestlers/jeff-hardy.jpg",
       "width": 400,
-      "height": 500,
-      "credit": "John Manard",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jeff_Hardy_GalaxyCon_Des_Moines_September,11,20262107.jpg"
+      "height": 616,
+      "credit": "Super Festivals from Ft. Lauderdale, USA",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeff_Hardy_Photo_Op_GalaxyCon_Richmond_2026.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Jeff_Hardy",
     "wikipedia_title": "Jeff Hardy",
@@ -2018,11 +2607,11 @@
     "photo": {
       "src": "/wrestlers/jeff-jarrett.jpg",
       "width": 400,
-      "height": 634,
-      "credit": "Mshake3 at English Wikipedia",
-      "license": "Public domain",
-      "license_url": null,
-      "source": "https://commons.wikimedia.org/wiki/File:Jeff_Jarrett.jpg"
+      "height": 711,
+      "credit": "Shared Account",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeff_Jarrett_WWE_HoF_2018_crop.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Jeff_Jarrett",
     "wikipedia_title": "Jeff Jarrett",
@@ -2069,6 +2658,29 @@
     "retired_wp": "2023",
     "legal_name_wp": "Jerry O'Neil Lawler"
   },
+  "jevon-evans": {
+    "qid": "Q126870821",
+    "wikidata_label": "Je'Von Evans",
+    "birth_name": null,
+    "born": "2004-04-29",
+    "died": null,
+    "birthplace": "Greensboro",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Je'Von_Evans",
+    "wikipedia_title": "Je'Von Evans",
+    "birth_name_wp": "Malachi Jeffers",
+    "ring_names": [],
+    "trained_by": [
+      "FSPW Academy",
+      "LaBron Kozone",
+      "New Jack"
+    ],
+    "debut_wp": "2018",
+    "retired_wp": null,
+    "legal_name_wp": "Malachi Jeffers"
+  },
   "jey-uso": {
     "qid": "Q2500320",
     "wikidata_label": "Jey Uso",
@@ -2081,11 +2693,11 @@
     "photo": {
       "src": "/wrestlers/jey-uso.jpg",
       "width": 400,
-      "height": 623,
-      "credit": "Carter Sterling",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jey_Uso_2024_(cropped).jpg"
+      "height": 639,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jey_USO_at_Royal_Rumble_2025_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Jey_Uso",
     "wikipedia_title": "Jey Uso",
@@ -2159,11 +2771,11 @@
     "photo": {
       "src": "/wrestlers/jon-moxley.jpg",
       "width": 400,
-      "height": 612,
-      "credit": "Miguel Discart",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dean_Ambrose_WrestleMania_32_Axxess.jpg"
+      "height": 443,
+      "credit": "JDC808",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jon_Moxley_as_AEW_Continental_Champion..jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Jon_Moxley",
     "wikipedia_title": "Jon Moxley",
@@ -2181,6 +2793,32 @@
     "debut_wp": "2004",
     "retired_wp": null,
     "legal_name_wp": "Jonathan David Good"
+  },
+  "josh-bishop": {
+    "qid": "Q142092223",
+    "wikidata_label": "Josh Bishop",
+    "birth_name": null,
+    "born": "1997-03-18",
+    "died": null,
+    "birthplace": "Akron",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Josh_Bishop",
+    "wikipedia_title": "Josh Bishop",
+    "birth_name_wp": "Josh Bishop",
+    "ring_names": [
+      "Josh Bishop",
+      "Joshua Bishop",
+      "Skid McGraw"
+    ],
+    "trained_by": [
+      "Candice LeRae (AIW Academy)",
+      "Johnny Gargano (AIW Academy)"
+    ],
+    "debut_wp": "2017",
+    "retired_wp": null,
+    "legal_name_wp": "Joshua Bishop"
   },
   "junkyard-dog": {
     "qid": "Q598243",
@@ -2270,11 +2908,11 @@
     "photo": {
       "src": "/wrestlers/kane.jpg",
       "width": 400,
-      "height": 566,
-      "credit": "Gage Skidmore from Surprise, AZ, United States of America",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Glenn_Jacobs_(2023).jpg"
+      "height": 445,
+      "credit": "Gage Skidmore",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Glenn_Jacobs_(55457719681).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Kane_(wrestler)",
     "wikipedia_title": "Kane (wrestler)",
@@ -2313,11 +2951,11 @@
     "photo": {
       "src": "/wrestlers/kazuchika-okada.jpg",
       "width": 400,
-      "height": 534,
-      "credit": "ゾーヒョー",
+      "height": 475,
+      "credit": "KMcWrestling Photography",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kazuchika_Okada_2016.JPG"
+      "source": "https://commons.wikimedia.org/wiki/File:Kazuchika_Okada_as_AEW_Unified_Champion_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Kazuchika_Okada",
     "wikipedia_title": "Kazuchika Okada",
@@ -2382,6 +3020,31 @@
     "retired_wp": "2023",
     "legal_name_wp": "Keiji Muto"
   },
+  "kendal-grey": {
+    "qid": "Q128228001",
+    "wikidata_label": "Kendal Grey",
+    "birth_name": null,
+    "born": "2001-06-15",
+    "died": null,
+    "birthplace": "Las Vegas",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kendal_Grey",
+    "wikipedia_title": "Kendal Grey",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Kendal Grey"
+    ],
+    "trained_by": [
+      "Sara Amato",
+      "WWE Performance Center",
+      "Shawn Spears"
+    ],
+    "debut_wp": "2024",
+    "retired_wp": null,
+    "legal_name_wp": "Peyton Prussin"
+  },
   "kenny-omega": {
     "qid": "Q3195235",
     "wikidata_label": "Kenny Omega",
@@ -2394,11 +3057,11 @@
     "photo": {
       "src": "/wrestlers/kenny-omega.jpg",
       "width": 400,
-      "height": 534,
-      "credit": "All Elite Wrestling",
+      "height": 678,
+      "credit": "KMcWrestling Photography",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:All_Elite_Wrestling_Executive_Vice_President_-_Kenny_Omega_(headshot).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Kenny_Omega_AEW_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Kenny_Omega",
     "wikipedia_title": "Kenny Omega",
@@ -2605,11 +3268,11 @@
     "photo": {
       "src": "/wrestlers/kota-ibushi.jpg",
       "width": 400,
-      "height": 300,
-      "credit": "The Doppelganger (talk)",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:KotaIbushi.JPG"
+      "height": 534,
+      "credit": "All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kota_Ibushi_2023_07_19-0001_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Kota_Ibushi",
     "wikipedia_title": "Kota Ibushi",
@@ -2642,11 +3305,11 @@
     "photo": {
       "src": "/wrestlers/kurt-angle.jpg",
       "width": 400,
-      "height": 521,
-      "credit": "Super Festivals from Ft. Lauderdale, USA",
+      "height": 534,
+      "credit": "Super Festivals",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kurt_Angle_(53983148398).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Kurt_Angle_Photo_Op_GalaxyCon_Richmond_2025.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Kurt_Angle",
     "wikipedia_title": "Kurt Angle",
@@ -2659,6 +3322,66 @@
     "debut_wp": "1998",
     "retired_wp": "2019",
     "legal_name_wp": "Kurt Steven Angle"
+  },
+  "la-catalina": {
+    "qid": "Q82925716",
+    "wikidata_label": "La Catalina",
+    "birth_name": null,
+    "born": "2000",
+    "died": null,
+    "birthplace": "Santiago",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/La_Catalina",
+    "wikipedia_title": "La Catalina",
+    "birth_name_wp": "Catalina Aurora García Corrial",
+    "ring_names": [
+      "Carolina",
+      "Catalina",
+      "Jessy",
+      "Katrina Cortez",
+      "La Catalina"
+    ],
+    "trained_by": [
+      "Alejandro Saez",
+      "BCW",
+      "Coyote",
+      "Guanchulo",
+      "Montoya",
+      "RLL Wrestling Academy",
+      "Sara Del Rey",
+      "Serena Deeb"
+    ],
+    "debut_wp": "2014",
+    "retired_wp": null,
+    "legal_name_wp": "Catalina Aurora García Corrial"
+  },
+  "la-parka": {
+    "qid": "Q139815838",
+    "wikidata_label": "La Parka",
+    "birth_name": null,
+    "born": "1999-06-14",
+    "died": null,
+    "birthplace": "Mexico City",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/La_Parka_(wrestler%2C_born_1999)",
+    "wikipedia_title": "La Parka (wrestler, born 1999)",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Brazo de Oro Jr. (II)",
+      "La Parka (III)"
+    ],
+    "trained_by": [
+      "Brazo de Oro",
+      "Arturo Beristain",
+      "Flavio Meza"
+    ],
+    "debut_wp": "2013",
+    "retired_wp": null,
+    "legal_name_wp": "La Parka"
   },
   "lex-luger": {
     "qid": "Q115347",
@@ -2709,11 +3432,11 @@
     "photo": {
       "src": "/wrestlers/lita.jpg",
       "width": 400,
-      "height": 500,
-      "credit": "Kevin Paul",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Amy_Dumas_at_CCR_Ontario_2024.jpg"
+      "height": 534,
+      "credit": "Super Festivals from Ft. Lauderdale, USA",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lita_GalaxyCon_Columbus_2024.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Lita_(wrestler)",
     "wikipedia_title": "Lita (wrestler)",
@@ -2732,6 +3455,25 @@
     "debut_wp": "1999",
     "retired_wp": null,
     "legal_name_wp": "Amy Christine Dumas"
+  },
+  "liv-morgan": {
+    "qid": "Q20807289",
+    "wikidata_label": "Liv Morgan",
+    "birth_name": "Gionna Jene Daddio",
+    "born": "1994-06-08",
+    "died": null,
+    "birthplace": "Paramus",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/liv-morgan.jpg",
+      "width": 400,
+      "height": 682,
+      "credit": "UKinUSA",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Liv_Morgan_at_Greater_Together_2026_(cropped).jpg"
+    }
   },
   "madusa": {
     "qid": "Q3020929",
@@ -2812,11 +3554,11 @@
     "photo": {
       "src": "/wrestlers/mark-briscoe.jpg",
       "width": 400,
-      "height": 601,
-      "credit": "Steve Wright Jr. from Conway",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Briscoes_ROH.jpg"
+      "height": 489,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Briscoe_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Mark_Briscoe",
     "wikipedia_title": "Mark Briscoe",
@@ -2845,12 +3587,12 @@
     "debut": "1996",
     "photo": {
       "src": "/wrestlers/mark-henry.jpg",
-      "width": 325,
-      "height": 488,
-      "credit": "World_Heavyweight_Champion_Mark_Henry.jpg: U.S. Army derivative work: Giovanosky at en.wikipedia",
+      "width": 400,
+      "height": 534,
+      "credit": "Super Festivals from Ft. Lauderdale, USA",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:WHCmarkHenry.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Henry_Photo_Op_GalaxyCon_Raleigh_2021.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Mark_Henry",
     "wikipedia_title": "Mark Henry",
@@ -2904,6 +3646,43 @@
     "retired_wp": "2023",
     "legal_name_wp": "Masahiro Chono"
   },
+  "masha-slamovich": {
+    "qid": "Q111749670",
+    "wikidata_label": "Masha Slamovich",
+    "birth_name": null,
+    "born": "1998-06-18",
+    "died": null,
+    "birthplace": "Moscow",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/masha-slamovich.jpg",
+      "width": 400,
+      "height": 530,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Masha_Slamovich_JCW_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Masha_Slamovich",
+    "wikipedia_title": "Masha Slamovich",
+    "birth_name_wp": "Anna Khozina",
+    "ring_names": [
+      "Masha",
+      "Masha Slamovich",
+      "Skinripper"
+    ],
+    "trained_by": [
+      "Amazing Red",
+      "Chigusa Nagayo",
+      "Johnny Rodz",
+      "Yusuke Kodama",
+      "{{endplainlist"
+    ],
+    "debut_wp": "2016",
+    "retired_wp": null,
+    "legal_name_wp": "Anna Khozina"
+  },
   "matt-hardy": {
     "qid": "Q26621",
     "wikidata_label": "Matt Hardy",
@@ -2916,11 +3695,11 @@
     "photo": {
       "src": "/wrestlers/matt-hardy.jpg",
       "width": 400,
-      "height": 500,
-      "credit": "John Manard",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Matt_Hardy_GalaxyCon_Des_Moines_September,11,20262108.jpg"
+      "height": 722,
+      "credit": "Super Festivals from Ft. Lauderdale, USA",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Matt_Hardy_Photo_Op_GalaxyCon_Richmond_2026.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Matt_Hardy",
     "wikipedia_title": "Matt Hardy",
@@ -2954,11 +3733,11 @@
     "photo": {
       "src": "/wrestlers/matt-jackson.jpg",
       "width": 400,
-      "height": 559,
-      "credit": "daysofthundr46",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Max-Buck.jpg"
+      "height": 500,
+      "credit": "Adam Marantz/All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:WMC_AEWBUCKS-CHAMP.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Matt_Jackson_(wrestler)",
     "wikipedia_title": "Matt Jackson (wrestler)",
@@ -2994,11 +3773,11 @@
     "photo": {
       "src": "/wrestlers/mercedes-mone.jpg",
       "width": 400,
-      "height": 612,
-      "credit": "Miguel Discart",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sasha_Banks_WrestleMania_32_Axxess.jpg"
+      "height": 500,
+      "credit": "All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes_Mone_DYNAMITE_2024_10_02_004_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Mercedes_Mon%C3%A9",
     "wikipedia_title": "Mercedes Moné",
@@ -3108,11 +3887,11 @@
     "photo": {
       "src": "/wrestlers/mickie-james.jpg",
       "width": 400,
-      "height": 472,
-      "credit": "Shared Account",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mickie_James_in_April_2018.jpeg"
+      "height": 422,
+      "credit": "TSRLoru",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mickie_James_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Mickie_James",
     "wikipedia_title": "Mickie James",
@@ -3143,11 +3922,11 @@
     "photo": {
       "src": "/wrestlers/mjf.jpg",
       "width": 400,
-      "height": 574,
-      "credit": "Scott Lesh",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:MJF_May_2019.jpg"
+      "height": 488,
+      "credit": "House of Glory Wrestling",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MJF_AEW_World_Champion.png"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Maxwell_Jacob_Friedman",
     "wikipedia_title": "Maxwell Jacob Friedman",
@@ -3218,11 +3997,11 @@
     "photo": {
       "src": "/wrestlers/nick-jackson.jpg",
       "width": 400,
-      "height": 596,
-      "credit": "Troy Teague",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Nick_Jackson_(cropped).jpg"
+      "height": 500,
+      "credit": "Adam Marantz/All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:WMC_AEWBUCKS-CHAMP.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Nick_Jackson_(wrestler)",
     "wikipedia_title": "Nick Jackson (wrestler)",
@@ -3258,11 +4037,11 @@
     "photo": {
       "src": "/wrestlers/nigel-mcguinness.jpg",
       "width": 400,
-      "height": 600,
-      "credit": "daysofthundr46",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Desmond_Wolfe_July_2010_2.jpg"
+      "height": 530,
+      "credit": "KMcWrestling Photography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nigel_McGuinness_AEW_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Nigel_McGuinness",
     "wikipedia_title": "Nigel McGuinness",
@@ -3314,6 +4093,102 @@
     "debut_wp": "1984",
     "retired_wp": "1992",
     "legal_name_wp": "Nikita Koloff"
+  },
+  "nikkita-lyons": {
+    "qid": "Q110939231",
+    "wikidata_label": "Nikkita Lyons",
+    "birth_name": null,
+    "born": "1999-08-05",
+    "died": null,
+    "birthplace": "Las Vegas",
+    "height_cm": null,
+    "debut": "2018",
+    "photo": {
+      "src": "/wrestlers/nikkita-lyons.jpg",
+      "width": 400,
+      "height": 458,
+      "credit": "Gerrard Facto Graphics",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Nikkita_Lyons_Powerful_Look.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Nikkita_Lyons",
+    "wikipedia_title": "Nikkita Lyons",
+    "birth_name_wp": "Faith Marie Jefferies",
+    "ring_names": [
+      "Big Kat Kita",
+      "Faith",
+      "Faith Jefferies",
+      "FaithyJ",
+      "Faith the Lioness",
+      "Nikkita Lyons"
+    ],
+    "trained_by": [
+      "Selina Majors"
+    ],
+    "debut_wp": "2018",
+    "retired_wp": null,
+    "legal_name_wp": "Faith Marie Jefferies"
+  },
+  "nino-hamburguesa": {
+    "qid": "Q93314181",
+    "wikidata_label": "Niño Hamburguesa",
+    "birth_name": null,
+    "born": "1996-01-30",
+    "died": null,
+    "birthplace": "Mexico",
+    "height_cm": null,
+    "debut": null,
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ni%C3%B1o_Hamburguesa",
+    "wikipedia_title": "Niño Hamburguesa",
+    "birth_name_wp": "Ivan Flores",
+    "ring_names": [
+      "Niño Hamburguesa",
+      "Pequeño Dollar",
+      "Tonina Cirio"
+    ],
+    "trained_by": [
+      "Cynthia Moreno",
+      "Tony Cirio",
+      "Gran Apache"
+    ],
+    "debut_wp": "2009",
+    "retired_wp": null,
+    "legal_name_wp": "Ivan Flores"
+  },
+  "noam-dar": {
+    "qid": "Q22958903",
+    "wikidata_label": "Noam Dar",
+    "birth_name": null,
+    "born": "1993-07-28",
+    "died": null,
+    "birthplace": "Tel Aviv",
+    "height_cm": 175,
+    "debut": "2008",
+    "photo": {
+      "src": "/wrestlers/noam-dar.jpg",
+      "width": 333,
+      "height": 696,
+      "credit": "PistonsFan2223",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Noam_Dar_041419_cropped.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Noam_Dar",
+    "wikipedia_title": "Noam Dar",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Noam Dar"
+    ],
+    "trained_by": [
+      "Colin McKay",
+      "Kid Fite",
+      "Lionheart"
+    ],
+    "debut_wp": "2008",
+    "retired_wp": null,
+    "legal_name_wp": "Noam Dar"
   },
   "ole-anderson": {
     "qid": "Q240582",
@@ -3385,6 +4260,82 @@
     "retired_wp": null,
     "legal_name_wp": "Owen James Hart"
   },
+  "penta": {
+    "qid": "Q18686112",
+    "wikidata_label": "Pentagón Jr., Rey Rojo y EL Mesías Vs. Hijo De Fantasma, Boy x Jr. y Texano Jr.",
+    "birth_name": null,
+    "born": "1985-02-26",
+    "died": null,
+    "birthplace": "Ecatepec de Morelos Municipality",
+    "height_cm": 180,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/penta.jpg",
+      "width": 400,
+      "height": 500,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Penta_RR25.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Pentag%C3%B3n_Jr.",
+    "wikipedia_title": "Pentagón Jr.",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Dark Dragon",
+      "El Hijo del Cuchillo",
+      "Lucha Brother",
+      "Penta",
+      "Penta El 0M",
+      "Penta El Cero Miedo",
+      "Penta El Zero",
+      "Penta El Zero M",
+      "Penta El Zero Miedo",
+      "Penta Oscuro",
+      "Pentagón Dark",
+      "Pentagón El 0M",
+      "Pentagón Jr.",
+      "Zaius"
+    ],
+    "trained_by": [
+      "Gran Apache",
+      "Skayde"
+    ],
+    "debut_wp": "2007",
+    "retired_wp": null,
+    "legal_name_wp": "Pentagón Jr."
+  },
+  "queen-aminata": {
+    "qid": "Q96251147",
+    "wikidata_label": "Queen Aminata",
+    "birth_name": "Aminata Sylla",
+    "born": "1993-06-10",
+    "died": null,
+    "birthplace": "Conakry",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/queen-aminata.jpg",
+      "width": 400,
+      "height": 534,
+      "credit": "BEAR FROM SPACE",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Queen_Aminata_in_April_2025_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Queen_Aminata",
+    "wikipedia_title": "Queen Aminata",
+    "birth_name_wp": "Aminata Sylla",
+    "ring_names": [
+      "Queen Aminata"
+    ],
+    "trained_by": [
+      "Ohio Pro Wrestling Academy (James Avery)"
+    ],
+    "debut_wp": "2017",
+    "retired_wp": null,
+    "legal_name_wp": "Aminata Sylla"
+  },
   "randy-orton": {
     "qid": "Q44449",
     "wikidata_label": "Randy Orton",
@@ -3397,11 +4348,11 @@
     "photo": {
       "src": "/wrestlers/randy-orton.jpg",
       "width": 400,
-      "height": 598,
-      "credit": "Shamsuddin Muhammad from Fort Hood, TX, USA",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Randy_Orton_Tribute_to_the_Troops_2010.jpg"
+      "height": 534,
+      "credit": "/u/Calebfitz50 on Reddit",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Randy_Orton,_June_2025_(cropped).webp"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Randy_Orton",
     "wikipedia_title": "Randy Orton",
@@ -3492,6 +4443,47 @@
     "retired_wp": null,
     "legal_name_wp": "Scott Levy"
   },
+  "rey-fenix": {
+    "qid": "Q15663642",
+    "wikidata_label": "Fénix",
+    "birth_name": null,
+    "born": "1990-12-30",
+    "died": null,
+    "birthplace": "Mexico City",
+    "height_cm": null,
+    "debut": "2005",
+    "photo": {
+      "src": "/wrestlers/rey-fenix.jpg",
+      "width": 400,
+      "height": 266,
+      "credit": "Mike Kalasnik",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fenix_2017.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Rey_F%C3%A9nix",
+    "wikipedia_title": "Rey Fénix",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Fénix",
+      "Fénix el Rey",
+      "King",
+      "The King",
+      "King Phoenix",
+      "Máscara Oriental",
+      "Rey Fénix"
+    ],
+    "trained_by": [
+      "El Apache",
+      "Cuchillo",
+      "Pequeño Black Shadow",
+      "Skayde",
+      "Tony Salazar"
+    ],
+    "debut_wp": "2005",
+    "retired_wp": null,
+    "legal_name_wp": "Rey Fénix"
+  },
   "rey-mysterio": {
     "qid": "Q44152",
     "wikidata_label": "Rey Mysterio",
@@ -3541,11 +4533,11 @@
     "photo": {
       "src": "/wrestlers/rhea-ripley.jpg",
       "width": 400,
-      "height": 587,
+      "height": 539,
       "credit": "Diego Serrano",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rhea_Ripley,_April_2024_(cropped).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Rhea_Ripley,_April_2024_(cropped)_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Rhea_Ripley",
     "wikipedia_title": "Rhea Ripley",
@@ -3809,12 +4801,12 @@
     "debut": "1990",
     "photo": {
       "src": "/wrestlers/rob-van-dam.jpg",
-      "width": 294,
-      "height": 441,
-      "credit": "Sweetdreamsno",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rob-van-dam.jpg"
+      "width": 400,
+      "height": 531,
+      "credit": "Jamescraig83",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:An_evening_with_Rob_Van_Dam_2.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Rob_Van_Dam",
     "wikipedia_title": "Rob Van Dam",
@@ -4053,11 +5045,11 @@
     "photo": {
       "src": "/wrestlers/sami-zayn.jpg",
       "width": 400,
-      "height": 569,
-      "credit": "Miguel Discart",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sami_Zayn_WrestleMania_32_Axxess.jpg"
+      "height": 500,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sami_Zayn,_April_2024.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Sami_Zayn",
     "wikipedia_title": "Sami Zayn",
@@ -4089,11 +5081,11 @@
     "photo": {
       "src": "/wrestlers/samoa-joe.jpg",
       "width": 400,
-      "height": 616,
-      "credit": "Mshake3 at English Wikipedia",
-      "license": "Public domain",
-      "license_url": null,
-      "source": "https://commons.wikimedia.org/wiki/File:SamoaJoe.jpg"
+      "height": 533,
+      "credit": "All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Samoa_Joe_with_AEW_World_title_DYNAMITE_2024_01_10_035_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Samoa_Joe",
     "wikipedia_title": "Samoa Joe",
@@ -4194,11 +5186,11 @@
     "photo": {
       "src": "/wrestlers/seth-rollins.jpg",
       "width": 400,
-      "height": 615,
-      "credit": "Super Festivals",
+      "height": 500,
+      "credit": "Diego Serrano",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Seth_Rollins_July_2019.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Seth_Rollins_RR25_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Seth_Rollins",
     "wikipedia_title": "Seth Rollins",
@@ -4301,11 +5293,11 @@
     "photo": {
       "src": "/wrestlers/shawn-michaels.jpg",
       "width": 400,
-      "height": 606,
-      "credit": "David Seto from Brooksville, USA",
+      "height": 525,
+      "credit": "Super Festivals from Ft. Lauderdale, USA",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Shawn_Michaels_WM24_shot_(cropped).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Shawn_Michaels_(30045287538).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Shawn_Michaels",
     "wikipedia_title": "Shawn Michaels",
@@ -4333,11 +5325,11 @@
     "photo": {
       "src": "/wrestlers/sheamus.jpg",
       "width": 400,
-      "height": 526,
-      "credit": "Mmsnapplez",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sheamus_March_2018.jpg"
+      "height": 582,
+      "credit": "Tennessee Titans",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2026_Titans_Training_Camp_-_Stephen_Farrelly_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Sheamus",
     "wikipedia_title": "Sheamus",
@@ -4410,11 +5402,11 @@
     "photo": {
       "src": "/wrestlers/shinsuke-nakamura.jpg",
       "width": 400,
-      "height": 514,
-      "credit": "ゾーヒョー",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Shinsuke_Nakamura_2015.JPG"
+      "height": 466,
+      "credit": "Carter Sterling",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shinsuke_Nakamura_2024.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Shinsuke_Nakamura",
     "wikipedia_title": "Shinsuke Nakamura",
@@ -4434,6 +5426,42 @@
     "debut_wp": "2002",
     "retired_wp": null,
     "legal_name_wp": "Shinsuke Nakamura"
+  },
+  "shotzi": {
+    "qid": "Q81737982",
+    "wikidata_label": "Shotzi Blackheart",
+    "birth_name": null,
+    "born": "1992-03-14",
+    "died": null,
+    "birthplace": "Santa Clara County",
+    "height_cm": 167,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/shotzi.jpg",
+      "width": 400,
+      "height": 534,
+      "credit": "Tabercil",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shotzi_Blackheart_at_the_Summit_2019_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Shotzi_Blackheart",
+    "wikipedia_title": "Shotzi Blackheart",
+    "birth_name_wp": "Ashley Louise Urbanski",
+    "ring_names": [
+      "Missy Highasshit",
+      "Missy Hyasshit",
+      "Pizza Cat",
+      "Shotzi",
+      "Shotzi Blackheart"
+    ],
+    "trained_by": [
+      "Rick Stoner",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2014",
+    "retired_wp": null,
+    "legal_name_wp": "Ashley Louise Alfaro"
   },
   "sid": {
     "qid": "Q703668",
@@ -4473,6 +5501,43 @@
     "debut_wp": "1987",
     "retired_wp": "2017",
     "legal_name_wp": "Sidney Raymond Eudy"
+  },
+  "silas-mason": {
+    "qid": "Q138691017",
+    "wikidata_label": "Silas Mason",
+    "birth_name": null,
+    "born": "1991-12-24",
+    "died": null,
+    "birthplace": "Las Vegas",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/silas-mason.jpg",
+      "width": 400,
+      "height": 598,
+      "credit": "grenwail",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Silas_Mason.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Silas_Mason_(wrestler)",
+    "wikipedia_title": "Silas Mason (wrestler)",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Kassius Koonz",
+      "Thrillbilly Silas",
+      "Silas Mason",
+      "\"Thrillbilly\" Silas Mason"
+    ],
+    "trained_by": [
+      "Chase Owens",
+      "Derek Drexl",
+      "Doctor Cleaver",
+      "Jeremy Blanchard"
+    ],
+    "debut_wp": "2015",
+    "retired_wp": null,
+    "legal_name_wp": null
   },
   "stan-hansen": {
     "qid": "Q2033317",
@@ -4587,11 +5652,11 @@
     "photo": {
       "src": "/wrestlers/sting.jpg",
       "width": 400,
-      "height": 550,
-      "credit": "Yuzunet",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:20230122sting1_(cropped).jpg"
+      "height": 534,
+      "credit": "Super Festivals from Ft. Lauderdale, USA",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sting_Photo_Op_GalaxyCon_Oklahoma_City_2025.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Sting_(wrestler)",
     "wikipedia_title": "Sting (wrestler)",
@@ -4622,11 +5687,11 @@
     "photo": {
       "src": "/wrestlers/swerve-strickland.jpg",
       "width": 400,
-      "height": 266,
-      "credit": "Mike Kalasnik",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Shane_Strickland_2017.jpg"
+      "height": 601,
+      "credit": "Super Festivals",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Swerve_Strickland,_March_2025_02_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Swerve_Strickland",
     "wikipedia_title": "Swerve Strickland",
@@ -4648,6 +5713,106 @@
     "debut_wp": "2009",
     "retired_wp": null,
     "legal_name_wp": "Stephon Strickland"
+  },
+  "talla-tonga": {
+    "qid": "Q41671742",
+    "wikidata_label": "Leo Tonga",
+    "birth_name": null,
+    "born": "1991-02-07",
+    "died": null,
+    "birthplace": "Tonga",
+    "height_cm": null,
+    "debut": "2016",
+    "photo": {
+      "src": "/wrestlers/talla-tonga.jpg",
+      "width": 400,
+      "height": 570,
+      "credit": "HHH Pedrigree",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Talla_Tonga.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Hikuleo_(wrestler)",
+    "wikipedia_title": "Hikuleo (wrestler)",
+    "birth_name_wp": "Taula Koloamatangi",
+    "ring_names": [
+      "Hikuleo",
+      "HikuLe'o",
+      "Leo Tonga",
+      "Tala Tonga",
+      "Talla Tonga"
+    ],
+    "trained_by": [
+      "Bad Luck Fale",
+      "Super Strong Machine",
+      "Bubba Ray Dudley",
+      "D-Von Dudley"
+    ],
+    "debut_wp": "2016",
+    "retired_wp": null,
+    "legal_name_wp": "Taula Leone Fifita"
+  },
+  "tama-tonga": {
+    "qid": "Q4726815",
+    "wikidata_label": "Tama Tonga",
+    "birth_name": null,
+    "born": "1982-10-15",
+    "died": null,
+    "birthplace": "Nukuʻalofa",
+    "height_cm": null,
+    "debut": "2008",
+    "photo": {
+      "src": "/wrestlers/tama-tonga.jpg",
+      "width": 400,
+      "height": 614,
+      "credit": "ハイエナジー",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023.11.04-tama_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Tama_Tonga",
+    "wikipedia_title": "Tama Tonga",
+    "birth_name_wp": "Alipate Aloisio Leone",
+    "ring_names": [
+      "Kava",
+      "King Tonga Jr.",
+      "Pate Fifita",
+      "Tama Tonga",
+      "Tonga Strong Machine"
+    ],
+    "trained_by": [
+      "Dudley Boyz",
+      "Ricky Santana",
+      "Haku",
+      "Jado",
+      "Karl Anderson"
+    ],
+    "debut_wp": "2008",
+    "retired_wp": null,
+    "legal_name_wp": "Alipate Aloisio Leone"
+  },
+  "tatum-paxley": {
+    "qid": "Q115497389",
+    "wikidata_label": "Tatum Paxley",
+    "birth_name": "Natalie Elizabeth Holland",
+    "born": "1996-10-29",
+    "died": null,
+    "birthplace": "Dallas",
+    "height_cm": null,
+    "debut": "2022",
+    "photo": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Tatum_Paxley",
+    "wikipedia_title": "Tatum Paxley",
+    "birth_name_wp": "Natalie Elizabeth Holland",
+    "ring_names": [
+      "Tatum Paxley"
+    ],
+    "trained_by": [
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2022",
+    "retired_wp": null,
+    "legal_name_wp": "Natalie Elizabeth Beidelschies"
   },
   "taz": {
     "qid": "Q470015",
@@ -4799,11 +5964,11 @@
     "photo": {
       "src": "/wrestlers/tetsuya-naito.jpg",
       "width": 400,
-      "height": 607,
-      "credit": "2for6",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Tetsuya_Nait%C5%8D.jpg"
+      "height": 467,
+      "credit": "Takumiofoxy",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tetsuya_naito_2018.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Tetsuya_Naito",
     "wikipedia_title": "Tetsuya Naito",
@@ -4835,11 +6000,11 @@
     "photo": {
       "src": "/wrestlers/the-miz.jpg",
       "width": 400,
-      "height": 586,
-      "credit": "Miguel Discart",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Miz_April_2014.jpg"
+      "height": 431,
+      "credit": "Diego Serrano",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Awesome_Truth,_WrestleMania_XL_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/The_Miz",
     "wikipedia_title": "The Miz",
@@ -4871,11 +6036,11 @@
     "photo": {
       "src": "/wrestlers/the-rock.jpg",
       "width": 400,
-      "height": 534,
+      "height": 400,
       "credit": "Harald Krichel",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dwayne_Johnson-1809_(cropped).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Dwayne_Johnson-1809.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Dwayne_Johnson",
     "wikipedia_title": "Dwayne Johnson",
@@ -4931,6 +6096,39 @@
     "retired_wp": "2026",
     "legal_name_wp": "James Fullington"
   },
+  "tiffany-stratton": {
+    "qid": "Q112123744",
+    "wikidata_label": "Tiffany Stratton",
+    "birth_name": "Jessica Lynn Woynilko",
+    "born": "1999-05-01",
+    "died": null,
+    "birthplace": "Prior Lake",
+    "height_cm": 170,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/tiffany-stratton.jpg",
+      "width": 400,
+      "height": 536,
+      "credit": "HHH Pedrigree",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tiffany_as_US_Champion_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Tiffany_Stratton",
+    "wikipedia_title": "Tiffany Stratton",
+    "birth_name_wp": "Jessica Lynn Woynilko",
+    "ring_names": [
+      "Tiffany Stratton"
+    ],
+    "trained_by": [
+      "Ken Anderson",
+      "Greg Gagne",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2021",
+    "retired_wp": null,
+    "legal_name_wp": "Jessica Lynn Woynilko"
+  },
   "tommy-dreamer": {
     "qid": "Q313706",
     "wikidata_label": "Tommy Dreamer",
@@ -4975,11 +6173,11 @@
     "photo": {
       "src": "/wrestlers/toni-storm.jpg",
       "width": 400,
-      "height": 572,
-      "credit": "Hirondon",
+      "height": 500,
+      "credit": "KMcWrestling Photography",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Toni_Storm_2019.05.16.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Toni_Storm_-_September_11_2025_(Airdate_September_13)_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Toni_Storm",
     "wikipedia_title": "Toni Storm",
@@ -5045,11 +6243,11 @@
     "photo": {
       "src": "/wrestlers/trish-stratus.jpg",
       "width": 400,
-      "height": 500,
-      "credit": "Kevin Paul",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Trish_Stratus_at_CCR_Ontario_2024.jpg"
+      "height": 465,
+      "credit": "Nostandomfandom",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Trish_Stratus_Elimination_Chamber.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Trish_Stratus",
     "wikipedia_title": "Trish Stratus",
@@ -5149,11 +6347,11 @@
     "photo": {
       "src": "/wrestlers/undertaker.jpg",
       "width": 400,
-      "height": 551,
-      "credit": "Pfc. Hilario Martinez",
-      "license": "Public domain",
-      "license_url": null,
-      "source": "https://commons.wikimedia.org/wiki/File:The_Undertaker_US_Marine_Visit_2019_(cropped)2.jpg"
+      "height": 728,
+      "credit": "ProWrasslinIsLove",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:GOAT2.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/The_Undertaker",
     "wikipedia_title": "The Undertaker",
@@ -5260,11 +6458,11 @@
     "photo": {
       "src": "/wrestlers/will-ospreay.jpg",
       "width": 400,
-      "height": 531,
-      "credit": "JJ Williams, Digital media staff at Wrestling Observer Newsletter",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Will_Ospreay,_AEW_Revolution_2024_(cropped).jpg"
+      "height": 480,
+      "credit": "zuko1312",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Will_Ospreay_AEW_International_Champion.jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Will_Ospreay",
     "wikipedia_title": "Will Ospreay",
@@ -5334,11 +6532,11 @@
     "photo": {
       "src": "/wrestlers/zack-sabre-jr.jpg",
       "width": 400,
-      "height": 534,
-      "credit": "Stuart Sunley",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sabre_wrestling_hold.jpg"
+      "height": 522,
+      "credit": "結牙",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zack_Sabre_Jr._20260105_(cropped).jpg"
     },
     "wikipedia": "https://en.wikipedia.org/wiki/Zack_Sabre_Jr.",
     "wikipedia_title": "Zack Sabre Jr.",

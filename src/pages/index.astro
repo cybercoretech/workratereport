@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Svg from '../components/Svg.astro';
+import Titantron from '../components/Titantron.astro';
 import SectionHead from '../components/SectionHead.astro';
 import MatchGrid from '../components/MatchGrid.astro';
 import MatchCard from '../components/MatchCard.astro';
@@ -21,26 +21,7 @@ const meltzer = all.filter((m) => m.data.meltzer_rating !== null && m.data.my_ra
 const wrestlers = await getCollection('wrestlers');
 ---
 <Base title="Home">
-  <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Then &amp; Now · Since 1980</p>
-        <h1>Every match.<br /><em>Every era.</em><br />Rated.</h1>
-        <p class="lede">Modern classics from WWE, AEW and New Japan, backed by a vault of NWA, WCW, WWF and ECW history, all rated out of five stars by a fan who watched it the first time around.</p>
-        <div class="btn-row">
-          <a class="btn" href="/matches/">Match Guide</a>
-          <a class="btn ghost" href="/vault/">Enter the Vault</a>
-        </div>
-        <div class="stat-row">
-          <div class="stat"><b data-count={all.length}>{all.length}</b><span>Matches logged</span></div>
-          <div class="stat"><b data-count={wrestlers.length}>{wrestlers.length}</b><span>Wrestlers</span></div>
-          <div class="stat"><b data-count={new Date().getFullYear() - 1980}>{new Date().getFullYear() - 1980}</b><span>Years watching</span></div>
-        </div>
-      </div>
-      <Svg name="emblem" class="hero-emblem" />
-    </div>
-  </section>
+  <Titantron matches={all.length} wrestlers={wrestlers.length} />
 
   <section class="section wrap five-star-burst" aria-labelledby="motw">
     <SectionHead eyebrow="Match of the Week" title={`<span id="motw">${motw.data.title}</span>`} href={`/matches/${motw.id}/`} cta="Read the review" />

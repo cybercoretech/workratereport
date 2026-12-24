@@ -6,6 +6,7 @@ featured: false
 breakout: "His 1997 heel turn with the Nation of Domination, leaving behind the booed babyface Rocky Maivia, unlocked the most charismatic talker of the Attitude Era."
 signature_match: "vs. Hollywood Hulk Hogan, WrestleMania X8 (March 17, 2002)"
 gimmicks: "Flex Kavana in the USWA; Rocky Maivia (1996–97); The Rock, \"The People's Champion\" and \"The Final Boss\"."
+official: "https://www.wwe.com/superstars/the-rock"
 ---
 Dwayne Johnson, the son of Rocky Johnson and grandson of High Chief Peter Maivia, played college football at Miami and in the CFL. He wrestled briefly in the USWA as Flex Kavana and debuted in the WWF in 1996 as Rocky Maivia.
 

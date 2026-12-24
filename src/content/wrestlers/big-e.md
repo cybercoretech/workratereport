@@ -5,6 +5,7 @@ eras: [modern]
 featured: false
 breakout: "Joining Kofi Kingston and Xavier Woods as the New Day in 2014 unlocked his charisma, and the trio became one of the most popular acts of the decade."
 signature_match: "cashing in Money in the Bank on Bobby Lashley for the WWE title, Raw (September 13, 2021)"
+official: "https://www.wwe.com/superstars/big-e"
 ---
 Ettore Ewen played college football at Iowa and was a USA Powerlifting champion before signing with WWE in 2009. He arrived on the main roster as Dolph Ziggler's muscle and won the Intercontinental title in 2013.
 

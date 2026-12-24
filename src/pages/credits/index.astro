@@ -21,7 +21,7 @@ const photos = allPhotos().filter((p) => names[p.slug]).sort((a, b) => names[a.s
     ))}
   </div>
   <h2 style="margin-top:48px">Promotion logos</h2>
-  <p>Shown only where Wikimedia Commons lists a free license (usually simple text logos in the public domain). Logos are trademarks of their owners and appear only to identify the promotions.</p>
+  <p>Shown only where Wikimedia Commons or Wikipedia lists the file as free to use (usually logos too simple for copyright). Logos are trademarks of their owners and appear only to identify the promotions.</p>
   <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
     {logos.map(({ slug, logo }) => (
       <div class="credit-item">

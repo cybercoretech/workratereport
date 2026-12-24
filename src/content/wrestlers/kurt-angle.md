@@ -5,6 +5,7 @@ eras: [classic, modern]
 featured: false
 breakout: "Winning the WWF title within his first year, beating The Rock at No Mercy 2000, made the Olympic gold medalist one of the fastest learners in wrestling history."
 signature_match: "vs. Shawn Michaels, WrestleMania 21 (April 3, 2005)"
+official: "https://www.wwe.com/superstars/kurt-angle"
 ---
 Kurt Angle was a two-time NCAA Division I heavyweight champion at Clarion University and won freestyle gold at the 1996 Olympics with a broken neck. He signed with the WWF in 1998 and debuted in 1999 as a goofy, patriotic "Olympic hero".
 

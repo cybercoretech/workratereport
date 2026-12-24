@@ -5,5 +5,9 @@ export interface Logo { src: string; width: number; height: number; credit: stri
 export interface PromoFacts { qid: string; label: string | null; founded: string | null; dissolved: string | null; founders: string[]; owners: string[]; headquarters: string | null; country: string | null; website: string | null; logo: Logo | null }
 const all = data as Record<string, PromoFacts>;
 export const promoFacts = (slug: string): PromoFacts | null => all[slug] ?? null;
+/** Logos with white lettering, which disappears on the light plate. */
+export const DARK_LOGOS = ['mlw', 'nxt'];
 export const allLogos = () => Object.entries(all).filter(([, f]) => f.logo).map(([slug, f]) => ({ slug, logo: f.logo! }));
+/** Where a logo file is hosted, for its credit line. */
+export const logoHost = (l: Logo) => (l.source.includes('en.wikipedia.org') ? 'Wikipedia' : 'Wikimedia Commons');
 export const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');

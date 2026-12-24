@@ -6,6 +6,7 @@ featured: false
 breakout: "Her 2005–06 storyline as Trish Stratus's obsessed superfan ended with her winning the Women's title from Trish at WrestleMania 22."
 signature_match: "vs. Trish Stratus for the Women's title, WrestleMania 22 (April 2, 2006)"
 gimmicks: "Alexis Laree in TNA and on the independents; Mickie James in WWE."
+official: "https://www.wwe.com/superstars/mickie-james"
 ---
 Mickie James began as a valet on the independents in 1999 as Alexis Laree, trained in several camps, and gained national attention in NWA: TNA in 2002.
 

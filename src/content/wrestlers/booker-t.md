@@ -6,6 +6,7 @@ featured: false
 breakout: "Harlem Heat with his brother Stevie Ray became WCW's most decorated tag team in the mid-1990s, and Booker broke out as a singles star with a record six World Television title reigns."
 signature_match: "beating Jeff Jarrett for the WCW World title, Bash at the Beach (July 9, 2000)"
 gimmicks: "Kole in Global Wrestling Federation; Booker T in WCW; King Booker in WWE."
+official: "https://www.wwe.com/superstars/booker-t"
 ---
 Booker Huffman broke into wrestling in Texas and formed Harlem Heat with his brother Lash (Stevie Ray). They won the WCW tag titles a record ten times, and Booker added a record six World Television titles, making him the most decorated wrestler in WCW history.
 

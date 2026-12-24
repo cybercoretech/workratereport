@@ -6,6 +6,7 @@ featured: false
 breakout: "His 2018 MLW and Evolve runs as Shane Strickland, and winning the MLW World Heavyweight title, marked him as one of the best on the independents."
 signature_match: "vs. Samoa Joe for the AEW World title, Dynasty (April 21, 2024)"
 gimmicks: "Shane Strickland on the independents; Isaiah \"Swerve\" Scott in NXT; Swerve Strickland in AEW."
+official: "https://www.allelitewrestling.com/roster/163"
 ---
 Stephon Strickland started wrestling in 2008 as Shane Strickland and worked for MLW, Evolve, CZW and Lucha Underground, where he played Killshot. He won the MLW World Heavyweight title.
 

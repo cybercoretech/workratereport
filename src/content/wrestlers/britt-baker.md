@@ -5,6 +5,7 @@ eras: [modern]
 featured: false
 breakout: "Becoming AEW's first signed female wrestler in 2019, then reinventing herself as a heel dentist in 2020, made her the first homegrown star of the AEW women's division."
 signature_match: "vs. Thunder Rosa, Unsanctioned Lights Out match, Dynamite (March 17, 2021)"
+official: "https://www.allelitewrestling.com/roster/26"
 ---
 Brittany Baker started wrestling on the independents while studying dentistry, and she is a practicing dentist, hence the "D.M.D." in her ring name. In 2019 she became the first woman signed by AEW.
 

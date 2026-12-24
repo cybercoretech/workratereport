@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Fetches promotion facts from Wikidata (CC0) and freely licensed logos
 // from Wikimedia Commons for every promotion in PROMOS below.
-//   node scripts/fetch-promotion-data.mjs
+//   node scripts/fetch-promotion-data.mjs            everyone
+//   node scripts/fetch-promotion-data.mjs tna ecw    only these
 // Writes src/data/promotion-facts.json and public/promotions/<slug>.png.
 // Logos are kept ONLY when Commons reports a free license (usually
 // public-domain text logos). Everything else gets the site's own badge.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
-const UA = 'workrate-report/0.1 (https://workrate-report.pages.dev; info@cybercoretech.net)';
+const UA = process.env.FETCH_UA || 'workrate-report/0.1 (https://workrate-report.pages.dev; info@cybercoretech.net)';
 const OUT = 'src/data/promotion-facts.json';
 const IMG = 'public/promotions';
 // Site slug → Wikidata item, checked by hand (search results include TV
@@ -16,20 +17,26 @@ const IMG = 'public/promotions';
 const PROMOS = {
   wwe: 'Q35339', wwf: 'Q35339', aew: 'Q60324825', njpw: 'Q1150494', tna: 'Q131728', roh: 'Q588459', nxt: 'Q35903',
   mlw: 'Q1488298', gcw: 'Q85762606', hog: 'Q25000598', 'west-coast-pro': 'Q138004957', pwg: 'Q592276', revpro: 'Q21006854',
-  progress: 'Q7248581', czw: 'Q1113590', cmll: 'Q1207955', nwa: 'Q1068680', evolve: 'Q4921457',
+  progress: 'Q7248581', czw: 'Q1113590', cmll: 'Q1207955', nwa: 'Q1068680', evolve: 'Q4921457', aaa: 'Q730713', noah: 'Q1209832',
   'jcp-nwa': 'Q1931754', wcw: 'Q130171', ecw: 'Q73002', 'mid-south': 'Q4520528', memphis: 'Q1128866', awa: 'Q467330', 'world-class': 'Q1817448',
 };
-// Logos on Wikidata that are out of date (TNA's is still the Impact Wrestling mark).
-const SKIP_LOGO = new Set(['wwf', 'tna']);
-// Free Commons logos that Wikidata doesn't link to, checked by hand.
-const LOGO_FILE = { nxt: 'WWE NXT 2024 Logo.svg', hog: 'House of Glory wrestling logo.png' };
+// Free logos checked by hand, where Wikidata links to none or an old one (WWF would get
+// WWE's, TNA the Impact mark). ON_WIKIPEDIA files are hosted on English Wikipedia,
+// which tags them public domain in the US (PD-textlogo). Left out on purpose: CMLL's
+// (it has a drawn mask, so it isn't plain lettering) and AAA's 2026 file (its uploader
+// limits it to Wikipedia).
+const LOGO_FILE = { nxt: 'WWE NXT 2024 Logo.svg', hog: 'House of Glory wrestling logo.png', mlw: 'Major League Wrestling (logo).png', evolve: 'WWE Evolve transparent logo.png',
+  tna: 'TNA-logo-June-2024-v2.png', wwf: 'World Wrestling Federation block logo.svg', ecw: 'ECW logo 2001.svg', czw: 'CZW 2008 logo.png',
+  progress: 'Progress Wrestling 2021 logo.png', 'west-coast-pro': 'West Coast Pro Wrestling logo.png', 'mid-south': 'Universal Wrestling Federation (Bill Watts) logo.png',
+  aaa: 'Lucha Libre AAA Worldwide logo.png', revpro: 'Rev Pro logo.png' };
+const ON_WIKIPEDIA = new Set(['mlw', 'evolve', 'ecw', 'progress', 'west-coast-pro']);
 const FREE = /^(cc0|public domain|pd\b|pd-|cc by(-sa)?(\s|-)?\d|cc-by(-sa)?-\d|cc by(-sa)?$|attribution)/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url, params) {
   const u = new URL(url); Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 8; i++) {
     const res = await fetch(u, { headers: { 'user-agent': UA } });
-    if (res.status === 429 || res.status >= 500) { await sleep(2000 * (i + 1)); continue; }
+    if (res.status === 429 || res.status >= 500) { await sleep(Math.max(2000 * (i + 1), 1000 * (Number(res.headers.get('retry-after')) || 0))); continue; }
     if (!res.ok) throw new Error(`${u.host} ${res.status}`);
     return res.json();
   }
@@ -46,7 +53,7 @@ async function labels(ids) {
 }
 async function logo(slug, file) {
   if (!file) return null;
-  const r = await get('https://commons.wikimedia.org/w/api.php', { format: 'json', action: 'query', titles: `File:${file}`, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '400' });
+  const r = await get(`https://${ON_WIKIPEDIA.has(slug) ? 'en.wikipedia' : 'commons.wikimedia'}.org/w/api.php`, { format: 'json', action: 'query', titles: `File:${file}`, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '400' });
   const info = Object.values(r.query.pages)[0]?.imageinfo?.[0];
   if (!info) return null;
   const license = strip(info.extmetadata?.LicenseShortName?.value);
@@ -60,16 +67,17 @@ async function logo(slug, file) {
 }
 
 mkdirSync(IMG, { recursive: true }); mkdirSync('src/data', { recursive: true });
-const out = {};
+const only = process.argv.slice(2);
+const out = only.length && existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const cache = {};
 for (const [slug, qid] of Object.entries(PROMOS)) {
+  if (only.length && !only.includes(slug)) continue;
   const e = cache[qid] ??= (await wd({ action: 'wbgetentities', ids: qid, props: 'claims|labels', languages: 'en' })).entities[qid];
   const [founders, owners, hq, country] = await Promise.all([
     labels(values(e, 'P112').map((v) => v.id)), labels(values(e, 'P127').map((v) => v.id)),
     labels(values(e, 'P159').map((v) => v.id).slice(0, 1)), labels(values(e, 'P17').map((v) => v.id).slice(0, 1)),
   ]);
-  // WWF: WWE's current mark isn't the WWF's. TNA: Wikidata still has the Impact logo.
-  const lg = SKIP_LOGO.has(slug) ? null : await logo(slug, LOGO_FILE[slug] ?? values(e, 'P154')[0]);
+  const lg = await logo(slug, LOGO_FILE[slug] ?? values(e, 'P154')[0]);
   out[slug] = {
     qid, label: e.labels?.en?.value ?? null,
     founded: date(values(e, 'P571')[0]), dissolved: date(values(e, 'P576')[0]),

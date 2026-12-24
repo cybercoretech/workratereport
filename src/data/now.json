@@ -1,0 +1,481 @@
+{
+  "checked": "2026-12-23",
+  "people": {
+    "adam-cole": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "aj-styles": {
+      "at": "wwe",
+      "text": "Retired. WWE coach and talent scout"
+    },
+    "alberto-del-rio": {
+      "at": null,
+      "text": "Independent, as Alberto El Patrón. Runs his own promotion, LM52, in Mexico"
+    },
+    "alex-windsor": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "alexa-bliss": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "angel": {
+      "at": "wwe",
+      "text": "WWE, on Raw, and AAA"
+    },
+    "asuka": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "austin-aries": {
+      "at": "mlw",
+      "text": "MLW"
+    },
+    "austin-creed": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "batista": {
+      "at": null,
+      "text": "Retired"
+    },
+    "bayley": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "becky-lynch": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "berto": {
+      "at": "wwe",
+      "text": "WWE, on Raw, and AAA"
+    },
+    "bianca-belair": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "big-e": {
+      "at": "wwe",
+      "text": "Retired. WWE analyst and spokesman"
+    },
+    "big-mami": {
+      "at": "aaa",
+      "text": "AAA"
+    },
+    "big-show": {
+      "at": "aew",
+      "text": "AEW commentator, as Paul Wight"
+    },
+    "bobby-lashley": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "booker-t": {
+      "at": "wwe",
+      "text": "Retired. NXT commentator"
+    },
+    "britt-baker": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "brock-lesnar": {
+      "at": null,
+      "text": "Retired"
+    },
+    "bryan-danielson": {
+      "at": "aew",
+      "text": "AEW commentator, with occasional matches"
+    },
+    "chad-gable": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "charlotte-flair": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "chris-jericho": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "christian": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "cm-punk": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "cody-rhodes": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "daga": {
+      "at": "aaa",
+      "text": "AAA and WWE, on NXT"
+    },
+    "damian-priest": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "darby-allin": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "drew-mcintyre": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "eddie-kingston": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "edge": {
+      "at": "aew",
+      "text": "AEW, as Adam Copeland"
+    },
+    "el-grande-americano": {
+      "at": "aaa",
+      "text": "AAA and WWE"
+    },
+    "finn-balor": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "gail-kim": {
+      "at": null,
+      "text": "Retired. TNA Hall of Famer"
+    },
+    "galeno": {
+      "at": "aaa",
+      "text": "AAA and WWE"
+    },
+    "grayson-waller": {
+      "at": "nxt",
+      "text": "NXT"
+    },
+    "gunther": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "hangman-adam-page": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "harlem-lewis": {
+      "at": "evolve",
+      "text": "WWE Evolve"
+    },
+    "hijo-de-dr-wagner-jr": {
+      "at": "aaa",
+      "text": "AAA and WWE"
+    },
+    "hiromu-takahashi": {
+      "at": "wwe",
+      "text": "WWE, as Kyoki"
+    },
+    "hiroshi-tanahashi": {
+      "at": "njpw",
+      "text": "Retired. President of New Japan"
+    },
+    "ilja-dragunov": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "iyo-sky": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "izzi-dame": {
+      "at": "nxt",
+      "text": "NXT"
+    },
+    "jackson-drake": {
+      "at": "nxt",
+      "text": "NXT"
+    },
+    "jacy-jayne": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "jamie-hayter": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "jay-lethal": {
+      "at": "aew",
+      "text": "AEW and ROH"
+    },
+    "jay-white": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "jbl": {
+      "at": null,
+      "text": "Retired. WWE Hall of Famer"
+    },
+    "jeff-hardy": {
+      "at": "tna",
+      "text": "TNA, re-signed for 2027"
+    },
+    "jeff-jarrett": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "jevon-evans": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "jey-uso": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "john-cena": {
+      "at": "wwe",
+      "text": "Retired. WWE brand ambassador"
+    },
+    "jon-moxley": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "josh-bishop": {
+      "at": "mlw",
+      "text": "MLW"
+    },
+    "jushin-thunder-liger": {
+      "at": "njpw",
+      "text": "Retired. Trains wrestlers for New Japan"
+    },
+    "kane": {
+      "at": null,
+      "text": "Retired. WWE Hall of Famer"
+    },
+    "kazuchika-okada": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "kendal-grey": {
+      "at": "nxt",
+      "text": "NXT"
+    },
+    "kenny-omega": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "kevin-owens": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "kofi-kingston": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "kota-ibushi": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "kurt-angle": {
+      "at": null,
+      "text": "Retired. WWE Hall of Famer"
+    },
+    "la-catalina": {
+      "at": "aaa",
+      "text": "AAA and WWE"
+    },
+    "la-parka": {
+      "at": "aaa",
+      "text": "AAA"
+    },
+    "lita": {
+      "at": null,
+      "text": "Retired. WWE Hall of Famer"
+    },
+    "liv-morgan": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "mark-briscoe": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "mark-henry": {
+      "at": "wwe",
+      "text": "With WWE on a Legends contract"
+    },
+    "masha-slamovich": {
+      "at": "mlw",
+      "text": "MLW, as Masha"
+    },
+    "matt-hardy": {
+      "at": "tna",
+      "text": "TNA, re-signed for 2027"
+    },
+    "matt-jackson": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "mercedes-mone": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "mickie-james": {
+      "at": "wwe",
+      "text": "WWE ambassador"
+    },
+    "mjf": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "nick-jackson": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "nigel-mcguinness": {
+      "at": "aew",
+      "text": "AEW commentator"
+    },
+    "nikkita-lyons": {
+      "at": "evolve",
+      "text": "WWE Evolve and NXT"
+    },
+    "nino-hamburguesa": {
+      "at": "aaa",
+      "text": "AAA"
+    },
+    "noam-dar": {
+      "at": "nxt",
+      "text": "NXT"
+    },
+    "penta": {
+      "at": "wwe",
+      "text": "WWE"
+    },
+    "queen-aminata": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "randy-orton": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "rey-fenix": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown, and AAA"
+    },
+    "rey-mysterio": {
+      "at": "wwe",
+      "text": "WWE, and AAA's on-screen general manager"
+    },
+    "rhea-ripley": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "rob-van-dam": {
+      "at": "wwe",
+      "text": "With WWE on a Legends contract"
+    },
+    "roman-reigns": {
+      "at": "wwe",
+      "text": "WWE"
+    },
+    "sami-zayn": {
+      "at": "wwe",
+      "text": "WWE"
+    },
+    "samoa-joe": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "seth-rollins": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "shawn-michaels": {
+      "at": "wwe",
+      "text": "Retired. Runs NXT"
+    },
+    "sheamus": {
+      "at": null,
+      "text": "Free agent. Left WWE in 2026"
+    },
+    "shinsuke-nakamura": {
+      "at": "wwe",
+      "text": "WWE"
+    },
+    "shotzi": {
+      "at": "tna",
+      "text": "TNA"
+    },
+    "silas-mason": {
+      "at": "nwa",
+      "text": "NWA"
+    },
+    "sting": {
+      "at": null,
+      "text": "Retired. Last match in AEW, 2024"
+    },
+    "swerve-strickland": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "talla-tonga": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "tama-tonga": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "tatum-paxley": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "tetsuya-naito": {
+      "at": "noah",
+      "text": "Freelance, mostly Pro Wrestling Noah"
+    },
+    "the-miz": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "the-rock": {
+      "at": "wwe",
+      "text": "Actor. Part-time WWE appearances"
+    },
+    "tiffany-nieves": {
+      "at": "nwa",
+      "text": "NWA"
+    },
+    "tiffany-stratton": {
+      "at": "wwe",
+      "text": "WWE"
+    },
+    "toni-storm": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "triple-h": {
+      "at": "wwe",
+      "text": "Retired. WWE's chief content officer"
+    },
+    "trish-stratus": {
+      "at": null,
+      "text": "Retired. WWE Hall of Famer"
+    },
+    "undertaker": {
+      "at": "wwe",
+      "text": "Retired. WWE ambassador, and part of the AAA creative team"
+    },
+    "will-ospreay": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "zack-sabre-jr": {
+      "at": "njpw",
+      "text": "New Japan, and CMLL in Mexico"
+    }
+  }
+}

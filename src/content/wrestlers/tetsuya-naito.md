@@ -1,6 +1,6 @@
 ---
 name: "Tetsuya Naito"
-promotions: [njpw, cmll]
+promotions: [njpw, noah, cmll]
 eras: [modern]
 featured: false
 breakout: "His 2015 excursion to CMLL, where he joined Los Ingobernables, reinvented him as a cool, laid-back rebel, and he brought the act home as Los Ingobernables de Japón."

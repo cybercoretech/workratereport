@@ -6,7 +6,7 @@ export type Match = CollectionEntry<'matches'>;
 export const CONTACT = 'info@cybercoretech.net';
 
 /** The promotions under CURRENT, in menu order (slugs in src/content/promotions). */
-export const CURRENT = ['wwe', 'nxt', 'evolve', 'aew', 'mlw', 'hog', 'nwa'] as const;
+export const CURRENT = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'mlw', 'hog', 'nwa'] as const;
 
 export async function currentPromotions() {
   const all = await getCollection('promotions');
@@ -16,6 +16,9 @@ export async function currentPromotions() {
     return p;
   });
 }
+
+/** Accent colours for the current promotions (glows and the video wall). */
+export const PROMO_COLOR: Record<string, string> = { wwe: '#b3122a', nxt: '#8a6a00', evolve: '#0f7a55', aaa: '#a01870', aew: '#8f6410', mlw: '#1d4fb8', hog: '#5a2aa0', nwa: '#a3400c', tna: '#1f5a8a', cmll: '#1b6b8f', roh: '#8c1c2c', njpw: '#a3202e', noah: '#1c7a4a' };
 
 /** Desktop header menus: [link, label, note]. CURRENT also lists its promotions. */
 export const MENUS: { id: string; label: string; items: [string, string, string][] }[] = [
@@ -49,7 +52,7 @@ export const SECTIONS = [
     ['/matches/modern/', 'Modern era'], ['/matches/classic/', 'Classic era'],
     ['/matches/promotion/', 'By promotion'], ['/matches/year/', 'By year'] ] },
   { href: '/current/', label: 'Current', sub: [
-    ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aew/', 'AEW'],
+    ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
   { href: '/matches/top-rated/', label: 'Rankings', sub: [
     ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate'] ] },
