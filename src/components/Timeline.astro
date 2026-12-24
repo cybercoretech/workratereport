@@ -1,0 +1,8 @@
+---
+// Career timeline: [date, heading, text].
+interface Props { items: [string, string, string][] }
+const { items } = Astro.props;
+---
+<ol class="tline">
+  {items.map(([when, head, text]) => <li class="reveal"><p class="tline-when">{when}</p><h3>{head}</h3><p>{text}</p></li>)}
+</ol>

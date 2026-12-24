@@ -1,0 +1,47 @@
+---
+// In memory: the two features, a few words for the people we lost in 2026, and the roll.
+import '../../styles/tributes.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import TributePhoto from '../../components/TributePhoto.astro';
+import { people, roll, tributePhoto } from '../../lib/tributes';
+import { fmtFactDate } from '../../lib/facts';
+const lantern = tributePhoto('wyatt-lantern'), reed = tributePhoto('reed-2022');
+---
+<Base title="In memory" section="/wrestlers/" search="Tribute" description="Remembering the wrestlers we lost in 2026, with tributes to Bray Wyatt and Bronson Reed.">
+  <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['In memory']]} />
+  <section class="tintro wrap">
+    <p class="eyebrow">In memory</p>
+    <h1>Ring the bell ten times</h1>
+    <p class="lede">They gave us their nights, their weekends and their bodies. This is where we remember them. 2026 took far too many.</p>
+  </section>
+  <section class="wrap tdoors" aria-label="Featured tributes">
+    <a class="tdoor" href="/tributes/bray-wyatt/"><img src={lantern.src} alt="" width={lantern.width} height={lantern.height} /><span><small>1987–2023</small><b>Bray Wyatt</b><i>Follow the light</i></span></a>
+    <a class="tdoor" href="/tributes/bronson-reed/"><img src={reed.src} alt="" width={reed.width} height={reed.height} /><span><small>1988–2026</small><b>Bronson Reed</b><i>From Adelaide to the main event</i></span></a>
+  </section>
+  <section class="section wrap">
+    <SectionHead eyebrow="2026" title="We lost them this year" />
+    <div class="tpeople">
+      {people.map((p) => (
+        <article class="tperson" id={p.slug}>
+          <TributePhoto id={p.slug} alt={p.alt ?? p.name} focus={p.focus} />
+          <div>
+            <h3>{p.name}</h3>
+            <p class="tdates">{p.born ? `${fmtFactDate(p.born)} – ${fmtFactDate(p.died)}` : `Died ${fmtFactDate(p.died)}`}{p.age !== null && ` · aged ${p.age}`}{p.real && <> · born {p.real}</>}</p>
+            <p class="tknown">{p.known}</p>
+            {p.text.map((t) => <p>{t}</p>)}
+            <p class="tsources">Sources: {p.sources.map(([label, url], i) => <>{i > 0 && ', '}<a href={url} rel="noopener" target="_blank">{label}</a></>)}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section wrap">
+    <SectionHead eyebrow="2026" title="And we remember" />
+    <ul class="troll">
+      {roll.map((r) => <li><b>{r.name}</b><span>{r.note}</span><small>{fmtFactDate(r.died)}{r.age !== null && ` · aged ${r.age}`}</small></li>)}
+    </ul>
+    <p class="tsources">These names were each confirmed in at least two places. An age is left out when reports disagree. Sources: <a href="https://en.wikipedia.org/wiki/2026_in_professional_wrestling" rel="noopener" target="_blank">Wikipedia</a>, <a href="https://www.wrestlinginc.com/2164584/wrestlers-who-died-2026/" rel="noopener" target="_blank">Wrestling Inc.</a>, <a href="https://www.postwrestling.com/" rel="noopener" target="_blank">POST Wrestling</a>, <a href="https://www.fightful.com/" rel="noopener" target="_blank">Fightful</a>, <a href="https://www.si.com/fannation/wrestling/ted-turner-former-wcw-owner-and-media-mogul-dead-at-87" rel="noopener" target="_blank">Sports Illustrated</a>. Someone missing, or something wrong? <a href="/contact/">Tell us</a>.</p>
+  </section>
+</Base>
