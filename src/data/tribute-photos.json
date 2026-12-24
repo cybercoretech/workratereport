@@ -1,0 +1,200 @@
+{
+  "andy-williams": {
+    "src": "/tributes/andy-williams.jpg",
+    "width": 640,
+    "height": 969,
+    "credit": "grenwail",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Andy_Williams_the_Butcher_July_2019.jpg"
+  },
+  "bill-dundee": {
+    "src": "/tributes/bill-dundee.jpg",
+    "width": 567,
+    "height": 597,
+    "credit": "IJawshy",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bill-Dundee-In-Ring-2018_(cropped).png"
+  },
+  "bill-watts": {
+    "src": "/tributes/bill-watts.jpg",
+    "width": 504,
+    "height": 735,
+    "credit": "Unknown author",
+    "license": "Public domain",
+    "license_url": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Bill_Watts.png"
+  },
+  "dennis-condrey": {
+    "src": "/tributes/dennis-condrey.jpg",
+    "width": 672,
+    "height": 474,
+    "credit": "Unknown author",
+    "license": "Public domain",
+    "license_url": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Rose_Condrey_Midnight_Express_1987.png"
+  },
+  "dory-funk-jr": {
+    "src": "/tributes/dory-funk-jr.jpg",
+    "width": 640,
+    "height": 651,
+    "credit": "Unknown author",
+    "license": "Public domain",
+    "license_url": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Dory_Funk_Jr_1973_Victory_Sports_(cropped).jpg"
+  },
+  "joe-doering": {
+    "src": "/tributes/joe-doering.jpg",
+    "width": 380,
+    "height": 472,
+    "credit": "NWharry",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Joe_Doering_(cropped).jpg"
+  },
+  "pac": {
+    "src": "/tributes/pac.jpg",
+    "width": 640,
+    "height": 877,
+    "credit": "Carter Sterling",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pac,_June_2022.jpg"
+  },
+  "reed-2013": {
+    "src": "/tributes/reed-2013.jpg",
+    "width": 712,
+    "height": 634,
+    "credit": "Stephen Dann",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jonah_Rock_punch_Robbie_Eagles_(cropped).jpg"
+  },
+  "reed-2022": {
+    "src": "/tributes/reed-2022.jpg",
+    "width": 697,
+    "height": 992,
+    "credit": "House of Glory Wrestling",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bronson_Reed_2022_(bigger).jpg"
+  },
+  "reed-cody": {
+    "src": "/tributes/reed-cody.jpg",
+    "width": 500,
+    "height": 508,
+    "credit": "Kskhh",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cody_Rhodes_and_Bronson_Reed_in_January_2026_(cropped).jpg"
+  },
+  "reed-vision": {
+    "src": "/tributes/reed-vision.jpg",
+    "width": 410,
+    "height": 745,
+    "credit": "Kskhh",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Vision_January_2026_(cropped).jpg"
+  },
+  "tadao-yasuda": {
+    "src": "/tributes/tadao-yasuda.jpg",
+    "width": 640,
+    "height": 741,
+    "credit": "Bject",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SHIBUYA_LOFT9_CIMG5618_(cropped).jpg"
+  },
+  "van-hammer": {
+    "src": "/tributes/van-hammer.jpg",
+    "width": 640,
+    "height": 796,
+    "credit": "Joachim from Warsaw, Poland",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VanHammer1993.png"
+  },
+  "wyatt-cena": {
+    "src": "/tributes/wyatt-cena.jpg",
+    "width": 1200,
+    "height": 773,
+    "credit": "Megan Elice Meadows",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wyatt_vs_Cena_at_WM30.jpg"
+  },
+  "wyatt-entrance": {
+    "src": "/tributes/wyatt-entrance.jpg",
+    "width": 1200,
+    "height": 800,
+    "credit": "Megan Elice Meadows",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Wyatt_Family_WM30_entrance.jpg"
+  },
+  "wyatt-family": {
+    "src": "/tributes/wyatt-family.jpg",
+    "width": 600,
+    "height": 800,
+    "credit": "Give Me Gimmicks",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wyatt_Family_in_Minehead.jpg"
+  },
+  "wyatt-fiend": {
+    "src": "/tributes/wyatt-fiend.jpg",
+    "width": 398,
+    "height": 448,
+    "credit": "Diva Insider",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bray_Wyatt_2019.png"
+  },
+  "wyatt-husky": {
+    "src": "/tributes/wyatt-husky.jpg",
+    "width": 900,
+    "height": 675,
+    "credit": "Ed Webster",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barrett_and_Harris.jpg"
+  },
+  "wyatt-lantern": {
+    "src": "/tributes/wyatt-lantern.jpg",
+    "width": 1600,
+    "height": 1200,
+    "credit": "diegofernandophotography",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bray_Wyatt,_2022.jpg"
+  },
+  "wyatt-rock": {
+    "src": "/tributes/wyatt-rock.jpg",
+    "width": 900,
+    "height": 803,
+    "credit": "Miguel Discart",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Wyatt_Family_confronts_The_Rock_at_WrestleMania_32.jpg"
+  },
+  "wyatt-upside-down": {
+    "src": "/tributes/wyatt-upside-down.jpg",
+    "width": 800,
+    "height": 1132,
+    "credit": "Megan Elice Meadows",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:How_Bray_Wyatt_sees_the_world.jpg"
+  },
+  "wyatt-wm30": {
+    "src": "/tributes/wyatt-wm30.jpg",
+    "width": 800,
+    "height": 1298,
+    "credit": "Megan Elice Meadows",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bray_Wyatt_at_WM30.jpg"
+  }
+}

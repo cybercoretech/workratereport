@@ -9,6 +9,7 @@ import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import ChampPlates from '../../components/ChampPlates.astro';
 import { nowFor } from '../../lib/champions';
+import { FEATURES } from '../../lib/tributes';
 import { factsFor, fmtFactDate, fmtHeight, ageAt, realName } from '../../lib/facts';
 export async function getStaticPaths() {
   return (await getCollection('wrestlers')).map((w) => ({ params: { slug: w.id }, props: { w } }));
@@ -62,6 +63,7 @@ const factRows = ([
           <tbody>{factRows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
         </table>
       )}
+      {FEATURES[w.id] && <p><a class="btn" href={FEATURES[w.id]}>In memory: read our tribute</a></p>}
       <p class="stat-row" style="margin-top:20px"><span class="stat"><b>{list.length}</b><span>{list.length === 1 ? 'Match' : 'Matches'} logged</span></span></p>
     </div>
   </div></section>

@@ -112,6 +112,10 @@ node scripts/fetch-wrestler-data.mjs --photos   # fetch hand-picked photos that 
 
 Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides them: the Commons file name, plus an optional crop as fractions (`[x, y, width, height]`). Look at every picture before adding it; a name search also returns other people.
 
+### In memory (`/tributes/`)
+
+`src/data/tributes.json` holds the write-ups and the roll for the year. Every name needs two sources; leave out an age when reports disagree, and give a cause of death only as officials stated it. Photos are listed in `src/data/tribute-picks.json` and fetched with `node scripts/fetch-tribute-photos.mjs`. The full pages are `src/pages/tributes/bray-wyatt.astro` and `bronson-reed.astro`.
+
 It writes `src/data/wrestler-facts.json` and `public/wrestlers/<slug>.jpg` (400px, metadata stripped; needs ImageMagick). Name collisions are real ("Steve Williams" is also Stone Cold's real name), so check new matches and pin the right Wikidata ID in the script's `PIN` table when needed. Bios are in each wrestler's Markdown file and are yours to edit; `official:` links to their page on the promotion's own site.
 
 ## 🏆 Champions & the Titantron
@@ -179,10 +183,11 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 | `functions/` | Cloudflare Pages Functions: `/api/desk/*` (login, session, publish match, add wrestler, log) and `_lib/` helpers |
 | `tests/` | `npm test`: checks on the built site |
 | `migrations/` | D1 schema (`workrate-report` database): 0001 desk, 0002 members, sessions, OAuth state, fan ratings, rate limits |
-| `scripts/` | `set-desk-password.mjs`, `fetch-wrestler-data.mjs`, `fetch-promotion-data.mjs`, `contrast-audit.mjs` |
+| `scripts/` | `set-desk-password.mjs`, `fetch-wrestler-data.mjs`, `fetch-tribute-photos.mjs`, `fetch-promotion-data.mjs`, `contrast-audit.mjs` |
 | `src/data/` | `wrestler-facts.json`, `promotion-facts.json` (generated: Wikidata facts, photo and logo credits) |
 | `public/promotions/` | Free-license promotion logos (see `/credits/`) |
 | `public/wrestlers/` | Wrestler photos (free licenses, see `/credits/`) |
+| `public/tributes/` | Photos for the In memory pages (free licenses, see `/credits/`) |
 | `wrangler.toml` | Pages config: D1 binding, repo/branch vars (no secrets) |
 | `brand/` | Source graphics and generators |
 

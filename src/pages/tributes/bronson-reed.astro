@@ -1,0 +1,62 @@
+---
+import '../../styles/tributes.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import TributePhoto from '../../components/TributePhoto.astro';
+import Timeline from '../../components/Timeline.astro';
+import Video from '../../components/Video.astro';
+const items: [string, string, string][] = [
+  ['2007', 'Adelaide', 'He starts wrestling at home in South Australia, first as J-Rock, then as Jonah Rock. For years he is one of the biggest names on the Australian scene.'],
+  ['2013', 'Off to Japan', 'Pro Wrestling Noah brings him in with Mikey Nicholls and Shane Haste as part of TMDK, The Mighty Don\'t Kneel. The lessons he learns there never leave his style.'],
+  ['2017–18', 'Battle of Los Angeles', 'Two trips to PWG\'s famous tournament put him in front of American fans. He loses to Zack Sabre Jr. in the first year. In the second he beats Sammy Guevara, then falls to WALTER in a fight between giants.'],
+  ['July 17, 2019', 'Bronson Reed', 'Signed by WWE that January, he makes his NXT television debut under his new name and beats Dexter Lumis.'],
+  ['May 18, 2021', 'Champion', 'Fourteen years after his first match, he beats Johnny Gargano inside a steel cage to win the NXT North American title.'],
+  ['August 2021', 'Released', 'WWE lets him go less than three months later. He becomes JONAH, and goes looking for the biggest fights he can find in Impact Wrestling and New Japan.'],
+  ['August 7, 2022', 'The upset in Osaka', 'In the G1 Climax he pins Kazuchika Okada, the best wrestler in the company, in the middle of the ring. The rebuilt TMDK now has a monster at the front of it.'],
+  ['December 19, 2022', 'Back on Raw', 'He returns to WWE on his own terms. On April 5, 2024 he wins the Andre the Giant Memorial Battle Royal.'],
+  ['August 5, 2024', 'Six Tsunamis', 'He drops from the top rope onto Seth Rollins again and again, six times in all. It is the night everyone sees what he can be. A wild feud with Braun Strowman follows.'],
+  ['May 24, 2025', 'The Vision', 'He joins Seth Rollins and Bron Breakker, and becomes a main event wrestler for good.'],
+  ['October 2025', 'Crown Jewel, Perth', 'Back in Australia, in an Australian Street Fight, he beats Roman Reigns. It is the biggest win of his career, and he gets it in front of his own people.'],
+  ['September 6, 2026', 'One more comeback', 'A torn biceps in February costs him half a year. He comes back in September. On November 2 in Brooklyn, he and his partners win what turns out to be his last match.'],
+];
+---
+<Base title="Bronson Reed, 1988–2026" section="/wrestlers/" search="Tribute" description="A tribute to Bronson Reed, Jermaine Haley: from Adelaide to Noah, NXT, New Japan and a win over Roman Reigns in Australia.">
+  <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['In memory', '/tributes/'], ['Bronson Reed']]} />
+  <section class="treed wrap">
+    <div>
+      <p class="eyebrow">In memory</p>
+      <h1>Bronson Reed</h1>
+      <p class="tdates">Jermaine Haley · August 25, 1988 – November 27, 2026</p>
+      <p class="lede">He moved like a man half his size and landed like a building. He left Adelaide with a dream most people would have laughed at, got knocked back, and came home to beat Roman Reigns.</p>
+    </div>
+    <TributePhoto id="reed-2022" alt="Bronson Reed in the ring, 2022" caption="House of Glory, New York, August 2022" eager />
+  </section>
+  <section class="section wrap">
+    <SectionHead eyebrow="The career" title="Nineteen years" />
+    <Timeline items={items} />
+  </section>
+  <section class="section wrap">
+    <SectionHead eyebrow="In the ring" title="Three moments" />
+    <div class="tgallery">
+      <TributePhoto id="reed-2013" alt="Jonah Rock about to punch Robbie Eagles against the ropes" caption="As Jonah Rock against Robbie Eagles, July 2013" />
+      <TributePhoto id="reed-cody" alt="Bronson Reed and Cody Rhodes locked up in the ring" caption="With Cody Rhodes, January 30, 2026" />
+      <TributePhoto id="reed-vision" alt="Bronson Reed on the ring apron with Logan Paul, Austin Theory and Bron Breakker" caption="On the apron with The Vision, the same night" />
+    </div>
+  </section>
+  <section class="section wrap">
+    <SectionHead eyebrow="Watch" title="The night he became champion" />
+    <div class="tvideos"><div><Video id="LOr6REg-U2g" title="Johnny Gargano vs. Bronson Reed, NXT North American Title Steel Cage Match, May 18, 2021" /><p>Steel cage match with Johnny Gargano, NXT, May 18, 2021. Official WWE upload.</p></div></div>
+    <p class="tlinks">On WWE.com: <a href="https://www.wwe.com/videos/full-match-bronson-reed-vs-braun-strowman-raw-aug-26-2024" rel="noopener" target="_blank">Reed vs. Braun Strowman, Raw, August 26, 2024 (full match)</a> · <a href="https://www.wwe.com/videos/wwe-superstars-reflect-on-the-legacy-of-bronson-reed" rel="noopener" target="_blank">WWE Superstars reflect on his legacy</a></p>
+  </section>
+  <section class="section wrap">
+    <SectionHead eyebrow="November 27, 2026" title="Ten bells around the world" />
+    <div class="prose tprose">
+      <p>He was hurt at Crown Jewel in Riyadh in early November. On November 27 WWE announced that he had died in Orlando, at 38. The medical examiner later ruled his death an accident, caused by complications of an injury to his torso. He leaves his wife Paige, who was expecting, and their daughter.</p>
+      <p>That night WWE and Pro Wrestling Noah both rang the bell ten times. "Bronson, Jermaine, we were lucky to have you, and you will be extremely missed," Kevin Owens told the crowd. The next night at Survivor Series, Rey Mysterio put away his own finish and used the Tsunami. In Japan, his mentor Hartley Jackson did the same.</p>
+      <p>AEW and TNA honored him on their own shows too. When Mark Davis, another Australian, won the ROH World title on December 4, he won it with the Tsunami. That says plenty about how good he was, and even more about how much he was liked.</p>
+    </div>
+    <p class="tsources">Sources: <a href="https://www.espn.com/wwe/story/_/id/50617477/wwe-star-jermaine-haley-known-ring-bronson-reed-dies-38" rel="noopener" target="_blank">ESPN</a>, <a href="https://www.postwrestling.com/2026/11/27/bronson-reed-jermaine-haley-dies-at-38-due-to-medical-complications/" rel="noopener" target="_blank">POST Wrestling</a>, <a href="https://wrestlingnews.com/story/bronson-reed-career-look-back-adelaide-to-the-vision/" rel="noopener" target="_blank">WrestlingNews</a>, <a href="https://www.mandatory.com/celebrities/1912439-bronson-reed-cause-of-death-wwe" rel="noopener" target="_blank">Mandatory</a>, <a href="https://en.wikipedia.org/wiki/Bronson_Reed" rel="noopener" target="_blank">Wikipedia</a>. Written for The Workrate Report.</p>
+    <p><a class="btn" href="/tributes/">Everyone we lost in 2026</a></p>
+  </section>
+</Base>

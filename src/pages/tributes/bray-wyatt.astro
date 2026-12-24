@@ -1,0 +1,106 @@
+---
+// The special one: a dark page, a lantern, and fireflies you can light.
+import '../../styles/tributes.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import TributePhoto from '../../components/TributePhoto.astro';
+import Timeline from '../../components/Timeline.astro';
+import Video from '../../components/Video.astro';
+import { tributePhoto } from '../../lib/tributes';
+const lantern = tributePhoto('wyatt-lantern');
+// Fixed scatter, so every build draws the same sky.
+const flies = Array.from({ length: 70 }, (_, i) => ({ x: (i * 61.8 + 7) % 100, y: 8 + ((i * 37.7) % 84), s: 2 + (i % 4), d: 5 + (i % 7), w: -((i * 1.3) % 9) }));
+const items: [string, string, string][] = [
+  ['May 23, 1987', 'Born into it', 'Windham Rotunda is born in Brooksville, Florida. His grandfather is Blackjack Mulligan, his father is Mike Rotunda, and Barry and Kendall Windham are his uncles. He wins a state wrestling title in high school and plays football at Troy University.'],
+  ['2010', 'Husky Harris', 'He reaches television on NXT with Cody Rhodes as his mentor, and joins the Nexus. It does not fit. He is sent back down to start again.'],
+  ['July 11, 2012', 'Bray Wyatt', 'He walks into NXT as a soft-voiced preacher from the swamp, part Cape Fear, part Waylon Mercy, and all his own. By the end of the year he has a family: Luke Harper and Erick Rowan.'],
+  ['January 26, 2014', 'Royal Rumble', 'He beats Daniel Bryan clean in the match that proves he can wrestle as well as he can talk. A month later the Wyatt Family beat The Shield, with the crowd roaring before anyone has thrown a punch.'],
+  ['April 6, 2014', 'WrestleMania XXX', 'The Superdome goes dark, a live band plays him in, and he loses to John Cena in a match about whether a hero can be corrupted. They take it into a steel cage, which Wyatt wins, and then a Last Man Standing match.'],
+  ['February 12, 2017', 'WWE Champion', 'He wins the WWE title inside the Elimination Chamber. He had already held the SmackDown tag titles with Randy Orton and Luke Harper, and the next year he wins the Raw tag titles with Matt Hardy.'],
+  ['April 2019', 'Firefly Fun House', 'A cheerful man in a cardigan, a set of puppets, and something badly wrong underneath. It is the strangest thing on television, and it is mostly his own invention.'],
+  ['August 11, 2019', 'The Fiend', 'His other face arrives at SummerSlam and flattens Finn Bálor. On October 31 he is Universal Champion. He wins that title again the following August.'],
+  ['April 5, 2020', 'The match that wasn\'t', 'At a WrestleMania with no crowd, he and John Cena make the Firefly Fun House Match: no ring, no rules, just a walk through Cena\'s worst fears about himself. There has never been another match like it.'],
+  ['October 8, 2022', 'The light comes back', 'Fourteen months after WWE released him, and after weeks of white rabbits and riddles, the arena goes black at Extreme Rules. A door opens, and he is holding the lantern.'],
+  ['January 28, 2023', 'The last one', 'He beats LA Knight at the Royal Rumble. It is his final televised match.'],
+];
+---
+<Base title="Bray Wyatt, 1987–2023" section="/wrestlers/" search="Tribute" description="A tribute to Bray Wyatt, Windham Rotunda: the lantern, the fireflies, the Fun House and The Fiend.">
+  <div class="wyatt">
+    <section class="wy-hero" aria-labelledby="wyName">
+      <img class="wy-photo" src={lantern.src} alt="Bray Wyatt in the dark, holding up his lantern" width={lantern.width} height={lantern.height} fetchpriority="high" />
+      <div class="wy-flies" data-flies aria-hidden="true">{flies.map((f) => <i style={`--x:${f.x.toFixed(1)}%;--y:${f.y.toFixed(1)}%;--s:${f.s}px;--d:${f.d}s;--w:${f.w.toFixed(1)}s`} />)}</div>
+      <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['In memory', '/tributes/'], ['Bray Wyatt']]} />
+      <div class="wrap wy-title">
+        <h1 id="wyName">Bray Wyatt</h1>
+        <p class="wy-dates">Windham Rotunda<br />May 23, 1987 – August 24, 2023</p>
+        <button class="wy-light" type="button" data-light aria-pressed="false">Light up a firefly</button>
+        <p class="wy-said" role="status" data-said></p>
+      </div>
+      <p class="wy-credit wrap">Photo: {lantern.credit} · {lantern.license_url ? <a href={lantern.license_url} rel="license noopener" target="_blank">{lantern.license}</a> : lantern.license} · <a href={lantern.source} rel="noopener" target="_blank">Wikimedia Commons</a></p>
+    </section>
+
+    <section class="section wrap wy-open">
+      <p>The lights went out and you knew. One lantern, coming slowly down the aisle. Then the phones came up, a few at first, then thousands, until the whole building looked like a field on a summer night. He called them his fireflies.</p>
+      <p>Other wrestlers had entrances. Bray Wyatt had a place he took you to.</p>
+    </section>
+
+    <section class="section wrap">
+      <div class="tgallery is-wide">
+        <TributePhoto id="wyatt-entrance" alt="A lantern glowing in the dark as the Wyatt Family make their entrance" caption="Coming to the ring at WrestleMania XXX" />
+        <TributePhoto id="wyatt-wm30" alt="Bray Wyatt leaning over the ropes" caption="WrestleMania XXX, New Orleans, April 6, 2014" />
+        <TributePhoto id="wyatt-upside-down" alt="Bray Wyatt bent backwards over the ropes, upside down" caption="How he saw the world: Lafayette, two nights later" />
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <SectionHead eyebrow="His story" title="Three men in one" />
+      <Timeline items={items} />
+    </section>
+
+    <section class="section wrap">
+      <SectionHead eyebrow="Faces" title="Husky, the Family, The Fiend" />
+      <div class="tgallery">
+        <TributePhoto id="wyatt-husky" alt="Wade Barrett, Husky Harris and David Otunga in Nexus shirts" caption="Center, as Husky Harris of the Nexus, November 2010" />
+        <TributePhoto id="wyatt-family" alt="The Wyatt Family walking out of the dark, Bray in front with the lantern" caption="The Wyatt Family in Minehead, England, November 2013" />
+        <TributePhoto id="wyatt-cena" alt="Bray Wyatt laughing behind John Cena at WrestleMania XXX" caption="Inside John Cena's head, WrestleMania XXX" focus="12% 50%" />
+        <TributePhoto id="wyatt-rock" alt="Bray Wyatt, Erick Rowan and Braun Strowman facing The Rock" caption="Face to face with The Rock, WrestleMania 32" />
+        <TributePhoto id="wyatt-fiend" alt="The Fiend in his mask, behind the mesh of a cage" caption="The Fiend, 2019" />
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <SectionHead eyebrow="Watch" title="Let him in" />
+      <div class="tvideos">
+        <div><Video id="PN7QPq3HxDE" title="Firefly Fun House Match with John Cena, WrestleMania 36" /><p>The Firefly Fun House with John Cena, WrestleMania 36</p></div>
+        <div><Video id="dToP3dK80MM" title="John Cena vs. Bray Wyatt, Steel Cage Match, Extreme Rules 2014" /><p>Steel cage with John Cena, Extreme Rules 2014</p></div>
+        <div><Video id="WdlcMN7VqLo" title="Bray Wyatt vs. Randy Orton, WWE Title Match, WrestleMania 33" /><p>WWE title match with Randy Orton, WrestleMania 33</p></div>
+        <div><Video id="vWHtU-ZHdMI" title="Kane vs. Bray Wyatt, Ring of Fire Match, SummerSlam 2013" /><p>Ring of Fire with Kane, SummerSlam 2013</p></div>
+      </div>
+      <p class="tlinks">All official WWE uploads.</p>
+    </section>
+
+    <section class="section wrap">
+      <SectionHead eyebrow="August 24, 2023" title="The whole world in his hands" />
+      <div class="prose tprose">
+        <p>Windham Rotunda died of a heart attack at 36, at home in Brooksville. He had been ill since February, when COVID-19 made a heart condition worse, and he had been working his way back. He was a father of four, a son, and a brother.</p>
+        <p>The next night SmackDown opened with ten bells for him and for Terry Funk, who had died the day before. His empty rocking chair stood at the foot of the ramp, and the crowd sang "He's Got the Whole World in His Hands", the song he used to sing to scare them.</p>
+        <p>In 2024 WWE told his story in the documentary <em>Becoming Immortal</em>. That spring his father and his uncle Barry went into the Hall of Fame, and lit up the fireflies for him from the stage. In June his brother Taylor walked out of the smoke as Uncle Howdy, leading the Wyatt Sicks, a family of characters from the Fun House. Bray had imagined them. His brother brought them to life.</p>
+      </div>
+      <p class="wy-end">Follow the light.</p>
+      <p class="tsources">Sources: <a href="https://en.wikipedia.org/wiki/Bray_Wyatt" rel="noopener" target="_blank">Wikipedia</a>, <a href="https://slamwrestling.net/reviews/bray-wyatt-becoming-immortal-a-fitting-tribute/" rel="noopener" target="_blank">Slam Wrestling</a>, <a href="https://www.wrestlinginc.com/1556635/us-express-close-wwe-hall-fame-induction-speech-tribute-bray-wyatt" rel="noopener" target="_blank">Wrestling Inc.</a>, WWE. Written for The Workrate Report.</p>
+      <p><a class="btn" href="/wrestlers/bray-wyatt/">His profile</a> <a class="btn" href="/tributes/">In memory</a></p>
+    </section>
+  </div>
+  <script is:inline slot="scripts">
+    (() => {
+      const sky = document.querySelector('[data-flies]'), btn = document.querySelector('[data-light]'), said = document.querySelector('[data-said]');
+      if (!sky || !btn) return;
+      btn.addEventListener('click', () => {
+        const lit = sky.classList.toggle('is-lit');
+        btn.setAttribute('aria-pressed', String(lit));
+        said.textContent = lit ? 'The whole building is glowing.' : '';
+      });
+    })();
+  </script>
+</Base>

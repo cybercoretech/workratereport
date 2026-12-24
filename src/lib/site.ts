@@ -33,7 +33,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
     ['/ratings/', 'How we rate', 'What the stars mean'] ] },
   { id: 'wrestlers', label: 'Wrestlers', items: [
     ['/wrestlers/all/', 'A to Z', 'Every profile'], ['/wrestlers/modern/', 'Modern roster', 'Today’s stars'],
-    ['/wrestlers/legends/', 'Legends', 'The ones who built it'], ['/wrestlers/factions/', 'Factions', 'Horsemen, nWo and more'] ] },
+    ['/wrestlers/legends/', 'Legends', 'The ones who built it'], ['/wrestlers/factions/', 'Factions', 'Horsemen, nWo and more'], ['/tributes/', 'In memory', 'Those we lost'] ] },
   { id: 'vault', label: 'Vault', items: [
     ['/vault/', 'Classic Vault', 'Start here'],
     ['/vault/jcp-nwa/', 'JCP / NWA', 'Crockett country'], ['/vault/wcw/', 'WCW', 'Clash to Nitro'], ['/vault/wwf/', 'WWF', 'Golden era to Attitude'],
@@ -58,7 +58,7 @@ export const SECTIONS = [
     ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate'] ] },
   { href: '/wrestlers/', label: 'Wrestlers', sub: [
     ['/wrestlers/all/', 'A–Z'], ['/wrestlers/modern/', 'Modern roster'],
-    ['/wrestlers/legends/', 'Legends'], ['/wrestlers/factions/', 'Factions'] ] },
+    ['/wrestlers/legends/', 'Legends'], ['/wrestlers/factions/', 'Factions'], ['/tributes/', 'In memory'] ] },
   { href: '/vault/', label: 'Classic Vault', sub: [
     ['/vault/jcp-nwa/', 'JCP / NWA'], ['/vault/wcw/', 'WCW'], ['/vault/wwf/', 'WWF'], ['/vault/ecw/', 'ECW'],
     ['/vault/territories/', 'Territories'], ['/vault/events/', 'Events'], ['/vault/feuds/', 'Feuds'] ] },

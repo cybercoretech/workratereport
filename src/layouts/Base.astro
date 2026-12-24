@@ -20,7 +20,7 @@ interface Props {
   /** Keep the page out of search engines (the Author's Desk) */
   noindex?: boolean;
   /** Include this page in site search (Pagefind), filed under this type */
-  search?: 'Match' | 'Wrestler' | 'Promotion' | 'Territory DNA' | 'Column' | 'List' | 'Faction' | 'Event' | 'Feud' | 'Starter path';
+  search?: 'Match' | 'Wrestler' | 'Promotion' | 'Territory DNA' | 'Column' | 'List' | 'Faction' | 'Event' | 'Feud' | 'Starter path' | 'Tribute';
 }
 const { title, description = 'A pro wrestling fan site: current champions, wrestler profiles, promotions, match reviews and the NWA, WCW, WWF and ECW vault, from a fan since 1980.', section, vault = false, noindex = false, search } = Astro.props;
 const pageTitle = title === 'Home' ? 'The Workrate Report: By a fan. For the fans. Since 1980.' : `${title} · The Workrate Report`;

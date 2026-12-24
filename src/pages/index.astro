@@ -7,6 +7,8 @@ import MatchGrid from '../components/MatchGrid.astro';
 import MatchCard from '../components/MatchCard.astro';
 import Stars from '../components/Stars.astro';
 import Divider from '../components/Divider.astro';
+import { tributePhoto } from '../lib/tributes';
+import '../styles/tributes.css';
 import { matches, pick, byRatingDesc, fmtDate } from '../lib/site';
 
 const all = await matches();
@@ -38,6 +40,14 @@ const wrestlers = await getCollection('wrestlers');
   <section class="section wrap" aria-label="Latest reviews">
     <SectionHead eyebrow="Modern era" title="Latest reviews" href="/matches/all/" />
     <MatchGrid list={modern} />
+  </section>
+
+  <section class="section wrap" aria-label="In memory">
+    <SectionHead eyebrow="In memory" title="Gone, never forgotten" href="/tributes/" cta="Everyone we lost in 2026" />
+    <div class="tdoors">
+      <a class="tdoor reveal" href="/tributes/bray-wyatt/"><img src={tributePhoto('wyatt-lantern').src} alt="" width="1600" height="1200" loading="lazy" /><span><small>1987–2023</small><b>Bray Wyatt</b></span></a>
+      <a class="tdoor reveal" href="/tributes/bronson-reed/"><img src={tributePhoto('reed-2022').src} alt="" width="697" height="992" loading="lazy" /><span><small>1988–2026</small><b>Bronson Reed</b></span></a>
+    </div>
   </section>
 
   <Divider />

@@ -1,0 +1,14 @@
+---
+// A tribute photo with its caption, photographer and license.
+import { tributePhoto } from '../lib/tributes';
+interface Props { id: string; alt: string; caption?: string; eager?: boolean; focus?: string }
+const { id, alt, caption, eager = false, focus } = Astro.props;
+const p = tributePhoto(id);
+---
+<figure class="tphoto">
+  <img src={p.src} width={p.width} height={p.height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={focus ? `object-position:${focus}` : undefined} />
+  <figcaption>
+    {caption && <span>{caption}</span>}
+    <small>Photo: {p.credit} · {p.license_url ? <a href={p.license_url} rel="license noopener" target="_blank">{p.license}</a> : p.license} · <a href={p.source} rel="noopener" target="_blank">Wikimedia Commons</a></small>
+  </figcaption>
+</figure>
