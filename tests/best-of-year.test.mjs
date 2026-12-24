@@ -4,8 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const page = (p) => readFileSync(`dist${p}index.html`, 'utf8');
-const files = readdirSync('src/content/matches').filter((f) => f.startsWith('2026-'));
-assert.ok(files.length >= 20, 'the 2026 list');
+const all = readdirSync('src/content/matches');
+const YEARS = ['2025', '2026'];
+const of = (y) => all.filter((f) => f.startsWith(`${y}-`));
+for (const y of YEARS) assert.ok(of(y).length >= 20, `the ${y} list`);
+const files = YEARS.flatMap(of);
 const src = (f) => readFileSync(`src/content/matches/${f}`, 'utf8');
 
 test('Top rated groups matches by year, newest first, with a jump link to each year', () => {
@@ -14,14 +17,17 @@ test('Top rated groups matches by year, newest first, with a jump link to each y
   assert.ok(years.length > 1 && years[0] === 2026, String(years));
   assert.deepEqual(years, [...years].sort((a, b) => b - a));
   for (const y of years) assert.ok(h.includes(`href="#y${y}"`), String(y));
-  const y26 = h.split('id="y2026"')[1].split('</section>')[0];
-  for (const f of files) assert.ok(y26.includes(`/matches/${f.slice(0, -3)}/`), f);
+  const inYear = (y) => h.split(`id="y${y}"`)[1].split('</section>')[0];
+  for (const y of YEARS) for (const f of of(y)) assert.ok(inYear(y).includes(`/matches/${f.slice(0, -3)}/`), f);
+  const y26 = inYear('2026');
   assert.ok(y26.indexOf('ospreay-omega') < y26.indexOf('mason-latimer'), 'widest agreement first');
 });
 
-test('2026 covers all six promotions, and every match has an official video', () => {
-  const promos = new Set(files.map((f) => src(f).match(/^promotion: (.+)$/m)[1]));
-  for (const p of ['wwe', 'aew', 'nxt', 'mlw', 'njpw', 'nwa']) assert.ok(promos.has(p), p);
+test('each year covers all six promotions, and every match has an official video', () => {
+  for (const y of YEARS) {
+    const promos = new Set(of(y).map((f) => src(f).match(/^promotion: (.+)$/m)[1]));
+    for (const p of ['wwe', 'aew', 'nxt', 'mlw', 'njpw', 'nwa']) assert.ok(promos.has(p), `${y} ${p}`);
+  }
   for (const f of files) {
     assert.match(src(f), /^youtube: "[\w-]{11}"/m, f);
     assert.match(page(`/matches/${f.slice(0, -3)}/`), /class="video-note[ "]/, f);
@@ -34,5 +40,25 @@ test('each match says who picked it, with a link, and the owner’s rating stays
     const picks = h.split('data-picks')[1]?.split('</ul>')[0] ?? '';
     assert.match(picks, /href="https:\/\//, f);
     assert.match(src(f), /^my_rating: null/m, f);
+  }
+});
+
+test('the wrestlers behind the 2025 list have a bio, a photo and a link from their match', () => {
+  const people = ['kyle-fletcher', 'gabe-kidd', 'bandido', 'hirooki-goto', 'oba-femi', 'trick-williams', 'mariah-may',
+    'mistico', 'volador-jr', 'montez-ford', 'angelo-dawkins', 'natalia-markova'];
+  for (const slug of people) {
+    const h = page(`/wrestlers/${slug}/`);
+    const bio = h.split('<div class="prose">')[1]?.split('</div>')[0] ?? '';
+    assert.ok((bio.match(/<p/g) ?? []).length >= 3, `${slug}: bio`);
+    assert.ok(h.includes(`/wrestlers/${slug}.jpg`), `${slug}: photo`);
+    assert.ok(of('2025').some((f) => page(`/matches/${f.slice(0, -3)}/`).includes(`href="/wrestlers/${slug}/"`)), `${slug}: linked`);
+  }
+});
+
+test('masked wrestlers are never unmasked', () => {
+  for (const slug of ['mistico', 'bandido']) {
+    const h = page(`/wrestlers/${slug}/`);
+    assert.doesNotMatch(h, /Urive|Alvirde/, slug);
+    assert.doesNotMatch(h, /Birth name|Real name/i, slug);
   }
 });

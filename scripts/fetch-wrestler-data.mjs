@@ -52,7 +52,11 @@ const PIN = { 'konosuke-takeshita': 'Q11598665', 'yota-tsuji': 'Q52320073', 'yuy
   'alex-windsor': 'Q115273183', 'austin-creed': 'Q2026559', 'josh-bishop': 'Q142092223', 'masha-slamovich': 'Q111749670', 'shotzi': 'Q81737982',
   'silas-mason': 'Q138691017', 'kento-miyahara': 'Q11453386', 'yoshiki-kato': 'Q123406179',
   'el-grande-americano': 'Q134839736', 'la-catalina': 'Q82925716', 'rey-fenix': 'Q15663642', 'la-parka': 'Q139815838', 'hijo-de-dr-wagner-jr': 'Q16212582', 'galeno': 'Q117350958',
-  'daga': 'Q5797462', 'angel': 'Q29452484', 'berto': 'Q60655517', 'big-mami': 'Q66283781', 'nino-hamburguesa': 'Q93314181' };
+  'daga': 'Q5797462', 'angel': 'Q29452484', 'berto': 'Q60655517', 'big-mami': 'Q66283781', 'nino-hamburguesa': 'Q93314181',
+  // The best matches of 2025.
+  'kyle-fletcher': 'Q108761177', 'gabe-kidd': 'Q101199248', 'bandido': 'Q57259907', 'hirooki-goto': 'Q1997769', 'oba-femi': 'Q124109792',
+  'trick-williams': 'Q109669685', 'mariah-may': 'Q112669126', 'mistico': 'Q317717', 'volador-jr': 'Q5969742', 'montez-ford': 'Q24867184',
+  'angelo-dawkins': 'Q17161649', 'natalia-markova': 'Q111525646' };
 // Second-chance searches by real name, for one-word ring names that search badly.
 const REAL = {
   asuka: 'Kanako Urai', goldberg: 'Bill Goldberg', gunther: 'Walter Hahn', kane: 'Glenn Jacobs', lita: 'Amy Dumas',
