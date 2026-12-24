@@ -19,16 +19,23 @@ The state of the project for the next agent (or person). Update it with every ph
 
 The owner chose the **Titantron** look (arena video wall) and wants rankings to start in **their own order**. One PR per step, the owner merges, never stacked:
 
-1. **Menu** (branch `feat/current-menu`): CURRENT, Rankings, diagprint effects, Ctrl K, `/current/`.
-2. **Look:** video-wall home page, new logo, icons, badges, avatars, share image.
-3. **New photos** for every active wrestler: newest good free one, each checked by eye (name searches return the wrong people).
+1. **Menu** ✅ (PR #8): CURRENT, Rankings, diagprint effects, Ctrl K, `/current/`.
+2. **Look:** the Titantron video wall is built (same branch as step 3): `src/components/Titantron.astro`, `public/js/titantron.js`. Still to do: new logo, icons, badges, avatars, share image.
+3. **New photos, champion profiles, logos, disclaimer** (branch `feat/photos-logos-credits`, done before step 2 at the owner's request): newest good free photo for each living modern wrestler, every one checked by eye; 28 new profiles covering every confirmed current champion except Romeo Moreno (NXT tag); bios brought up to December 2026.
 4. **CURRENT pages:** champions, roster, official links, "checked on" date.
 5. **Rankings page:** owner's rank, Meltzer's numbers, fan ratings. Never fill in the owner's ranks.
 6. **Wrestlers in batches** of about 25, champions first. None goes live without a photo, a bio, the official bio link (where there is one) and Wikipedia.
 7. **Match links:** official video, streaming, event page, plus a weekly dead-video check. Seven matches still say Peacock.
 
 - **Champions and rosters come from the promotions' own sites**, never Wikipedia (owner, 2026-12-23). House of Glory's champion is unconfirmed, so leave it blank.
-- **Logos:** NXT and HOG now have free Commons logos (`LOGO_FILE` in `scripts/fetch-promotion-data.mjs`). No free MLW, NWA or Evolve logo was found, so those keep our badge.
+- **⚠️ Cloudflare is not building pushes (found 2026-12-23).** The merge of PR #8 and its branch never reached Cloudflare: no check on GitHub, no deployment listed. The owner approved a manual deploy: build a clean copy of `main` (`git archive`), then from inside it `env -u CLOUDFLARE_API_TOKEN mise x node@26.13.0 -- wrangler pages deploy dist --project-name workrate-report --branch main`. Until the owner reconnects Git in the dashboard, **merges do not go live by themselves**; check with `wrangler pages deployment list` and ask before deploying.
+- **Logos:** NXT, HOG, MLW and Evolve are in `LOGO_FILE` in `scripts/fetch-promotion-data.mjs`; MLW's and Evolve's come from English Wikipedia, which tags them PD-textlogo. **The NWA's current logo is copyrighted: the owner decided (2026-12-23) to keep our badge until the NWA gives permission.**
+- **Photos:** `src/data/photo-picks.json` holds the hand-picked files and crops. `node scripts/fetch-wrestler-data.mjs --photos` fetches only the ones that changed. Run one Wikimedia job at a time; the scripts wait as long as they are told to.
+- **Champions and employers are data:** `src/data/champions.json` (title, promotion, holders, source) drives the profile and card plates, `/current/`, the promotion pages and the Titantron. `src/data/now.json` says where each living modern wrestler is today; `promotions:` in their Markdown is their *career*, never shown as current. Change both files and their `checked` date together.
+- **Roster sources from the owner (2026-12-23):** wwe.com/superstars, tnawrestling.com/roster, and thesmackdownhotel.com/roster for NXT, Evolve, NJPW, AAA, ROH, AEW and `current-champions`. That last page can lag: it still had Killer Kross (MLW) and IYO SKY (vacated December 21).
+- **No spoilers (owner, 2026-12-23):** a title change from a TV taping goes on the site only after it airs. Keep it out of commits, PRs and docs too.
+- **AAA** (WWE-owned) is in CURRENT. All 11 of its champions have profiles. Masked wrestlers' real names are never shown.
+- **Champions change weekly.** Recheck the promotions' own sites before editing (MLW's women's title moved from Shotzi to Masha Slamovich on 2026-12-17).
 - **Menu code:** content in `src/lib/site.ts`, markup in `src/components/HeaderMenu.astro`, behaviour in `public/js/menu.js`, jump data from `src/pages/data/jump.json.ts`. Tests: `npm test` after a build (also in CI).
 - **Red behind text:** use `--red-plate` with `--canvas` text. The contrast guard darkens it per theme and the audit checks it.
 
@@ -154,3 +161,10 @@ New repo (`cybercoretech`), 2026-10-21/22:
 
 2. **Phase 3B community remainder:** the forum (option C: D1 forum + automatic "Discuss this match" thread per review + fan ratings — fan ratings shipped in 3B-A, the forum has not).
 3. **Content for the author:** Vault promotion histories, starter paths, hand-picked lists, columns (the `paths`, `lists`, `columns` collections are scaffolded but empty), plus `verify:` flags still to clear.
+
+## Owner's queue (2026-12-23), after the photos/Titantron PR
+
+0. **WRW rebrand** (Workrate Report Wrestling): the owner chose the metal WRW logo with silver-to-gold letters, a red R, deep red 3D sides and a glowing cut through all three letters. Redo the header logo, icons, badges, avatars, belt art, favicon and share image to match. The master files are with the owner, outside this repo.
+1. **Title history** for every major promotion, current and defunct, with a picture of each title (free photo, or our own drawing). Reference for checking names and dates, not copying: https://www.thesmackdownhotel.com/title-history/
+2. **Tribute section** for wrestlers who died this year, with a career highlight on Bronson Reed (Jermaine Haley, November 2026) and a special section for Bray Wyatt (Windham Rotunda, August 24, 2023). Confirm every name, date and age with two sources. Report a cause of death only as officials stated it, and never as entertainment.
+3. **Promotions:** new pages for Dragon Gate and All Japan Pro Wrestling. CZW, GCW, RevPro, PWG and Mid-South/UWF have short pages that need filling out.

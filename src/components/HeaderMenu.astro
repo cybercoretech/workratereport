@@ -7,7 +7,7 @@ const promos = await currentPromotions();
 const path = Astro.url.pathname;
 const here = (href: string) => (path === href ? 'page' : undefined);
 // Glow colours only: never behind text at full strength.
-const GLOW: Record<string, string> = { wwe: '#d0142c', nxt: '#c9a227', evolve: '#12936a', aew: '#b8860b', mlw: '#1f5fd6', hog: '#e2570f', nwa: '#b5441c' };
+const GLOW: Record<string, string> = { wwe: '#d0142c', nxt: '#c9a227', evolve: '#12936a', aaa: '#c22a8a', aew: '#b8860b', mlw: '#1f5fd6', hog: '#e2570f', nwa: '#b5441c' };
 ---
 <nav class="inline-nav" aria-label="Main sections">
   {MENUS.map((m) => {

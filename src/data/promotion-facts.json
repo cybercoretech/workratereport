@@ -38,7 +38,15 @@
     "headquarters": "Stamford",
     "country": "United States",
     "website": "https://www.wwe.com/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/wwf.png",
+      "width": 368,
+      "height": 200,
+      "credit": "World Wrestling Federation/World Wrestling Entertainment",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:World_Wrestling_Federation_block_logo.svg"
+    },
     "logo_rejected": null
   },
   "aew": {
@@ -96,7 +104,15 @@
     "headquarters": "Nashville",
     "country": "United States",
     "website": "https://tnawrestling.com/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/tna.png",
+      "width": 400,
+      "height": 131,
+      "credit": "TNA Wrestling",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:TNA-logo-June-2024-v2.png"
+    },
     "logo_rejected": null
   },
   "roh": {
@@ -162,7 +178,15 @@
     "headquarters": "Philadelphia",
     "country": "United States",
     "website": "https://mlw.com/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/mlw.png",
+      "width": 400,
+      "height": 109,
+      "credit": "Major League Wrestling",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://en.wikipedia.org/wiki/File:Major_League_Wrestling_(logo).png"
+    },
     "logo_rejected": null
   },
   "gcw": {
@@ -219,7 +243,15 @@
     "headquarters": "San Francisco",
     "country": "United States",
     "website": "https://www.westcoastprowrestling.com",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/west-coast-pro.png",
+      "width": 400,
+      "height": 167,
+      "credit": "West Coast Pro Wrestling",
+      "license": "PD",
+      "license_url": null,
+      "source": "https://en.wikipedia.org/wiki/File:West_Coast_Pro_Wrestling_logo.png"
+    },
     "logo_rejected": null
   },
   "pwg": {
@@ -245,7 +277,15 @@
     "headquarters": "Portsmouth",
     "country": "United Kingdom",
     "website": "https://www.revolutionprowrestling.com/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/revpro.png",
+      "width": 400,
+      "height": 114,
+      "credit": "Rev Pro",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Rev_Pro_logo.png"
+    },
     "logo_rejected": null
   },
   "progress": {
@@ -258,7 +298,15 @@
     "headquarters": null,
     "country": "United Kingdom",
     "website": "https://www.progresswrestling.com/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/progress.png",
+      "width": 400,
+      "height": 159,
+      "credit": "Progress Wrestling",
+      "license": "PD",
+      "license_url": null,
+      "source": "https://en.wikipedia.org/wiki/File:Progress_Wrestling_2021_logo.png"
+    },
     "logo_rejected": null
   },
   "czw": {
@@ -273,7 +321,15 @@
     "headquarters": "Philadelphia",
     "country": "United States",
     "website": "http://www.czwrestling.com/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/czw.png",
+      "width": 400,
+      "height": 194,
+      "credit": "Combat Zone Wrestling",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:CZW_2008_logo.png"
+    },
     "logo_rejected": null
   },
   "cmll": {
@@ -316,7 +372,15 @@
     "headquarters": "Philadelphia",
     "country": "United States",
     "website": "http://www.evolvewrestling.com/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/evolve.png",
+      "width": 393,
+      "height": 200,
+      "credit": "WWE",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://en.wikipedia.org/wiki/File:WWE_Evolve_transparent_logo.png"
+    },
     "logo_rejected": null
   },
   "jcp-nwa": {
@@ -387,7 +451,15 @@
     "headquarters": "Philadelphia",
     "country": "United States",
     "website": "http://www.wwe.com/shows/ecw",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/ecw.png",
+      "width": 400,
+      "height": 130,
+      "credit": "Extreme Championship Wrestling",
+      "license": "PD",
+      "license_url": null,
+      "source": "https://en.wikipedia.org/wiki/File:ECW_logo_2001.svg"
+    },
     "logo_rejected": null
   },
   "mid-south": {
@@ -402,7 +474,15 @@
     "headquarters": "Bixby",
     "country": "United States",
     "website": null,
-    "logo": null,
+    "logo": {
+      "src": "/promotions/mid-south.png",
+      "width": 400,
+      "height": 198,
+      "credit": "Universal Wrestling Federation (Bill Watts)",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Universal_Wrestling_Federation_(Bill_Watts)_logo.png"
+    },
     "logo_rejected": null
   },
   "memphis": {
@@ -448,6 +528,54 @@
     "country": "United States",
     "website": null,
     "logo": null,
+    "logo_rejected": null
+  },
+  "aaa": {
+    "qid": "Q730713",
+    "label": "Lucha Libre AAA Worldwide",
+    "founded": "1992",
+    "dissolved": null,
+    "founders": [
+      "Antonio Peña"
+    ],
+    "owners": [
+      "WWE"
+    ],
+    "headquarters": "Mexico City",
+    "country": "Mexico",
+    "website": "http://www.luchalibreaaa.com/",
+    "logo": {
+      "src": "/promotions/aaa.png",
+      "width": 325,
+      "height": 200,
+      "credit": "Lucha Libre AAA Worldwide",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Lucha_Libre_AAA_Worldwide_logo.png"
+    },
+    "logo_rejected": null
+  },
+  "noah": {
+    "qid": "Q1209832",
+    "label": "Pro Wrestling Noah",
+    "founded": "2000",
+    "dissolved": null,
+    "founders": [
+      "Mitsuharu Misawa"
+    ],
+    "owners": [],
+    "headquarters": "Kanda-Misakichō",
+    "country": "Japan",
+    "website": "https://www.noah.co.jp/",
+    "logo": {
+      "src": "/promotions/noah.png",
+      "width": 400,
+      "height": 146,
+      "credit": "Pro Wrestling NOAH",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:ProWrestlinNoahJPlogo.svg"
+    },
     "logo_rejected": null
   }
 }

@@ -212,8 +212,20 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
           </ul>
         </div>
       </div>
+      <section class="footer-credits" aria-labelledby="creditsHead">
+        <h4 id="creditsHead">What we use, and who to thank</h4>
+        <ul>
+          <li><b>Independent.</b> This is a fan site. It is not affiliated with, sponsored by or endorsed by WWE, NXT, Evolve, AAA, AEW, MLW, House of Glory, the NWA or any other promotion or wrestler.</li>
+          <li><b>Names and logos.</b> All names, logos and trademarks belong to their owners and appear only to identify them. Logo files come from Wikimedia Commons and Wikipedia, which list them as free of copyright.</li>
+          <li><b>Photos.</b> Thank you to the photographers who share their work on Wikimedia Commons. Every photo is used under its free license, some cropped or resized, and <a href="/credits/">credited by name</a>.</li>
+          <li><b>Video.</b> Only official uploads, shown in YouTube's own player. The footage belongs to the promotions.</li>
+          <li><b>Facts.</b> Checked against Wikidata, Wikipedia and the promotions' own sites. Bios are written for this site.</li>
+          <li><b>Star ratings.</b> Meltzer ratings are by Dave Meltzer of the Wrestling Observer Newsletter, quoted one match at a time. All other ratings and reviews are our own or our members'.</li>
+        </ul>
+        <p>Own something here and want it changed or removed? See <a href="/copyright/">copyright &amp; takedowns</a> or <a href="/contact/">contact us</a>.</p>
+      </section>
       <div class="footer-legal">
-        <span>© {new Date().getFullYear()} The Workrate Report. An independent fan site, not affiliated with any wrestling promotion.</span>
+        <span>© {new Date().getFullYear()} The Workrate Report. Original writing and design.</span>
         <span>Theme: <span data-active-theme>TEN POUNDS OF GOLD</span> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></span>
       </div>
     </div>

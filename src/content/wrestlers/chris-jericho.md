@@ -6,6 +6,7 @@ featured: false
 breakout: "His 1999 WWF debut, interrupting The Rock with the \"Countdown to the Millennium\", turned a WCW cruiserweight with a cult following into a main-event talker."
 signature_match: "vs. Kenny Omega, Wrestle Kingdom 12 (January 4, 2018)"
 gimmicks: "Lionheart Chris Jericho in Mexico and Japan (Corazón de León); Y2J in the WWF; \"Le Champion\" and other reinventions in AEW."
+official: "https://www.allelitewrestling.com/roster/32"
 ---
 Chris Irvine trained in Calgary at the Hart Brothers' school and wrestled around the world in the early 1990s, in Canada, Mexico, Japan, ECW and then WCW, where he was a cruiserweight standout with a gift for comedy.
 

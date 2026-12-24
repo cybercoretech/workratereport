@@ -1,0 +1,468 @@
+{
+ "checked": "2026-12-23",
+ "titles": [
+  {
+   "title": "World Heavyweight Champion",
+   "promotion": "wwe",
+   "holders": [
+    "roman-reigns"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "Undisputed WWE Champion",
+   "promotion": "wwe",
+   "holders": [
+    "sami-zayn"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "Women's World Champion",
+   "promotion": "wwe",
+   "holders": [
+    "liv-morgan"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "WWE Women's Champion",
+   "promotion": "wwe",
+   "holders": [
+    "tiffany-stratton"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "Intercontinental Champion",
+   "promotion": "wwe",
+   "holders": [
+    "chad-gable"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "United States Champion",
+   "promotion": "wwe",
+   "holders": [
+    "damian-priest"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "Women's United States Champion",
+   "promotion": "wwe",
+   "holders": [
+    "jacy-jayne"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "World Tag Team Champions",
+   "promotion": "wwe",
+   "holders": [
+    "penta",
+    "jevon-evans"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "WWE Tag Team Champions",
+   "promotion": "wwe",
+   "holders": [
+    "tama-tonga",
+    "talla-tonga"
+   ],
+   "team": "The MFTs",
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "WWE Women's Tag Team Champions",
+   "promotion": "wwe",
+   "holders": [
+    "alexa-bliss",
+    "tatum-paxley"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "NXT Champion",
+   "promotion": "nxt",
+   "holders": [
+    "grayson-waller"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "NXT Women's Champion",
+   "promotion": "nxt",
+   "holders": [
+    "kendal-grey"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "NXT North American Champion",
+   "promotion": "nxt",
+   "holders": [
+    "jackson-drake"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "NXT Women's North American Champion",
+   "promotion": "nxt",
+   "holders": [
+    "izzi-dame"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "NXT Tag Team Champions",
+   "promotion": "nxt",
+   "holders": [
+    "noam-dar"
+   ],
+   "also": [
+    "Romeo Moreno"
+   ],
+   "team": "Ultranueva",
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "WWE Evolve Men's Champion",
+   "promotion": "evolve",
+   "holders": [
+    "harlem-lewis"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "WWE Evolve Women's Champion",
+   "promotion": "evolve",
+   "holders": [
+    "nikkita-lyons"
+   ],
+   "source": "https://www.wwe.com/superstars"
+  },
+  {
+   "title": "AAA Mega Champion",
+   "promotion": "aaa",
+   "holders": [
+    "el-grande-americano"
+   ],
+   "source": "https://www.wwe.com/shows/aaa/aaa-guerra-de-titanes-2026-results"
+  },
+  {
+   "title": "AAA Reina de Reinas Champion",
+   "promotion": "aaa",
+   "holders": [
+    "la-catalina"
+   ],
+   "source": "https://www.wwe.com/superstars/la-catalina"
+  },
+  {
+   "title": "AAA World Cruiserweight Champion",
+   "promotion": "aaa",
+   "holders": [
+    "rey-fenix"
+   ],
+   "source": "https://www.wwe.com/shows/aaa/aaa-guerra-de-titanes-2026-results"
+  },
+  {
+   "title": "AAA Latin American Champion",
+   "promotion": "aaa",
+   "holders": [
+    "la-parka"
+   ],
+   "source": "https://www.wwe.com/shows/aaa/lucha-libre-aaa-results-nov-21-2026"
+  },
+  {
+   "title": "AAA World Tag Team Champions",
+   "promotion": "aaa",
+   "holders": [
+    "hijo-de-dr-wagner-jr",
+    "galeno"
+   ],
+   "team": "Los Wagner Brothers",
+   "source": "https://www.wwe.com/shows/aaa/lucha-libre-aaa-results-nov-21-2026"
+  },
+  {
+   "title": "AAA World Trios Champions",
+   "promotion": "aaa",
+   "holders": [
+    "daga",
+    "angel",
+    "berto"
+   ],
+   "team": "Los Perros del Mal",
+   "source": "https://www.wwe.com/shows/aaa/lucha-libre-aaa-results-nov-21-2026"
+  },
+  {
+   "title": "AAA World Mixed Tag Team Champions",
+   "promotion": "aaa",
+   "holders": [
+    "big-mami",
+    "nino-hamburguesa"
+   ],
+   "source": "https://www.wwe.com/article/lucha-libre-aaa-results-nov-28-2026"
+  },
+  {
+   "title": "AEW World Champion",
+   "promotion": "aew",
+   "holders": [
+    "mjf"
+   ],
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW Women's World Champion",
+   "promotion": "aew",
+   "holders": [
+    "mercedes-mone"
+   ],
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW Continental Champion",
+   "promotion": "aew",
+   "holders": [
+    "jon-moxley"
+   ],
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW International Champion",
+   "promotion": "aew",
+   "holders": [
+    "kazuchika-okada"
+   ],
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW TNT Champion",
+   "promotion": "aew",
+   "holders": [
+    "darby-allin"
+   ],
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW TBS Champion",
+   "promotion": "aew",
+   "holders": [
+    "queen-aminata"
+   ],
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW National Champion",
+   "promotion": "aew",
+   "holders": [
+    "ilja-dragunov"
+   ],
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW World Tag Team Champions",
+   "promotion": "aew",
+   "holders": [
+    "matt-jackson",
+    "nick-jackson"
+   ],
+   "team": "The Young Bucks",
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW Women's World Tag Team Champions",
+   "promotion": "aew",
+   "holders": [
+    "jamie-hayter",
+    "alex-windsor"
+   ],
+   "team": "The Brawling Birds",
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "AEW World Trios Champions",
+   "promotion": "aew",
+   "holders": [
+    "swerve-strickland",
+    "kofi-kingston",
+    "austin-creed"
+   ],
+   "team": "The Dangerous New Level",
+   "source": "https://www.allelitewrestling.com/roster"
+  },
+  {
+   "title": "MLW World Heavyweight Champion",
+   "promotion": "mlw",
+   "holders": [
+    "josh-bishop"
+   ],
+   "source": "https://mlw.com/2026/11/07/josh-bishop-dethrones-killer-kross-at-superfight/"
+  },
+  {
+   "title": "MLW Women's World Champion",
+   "promotion": "mlw",
+   "holders": [
+    "masha-slamovich"
+   ],
+   "source": "https://mlw.com/"
+  },
+  {
+   "title": "NWA Worlds Heavyweight Champion",
+   "promotion": "nwa",
+   "holders": [
+    "silas-mason"
+   ],
+   "source": "https://www.nationalwrestlingalliance.com/roster-main"
+  },
+  {
+   "title": "NWA World Women's Champion",
+   "promotion": "nwa",
+   "holders": [
+    "tiffany-nieves"
+   ],
+   "source": "https://www.nationalwrestlingalliance.com/roster-main"
+  },
+  {
+   "title": "TNA World Champion",
+   "promotion": "tna",
+   "holders": [],
+   "also": [
+    "Leon Slater"
+   ],
+   "source": "https://tnawrestling.com/roster/"
+  },
+  {
+   "title": "CMLL World Heavyweight Champion",
+   "promotion": "cmll",
+   "holders": [
+    "zack-sabre-jr"
+   ],
+   "source": "https://cmll.com/luchadores/zacksabrejr"
+  },
+  {
+   "title": "MLW National Openweight Champion",
+   "promotion": "mlw",
+   "holders": [
+    "austin-aries"
+   ],
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "GHC Heavyweight Champion",
+   "promotion": "noah",
+   "holders": [
+    "tetsuya-naito"
+   ],
+   "source": "https://www.noah.co.jp/"
+  },
+  {
+   "title": "IWGP Heavyweight Champion",
+   "promotion": "njpw",
+   "holders": [],
+   "also": [
+    "Yota Tsuji"
+   ],
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "ROH World Champion",
+   "promotion": "roh",
+   "holders": [],
+   "also": [
+    "Mark Davis"
+   ],
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "TNA Knockouts World Champion",
+   "promotion": "tna",
+   "holders": [],
+   "also": [
+    "Indi Hartwell"
+   ],
+   "source": "https://tnawrestling.com/roster/"
+  },
+  {
+   "title": "TNA X-Division Champion",
+   "promotion": "tna",
+   "holders": [],
+   "also": [
+    "Amazing Red"
+   ],
+   "source": "https://tnawrestling.com/roster/"
+  },
+  {
+   "title": "TNA International Champion",
+   "promotion": "tna",
+   "holders": [],
+   "also": [
+    "AJ Francis"
+   ],
+   "source": "https://tnawrestling.com/roster/"
+  },
+  {
+   "title": "TNA World Tag Team Champions",
+   "promotion": "tna",
+   "holders": [],
+   "also": [
+    "Nic Nemeth",
+    "Ryan Nemeth"
+   ],
+   "team": "The Nemeths",
+   "source": "https://tnawrestling.com/roster/"
+  },
+  {
+   "title": "IWGP Women's Champion",
+   "promotion": "njpw",
+   "holders": [],
+   "also": [
+    "Syuri"
+   ],
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "ROH Women's World Champion",
+   "promotion": "roh",
+   "holders": [],
+   "also": [
+    "Athena"
+   ],
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "ROH World Tag Team Champions",
+   "promotion": "roh",
+   "holders": [],
+   "also": [
+    "Místico",
+    "Máscara Dorada"
+   ],
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "ROH World Six-Man Tag Team Champions",
+   "promotion": "roh",
+   "holders": [
+    "jay-lethal"
+   ],
+   "also": [
+    "Blake Christian",
+    "Lee Johnson"
+   ],
+   "team": "The Lethal Twist",
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  },
+  {
+   "title": "NJPW Strong Women's Champion",
+   "promotion": "njpw",
+   "holders": [
+    "alex-windsor"
+   ],
+   "source": "https://www.thesmackdownhotel.com/roster/current-champions/"
+  }
+ ]
+}

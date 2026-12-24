@@ -5,6 +5,11 @@
 //   node scripts/fetch-wrestler-data.mjs            # only wrestlers not fetched yet
 //   node scripts/fetch-wrestler-data.mjs --all      # refresh everyone
 //   node scripts/fetch-wrestler-data.mjs ric-flair  # just these slugs
+//   node scripts/fetch-wrestler-data.mjs --photos   # only the hand-picked photos that changed
+//
+// src/data/photo-picks.json holds photos chosen by hand (newer than Wikidata's):
+//   { "slug": { "file": "Commons file name.jpg", "crop": [x, y, width, height] } }
+// The crop is optional and in fractions of the picture.
 //
 // Writes src/data/wrestler-facts.json and public/wrestlers/<slug>.jpg (400px wide,
 // metadata stripped, via ImageMagick when it's installed).
@@ -14,12 +19,12 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
-const UA = 'workrate-report/0.1 (https://workrate-report.pages.dev; info@cybercoretech.net)';
+const UA = process.env.FETCH_UA ?? 'workrate-report/0.1 (https://workrate-report.pages.dev; info@cybercoretech.net)';
 const WRESTLER = 'Q13474373'; // occupation: professional wrestler
 const DIR = 'src/content/wrestlers';
 const OUT = 'src/data/wrestler-facts.json';
 const IMG = 'public/wrestlers';
-const THUMB = 480;
+const PICKS = JSON.parse(readFileSync('src/data/photo-picks.json', 'utf8'));
 
 // Wikidata labels that differ from the site's display name.
 const LOOKUP = {
@@ -37,7 +42,16 @@ const LOOKUP = {
   'diamond-dallas-page': 'Diamond Dallas Page', 'raven': 'Raven',
 };
 // Records checked by hand whose occupation isn't tagged "professional wrestler" on Wikidata.
-const PIN = { 'seth-rollins': 'Q715014', 'rey-mysterio': 'Q44152', 'steve-williams': 'Q1364352' };
+const PIN = { 'seth-rollins': 'Q715014', 'rey-mysterio': 'Q44152', 'steve-williams': 'Q1364352',
+  // Current champions, matched by their Wikipedia article.
+  'liv-morgan': 'Q20807289', 'tiffany-stratton': 'Q112123744', 'chad-gable': 'Q5087022', 'damian-priest': 'Q28963127', 'jacy-jayne': 'Q109279345',
+  'penta': 'Q18686112', 'jevon-evans': 'Q126870821', 'alexa-bliss': 'Q16525974', 'tatum-paxley': 'Q115497389', 'tama-tonga': 'Q4726815',
+  'talla-tonga': 'Q41671742', 'grayson-waller': 'Q109120783', 'kendal-grey': 'Q128228001', 'jackson-drake': 'Q134710359', 'izzi-dame': 'Q124987917',
+  'noam-dar': 'Q22958903', 'nikkita-lyons': 'Q110939231', 'queen-aminata': 'Q96251147', 'ilja-dragunov': 'Q72743507', 'jamie-hayter': 'Q67499163',
+  'alex-windsor': 'Q115273183', 'austin-creed': 'Q2026559', 'josh-bishop': 'Q142092223', 'masha-slamovich': 'Q111749670', 'shotzi': 'Q81737982',
+  'silas-mason': 'Q138691017',
+  'el-grande-americano': 'Q134839736', 'la-catalina': 'Q82925716', 'rey-fenix': 'Q15663642', 'la-parka': 'Q139815838', 'hijo-de-dr-wagner-jr': 'Q16212582', 'galeno': 'Q117350958',
+  'daga': 'Q5797462', 'angel': 'Q29452484', 'berto': 'Q60655517', 'big-mami': 'Q66283781', 'nino-hamburguesa': 'Q93314181' };
 // Second-chance searches by real name, for one-word ring names that search badly.
 const REAL = {
   asuka: 'Kanako Urai', goldberg: 'Bill Goldberg', gunther: 'Walter Hahn', kane: 'Glenn Jacobs', lita: 'Amy Dumas',
@@ -46,12 +60,14 @@ const REAL = {
 const FREE = /^(cc0|cc[- ]?zero|public domain|pd\b|pd-|cc by(-sa)?(\s|-)?\d|cc-by(-sa)?-\d|cc by(-sa)?$|attribution)/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Wikimedia says how long to wait when we ask too fast; do as it says.
+const waitFor = (res, tries) => Math.max(2000 * (tries + 1), (Number(res.headers.get('retry-after')) || 0) * 1000 + 1000);
 async function get(url, params) {
   const u = new URL(url);
   Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
-  for (let tries = 0; tries < 4; tries++) {
+  for (let tries = 0; tries < 8; tries++) {
     const res = await fetch(u, { headers: { 'user-agent': UA, accept: 'application/json' } });
-    if (res.status === 429 || res.status >= 500) { await sleep(2000 * (tries + 1)); continue; }
+    if (res.status === 429 || res.status >= 500) { await sleep(waitFor(res, tries)); continue; }
     if (!res.ok) throw new Error(`${u.host} ${res.status}`);
     return res.json();
   }
@@ -93,20 +109,31 @@ async function label(id) {
   return e?.labels?.en?.value ?? null;
 }
 
-async function photo(slug, file) {
+// ImageMagick arguments for a crop given in fractions of the picture.
+function cropArgs(file, crop) {
+  if (!crop) return [];
+  // Measure the file itself: Commons sends small originals below the size it reports.
+  const size = spawnSync('magick', ['identify', '-format', '%w %h', file], { encoding: 'utf8' }).stdout.split(' ').map(Number);
+  const [x, y, w, h] = crop.map((n, i) => Math.round(n * size[i % 2]));
+  return ['-crop', `${w}x${h}+${x}+${y}`, '+repage'];
+}
+
+async function photo(slug, wikidataFile) {
+  const { file = wikidataFile, crop } = PICKS[slug] ?? {};
   if (!file) return null;
-  const r = await commons({ action: 'query', titles: `File:${file}`, prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: String(THUMB) });
+  const r = await commons({ action: 'query', titles: `File:${file}`, prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: crop ? '1280' : '480' });
   const info = Object.values(r.query.pages)[0]?.imageinfo?.[0];
   if (!info) return null;
   const meta = info.extmetadata || {};
   const license = strip(meta.LicenseShortName?.value);
   if (!FREE.test(license) || /fair use|non-free/i.test(license)) return { rejected: license || 'unknown license' };
-  const res = await fetch(info.thumburl, { headers: { 'user-agent': UA } });
+  let res = await fetch(info.thumburl, { headers: { 'user-agent': UA } });
+  if (res.status === 429) { await sleep(waitFor(res, 0)); res = await fetch(info.thumburl, { headers: { 'user-agent': UA } }); }
   if (!res.ok) return null;
   const buf = Buffer.from(await res.arrayBuffer());
   writeFileSync(`${IMG}/${slug}.jpg`, buf);
   // Shrink for the web and strip metadata (camera EXIF can include GPS). Needs ImageMagick.
-  const shrunk = spawnSync('magick', [`${IMG}/${slug}.jpg`, '-auto-orient', '-resize', '400x>', '-strip', '-sampling-factor', '4:2:0', '-quality', '80', '-interlace', 'JPEG', `${IMG}/${slug}.jpg`]);
+  const shrunk = spawnSync('magick', [`${IMG}/${slug}.jpg`, '-auto-orient', ...cropArgs(`${IMG}/${slug}.jpg`, crop), '-resize', '400x>', '-strip', '-sampling-factor', '4:2:0', '-quality', '80', '-interlace', 'JPEG', `${IMG}/${slug}.jpg`]);
   if (shrunk.status !== 0) console.warn(`  (ImageMagick not available; ${slug}.jpg kept full size with metadata)`);
   const dims = spawnSync('magick', ['identify', '-format', '%w %h', `${IMG}/${slug}.jpg`], { encoding: 'utf8' }).stdout?.split(' ').map(Number);
   return {
@@ -122,6 +149,22 @@ const args = process.argv.slice(2);
 mkdirSync(IMG, { recursive: true });
 mkdirSync('src/data', { recursive: true });
 const facts = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+
+if (args.includes('--photos')) {
+  const shown = (s) => decodeURIComponent(facts[s]?.photo?.source ?? '').split('/File:')[1]?.replaceAll('_', ' ');
+  const named = args.filter((a) => !a.startsWith('--'));
+  for (const slug of Object.keys(PICKS)) {
+    if (named.length ? !named.includes(slug) : shown(slug) === PICKS[slug].file) continue;
+    const pic = await photo(slug);
+    if (!pic || pic.rejected) { console.log(`✖ ${slug}: ${pic?.rejected ?? 'not found'}`); continue; }
+    facts[slug] = { ...facts[slug], photo: pic };
+    writeFileSync(OUT, JSON.stringify(Object.fromEntries(Object.entries(facts).sort()), null, 2) + '\n');
+    console.log(`📷 ${slug}: ${pic.credit}, ${pic.license}`);
+    await sleep(1500);
+  }
+  process.exit(0);
+}
+
 const slugs = readdirSync(DIR).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)).sort()
   .filter((s) => (args.includes('--all') ? true : args.filter((a) => !a.startsWith('--')).length ? args.includes(s) : !facts[s]?.qid));
 

@@ -1,0 +1,452 @@
+{
+  "aj-styles": {
+    "file": "AJ Styles RR25 (1) (cropped).jpg"
+  },
+  "alberto-del-rio": {
+    "file": "Alberto Del Rio, Nov 2025 (cropped).jpg"
+  },
+  "alexa-bliss": {
+    "file": "Alexa Bliss RR25 (1) (cropped).jpg"
+  },
+  "asuka": {
+    "file": "Asuka, WrestleMania XL.jpg"
+  },
+  "austin-aries": {
+    "file": "Austin Aries NXT.jpg",
+    "crop": [
+      0.1,
+      0,
+      0.85,
+      0.75
+    ]
+  },
+  "austin-creed": {
+    "file": "Austin Creed GalaxyCon Oklahoma City 052026-1.jpg"
+  },
+  "batista": {
+    "file": "Dave Bautista 2023.png"
+  },
+  "bayley": {
+    "file": "Bayley RR25 (2).jpg"
+  },
+  "berto": {
+    "file": "Berto, WrestleMania XL.jpg"
+  },
+  "bianca-belair": {
+    "file": "Bianca Belair RR25 (cropped).jpg"
+  },
+  "big-e": {
+    "file": "Big E, Liv Morgan & Tyler Breeze (2).jpg",
+    "crop": [
+      0,
+      0.1,
+      0.36,
+      0.55
+    ]
+  },
+  "bobby-lashley": {
+    "file": "Bobby Lashley, WrestleMania XL 2024 (cropped).jpg"
+  },
+  "booker-t": {
+    "file": "Booker T (54429142260).jpg"
+  },
+  "brock-lesnar": {
+    "file": "Brock Lesnar At SummerSlam 2023 (cropped2).jpg"
+  },
+  "bryan-danielson": {
+    "file": "Bryan Danielson, AEW Champ Sept 2024 (cropped2).jpg",
+    "crop": [
+      0.1,
+      0.05,
+      0.8,
+      0.6
+    ]
+  },
+  "chad-gable": {
+    "file": "Alpha Academy (professional wrestling).jpg",
+    "crop": [
+      0,
+      0,
+      0.5,
+      1
+    ]
+  },
+  "charlotte-flair": {
+    "file": "Charlotte Flair RR25 (cropped).jpg"
+  },
+  "christian": {
+    "file": "Christian Cage AEW Grand Slam.jpg",
+    "crop": [
+      0.05,
+      0.08,
+      0.8,
+      0.7
+    ]
+  },
+  "cm-punk": {
+    "file": "CM Punk at San Diego Comic Con 2026.jpg"
+  },
+  "cody-rhodes": {
+    "file": "Cody Rhodes and Danhausen in 2026 (cropped).jpg",
+    "crop": [
+      0.03,
+      0.08,
+      0.46,
+      0.62
+    ]
+  },
+  "damian-priest": {
+    "file": "Damien Priest Las Vegas Fall 20925.jpg"
+  },
+  "darby-allin": {
+    "file": "Darby Allin AEW (cropped).jpg"
+  },
+  "drew-mcintyre": {
+    "file": "Drew McIntyre RR25 (cropped).jpg"
+  },
+  "eddie-kingston": {
+    "file": "Eddie Kingston Worlds End 2023 12 30 004 (cropped).jpg"
+  },
+  "edge": {
+    "file": "Adam Copeland by Gage Skidmore.jpg"
+  },
+  "el-grande-americano": {
+    "file": "El Grande Americano - August 2025.jpg"
+  },
+  "finn-balor": {
+    "file": "Finn Bálor RR25.jpg",
+    "crop": [
+      0.1,
+      0,
+      0.8,
+      0.75
+    ]
+  },
+  "gail-kim": {
+    "file": "Gail Kim referee 2019.jpg",
+    "crop": [
+      0.15,
+      0.12,
+      0.7,
+      0.45
+    ]
+  },
+  "grayson-waller": {
+    "file": "A-Town Down Under win WWE SmackDown Tag Team Championship, WrestleMania XL Night One (cropped) (cropped).jpg"
+  },
+  "hangman-adam-page": {
+    "file": "Hangman Page, All in 2025 (croppedvertical).jpg",
+    "crop": [
+      0.1,
+      0,
+      0.8,
+      0.65
+    ]
+  },
+  "hiromu-takahashi": {
+    "file": "Hiromu Takahashi Collision in Philadelphia.jpg"
+  },
+  "hiroshi-tanahashi": {
+    "file": "20240426 hiroshi tanahashi.jpg",
+    "crop": [
+      0.1,
+      0.05,
+      0.8,
+      0.7
+    ]
+  },
+  "ilja-dragunov": {
+    "file": "Ilja Dragunov 16 Carat Gold 2020 N3 (2).jpg"
+  },
+  "iyo-sky": {
+    "file": "Iyo Sky RR25.jpg",
+    "crop": [
+      0.1,
+      0,
+      0.8,
+      0.75
+    ]
+  },
+  "jacy-jayne": {
+    "file": "Jacy Jayne 2023.jpg"
+  },
+  "jay-lethal": {
+    "file": "Jay Lethal ROH (cropped).jpg"
+  },
+  "jay-white": {
+    "file": "Jay White - AEW Dynamite - 2023-04-26050.jpg",
+    "crop": [
+      0.2,
+      0.05,
+      0.6,
+      0.5
+    ]
+  },
+  "jbl": {
+    "file": "John Bradshaw Layfield, Dec 2022.jpg"
+  },
+  "jeff-hardy": {
+    "file": "Jeff Hardy Photo Op GalaxyCon Richmond 2026.jpg",
+    "crop": [
+      0.3,
+      0,
+      0.7,
+      1
+    ]
+  },
+  "jeff-jarrett": {
+    "file": "Jeff Jarrett WWE HoF 2018 crop.jpg"
+  },
+  "jey-uso": {
+    "file": "Jey USO at Royal Rumble 2025 (cropped).jpg"
+  },
+  "john-cena": {
+    "file": "John Cena by Gage Skidmore.jpg"
+  },
+  "jon-moxley": {
+    "file": "Jon Moxley as AEW Continental Champion..jpg",
+    "crop": [
+      0.08,
+      0,
+      0.8,
+      0.6
+    ]
+  },
+  "jushin-thunder-liger": {
+    "file": "Jushin Thunder Liger 2019 nakayama (cropped).jpg"
+  },
+  "kane": {
+    "file": "Glenn Jacobs (55457719681).jpg",
+    "crop": [
+      0.15,
+      0,
+      0.6,
+      1
+    ]
+  },
+  "kazuchika-okada": {
+    "file": "Kazuchika Okada as AEW Unified Champion (cropped).jpg",
+    "crop": [
+      0.15,
+      0.05,
+      0.75,
+      0.7
+    ]
+  },
+  "kenny-omega": {
+    "file": "Kenny Omega AEW (cropped).jpg",
+    "crop": [
+      0.1,
+      0,
+      0.9,
+      0.75
+    ]
+  },
+  "kevin-owens": {
+    "file": "Kevin Owens at IGN Live 2026.jpg"
+  },
+  "kofi-kingston": {
+    "file": "Kofi GalaxyCon Oklahoma City 052026-3.jpg"
+  },
+  "kota-ibushi": {
+    "file": "Kota Ibushi 2023 07 19-0001 (cropped).jpg"
+  },
+  "kurt-angle": {
+    "file": "Kurt Angle Photo Op GalaxyCon Richmond 2025.jpg"
+  },
+  "lita": {
+    "file": "Lita GalaxyCon Columbus 2024.jpg"
+  },
+  "liv-morgan": {
+    "file": "Liv Morgan at Greater Together 2026 (cropped).jpg"
+  },
+  "mark-briscoe": {
+    "file": "Mark Briscoe (cropped).jpg"
+  },
+  "mark-henry": {
+    "file": "Mark Henry Photo Op GalaxyCon Raleigh 2021.jpg"
+  },
+  "masha-slamovich": {
+    "file": "Masha Slamovich JCW (cropped).jpg"
+  },
+  "matt-hardy": {
+    "file": "Matt Hardy Photo Op GalaxyCon Richmond 2026.jpg",
+    "crop": [
+      0.3,
+      0,
+      0.7,
+      1
+    ]
+  },
+  "matt-jackson": {
+    "file": "WMC AEWBUCKS-CHAMP.jpg"
+  },
+  "mercedes-mone": {
+    "file": "Mercedes Mone DYNAMITE 2024 10 02 004 (cropped).jpg",
+    "crop": [
+      0.1,
+      0,
+      0.8,
+      0.75
+    ]
+  },
+  "mickie-james": {
+    "file": "Mickie James (cropped).jpg"
+  },
+  "mjf": {
+    "file": "MJF AEW World Champion.png",
+    "crop": [
+      0.12,
+      0.27,
+      0.88,
+      0.73
+    ]
+  },
+  "nick-jackson": {
+    "file": "WMC AEWBUCKS-CHAMP.jpg"
+  },
+  "nigel-mcguinness": {
+    "file": "Nigel McGuinness AEW (cropped).jpg"
+  },
+  "penta": {
+    "file": "Penta RR25.jpg"
+  },
+  "queen-aminata": {
+    "file": "Queen Aminata in April 2025 (cropped).jpg"
+  },
+  "randy-orton": {
+    "file": "Randy Orton, June 2025 (cropped).webp"
+  },
+  "rey-mysterio": {
+    "file": "Rey Mysterio at San Diego Comic Con 2026 (3x4 cropped).jpg"
+  },
+  "rhea-ripley": {
+    "file": "Rhea Ripley, April 2024 (cropped) (cropped).jpg"
+  },
+  "rob-van-dam": {
+    "file": "An evening with Rob Van Dam 2.jpg",
+    "crop": [
+      0.3,
+      0.02,
+      0.6,
+      0.6
+    ]
+  },
+  "roman-reigns": {
+    "file": "Roman Reigns RR25 (1) (headshot).jpg"
+  },
+  "sami-zayn": {
+    "file": "Sami Zayn, April 2024.jpg",
+    "crop": [
+      0.22,
+      0.02,
+      0.5,
+      0.5
+    ]
+  },
+  "samoa-joe": {
+    "file": "Samoa Joe with AEW World title DYNAMITE 2024 01 10 035 (cropped).jpg"
+  },
+  "seth-rollins": {
+    "file": "Seth Rollins RR25 (cropped).jpg"
+  },
+  "shawn-michaels": {
+    "file": "Shawn Michaels (30045287538).jpg"
+  },
+  "sheamus": {
+    "file": "2026 Titans Training Camp - Stephen Farrelly (cropped).jpg"
+  },
+  "shinsuke-nakamura": {
+    "file": "Shinsuke Nakamura 2024.jpg",
+    "crop": [
+      0.1,
+      0,
+      0.8,
+      0.75
+    ]
+  },
+  "shotzi": {
+    "file": "Shotzi Blackheart at the Summit 2019 (cropped).jpg"
+  },
+  "sting": {
+    "file": "Sting Photo Op GalaxyCon Oklahoma City 2025.jpg"
+  },
+  "swerve-strickland": {
+    "file": "Swerve Strickland, March 2025 02 (cropped).jpg"
+  },
+  "talla-tonga": {
+    "file": "Talla Tonga.jpg",
+    "crop": [
+      0.2,
+      0,
+      0.6,
+      0.75
+    ]
+  },
+  "tama-tonga": {
+    "file": "2023.11.04-tama (cropped).jpg"
+  },
+  "tetsuya-naito": {
+    "file": "Tetsuya naito 2018.jpg",
+    "crop": [
+      0.05,
+      0,
+      0.9,
+      0.7
+    ]
+  },
+  "the-miz": {
+    "file": "Awesome Truth, WrestleMania XL (cropped).jpg",
+    "crop": [
+      0.3,
+      0.02,
+      0.7,
+      0.6
+    ]
+  },
+  "the-rock": {
+    "file": "Dwayne Johnson-1809.jpg"
+  },
+  "tiffany-stratton": {
+    "file": "Tiffany as US Champion (cropped).jpg"
+  },
+  "toni-storm": {
+    "file": "Toni Storm - September 11 2025 (Airdate September 13) (cropped).jpg",
+    "crop": [
+      0.15,
+      0,
+      0.8,
+      0.75
+    ]
+  },
+  "trish-stratus": {
+    "file": "Trish Stratus Elimination Chamber.jpg",
+    "crop": [
+      0.05,
+      0.1,
+      0.85,
+      0.65
+    ]
+  },
+  "undertaker": {
+    "file": "GOAT2.jpg",
+    "crop": [
+      0.5,
+      0,
+      0.5,
+      1
+    ]
+  },
+  "will-ospreay": {
+    "file": "Will Ospreay AEW International Champion.jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.7
+    ]
+  },
+  "zack-sabre-jr": {
+    "file": "Zack Sabre Jr. 20260105 (cropped).jpg"
+  }
+}

@@ -340,6 +340,7 @@ The site itself renders ratings with a CSS star component (one gold star row cli
 ## 9. Legal & content policy
 
 - **Video:** embed **official uploads only** (WWE, WWE Vault, AEW, NJPW, TNA, NWA, promotions' own channels). Otherwise link to licensed services. Never link to unofficial uploads.
+- **Logos:** shown only where Commons or Wikipedia lists the file as free of copyright, always credited; otherwise our own badge (the NWA, until it gives permission). Every page's footer says what we use and who to thank.
 - **Images:** own photos, licensed images, or images used under the promoter's media terms. No Google Images grabs. Wrestler photos are Wikimedia Commons files under free licenses (CC0, PD, CC BY, CC BY-SA), credited on each profile and on `/credits/`; resized copies keep the original license.
 - **Text:** all reviews are original. Facts (results, dates, times) are free to use. Quote other writers briefly, with credit.
 - **Ratings:** Meltzer ratings are quoted individually with attribution. No bulk copying from Cagematch.

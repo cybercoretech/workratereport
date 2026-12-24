@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
-const CURRENT = ['wwe', 'nxt', 'evolve', 'aew', 'mlw', 'hog', 'nwa'];
+const CURRENT = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'mlw', 'hog', 'nwa'];
 const page = (path) => readFileSync(`dist${path}index.html`, 'utf8');
 const between = (html, start, end) => {
   const i = html.indexOf(start);
@@ -15,7 +15,7 @@ const hrefs = (html) => [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]
 const built = (href) => existsSync(`dist${href}${href.endsWith('/') ? 'index.html' : ''}`);
 const loadMenu = () => { const module = { exports: {} }; new Function('module', readFileSync('public/js/menu.js', 'utf8'))(module); return module.exports; };
 
-test('the CURRENT panel lists the seven promotions in order', () => {
+test('the CURRENT panel lists the eight promotions in order', () => {
   const panel = between(page('/'), 'id="menu-current"', '<!--/menu-->');
   assert.deepEqual(hrefs(panel).filter((h) => h.startsWith('/promotions/')), CURRENT.map((id) => `/promotions/${id}/`));
 });
@@ -39,7 +39,7 @@ test('no menu or drawer link is dead', () => {
   assert.deepEqual([...new Set(links)].filter((h) => !built(h)), []);
 });
 
-test('/current/ shows exactly the seven promotions', () => {
+test('/current/ shows exactly the eight promotions', () => {
   const main = between(page('/current/'), '<main', '</main>');
   assert.deepEqual(hrefs(main).filter((h) => /^\/promotions\/.+/.test(h)), CURRENT.map((id) => `/promotions/${id}/`));
 });

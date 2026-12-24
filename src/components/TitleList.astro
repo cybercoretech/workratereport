@@ -1,0 +1,13 @@
+---
+// A promotion's current titles, who holds them and where that was checked.
+import { getCollection } from 'astro:content';
+import { titlesOf } from '../lib/champions';
+interface Props { promotion: string }
+const champs = titlesOf(Astro.props.promotion);
+const people = new Map((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
+---
+<ul class="title-list">{champs.map((t) => <li>
+      <b>{t.title}</b>
+      <span>{t.team && `${t.team}: `}{[...t.holders.map((id) => ({ id, name: people.get(id) })), ...(t.also ?? []).map((name) => ({ id: null, name }))].map((h, i) => <>{i > 0 && ', '}{h.id ? <a href={`/wrestlers/${h.id}/`}>{h.name}</a> : h.name}</>)}{t.note && <small>{t.note}</small>}</span>
+      {t.source && <a class="title-source" href={t.source} rel="noopener" target="_blank">Source ↗<span class="visually-hidden"> (opens in a new tab)</span></a>}
+    </li>)}</ul>

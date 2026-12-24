@@ -12,7 +12,7 @@
 // reference; keep that folder out of the repo.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const UA = 'workrate-report/0.1 (https://workrate-report.pages.dev; info@cybercoretech.net)';
+const UA = process.env.FETCH_UA ?? 'workrate-report/0.1 (https://workrate-report.pages.dev; info@cybercoretech.net)';
 const FACTS = 'src/data/wrestler-facts.json';
 const args = process.argv.slice(2);
 const leadsAt = args.indexOf('--leads');
@@ -23,9 +23,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(host, params) {
   const u = new URL(`https://${host}/w/api.php`);
   Object.entries({ format: 'json', formatversion: '2', ...params }).forEach(([k, v]) => u.searchParams.set(k, v));
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 8; i++) {
     const res = await fetch(u, { headers: { 'user-agent': UA } });
-    if (res.status === 429 || res.status >= 500) { await sleep(2000 * (i + 1)); continue; }
+    if (res.status === 429 || res.status >= 500) { await sleep(Math.max(2000 * (i + 1), (Number(res.headers.get('retry-after')) || 0) * 1000 + 1000)); continue; }
     if (!res.ok) throw new Error(`${host} ${res.status}`);
     return res.json();
   }

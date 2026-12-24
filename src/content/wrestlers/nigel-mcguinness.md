@@ -6,6 +6,7 @@ featured: false
 breakout: "His record-setting 350-day ROH Pure title reign from 2005 established the English technician as one of Ring of Honor's top stars."
 signature_match: "vs. Bryan Danielson, ROH World vs. Pure title unification, Unified, Liverpool (August 12, 2006)"
 gimmicks: "Nigel McGuinness in ROH, Noah and AEW; Desmond Wolfe in TNA."
+official: "https://www.allelitewrestling.com/roster/287"
 ---
 Steven Haworth started on the American independents in 1999 as Nigel McGuinness and joined Ring of Honor in 2003. He won the Pure title in 2005 and held it for a then-record 350 days, then unified it with Bryan Danielson's World title in Liverpool.
 

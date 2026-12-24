@@ -55,6 +55,7 @@ const wrestlers = defineCollection({
     // Profile details (facts from Wikipedia, written in our own words).
     breakout: z.string().optional(),          // when they first showed star potential
     signature_match: z.string().optional(),   // the match they're best known for
+    official: z.string().url().optional(),    // their page on the promotion's own site
     gimmicks: z.string().optional(),          // notes on notable personas, beyond the plain ring-name list
   }),
 });

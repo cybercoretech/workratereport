@@ -6,6 +6,7 @@ featured: false
 breakout: "His debut at Badd Blood in October 1997, ripping the door off the first Hell in a Cell as the Undertaker's long-lost brother, instantly made him one of the WWF's top monsters."
 signature_match: "vs. The Undertaker, WrestleMania XIV (March 29, 1998)"
 gimmicks: "Unabomb in Smoky Mountain Wrestling; Isaac Yankem, DDS, and a fake Diesel in the WWF before becoming Kane."
+official: "https://www.wwe.com/superstars/kane"
 ---
 Glenn Jacobs started wrestling in 1992, working Smoky Mountain Wrestling and the USWA. He joined the WWF in 1995 and played Isaac Yankem, an evil dentist, and later a replacement Diesel before being repackaged as the masked Kane in 1997.
 

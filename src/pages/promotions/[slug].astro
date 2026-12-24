@@ -6,9 +6,11 @@ import SectionHead from '../../components/SectionHead.astro';
 import MatchGrid from '../../components/MatchGrid.astro';
 import WrestlerCard from '../../components/WrestlerCard.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
+import TitleList from '../../components/TitleList.astro';
 import { matches, byRatingDesc } from '../../lib/site';
-import { promoFacts, prettyUrl } from '../../lib/promos';
+import { promoFacts, prettyUrl, logoHost } from '../../lib/promos';
 import { fmtFactDate } from '../../lib/facts';
+import { titlesOf, titlesHeldBy, nowFor, checked } from '../../lib/champions';
 export async function getStaticPaths() {
   return (await getCollection('promotions')).map((p) => ({ params: { slug: p.id }, props: { p } }));
 }
@@ -19,6 +21,11 @@ const { Content } = await render(p);
 const all = await matches();
 const list = all.filter((m) => m.data.promotion.id === p.id).sort(byRatingDesc);
 const roster = (await getCollection('wrestlers')).filter((w) => w.data.promotions.some((x) => x.id === p.id)).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const champs = titlesOf(p.id);
+// Who works here now, and who used to.
+const here = d.group === 'modern' ? (await getCollection('wrestlers')).filter((w) => nowFor(w.id)?.at === p.id || titlesHeldBy(w.id).some((t) => t.promotion === p.id)).sort((a, b) => a.data.name.localeCompare(b.data.name)) : [];
+const past = roster.filter((w) => !here.some((h) => h.id === w.id));
+const count = (id: string) => all.filter((m) => m.data.wrestlers.some((x) => x.id === id)).length;
 const byName = new Map((await getCollection('wrestlers')).map((w) => [w.data.name.replace(/"/g, '').toLowerCase(), w.id]));
 const linkFor = (n: string) => byName.get(n.replace(/"/g, '').toLowerCase());
 const status = f?.dissolved ? `Closed ${fmtFactDate(f.dissolved)?.replace(/^\w+ \d+, /, '') ?? f.dissolved.slice(0, 4)}` : d.group === 'modern' ? 'Active' : 'Closed';
@@ -61,10 +68,13 @@ const isVault = d.group !== 'modern';
       <table class="facts"><tbody>{rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
         {website && <tr><th scope="row">Website</th><td><a href={website} rel="noopener" target="_blank">{prettyUrl(website)}</a></td></tr>}
       </tbody></table>
-      {f?.logo && <p class="photo-credit">Logo: {f.logo.credit} · {f.logo.license_url ? <a href={f.logo.license_url} rel="license noopener" target="_blank">{f.logo.license}</a> : f.logo.license} · <a href={f.logo.source} rel="noopener" target="_blank">Wikimedia Commons</a></p>}
+      {f?.logo && <p class="photo-credit">Logo: {f.logo.credit} · {f.logo.license_url ? <a href={f.logo.license_url} rel="license noopener" target="_blank">{f.logo.license}</a> : f.logo.license} · <a href={f.logo.source} rel="noopener" target="_blank">{logoHost(f.logo)}</a></p>}
       {f?.qid && <p class="muted" style="font-size:12px;margin-top:14px">Facts checked against <a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a>.</p>}
     </aside>
   </section>
-  {roster.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={`${d.short} wrestlers`} /><div class="grid">{roster.slice(0, 12).map((w) => <WrestlerCard w={w} count={all.filter((m) => m.data.wrestlers.some((x) => x.id === w.id)).length} />)}</div></section>}
+  {champs.length > 0 && <section class="section wrap"><SectionHead eyebrow={`Checked ${fmtFactDate(checked)}`} title="Current champions" />
+    <TitleList promotion={p.id} /></section>}
+  {here.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={`With ${d.short} now`} /><div class="grid">{here.map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
+  {past.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={here.length > 0 ? `Worked in ${d.short} before` : `${d.short} wrestlers`} /><div class="grid">{past.slice(0, 12).map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
   {list.length > 0 && <section class="section wrap"><SectionHead eyebrow="Reviewed" title="Matches, best first" href={`/matches/promotion/${p.id}/`} /><MatchGrid list={list.slice(0, 6)} /></section>}
 </Base>

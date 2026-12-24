@@ -14,8 +14,8 @@ A pro wrestling match-review site. It covers modern wrestling first (WWE, AEW, N
 - **Phase 2A · Author's Desk:** a private `/desk/` page to write and publish reviews and columns from the browser.
 - **Phase 3:** On This Day (homepage block, ticker item, calendar, 366 day pages), the Me vs. Meltzer scoreboard (agreement, average gap, by promotion), and an optional ring-bell sound on video play.
 - **CURRENT menu:** drop-down header menus, a `/current/` page for the seven promotions running today (WWE, NXT, Evolve, AEW, MLW, HOG, NWA), and a Ctrl K jump list for every wrestler, promotion, match and page.
-- **Promotions page:** 26 companies (majors, independents, Vault, territories) with bios, founders, owners, standout stars, official sites and free-license logos.
-- **Phase 2B · Depth:** search, 149 wrestler profiles with photos and bios, Lists, Columns, Starter Paths, Then & Now, Vault events and feuds, ECW and ROH, and a contrast guard on all 90 themes.
+- **Promotions page:** 28 companies (majors, independents, Vault, territories) with bios, founders, owners, standout stars, official sites and free-license logos.
+- **Phase 2B · Depth:** search, 188 wrestler profiles with photos and bios, Lists, Columns, Starter Paths, Then & Now, Vault events and feuds, ECW and ROH, and a contrast guard on all 90 themes.
 
 👉 The full plan is in **[BLUEPRINT.md](BLUEPRINT.md)**.
 
@@ -107,9 +107,18 @@ Photos come only from **Wikimedia Commons** under free licenses (CC0, public dom
 node scripts/fetch-wrestler-data.mjs            # fetch anyone not fetched yet
 node scripts/fetch-wrestler-data.mjs ric-flair  # refresh one wrestler
 node scripts/fetch-wrestler-data.mjs --all      # refresh everyone
+node scripts/fetch-wrestler-data.mjs --photos   # fetch hand-picked photos that changed
 ```
 
-It writes `src/data/wrestler-facts.json` and `public/wrestlers/<slug>.jpg` (400px, metadata stripped; needs ImageMagick). Name collisions are real ("Steve Williams" is also Stone Cold's real name), so check new matches and pin the right Wikidata ID in the script's `PIN` table when needed. Bios are in each wrestler's Markdown file and are yours to edit.
+Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides them: the Commons file name, plus an optional crop as fractions (`[x, y, width, height]`). Look at every picture before adding it; a name search also returns other people.
+
+It writes `src/data/wrestler-facts.json` and `public/wrestlers/<slug>.jpg` (400px, metadata stripped; needs ImageMagick). Name collisions are real ("Steve Williams" is also Stone Cold's real name), so check new matches and pin the right Wikidata ID in the script's `PIN` table when needed. Bios are in each wrestler's Markdown file and are yours to edit; `official:` links to their page on the promotion's own site.
+
+## 🏆 Champions & the Titantron
+
+`src/data/champions.json` lists every current title with its promotion, holders and source. It feeds the "Current champion" plates on cards and profiles, `/current/`, each promotion page and the video wall on the home page. `src/data/now.json` holds where each living modern wrestler works today. Both are edited by hand; update `checked` when you do.
+
+The Titantron picks its faces from the `ORDER` list in `src/components/Titantron.astro`. Anyone who loses their title drops off by themselves. It has a pause button, and stays still when Pyro is off or reduced motion is on.
 
 ## 🏢 Promotions
 
@@ -119,7 +128,7 @@ It writes `src/data/wrestler-facts.json` and `public/wrestlers/<slug>.jpg` (400p
 node scripts/fetch-promotion-data.mjs   # src/data/promotion-facts.json + public/promotions/<slug>.png
 ```
 
-Logos appear only when Commons lists a free license; everyone else gets the site's own name badge. `SKIP_LOGO` in the script drops out-of-date marks (TNA's Wikidata logo is still Impact's).
+Logos appear only when Commons or Wikipedia lists the file as free of copyright; everyone else gets the site's own name badge. `SKIP_LOGO` in the script drops out-of-date marks (TNA's Wikidata logo is still Impact's).
 
 ## 👥 Members (Google sign-in)
 

@@ -1,6 +1,6 @@
 ---
 name: "Eddie Guerrero"
-promotions: [wcw, wwf, wwe, njpw]
+promotions: [wcw, wwf, wwe, njpw, aaa]
 eras: [classic, modern]
 featured: false
 breakout: "His matches in Mexico and in WCW's cruiserweight division in the mid-1990s showed a technician of rare skill, but becoming \"Latino Heat\" in the WWF made him a star."

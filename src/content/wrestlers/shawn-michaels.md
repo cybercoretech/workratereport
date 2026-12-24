@@ -6,6 +6,7 @@ featured: false
 breakout: "Breaking up the Rockers by throwing Marty Jannetty through the Barber Shop window in 1992 launched \"The Heartbreak Kid\" as a singles star."
 signature_match: "vs. the Undertaker, WrestleMania 25 (April 5, 2009)"
 gimmicks: "The Rockers with Marty Jannetty; the Heartbreak Kid; co-founder of D-Generation X."
+official: "https://www.wwe.com/superstars/shawn-michaels"
 ---
 Michael Hickenbottom started wrestling in Texas in 1984 and joined the WWF in 1988 with Marty Jannetty as the Rockers. As a singles star he won the Intercontinental title three times and had the WrestleMania X ladder match with Razor Ramon.
 
