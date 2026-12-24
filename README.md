@@ -188,23 +188,25 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 
 ## 🎨 Brand assets
 
-All original. Text is outlined to paths, so no font needs to be installed.
+All original: every shape is drawn in code, and nothing is traced from a real promotion. The **WRW** logo (Workrate Report Wrestling) sets the look: silver-to-gold metal, a red R, deep red sides and one glowing cut.
 
 | 📁 | Contents |
 |---|---|
-| `brand/svg/` | Logos (light/dark), WR emblem, favicon, OG card, rating stars, DUD/MINUS stamps, section badges, rope divider |
-| `brand/png/` | Rendered previews, favicon sizes 16/32/180/512, `og-card.png` 1200×630 |
-| `brand/fonts/` | Anton (SIL Open Font License, see `OFL-Anton.txt`) |
-| `brand/tools/` | `make_brand.py` + `textpath.py` generators, `themeable.py` (theme-following copies for the site) |
+| `brand/wrw/` | Full-size masters: logo, logo for light backgrounds, mark without the name, icon, title belt |
+| `brand/svg/`, `brand/png/` | Rating stars, DUD/MINUS stamps, rope divider |
+| `brand/fonts/` | Squada One, Saira Extra Condensed and Anton (SIL Open Font License, texts alongside) |
+| `brand/tools/` | `make_wrw.py` (the WRW set: logo, icons, share card, belt, 12 avatars), `make_brand.py` + `textpath.py` generators, `themeable.py` (theme-following copies for the site) |
 
 ### 🔁 Regenerate the graphics
 
 ```sh
+# WRW set (needs numpy, opencv-python, Pillow). Add names to redraw only some: logo icons og belt mask ...
+python3 brand/tools/make_wrw.py
+
+# Stars, stamps and ropes
 cd brand
 python3 -I tools/make_brand.py fonts/Anton-Regular.ttf svg
 for f in svg/*.svg; do rsvg-convert -z 2 "$f" -o "png/$(basename "${f%.svg}").png"; done
-rsvg-convert -w 1200 -h 630 svg/og-card.svg -o png/og-card.png
-for s in 16 32 180 512; do rsvg-convert -w $s -h $s svg/favicon.svg -o png/favicon-$s.png; done
 cd .. && python3 -I brand/tools/themeable.py brand/svg src/components/brand
 ```
 

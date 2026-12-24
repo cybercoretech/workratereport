@@ -10,6 +10,6 @@ const held = await Promise.all(titlesHeldBy(Astro.props.slug).map(async (t) => (
 {held.map((t) => (
   <span class="champ-plate">
     <PromoLogo slug={t.promotion} short={t.promo?.data.short ?? t.promotion} size="xs" />
-    <span class="champ-text"><small><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M0 7h9v6H0zM31 7h9v6h-9z" fill="var(--red)"/><path d="M12 1h16l5 5v8l-5 5H12l-5-5V6z" fill="var(--gold)"/><path d="m20 4 1.800 4h4.200l-3.400 2.600 1.300 4.200L20 12.300l-3.900 2.500 1.300-4.200L14 8h4.200z" fill="var(--ink)"/></svg>Current champion</small><b>{t.title}</b></span>
+    <span class="champ-text"><small><img src="/brand/belt.webp" alt="" width="192" height="108" loading="lazy" />Current champion</small><b>{t.title}</b></span>
   </span>
 ))}

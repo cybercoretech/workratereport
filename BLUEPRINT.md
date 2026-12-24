@@ -12,7 +12,7 @@ Status: **Blueprint v1.1** (2026-10-16). Phase 0 (brand) merged; Phase 1 (Astro 
 | Item | Decision |
 |---|---|
 | Name | **The Workrate Report** |
-| Short mark | **WR** belt-plate emblem |
+| Short mark | **WRW** (Workrate Report Wrestling) metal logo, chosen 2026-12-23. The site keeps the name The Workrate Report. |
 | Tagline | *Then & Now · Match ratings since 1980* |
 | Temporary home | `workrate-report.pages.dev` (Cloudflare Pages, free) |
 | Domain (later) | `workratereport.com`: unregistered as of 2026-10-16 (whois "No match"). `theworkratereport.com` is also free. |
@@ -276,7 +276,7 @@ Approved as the launch set (2026-10-16). **Before publishing each one, still ver
 
 ## 7. Brand system
 
-All graphics are original and live in `brand/`. Text is converted to outlines, so they don't need a font installed. Regenerate them with `brand/tools/make_brand.py`.
+All graphics are original and live in `brand/`. Regenerate the WRW set with `brand/tools/make_wrw.py`, and the stars, stamps and ropes with `brand/tools/make_brand.py`.
 
 ### Colors
 
@@ -295,18 +295,21 @@ The site supports a light mode (canvas background) and a dark mode (ink backgrou
 - **Display:** Anton (OFL, Google Fonts), for headlines, logos and badges. It has a fight-poster feel.
 - **Body:** a readable serif for reviews (e.g. Source Serif 4), with Inter for UI and data tables. *Open choice.*
 
-### Graphics inventory (`brand/svg/`, PNG previews in `brand/png/`)
+### Graphics inventory
 
 | File | Use |
 |---|---|
-| `logo-horizontal.svg` / `-dark.svg` | Site header |
-| `emblem.svg` | WR belt plate with five stars: avatar, about page, watermark |
-| `favicon.svg` (+ PNG 16/32/180/512) | Browser tab, iOS icon |
-| `og-card.svg` / `png/og-card.png` | Social share preview (1200×630) |
-| `star-full/three-quarter/half/quarter/empty.svg` | Rating stars |
-| `rating-dud.svg`, `rating-negative.svg` | DUD and negative-star stamps |
-| `badge-modern-era.svg`, `badge-classic-vault.svg`, `badge-territory-dna.svg`, `badge-me-vs-meltzer.svg` | Section and match badges |
-| `divider-ropes.svg` | Red-white-blue ring-rope section divider |
+| `public/brand/wrw-mark.webp` | Header and drawer (no name under it) |
+| `public/brand/wrw-logo.webp` | Footer |
+| `brand/wrw/wrw-logo.png`, `wrw-logo-for-light.png` | Masters for dark and light backgrounds |
+| `public/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | Tab and home-screen icons: a single W |
+| `public/brand/og-card.png` | Social share preview (1200×630) |
+| `public/brand/belt.webp` | Our own title belt, on champion plates |
+| `public/avatars/*.webp` | 12 member avatars |
+| `star-*.svg`, `rating-dud.svg`, `rating-negative.svg` | Rating stars and stamps |
+| `divider-ropes.svg` | Ring-rope section divider |
+
+Section and match badges are CSS (`.badge`): metal plates with cut corners that follow the theme.
 
 The site itself renders ratings with a CSS star component (one gold star row clipped to the rating width), so any value down to 0.01 (like 4.89) fills exactly. The SVG stars are for social images and fallbacks.
 
@@ -456,7 +459,7 @@ The same engine as the Cybercore project sites, so the wrestling site gets every
 | `hot_pink` | `--hot` | Hover glows, pyro sparks |
 | `acid_green` / `purple` | `--acid` / `--purple` | Badges, Me vs. Meltzer meter |
 
-- **Graphics follow the theme.** The site inlines the logo, emblem, stars, badges and ropes as SVG using `var(--gold)` and the other variables, so they recolor with every theme. The fixed-color files in `brand/` stay for social cards, favicons and print. `brand/tools/themeable.py` writes the theme-following copies to `src/components/brand/`.
+- **Graphics follow the theme.** The stars, badges and ropes use `var(--gold)` and the other variables, so they recolor with every theme. The WRW logo, belt and avatars keep their own colors on every theme. `brand/tools/themeable.py` writes the theme-following copies to `src/components/brand/`.
 
 **Signature mashups.** Names approved by the user on 2026-10-16 (base = surfaces/text, accent = neons). The two WWF-era mashups avoid trademarked phrases:
 

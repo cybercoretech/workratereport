@@ -1,7 +1,7 @@
 """Make theme-following copies of brand SVGs for inlining in the site.
 
 Fixed brand colours become CSS variables (style="fill:var(--gold)"), so the
-inline logo, emblem, badges and ropes recolour with the Cybercore theme picker.
+inline ropes recolour with the Cybercore theme picker.
 Usage: python3 -I themeable.py <svg-dir> <out-dir>
 """
 import os
@@ -9,8 +9,7 @@ import re
 import sys
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-FILES = ["logo-horizontal.svg", "emblem.svg", "divider-ropes.svg", "badge-modern-era.svg",
-         "badge-classic-vault.svg", "badge-territory-dna.svg", "badge-me-vs-meltzer.svg"]
+FILES = ["divider-ropes.svg"]
 VARS = {"#D4A537": "--gold", "#F2D27A": "--gold-hi", "#8C6A1C": "--gold-lo", "#111014": "--ink",
         "#F3EEE3": "--canvas", "#E9E4DA": "--canvas", "#C8102E": "--red", "#1F4E9C": "--blue",
         "#5A5560": "--muted", "#B9B2A6": "--muted", "#3A3640": "--muted"}

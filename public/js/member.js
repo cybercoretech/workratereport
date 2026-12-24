@@ -7,7 +7,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const avatar = (a) => `/avatars/${esc(String(a || 'preset:belt').replace(/^preset:/, ''))}.svg`;
+  const avatar = (a) => `/avatars/${esc(String(a || 'preset:belt').replace(/^preset:/, ''))}.webp`;
   const json = async (url, opts = {}) => {
     const res = await fetch(url, { credentials: 'same-origin', ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
     let body = {}; try { body = await res.json(); } catch {}
