@@ -31,7 +31,8 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
   for (const [k, n] of text) if (b[k] !== undefined) set[k] = clip(b[k], n) ?? '';
   if (b.avatar !== undefined) {
     const a = String(b.avatar).replace(/^preset:/, '');
-    if (AVATARS.includes(a)) set.avatar = `preset:${a}`; else errors.push('Pick one of the avatars');
+    // Sending your uploaded picture back unchanged is fine; new ones go through /api/avatar.
+    if (AVATARS.includes(a)) set.avatar = `preset:${a}`; else if (b.avatar !== m.avatar) errors.push('Pick one of the avatars');
   }
   if (b.watching_since !== undefined) {
     const y = b.watching_since === null || b.watching_since === '' ? null : Number(b.watching_since);
@@ -47,6 +48,7 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
     await env.DB.prepare(`UPDATE members SET ${keys.map((k, i) => `${k} = ?${i + 1}`).join(', ')}, updated = ?${keys.length + 1} WHERE id = ?${keys.length + 2}`)
       .bind(...keys.map((k) => set[k]), now(), m.id).run();
   }
+  if (typeof set.avatar === 'string') await env.DB.prepare('DELETE FROM member_avatars WHERE member = ?1').bind(m.id).run();
   const fresh = await env.DB.prepare('SELECT * FROM members WHERE id = ?1').bind(m.id).first();
   return json({ ok: true, member: { ...publicMember(fresh as never), visibility: (fresh as { visibility: string }).visibility } });
 };

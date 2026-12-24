@@ -7,7 +7,8 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const avatar = (a) => `/avatars/${esc(String(a || 'preset:belt').replace(/^preset:/, ''))}.webp`;
+  // "preset:<name>" is one of ours; "upload:<token>" is the member's own picture.
+  const avatar = (a) => (/^upload:[\w-]+$/.test(a || '') ? `/media/avatar/${a.slice(7)}` : `/avatars/${esc(String(a || 'preset:belt').replace(/^preset:/, ''))}.webp`);
   const json = async (url, opts = {}) => {
     const res = await fetch(url, { credentials: 'same-origin', ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
     let body = {}; try { body = await res.json(); } catch {}
@@ -87,7 +88,7 @@
       <div class="member-head">
         <img class="member-avatar" src="${avatar(m.avatar)}" alt="" width="128" height="128" />
         <div><p class="eyebrow">${m.role === 'admin' ? 'The Workrate Report' : 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>
-        ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : ''}</div>
+        ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : me ? '<button type="button" class="linkish" data-report-member>Report this member</button>' : ''}</div>
       </div>
       ${m.hidden ? '<p class="placeholder">This profile is private.</p>' : `
         ${m.bio ? `<div class="prose member-bio">${esc(m.bio).replace(/\n/g, '<br />')}</div>` : ''}
@@ -95,6 +96,10 @@
         <h2 style="margin-top:40px">Recent ratings</h2>
         ${(r.ratings || []).length ? `<ul class="member-ratings">${r.ratings.map((x) => `<li><a href="/matches/${esc(x.match_id)}/">${esc(titles[x.match_id] || x.match_id)}</a> <span class="fan-avg">${Number(x.rating).toFixed(2)}★</span></li>`).join('')}</ul>` : '<p class="muted">No ratings yet.</p>'}`}`;
   }
+
+  document.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-report-member]')) window.WRReport?.({ handle: decodeURIComponent(location.pathname.split('/')[2]) });
+  });
 
   // Other page scripts wait on `WRMember.ready` (a promise, so it can't be
   // missed the way an event could if it fired before they loaded).

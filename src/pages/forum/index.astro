@@ -1,0 +1,27 @@
+---
+// Forum front page: the rooms, billed like a fight card, then the latest threads.
+import '../../styles/forum.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import { ROOMS } from '../../lib/site';
+---
+<Base title="Forum" section="/forum/" description="Talk wrestling with other fans: show nights, classic matches, star ratings, fantasy booking and a thread for every review.">
+  <Crumbs trail={[['Forum']]} />
+  <div data-forum="front">
+    <section class="section wrap">
+      <div class="f-head">
+        <div><h1>The forum</h1><p class="lede">Tonight’s card. Pick a room and say your piece.</p></div>
+        <div class="f-head-tools"><a class="btn" href="/forum/new/">Start a thread</a><a href="/forum/rules/">House rules</a><a href="/forum/mod/" data-mod-link hidden>Moderator desk</a></div>
+      </div>
+      <ul class="f-card">{ROOMS.map((r) => <li><a href={`/forum/r/${r.id}/`}><b>{r.name}</b><span>{r.note}</span><small data-room={r.id}></small></a></li>)}</ul>
+    </section>
+    <section class="section wrap" data-following-box hidden><h2>Threads you follow</h2><div data-following></div></section>
+    <section class="section wrap">
+      <h2 data-latest-title>Latest threads</h2>
+      <form class="f-search" role="search" action="/forum/"><label class="visually-hidden" for="forumFind">Search thread titles</label><input id="forumFind" type="search" name="q" maxlength="60" placeholder="Search thread titles" /><button class="btn ghost" type="submit">Search</button></form>
+      <div data-latest aria-live="polite"><p class="placeholder">Loading threads…</p></div>
+    </section>
+  </div>
+  <ForumScripts slot="scripts" />
+</Base>

@@ -1,0 +1,23 @@
+---
+// One room and its threads.
+import '../../../styles/forum.css';
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import ForumScripts from '../../../components/ForumScripts.astro';
+import { ROOMS } from '../../../lib/site';
+export const getStaticPaths = () => ROOMS.map((room) => ({ params: { room: room.id }, props: { room } }));
+const { room } = Astro.props;
+const byMatch = room.id === 'matches';
+const empty = byMatch ? 'No match has been talked about yet. <a href="/matches/all/">Pick a review</a> and be first.' : `It’s quiet in here. <a href="/forum/new/?room=${room.id}">Start the first thread</a>.`;
+---
+<Base title={`${room.name} forum`} section="/forum/" description={`${room.note}. A room in The Workrate Report forum.`}>
+  <Crumbs trail={[['Forum', '/forum/'], [room.name]]} />
+  <section class="section wrap" data-forum="room" data-room={room.id} data-empty={empty}>
+    <div class="f-head">
+      <div><h1>{room.name}</h1><p class="lede">{room.note}.</p></div>
+      <div class="f-head-tools">{byMatch ? <a class="btn" href="/matches/all/">Pick a match</a> : <a class="btn" href={`/forum/new/?room=${room.id}`}>Start a thread</a>}<a href="/forum/rules/">House rules</a></div>
+    </div>
+    <div data-latest aria-live="polite" style="margin-top:32px"><p class="placeholder">Loading threads…</p></div>
+  </section>
+  <ForumScripts slot="scripts" />
+</Base>

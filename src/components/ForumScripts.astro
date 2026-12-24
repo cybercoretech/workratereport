@@ -1,0 +1,9 @@
+---
+// Room names plus forum.js, for any page that shows forum posts.
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { ROOMS } from '../lib/site';
+const v = createHash('sha256').update(readFileSync('public/js/forum.js')).digest('hex').slice(0, 10);
+---
+<script is:inline type="application/json" id="forumRooms" set:html={JSON.stringify(ROOMS)}></script>
+<script is:inline src={`/js/forum.js?v=${v}`} defer></script>

@@ -1,0 +1,61 @@
+// One thread: GET a page of posts, POST a reply, PUT to follow or unfollow,
+// PATCH for moderators (pin, lock, hide, move, spoiler, title).
+import { fail, json, type Env } from '../../../_lib/env';
+import { currentMember } from '../../../_lib/members';
+import { MATCH_ROOM, PAGE, addPost, idOf, isMod, isRoom, line, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
+
+const load = async (env: Env, id: number) => (await threads(env, 'WHERE t.id = ?1', [id], 1))[0];
+
+export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
+  const id = idOf(params.id), me = await currentMember(env, request), t = await load(env, id);
+  if (!t || (t.hidden && !isMod(me))) return fail(404, 'That thread doesn’t exist or was removed');
+  const pages = Math.max(1, Math.ceil(t.posts / PAGE)), page = Math.min(pageOf(request.url), pages);
+  const following = await markSeen(env, id, me, Math.min(t.posts, page * PAGE));
+  return json({ ok: true, thread: t, page, pages, posts: await postsOf(env, id, page, me), signedIn: Boolean(me), mod: isMod(me), following });
+};
+
+export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }) => {
+  const w = await writer(env, request);
+  if (w instanceof Response) return w;
+  const id = idOf(params.id), t = await load(env, id);
+  if (!t || t.hidden) return fail(404, 'That thread doesn’t exist or was removed');
+  if (t.locked && !isMod(w.me)) return fail(403, 'This thread is locked');
+  const body = text(w.body.body);
+  if (!body) return fail(422, 'Write between 2 and 5,000 characters');
+  const no = await mayPost(env, w.me, body);
+  if (no) return no;
+  const post = await addPost(env, id, w.me, body);
+  return json({ ok: true, post, page: Math.ceil((t.posts + 1) / PAGE) }, 201);
+};
+
+export const onRequestPut: PagesFunction<Env> = async ({ request, env, params }) => {
+  const w = await writer(env, request);
+  if (w instanceof Response) return w;
+  const id = idOf(params.id), on = w.body.follow === true;
+  if (on) await env.DB.prepare('INSERT OR IGNORE INTO forum_follows (member, thread, seen) SELECT ?1, id, posts FROM forum_threads WHERE id = ?2 AND hidden = 0').bind(w.me.id, id).run();
+  else await env.DB.prepare('DELETE FROM forum_follows WHERE member = ?1 AND thread = ?2').bind(w.me.id, id).run();
+  return json({ ok: true, following: on });
+};
+
+export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params }) => {
+  const w = await writer(env, request);
+  if (w instanceof Response) return w;
+  if (!isMod(w.me)) return fail(403, 'Moderators only');
+  const id = idOf(params.id), t = await load(env, id);
+  if (!t) return fail(404, 'No such thread');
+  const set: Record<string, unknown> = {};
+  for (const k of ['pinned', 'locked', 'hidden', 'spoiler'] as const) if (typeof w.body[k] === 'boolean') set[k] = w.body[k] ? 1 : 0;
+  if (w.body.room !== undefined) {
+    if (!isRoom(w.body.room) || t.match || w.body.room === MATCH_ROOM) return fail(422, 'It can’t move there');
+    set.room = w.body.room;
+  }
+  if (w.body.title !== undefined) {
+    const title = line(w.body.title, 4, 120);
+    if (!title) return fail(422, 'Give it a title of 4 to 120 characters');
+    set.title = title;
+  }
+  const keys = Object.keys(set);
+  if (!keys.length) return fail(422, 'Nothing to change');
+  await env.DB.prepare(`UPDATE forum_threads SET ${keys.map((k, i) => `${k} = ?${i + 1}`).join(', ')} WHERE id = ?${keys.length + 1}`).bind(...keys.map((k) => set[k]), id).run();
+  return json({ ok: true, thread: await load(env, id) });
+};

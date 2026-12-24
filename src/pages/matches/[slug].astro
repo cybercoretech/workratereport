@@ -1,11 +1,13 @@
 ---
 import { getCollection, getEntry, getEntries, render } from 'astro:content';
+import '../../styles/forum.css';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Stars from '../../components/Stars.astro';
 import Video from '../../components/Video.astro';
 import MatchGrid from '../../components/MatchGrid.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
 import { fmtDate, matches } from '../../lib/site';
 import { value, isFiveStar } from '../../lib/ratings';
 
@@ -103,10 +105,16 @@ const typeLabel = m.type.replace(/-/g, ' ');
     </aside>
   </section>
 
+  <section class="section wrap" id="discuss" data-pagefind-ignore>
+    <h2>Discuss this match</h2>
+    <div data-match-thread={match.id}><p class="placeholder">Loading the discussion…</p></div>
+  </section>
+
   {related.length > 0 && (
     <section class="section wrap">
       <SectionHead eyebrow="Related" title="More from these wrestlers" />
       <MatchGrid list={related} />
     </section>
   )}
+  <ForumScripts slot="scripts" />
 </Base>
