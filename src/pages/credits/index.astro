@@ -6,6 +6,7 @@ import InfoPage from '../../components/InfoPage.astro';
 import { allPhotos } from '../../lib/facts';
 import { allTributePhotos } from '../../lib/tributes';
 import { allLogos } from '../../lib/promos';
+import { titlePhotos } from '../../lib/titles';
 const promoNames = Object.fromEntries((await getCollection('promotions')).map((p) => [p.id, p.data.name]));
 const logos = allLogos().filter((l) => promoNames[l.slug]);
 const names = Object.fromEntries((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
@@ -28,6 +29,16 @@ const photos = allPhotos().filter((p) => names[p.slug]).sort((a, b) => names[a.s
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
         <div><b>{decodeURIComponent(photo.source.split('File:')[1]).replaceAll('_', ' ').replace(/\.\w+$/, '')}</b>{photo.credit} · {photo.license_url ? <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> : photo.license} · <a href={photo.source} rel="noopener" target="_blank">source</a></div>
+      </div>
+    ))}
+  </div>
+  <h2 style="margin-top:48px">Title history</h2>
+  <p>Belt drawings on the <a href="/titles/">Title history</a> pages are our own artwork and copy no real belt. Dates and places come from Wikipedia's title lists, linked on each page. These photos of champions are resized copies under the same terms.</p>
+  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+    {titlePhotos.map((photo) => (
+      <div class="credit-item">
+        <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
+        <div><b><a href={`/titles/${photo.title}/`}>{photo.alt}</a></b>{photo.credit} · {photo.license_url ? <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> : photo.license} · <a href={photo.source} rel="noopener" target="_blank">source</a></div>
       </div>
     ))}
   </div>

@@ -1,0 +1,7 @@
+---
+// A champion's name as the record books give it, linked to our profile where we have one.
+import { pieces } from '../lib/titles';
+interface Props { name: string; date: string; links?: boolean }
+const { name, date, links = true } = Astro.props;
+---
+{pieces(name, date).map((p) => (p.id && links ? <a href={`/wrestlers/${p.id}/`}>{p.text}</a> : <>{p.text}</>))}

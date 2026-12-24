@@ -1,0 +1,69 @@
+---
+// One title: belt, champion, records and every reign.
+import { getEntry } from 'astro:content';
+import '../../styles/titles.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import PromoLogo from '../../components/PromoLogo.astro';
+import Champion from '../../components/Champion.astro';
+import TitleCard from '../../components/TitleCard.astro';
+import { titles, titlesIn, beltSrc, reignsOf, recordsOf, holderOf, photosOf, wikiUrl } from '../../lib/titles';
+import { checked } from '../../lib/champions';
+import { fmtFactDate } from '../../lib/facts';
+export const getStaticPaths = () => titles.map((t) => ({ params: { id: t.id }, props: { t } }));
+const { t } = Astro.props;
+const promo = (await getEntry('promotions', t.promotion))!.data;
+const reigns = reignsOf(t.id), rec = recordsOf(t.id), holder = holderOf(t), photos = photosOf(t.id);
+const final = reigns.findLast((r) => !r.vacant)!;
+const others = titlesIn(t.promotion).filter((x) => x.id !== t.id);
+const num = (n: number) => n.toLocaleString('en-US');
+const numbered = reigns.some((r) => r.no != null);
+const span = `${reigns[0].date.slice(0, 4)}–${t.retired ? reigns.at(-1)!.date.slice(0, 4) : 'today'}`;
+// Long lists get jump links by decade.
+const decade = (d: string) => `${d.slice(0, 3)}0`;
+const decades = [...new Set(reigns.map((r) => decade(r.date)))];
+const firstOf = new Map(decades.map((d) => [reigns.find((r) => decade(r.date) === d), d]));
+---
+<Base title={`${t.name} history`} section="/titles/" vault={!!t.retired} search="Title" description={`Every ${t.name} reign from ${span}: champions, dates, places and records.`}>
+  <Crumbs trail={[['Title history', '/titles/'], [t.name]]} />
+  <section class:list={['hero', t.retired && 'vault-hero']}><div class="hero-glow" aria-hidden="true"></div><div class="wrap belt-hero">
+    <div>
+      <p class="eyebrow">{promo.short} · {span}</p>
+      <h1>{t.name}</h1>
+      <p class="lede">{holder ? <>Held by <b><Champion name={holder.champion} date={holder.date} /></b> since {fmtFactDate(holder.date)}.</> : t.retired ? <>Retired. The last champion was <b><Champion name={final.champion} date={final.date} /></b>.</> : `Vacant since ${fmtFactDate(reigns.at(-1)!.date)}.`}</p>
+      <a class="belt-promo" href={`/promotions/${t.promotion}/`}><PromoLogo slug={t.promotion} short={promo.short} size="xs" /> <span>{promo.name}</span></a>
+    </div>
+    <figure class="belt-big"><img src={beltSrc(t.id)} alt={`A drawing of a championship belt reading ${t.plate}`} width="720" height="380" /><figcaption>Our own artwork, not the real belt.</figcaption></figure>
+  </div></section>
+  <section class:list={['section wrap belt-facts', photos.length > 0 && 'has-photo']}>
+    <dl class="belt-records">
+      <div><dt>First champion</dt><dd><Champion name={rec.first.champion} date={rec.first.date} /><small>{fmtFactDate(rec.first.date)}</small></dd></div>
+      {rec.longest && <div><dt>Longest reign</dt><dd><Champion name={rec.longest.champion} date={rec.longest.date} /><small>{num(rec.longest.days!)} days{rec.longest.now && ' so far'}</small></dd></div>}
+      {rec.top > 1 && <div><dt>Most reigns</dt><dd>{rec.most.slice(0, 3).map((m) => <span><Champion name={m.champion} date={rec.first.date} /></span>)}{rec.most.length > 3 && <span>and {rec.most.length - 3} more</span>}<small>{rec.top}{rec.most.length > 1 && ' each'}</small></dd></div>}
+      <div><dt>In the books</dt><dd>{num(rec.total)} reigns<small>{num(rec.champions)} {t.kind === 'tag' ? 'teams' : 'champions'}</small></dd></div>
+    </dl>
+    {photos.map((p) => <figure class="belt-photo">
+    <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
+    <figcaption><span>{p.alt}</span><small>Photo: {p.credit} · {p.license_url ? <a href={p.license_url} rel="license noopener" target="_blank">{p.license}</a> : p.license} · <a href={p.source} rel="noopener" target="_blank">Wikimedia Commons</a></small></figcaption>
+  </figure>)}
+  </section>
+  <section class="section wrap" id="reigns">
+    <SectionHead eyebrow={`As of ${fmtFactDate(checked)}`} title="Every reign" />
+    {decades.length > 2 && reigns.length > 30 && <nav aria-label="Jump to a decade"><ul class="chips">{decades.map((d) => <li><a href={`#d${d}`}>{d}s</a></li>)}</ul></nav>}
+    <table class="reigns" data-pagefind-ignore>
+      <caption class="visually-hidden">{t.name}: every reign in order</caption>
+      <thead><tr><th scope="col">No.</th><th scope="col">Champion</th><th scope="col">Won</th><th scope="col">Days</th><th scope="col">Where</th></tr></thead>
+      <tbody>{reigns.map((r) => (
+        <tr data-reign class:list={[r.vacant && 'is-vacant', r.now && 'is-now']} id={firstOf.has(r) ? `d${firstOf.get(r)}` : undefined}>
+          <td class="r-no">{r.no ?? (r.vacant || !numbered ? '' : '–')}</td>
+          <th scope="row">{r.vacant ? 'Vacant' : <><Champion name={r.champion} date={r.date} />{r.reign && r.reign > 1 ? <small> ({r.reign})</small> : null}</>}</th>
+          <td class="r-date">{fmtFactDate(r.date)}</td>
+          <td class="r-days">{r.vacant ? '' : r.now ? <b>Champion</b> : r.days != null ? <>{num(r.days)}<span> {r.days === 1 ? 'day' : 'days'}</span></> : <span class="visually-hidden">Not known</span>}</td>
+          <td class="r-where">{!r.vacant && [r.event, r.place].filter((x) => x && x !== 'N/A').join(' · ')}</td>
+        </tr>))}</tbody>
+    </table>
+    <p class="belt-note">{numbered && reigns.some((r) => !r.vacant && r.no == null) && 'A dash marks a reign the promotion does not count. '}Names are the ones used at the time. Dates and places: <a href={wikiUrl(t)} rel="noopener" target="_blank">Wikipedia</a>. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
+  </section>
+  {others.length > 0 && <section class="section wrap"><SectionHead eyebrow={promo.short} title="More titles" href="/titles/" cta="All titles" /><div class="belt-grid">{others.map((x) => <TitleCard t={x} />)}</div></section>}
+</Base>

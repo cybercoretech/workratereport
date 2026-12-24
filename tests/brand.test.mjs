@@ -36,7 +36,8 @@ test('every member avatar has art, and nothing asks for the old files', () => {
 });
 
 test('champion plates use the metal belt', () => {
-  assert.match(html('/wrestlers/mjf/'), /class="champ-text"><small><img src="\/brand\/belt\.webp"[^>]*alt=""/);
+  // The title's own belt drawing, or the W belt for a title without a history page.
+  assert.match(html('/wrestlers/mjf/'), /class="champ-text"><small><img src="\/titles\/aew-world\.webp"[^>]*alt=""/);
 });
 
 test('brand images stay light', () => {

@@ -7,10 +7,13 @@ import MatchGrid from '../../components/MatchGrid.astro';
 import WrestlerCard from '../../components/WrestlerCard.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
 import TitleList from '../../components/TitleList.astro';
+import TitleCard from '../../components/TitleCard.astro';
+import '../../styles/titles.css';
 import { matches, byRatingDesc } from '../../lib/site';
 import { promoFacts, prettyUrl, logoHost } from '../../lib/promos';
 import { fmtFactDate } from '../../lib/facts';
 import { titlesOf, titlesHeldBy, nowFor, checked } from '../../lib/champions';
+import { titlesIn } from '../../lib/titles';
 export async function getStaticPaths() {
   return (await getCollection('promotions')).map((p) => ({ params: { slug: p.id }, props: { p } }));
 }
@@ -74,6 +77,7 @@ const isVault = d.group !== 'modern';
   </section>
   {champs.length > 0 && <section class="section wrap"><SectionHead eyebrow={`Checked ${fmtFactDate(checked)}`} title="Current champions" />
     <TitleList promotion={p.id} /></section>}
+  {titlesIn(p.id).length > 0 && <section class="section wrap"><SectionHead eyebrow="Every champion" title="Title history" href="/titles/" cta="All titles" /><div class="belt-grid">{titlesIn(p.id).map((t) => <TitleCard t={t} />)}</div></section>}
   {here.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={`With ${d.short} now`} /><div class="grid">{here.map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
   {past.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={here.length > 0 ? `Worked in ${d.short} before` : `${d.short} wrestlers`} /><div class="grid">{past.slice(0, 12).map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
   {list.length > 0 && <section class="section wrap"><SectionHead eyebrow="Reviewed" title="Matches, best first" href={`/matches/promotion/${p.id}/`} /><MatchGrid list={list.slice(0, 6)} /></section>}

@@ -4,12 +4,13 @@
 import { getEntry } from 'astro:content';
 import PromoLogo from './PromoLogo.astro';
 import { titlesHeldBy } from '../lib/champions';
-interface Props { slug: string }
-const held = await Promise.all(titlesHeldBy(Astro.props.slug).map(async (t) => ({ ...t, promo: await getEntry('promotions', t.promotion) })));
+import { titleFor, beltSrc } from '../lib/titles';
+interface Props { slug: string; links?: boolean }
+const held = await Promise.all(titlesHeldBy(Astro.props.slug).map(async (t) => ({ ...t, promo: await getEntry('promotions', t.promotion), history: titleFor(t.promotion, t.title) })));
 ---
 {held.map((t) => (
   <span class="champ-plate">
     <PromoLogo slug={t.promotion} short={t.promo?.data.short ?? t.promotion} size="xs" />
-    <span class="champ-text"><small><img src="/brand/belt.webp" alt="" width="192" height="108" loading="lazy" />Current champion</small><b>{t.title}</b></span>
+    <span class="champ-text"><small><img src={t.history ? beltSrc(t.history.id) : '/brand/belt.webp'} alt="" width="192" height="108" loading="lazy" />Current champion</small><b>{t.history && Astro.props.links ? <a href={`/titles/${t.history.id}/`}>{t.title}</a> : t.title}</b></span>
   </span>
 ))}

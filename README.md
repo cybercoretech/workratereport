@@ -112,6 +112,15 @@ node scripts/fetch-wrestler-data.mjs --photos   # fetch hand-picked photos that 
 
 Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides them: the Commons file name, plus an optional crop as fractions (`[x, y, width, height]`). Look at every picture before adding it; a name search also returns other people.
 
+### Title history (`/titles/`)
+
+- `src/data/title-picks.json` lists the titles: id, promotion, Wikipedia page, belt lettering, and `current` (its name in `champions.json`) or `retired`.
+- `src/data/title-history.json` is generated. After a title change, update `champions.json` first, then run `python3 scripts/fetch_title_history.py --fresh <title-id>`. It keeps facts only (who, when, where, how long), never Wikipedia's wording.
+- **No spoilers:** the script leaves out future dates and any change from the last 45 days that `champions.json` does not confirm. Only add a taped change to `champions.json` once it has aired.
+- Belts are our own drawings: `brand/tools/make_title_belts.py [title-id ...]`. Never copy or trace a real belt.
+- Photos of champions: add to `src/data/title-photo-picks.json`, run `node scripts/fetch-title-photos.mjs`, and look at every photo. Pick photos of people, not close-ups of a belt, because the design belongs to the promotion.
+- Names link to a profile only on an exact match (`ALIAS` in `src/lib/titles.ts` holds old ring names). Every reign on record is listed, including those of people we do not profile.
+
 ### In memory (`/tributes/`)
 
 `src/data/tributes.json` holds the write-ups and the roll for the year. Every name needs two sources; leave out an age when reports disagree, and give a cause of death only as officials stated it. Photos are listed in `src/data/tribute-picks.json` and fetched with `node scripts/fetch-tribute-photos.mjs`. The full pages are `src/pages/tributes/bray-wyatt.astro` and `bronson-reed.astro`.
@@ -183,10 +192,11 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 | `functions/` | Cloudflare Pages Functions: `/api/desk/*` (login, session, publish match, add wrestler, log) and `_lib/` helpers |
 | `tests/` | `npm test`: checks on the built site |
 | `migrations/` | D1 schema (`workrate-report` database): 0001 desk, 0002 members, sessions, OAuth state, fan ratings, rate limits |
-| `scripts/` | `set-desk-password.mjs`, `fetch-wrestler-data.mjs`, `fetch-tribute-photos.mjs`, `fetch-promotion-data.mjs`, `contrast-audit.mjs` |
+| `scripts/` | `set-desk-password.mjs`, `fetch-wrestler-data.mjs`, `fetch-tribute-photos.mjs`, `fetch-title-photos.mjs`, `fetch_title_history.py`, `fetch-promotion-data.mjs`, `contrast-audit.mjs` |
 | `src/data/` | `wrestler-facts.json`, `promotion-facts.json` (generated: Wikidata facts, photo and logo credits) |
 | `public/promotions/` | Free-license promotion logos (see `/credits/`) |
 | `public/wrestlers/` | Wrestler photos (free licenses, see `/credits/`) |
+| `public/titles/` | Our own belt drawings, and `photos/` of champions (free licenses, see `/credits/`) |
 | `public/tributes/` | Photos for the In memory pages (free licenses, see `/credits/`) |
 | `wrangler.toml` | Pages config: D1 binding, repo/branch vars (no secrets) |
 | `brand/` | Source graphics and generators |
