@@ -50,6 +50,8 @@ Status: **Blueprint v1.1** (2026-10-16). Phase 0 (brand) merged; Phase 1 (Astro 
   /wrestlers/legends/               Classic-era greats
   /wrestlers/factions/              Four Horsemen, Bullet Club, The Elite, ...
   /wrestlers/factions/<slug>/       One faction
+  /titles/                          Title history: every belt, by promotion
+  /titles/[title]/                  Champion, records and every reign
   /tributes/                        In memory: those we lost this year
   /tributes/bray-wyatt/             Special tribute (also /tributes/bronson-reed/)
   /wrestlers/<slug>/                A single profile

@@ -27,7 +27,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
     ['/matches/modern/', 'Modern era', 'WWE, AEW, NJPW and more'], ['/matches/classic/', 'Classic era', 'NWA, WCW, WWF and ECW'],
     ['/matches/promotion/', 'By promotion', 'Pick a company'], ['/matches/year/', 'By year', 'Pick a year'],
     ['/watch/', 'Watch', 'Official video and where to stream'] ] },
-  { id: 'current', label: 'Current', items: [['/current/', 'All current promotions', 'Everyone on one page']] },
+  { id: 'current', label: 'Current', items: [['/current/', 'All current promotions', 'Everyone on one page'], ['/titles/', 'Title history', 'Every champion, every belt']] },
   { id: 'rankings', label: 'Rankings', items: [
     ['/matches/top-rated/', 'Top rated matches', 'Best first'], ['/me-vs-meltzer/', 'Me vs. Meltzer', 'Where the ratings differ'],
     ['/ratings/', 'How we rate', 'What the stars mean'] ] },
@@ -63,6 +63,7 @@ export const SECTIONS = [
     ['/vault/jcp-nwa/', 'JCP / NWA'], ['/vault/wcw/', 'WCW'], ['/vault/wwf/', 'WWF'], ['/vault/ecw/', 'ECW'],
     ['/vault/territories/', 'Territories'], ['/vault/events/', 'Events'], ['/vault/feuds/', 'Feuds'] ] },
   { href: '/promotions/', label: 'Promotions', sub: [] },
+  { href: '/titles/', label: 'Title history', sub: [] },
   { href: '/dna/', label: 'Territory DNA', sub: [] },
   { href: '/me-vs-meltzer/', label: 'Me vs. Meltzer', sub: [] },
   { href: '/on-this-day/', label: 'On this day', sub: [] },

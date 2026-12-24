@@ -1,0 +1,32 @@
+---
+// Title histories: every championship we track, by promotion, current ones first.
+import { getCollection } from 'astro:content';
+import '../../styles/titles.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import TitleCard from '../../components/TitleCard.astro';
+import { titles, reignsOf } from '../../lib/titles';
+const promos = new Map((await getCollection('promotions')).map((p) => [p.id, p.data]));
+const groups = (list: typeof titles) => [...new Set(list.map((t) => t.promotion))].map((id) => ({ id, name: promos.get(id)!.name, short: promos.get(id)!.short, list: list.filter((t) => t.promotion === id) }));
+const active = groups(titles.filter((t) => !t.retired)), retired = groups(titles.filter((t) => t.retired));
+const reigns = titles.reduce((n, t) => n + reignsOf(t.id).filter((r) => !r.vacant).length, 0);
+---
+<Base title="Title history" section="/titles/" search="Title" description="Every champion of the major wrestling titles, past and present: WWE, AEW, TNA, New Japan, WCW, ECW, the AWA and more.">
+  <Crumbs trail={[['Title history']]} />
+  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap belt-hero"><div>
+    <p class="eyebrow">The gold</p>
+    <h1>Title history</h1>
+    <p class="lede">Who held it, for how long, and where it changed hands. {titles.length} titles and {reigns.toLocaleString('en-US')} reigns, from the territories to last week.</p>
+    <nav class="belt-jump" aria-label="Jump to a promotion"><ul class="chips">{[...active, ...retired.filter((g) => !active.some((a) => a.id === g.id))].map((g) => <li><a href={`#${active.includes(g) ? 'now' : 'then'}-${g.id}`}>{g.short}</a></li>)}</ul></nav>
+  </div><img class="belt-hub" src="/brand/belt-large.webp" alt="" width="1000" height="600" /></div></section>
+  <section class="section wrap" id="active">
+    <SectionHead eyebrow="Still defended" title="Current titles" />
+    {active.map((g) => <div class="belt-group" id={`now-${g.id}`}><h3><a href={`/promotions/${g.id}/`}>{g.name}</a></h3><div class="belt-grid">{g.list.map((t) => <TitleCard t={t} />)}</div></div>)}
+  </section>
+  <section class="section wrap" id="retired">
+    <SectionHead eyebrow="In the vault" title="Retired titles" />
+    {retired.map((g) => <div class="belt-group" id={`then-${g.id}`}><h3><a href={`/promotions/${g.id}/`}>{g.name}</a></h3><div class="belt-grid">{g.list.map((t) => <TitleCard t={t} />)}</div></div>)}
+    <p class="belt-note">The belts are our own artwork, not the real designs. Dates and places come from each title's Wikipedia list; the link is on every page. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
+  </section>
+</Base>

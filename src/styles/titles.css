@@ -1,0 +1,75 @@
+/* Title histories. The belts are transparent, so they sit straight on the page. */
+.belt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.belt-card { display: grid; gap: 12px; align-content: start; padding: 18px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); text-decoration: none; min-width: 0; }
+.belt-card img { width: 100%; height: auto; }
+.belt-card span { display: grid; gap: 5px; font-family: var(--ui); }
+.belt-card b { font-size: 17px; line-height: 1.25; }
+.belt-card small { font-size: 14px; line-height: 1.4; color: var(--soft); }
+.belt-card:hover { border-color: var(--gold); }
+.belt-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.pyro .belt-card img { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.pyro .belt-card:hover img { transform: scale(1.05) rotate(-1deg); }
+.belt-group { scroll-margin-top: calc(var(--header-h) + 20px); margin-bottom: 44px; }
+.belt-group h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 0 0 16px; }
+.belt-group h3 a { color: inherit; text-decoration: none; }
+.belt-group h3 a:hover { text-decoration: underline; }
+.belt-jump { margin-top: 26px; }
+.belt-note { font: 14px/1.6 var(--ui); color: var(--muted); max-width: 76ch; margin-top: 22px; }
+
+.belt-hero { display: grid; gap: 30px; align-items: center; }
+.belt-hero h1 { overflow-wrap: break-word; }
+.belt-big { margin: 0; }
+.belt-big img { display: block; width: 100%; height: auto; }
+.belt-big figcaption { font: 13px/1.4 var(--ui); color: var(--muted); text-align: center; margin-top: 10px; }
+.belt-promo { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; min-height: 44px; font: 600 16px/1.3 var(--ui); }
+@media (min-width: 860px) { .belt-hero { grid-template-columns: 1fr 1.1fr; gap: 48px; } }
+
+.belt-promo .plogo.is-xs:not(.on-dark, .is-badge) { background: #f2eee6; }
+
+.belt-records { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 26px; margin: 0; align-content: start; }
+.belt-records div { border-top: 3px solid var(--gold); padding-top: 14px; }
+.belt-records dt { font: 600 14px/1.3 var(--ui); color: var(--muted); }
+.belt-records dd { margin: 8px 0 0; font: 700 21px/1.25 var(--ui); color: var(--text); }
+.belt-records dd > span { display: block; }
+.belt-records dd > span + span { margin-top: 8px; }
+.belt-records small { display: block; margin-top: 6px; font: 400 15px/1.4 var(--ui); color: var(--soft); }
+
+.belt-hub { width: 100%; height: auto; }
+.belt-facts { display: grid; gap: 36px; }
+.belt-photo { margin: 0; display: grid; gap: 12px; }
+.belt-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 620px; border-radius: 10px; }
+.belt-photo figcaption { display: grid; gap: 5px; font: 16px/1.45 var(--ui); color: var(--soft); }
+.belt-photo small { font-size: 12px; color: var(--muted); }
+@media (min-width: 860px) { .belt-facts.has-photo { grid-template-columns: 1fr 1.1fr; gap: 48px; } .has-photo .belt-records { grid-template-columns: 1fr 1fr; align-content: center; } }
+
+.reigns { width: 100%; border-collapse: collapse; font: 16px/1.45 var(--ui); margin-top: 18px; }
+.reigns th, .reigns td { text-align: left; vertical-align: baseline; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+.reigns thead th { font-size: 14px; color: var(--muted); font-weight: 600; }
+.reigns tbody th { font-weight: 700; color: var(--text); width: 34%; }
+.reigns tbody small { font-weight: 400; color: var(--muted); }
+.reigns td { color: var(--soft); font-variant-numeric: tabular-nums; }
+.reigns .r-date { white-space: nowrap; }
+.reigns tr { scroll-margin-top: calc(var(--header-h) + 20px); }
+.reigns .is-vacant th { font-weight: 400; color: var(--muted); }
+.reigns .is-now { background: color-mix(in srgb, var(--gold) 14%, transparent); }
+.reigns .r-days b { color: var(--gold); }
+@media (min-width: 700px) { .reigns .r-days span:not(.visually-hidden) { display: none; } .reigns .r-no { width: 3.2em; } .reigns .is-now > :first-child { padding-left: 10px; } }
+@media (max-width: 699px) {
+  .reigns, .reigns tbody { display: block; }
+  .reigns thead { display: none; }
+  .reigns tr { display: grid; grid-template-columns: 2.6em 1fr auto; gap: 2px 8px; padding: 13px 6px; border-bottom: 1px solid var(--line); }
+  .reigns th, .reigns td { padding: 0; border: 0; }
+  .reigns tbody th { width: auto; grid-column: 2; }
+  .reigns .r-no { grid-row: 1; grid-column: 1; }
+  .reigns .r-days { grid-column: 3; grid-row: 1; white-space: nowrap; }
+  .reigns .r-date { grid-column: 2 / 4; font-size: 15px; }
+  .reigns .r-where { grid-column: 2 / 4; font-size: 14px; color: var(--muted); }
+  .reigns .r-where:empty, .reigns .r-days:empty { display: none; }
+}
+
+.held { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 4px 34px; }
+.held a { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 10px 0; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); font-family: var(--ui); }
+.held img { width: 92px; height: auto; }
+.held b { display: block; font-size: 16px; line-height: 1.25; }
+.held a:hover b { text-decoration: underline; }
+.held small { display: block; margin-top: 3px; font-size: 14px; color: var(--soft); }
