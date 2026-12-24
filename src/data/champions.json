@@ -360,6 +360,93 @@
    "source": "https://www.noah.co.jp/"
   },
   {
+   "title": "Triple Crown Heavyweight Champion",
+   "promotion": "ajpw",
+   "holders": [
+    "kento-miyahara"
+   ],
+   "source": "https://www.all-japan.co.jp/champ/"
+  },
+  {
+   "title": "World Junior Heavyweight Champion",
+   "promotion": "ajpw",
+   "holders": [],
+   "also": [
+    "Dan Tamura"
+   ],
+   "source": "https://www.all-japan.co.jp/champ/"
+  },
+  {
+   "title": "World Tag Team Champions",
+   "promotion": "ajpw",
+   "holders": [],
+   "also": [
+    "Jun Saito",
+    "Rei Saito"
+   ],
+   "team": "Saito Brothers",
+   "source": "https://www.all-japan.co.jp/champ/"
+  },
+  {
+   "title": "All Asia Tag Team Champions",
+   "promotion": "ajpw",
+   "holders": [],
+   "also": [
+    "MUSASHI",
+    "Seiki Yoshioka"
+   ],
+   "source": "https://www.all-japan.co.jp/champ/"
+  },
+  {
+   "title": "GAORA TV Champion",
+   "promotion": "ajpw",
+   "holders": [],
+   "also": [
+    "Oddyssey"
+   ],
+   "source": "https://www.all-japan.co.jp/champ/"
+  },
+  {
+   "title": "Open the Dream Gate Champion",
+   "promotion": "dragon-gate",
+   "holders": [
+    "yoshiki-kato"
+   ],
+   "source": "https://www.gaora.co.jp/dragongate/data/title/single.html"
+  },
+  {
+   "title": "Open the Brave Gate Champion",
+   "promotion": "dragon-gate",
+   "holders": [],
+   "also": [
+    "Homare"
+   ],
+   "source": "https://www.gaora.co.jp/dragongate/data/title/brave.html"
+  },
+  {
+   "title": "Open the Twin Gate Champions",
+   "promotion": "dragon-gate",
+   "holders": [],
+   "also": [
+    "Susumu Yokosuka",
+    "Kagetora"
+   ],
+   "team": "Paradox",
+   "source": "https://www.gaora.co.jp/dragongate/data/title/twin.html"
+  },
+  {
+   "title": "Open the Triangle Gate Champions",
+   "promotion": "dragon-gate",
+   "holders": [],
+   "also": [
+    "KAI",
+    "Jason Lee",
+    "Ryu Fuda"
+   ],
+   "team": "Gajadokuro",
+   "source": "https://www.gaora.co.jp/dragongate/data/title/tag.html"
+  },
+  {
    "title": "IWGP Heavyweight Champion",
    "promotion": "njpw",
    "holders": [],

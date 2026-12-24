@@ -1,6 +1,6 @@
 ---
 name: "Keiji Mutoh"
-promotions: [njpw, wcw]
+promotions: [njpw, wcw, ajpw]
 eras: [classic]
 featured: false
 breakout: "His face-painted alter ego the Great Muta caused a sensation in WCW in 1989, with mist and moonsaults that American fans had never seen."

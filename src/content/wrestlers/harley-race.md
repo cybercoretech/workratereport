@@ -1,6 +1,6 @@
 ---
 name: "Harley Race"
-promotions: [jcp-nwa, wwf]
+promotions: [jcp-nwa, wwf, ajpw]
 eras: [classic]
 featured: false
 breakout: "Winning the NWA World title from Dory Funk Jr. in 1973 made the tough Missouri brawler the touring world champion, the first of eight reigns."

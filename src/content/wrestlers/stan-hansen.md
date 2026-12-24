@@ -1,6 +1,6 @@
 ---
 name: "Stan Hansen"
-promotions: [awa, wwf]
+promotions: [awa, wwf, ajpw]
 eras: [classic]
 featured: false
 breakout: "His stiff, wild-cowboy brawling in New Japan and All Japan from the late 1970s made him one of the most popular foreign wrestlers in Japanese history."

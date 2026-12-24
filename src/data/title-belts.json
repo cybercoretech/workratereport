@@ -341,5 +341,48 @@
   "owner": "the promotion or its successor",
   "file": "USWA-UH.jpg",
   "source": "https://en.wikipedia.org/wiki/File:USWA-UH.jpg"
+ },
+ "ajpw-triple-crown": {
+  "owner": "All Japan Pro Wrestling",
+  "file": "Triple Crown Heavyweight Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:Triple_Crown_Heavyweight_Championship.png"
+ },
+ "ajpw-all-asia": {
+  "owner": "All Japan Pro Wrestling",
+  "file": "All Asia Tag Team Championship belts.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:All_Asia_Tag_Team_Championship_belts.jpg"
+ },
+ "ajpw-gaora": {
+  "owner": "All Japan Pro Wrestling",
+  "file": "All Japan Pro Wrestling GAORA TV Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:All_Japan_Pro_Wrestling_GAORA_TV_Championship.png"
+ },
+ "dg-dream": {
+  "owner": "Dragongate",
+  "file": "Open the Dream Gate Championship belt 2020.png",
+  "source": "https://en.wikipedia.org/wiki/File:Open_the_Dream_Gate_Championship_belt_2020.png"
+ },
+ "dg-brave": {
+  "owner": "Dragongate",
+  "file": "Open the Brave Gate Championship belt.png",
+  "source": "https://en.wikipedia.org/wiki/File:Open_the_Brave_Gate_Championship_belt.png"
+ },
+ "dg-twin": {
+  "owner": "Dragongate",
+  "file": "Open the Twin Gate Championship.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:Open_the_Twin_Gate_Championship.jpg"
+ },
+ "dg-triangle": {
+  "owner": "Dragongate",
+  "file": "Open the Triangle Gate Championship belt.png",
+  "source": "https://en.wikipedia.org/wiki/File:Open_the_Triangle_Gate_Championship_belt.png"
+ },
+ "ajpw-junior": {
+  "owner": "All Japan Pro Wrestling",
+  "file": "Hikaru Sato World Junior Heavyweight Champion (AJPW).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hikaru_Sato_World_Junior_Heavyweight_Champion_(AJPW).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "ゾーヒョー"
  }
 }

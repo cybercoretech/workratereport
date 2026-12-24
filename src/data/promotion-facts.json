@@ -577,5 +577,41 @@
       "source": "https://commons.wikimedia.org/wiki/File:ProWrestlinNoahJPlogo.svg"
     },
     "logo_rejected": null
+  },
+  "ajpw": {
+    "qid": "Q1359107",
+    "label": "All Japan Pro Wrestling",
+    "founded": "1972-10-21",
+    "dissolved": null,
+    "founders": [
+      "Giant Baba"
+    ],
+    "owners": [],
+    "headquarters": "Yushima",
+    "country": "Japan",
+    "website": "http://www.all-japan.co.jp/",
+    "logo": {
+      "src": "/promotions/ajpw.png",
+      "width": 267,
+      "height": 200,
+      "credit": "All Japan Pro Wrestling",
+      "license": "PD",
+      "license_url": null,
+      "source": "https://en.wikipedia.org/wiki/File:All_Japan_Pro_Wrestling_Logo.png"
+    },
+    "logo_rejected": null
+  },
+  "dragon-gate": {
+    "qid": "Q717248",
+    "label": "Dragon Gate",
+    "founded": "2004",
+    "dissolved": null,
+    "founders": [],
+    "owners": [],
+    "headquarters": "Kobe",
+    "country": "Japan",
+    "website": "https://www.gaora.co.jp/dragongate/",
+    "logo": null,
+    "logo_rejected": null
   }
 }

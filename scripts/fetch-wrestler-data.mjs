@@ -49,7 +49,7 @@ const PIN = { 'seth-rollins': 'Q715014', 'rey-mysterio': 'Q44152', 'steve-willia
   'talla-tonga': 'Q41671742', 'grayson-waller': 'Q109120783', 'kendal-grey': 'Q128228001', 'jackson-drake': 'Q134710359', 'izzi-dame': 'Q124987917',
   'noam-dar': 'Q22958903', 'nikkita-lyons': 'Q110939231', 'queen-aminata': 'Q96251147', 'ilja-dragunov': 'Q72743507', 'jamie-hayter': 'Q67499163',
   'alex-windsor': 'Q115273183', 'austin-creed': 'Q2026559', 'josh-bishop': 'Q142092223', 'masha-slamovich': 'Q111749670', 'shotzi': 'Q81737982',
-  'silas-mason': 'Q138691017',
+  'silas-mason': 'Q138691017', 'kento-miyahara': 'Q11453386', 'yoshiki-kato': 'Q123406179',
   'el-grande-americano': 'Q134839736', 'la-catalina': 'Q82925716', 'rey-fenix': 'Q15663642', 'la-parka': 'Q139815838', 'hijo-de-dr-wagner-jr': 'Q16212582', 'galeno': 'Q117350958',
   'daga': 'Q5797462', 'angel': 'Q29452484', 'berto': 'Q60655517', 'big-mami': 'Q66283781', 'nino-hamburguesa': 'Q93314181' };
 // Second-chance searches by real name, for one-word ring names that search badly.

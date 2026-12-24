@@ -1,6 +1,6 @@
 ---
 name: "\"Dr. Death\" Steve Williams"
-promotions: [mid-south, jcp-nwa, wcw]
+promotions: [mid-south, jcp-nwa, wcw, ajpw]
 eras: [classic]
 featured: false
 breakout: "His legitimate toughness as a four-time All-American at Oklahoma made Bill Watts build Mid-South and the UWF around \"Dr. Death\" in the mid-1980s."

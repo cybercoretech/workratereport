@@ -1,11 +1,11 @@
 """Downloads the belt pictures Wikipedia uses, one at a time, with their owners and licenses.
 
-    python scripts/fetch_title_belts.py     then     python brand/tools/cut_title_belts.py [title-id ...]
+    python scripts/fetch_title_belts.py [title-id ...]     then     python brand/tools/cut_title_belts.py [title-id ...]
 
 Files go to node_modules/.cache/title-belts. Look at every picture, and record its owner in
 src/data/title-belts.json: most are NOT free to reuse and are shown here as fair use.
 """
-import json,urllib.request,urllib.parse,urllib.error,time,re,os
+import json,urllib.request,urllib.parse,urllib.error,time,re,os,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; CACHE=ROOT/'node_modules/.cache/title-belts'; (CACHE/'all').mkdir(parents=True,exist_ok=True); os.chdir(CACHE)
 UA='photo-credit-check/1.0'
@@ -30,13 +30,18 @@ F={
 'tna-world':['TNA World Championship Belt.png'],'tna-x':['TNA X Title.webp'],'tna-tag':['TNA Tag Titles.webp'],'tna-knockouts':['TNA KO Title.jpg'],
 'roh-world':['ROH World Championship.jpg','ROH World Title.jpg'],'roh-tag':['ROH World Tag Team Championship.jpg'],'roh-womens':["ROH Women's World Title.jpg"],
 'iwgp-heavy':['IWGP World Heavyweight Championship.jpg'],'iwgp-tag':['IWGP Tag Team Championship.PNG'],'iwgp-junior':['IWGP Junior Heavyweight Championship.PNG'],
-'ghc-heavy':['GHC Heavyweight Championship.png'],'cmll-heavy':['CMLL World Championship Belt.png'],
+'ghc-heavy':['GHC Heavyweight Championship.png'],'ajpw-triple-crown':['Triple Crown Heavyweight Championship.png'],
+'ajpw-all-asia':['All Asia Tag Team Championship belts.jpg'],'ajpw-gaora':['All Japan Pro Wrestling GAORA TV Championship.png'],
+'dg-dream':['Open the Dream Gate Championship belt 2020.png'],'dg-brave':['Open the Brave Gate Championship belt.png'],
+'dg-twin':['Open the Twin Gate Championship.jpg'],'dg-triangle':['Open the Triangle Gate Championship belt.png'],'cmll-heavy':['CMLL World Championship Belt.png'],
 'wcw-world':['WCW World Championship.png'],'wcw-tag':['WCW Tag Team Title.png'],'wcw-tv':['WCWworldtvbelt.JPG'],'wcw-cruiser':['Cruiserweight Championship.png'],
 'ecw-world':['ECW World Heavyweight Championship.png'],'ecw-tag':['ECW Tag Team Championship.png'],'ecw-tv':['ECW World Television Championship.png'],
 'awa-world':['AWAchampbelt.JPG'],'awa-tag':['AWA World Tag Team Championship.png'],'wcwa-world':['WCWA World Heavyweight Championship.png'],
 'memphis-southern':['AWA Southern Heavyweight hampionship.png'],'uswa-world':['USWA-UH.jpg']}
 raw=json.load(open(ROOT/'src/data/title-picks.json')); T=raw if isinstance(raw,list) else raw['titles']
 print('no pick:',[t['id'] for t in T if t['id'] not in F],'unknown:',[k for k in F if k not in {t['id'] for t in T}],flush=True)
+only=[a for a in sys.argv[1:] if a in F]
+if only: F={k:F[k] for k in only}
 def get(u):
     for n in range(4):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=25).read()
@@ -49,7 +54,7 @@ for i in range(0,len(names),40):
     q=urllib.parse.urlencode(dict(action='query',format='json',formatversion=2,prop='imageinfo',iiprop='url|size|extmetadata',titles='|'.join('File:'+n for n in names[i:i+40])))
     for p in json.loads(get('https://en.wikipedia.org/w/api.php?'+q))['query']['pages']: P[p['title'][5:]]=p
     time.sleep(2)
-meta={}
+meta=json.load(open('all.json')) if only and os.path.exists('all.json') else {}
 for k,v in F.items():
     for n,f in enumerate(v):
         p=P.get(f); key=k+('' if n==0 else f'~{n}')

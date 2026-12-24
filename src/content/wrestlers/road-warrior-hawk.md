@@ -1,6 +1,6 @@
 ---
 name: "Road Warrior Hawk"
-promotions: [jcp-nwa, awa, wwf]
+promotions: [jcp-nwa, awa, wwf, ajpw]
 eras: [classic]
 featured: false
 breakout: "Joining Animal as the Road Warriors in Georgia in 1983 made Mike Hegstrand, with his mohawk and growled promos, half of the most feared tag team in the world."

@@ -17,7 +17,7 @@ const FACTS = 'src/data/wrestler-facts.json';
 const args = process.argv.slice(2);
 const leadsAt = args.indexOf('--leads');
 const LEADS = leadsAt >= 0 ? args[leadsAt + 1] : null;
-const only = args.filter((a, i) => !a.startsWith('--') && i !== leadsAt + 1);
+const only = args.filter((a, i) => !a.startsWith("--") && (leadsAt < 0 || i !== leadsAt + 1));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(host, params) {
