@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import PromoLogo from './PromoLogo.astro';
 import { currentPromotions, PROMO_COLOR } from '../lib/site';
 import { promoFacts, DARK_LOGOS } from '../lib/promos';
-import { factsFor, fmtFactDate } from '../lib/facts';
+import { pictureFor, fmtFactDate } from '../lib/facts';
 import { titlesHeldBy, titlesOf, checked } from '../lib/champions';
 interface Props { matches: number; wrestlers: number }
 const { matches, wrestlers } = Astro.props;
@@ -17,7 +17,7 @@ const names = new Map((await getCollection('wrestlers')).map((w) => [w.id, w.dat
 const shorts = new Map((await getCollection('promotions')).map((p) => [p.id, p.data.short]));
 const wall = ORDER.flatMap((slug) => {
   const [held] = titlesHeldBy(slug);
-  const photo = factsFor(slug).photo;
+  const photo = pictureFor(slug);
   if (!held || !photo) return [];
   return [{ slug, name: names.get(slug)!, photo, title: held.title, promo: held.promotion, short: shorts.get(held.promotion)!, color: PROMO_COLOR[held.promotion] ?? '#b3122a', logo: promoFacts(held.promotion)?.logo?.src ?? '' }];
 }).slice(0, 8);

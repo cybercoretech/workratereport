@@ -3,7 +3,7 @@
 // Creative Commons licenses require.
 import { getCollection } from 'astro:content';
 import InfoPage from '../../components/InfoPage.astro';
-import { allPhotos } from '../../lib/facts';
+import { allPhotos, allOfficial } from '../../lib/facts';
 import { allTributePhotos } from '../../lib/tributes';
 import { allLogos } from '../../lib/promos';
 import { titlePhotos, allBelts } from '../../lib/titles';
@@ -11,14 +11,25 @@ const promoNames = Object.fromEntries((await getCollection('promotions')).map((p
 const logos = allLogos().filter((l) => promoNames[l.slug]);
 const names = Object.fromEntries((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
 const photos = allPhotos().filter((p) => names[p.slug]).sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
+const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
 ---
 <InfoPage title="Photo credits" eyebrow="Credits" description="Authors and licenses for every photo on The Workrate Report.">
-  <p>Wrestler photos come from <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> and are used under the free licenses shown. Birth and career facts come from <a href="https://www.wikidata.org/" rel="noopener" target="_blank">Wikidata</a> (CC0). The photos here are resized copies, and each one stays under its original license. If you took one of these photos and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a>.</p>
+  <p>Most wrestler photos come from <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> and are used under the free licenses shown. Birth and career facts come from <a href="https://www.wikidata.org/" rel="noopener" target="_blank">Wikidata</a> (CC0). The photos here are resized copies, and each one stays under its original license. If you took one of these photos and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a>.</p>
   <div class="credits-grid" style="font-family:var(--ui);margin-top:28px">
     {photos.map(({ slug, photo }) => (
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
         <div><b><a href={`/wrestlers/${slug}/`}>{names[slug]}</a></b>{photo.credit} · {photo.license_url ? <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> : photo.license} · <a href={photo.source} rel="noopener" target="_blank">source</a></div>
+      </div>
+    ))}
+  </div>
+  <h2 style="margin-top:48px" id="official">Official photos</h2>
+  <p>Nobody has shared a free photo of these wrestlers yet, so we show one small picture of each from their promotion. <b>These belong to the promotions named and are not free to reuse.</b> They are cropped, some have the background changed, and they appear only to identify the wrestler, which we believe is fair use. We will switch to a free photo when there is one. If you own one and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a> and we will take it down.</p>
+  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+    {officials.map(({ slug, photo }) => (
+      <div class="credit-item">
+        <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
+        <div><b><a href={`/wrestlers/${slug}/`}>{names[slug]}</a></b>© {photo.owner} · fair use · <a href={photo.source} rel="noopener" target="_blank">{photo.site}</a></div>
       </div>
     ))}
   </div>

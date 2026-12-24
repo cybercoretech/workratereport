@@ -101,7 +101,7 @@ Every list, filter, wrestler page, year page and highlight block updates on its 
 
 ## 📷 Wrestler photos & facts
 
-Photos come only from **Wikimedia Commons** under free licenses (CC0, public domain, CC BY, CC BY-SA). Facts (born, hometown, height, debut) come from **Wikidata**, which is CC0. Each profile shows the photo credit, and `/credits/` lists them all.
+Photos come from **Wikimedia Commons** under free licenses (CC0, public domain, CC BY, CC BY-SA). Where nobody has shared a free photo, `src/data/official-photos.json` lists one small official picture (400×500 at most) shown under **fair use**: credited to the promotion, linked to its page, never in the logo or share images. A free photo always wins, so delete the entry when one turns up. Facts (born, hometown, height, debut) come from **Wikidata**, which is CC0. Each profile shows the photo credit, and `/credits/` lists them all.
 
 ```sh
 node scripts/fetch-wrestler-data.mjs            # fetch anyone not fetched yet
@@ -150,7 +150,7 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 
 - Only `openid email` is requested from Google. Email stays private, and names and access tokens aren't stored.
 - Authorization-code flow with PKCE (S256) and a one-use state bound to the browser; sessions are random tokens stored as SHA-256 hashes, 90 days, HttpOnly Secure SameSite=Lax.
-- While the Google app is in **Testing**, only its listed test users can sign in. Press **Publish app** on the Audience page of Google Auth Platform to let everybody in.
+- The Google app is **In production** (Audience page of Google Auth Platform), so anyone with a Google account can sign in. **Back to testing** would limit it to listed test users.
 - Writes need our Origin; profile and rating writes are rate-limited; open redirects are blocked.
 
 ### One-time Google setup
