@@ -141,7 +141,15 @@
     "headquarters": "Orlando",
     "country": null,
     "website": "https://www.wwe.com/shows/wwenxt",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/nxt.png",
+      "width": 357,
+      "height": 200,
+      "credit": "AJKelley",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:WWE_NXT_2024_Logo.svg"
+    },
     "logo_rejected": null
   },
   "mlw": {
@@ -190,7 +198,15 @@
     "headquarters": null,
     "country": "United States",
     "website": "http://www.hogwrestling.net/",
-    "logo": null,
+    "logo": {
+      "src": "/promotions/hog.png",
+      "width": 400,
+      "height": 190,
+      "credit": "House of Glory Wrestling",
+      "license": "Public domain",
+      "license_url": null,
+      "source": "https://commons.wikimedia.org/wiki/File:House_of_Glory_wrestling_logo.png"
+    },
     "logo_rejected": null
   },
   "west-coast-pro": {

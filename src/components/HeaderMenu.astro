@@ -1,0 +1,38 @@
+---
+// Desktop header menus (1180px and up). Opened by /js/menu.js, or by hover
+// and focus alone when JS is off. The drawer carries the same links on phones.
+import PromoLogo from './PromoLogo.astro';
+import { MENUS, currentPromotions } from '../lib/site';
+const promos = await currentPromotions();
+const path = Astro.url.pathname;
+const here = (href: string) => (path === href ? 'page' : undefined);
+// Glow colours only: never behind text at full strength.
+const GLOW: Record<string, string> = { wwe: '#d0142c', nxt: '#c9a227', evolve: '#12936a', aew: '#b8860b', mlw: '#1f5fd6', hog: '#e2570f', nwa: '#b5441c' };
+---
+<nav class="inline-nav" aria-label="Main sections">
+  {MENUS.map((m) => {
+    const active = m.id === 'current'
+      ? path === '/current/' || promos.some((p) => path === `/promotions/${p.id}/`)
+      : m.items.some(([href]) => path === href);
+    return (
+      <div class="mi">
+        <button class:list={['mb', active && 'is-here']} type="button" aria-expanded="false" aria-controls={`menu-${m.id}`}>
+          {m.label}{m.id === 'current' && <span class="mb-live" aria-hidden="true">Live</span>}
+          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        </button>
+        <div class:list={['mega', m.id === 'current' && 'is-wide']} id={`menu-${m.id}`}>
+          <ul>
+            {m.id === 'current' && promos.map((p, i) => (
+              <li style={`--n:${i};--c:${GLOW[p.id]}`}><a class="has-logo" href={`/promotions/${p.id}/`} aria-current={here(`/promotions/${p.id}/`)}>
+                <span class="mega-logo" aria-hidden="true"><PromoLogo slug={p.id} short={p.data.short} size="xs" /></span><b>{p.data.name}</b><span class="mega-note">{p.data.years}</span>
+              </a></li>
+            ))}
+            {m.items.map(([href, label, note], i) => (
+              <li style={`--n:${i + (m.id === 'current' ? promos.length : 0)}`}><a href={href} aria-current={here(href)}><b>{label}</b><span class="mega-note">{note}</span></a></li>
+            ))}
+          </ul>
+        </div><!--/menu-->
+      </div>
+    );
+  })}
+</nav>

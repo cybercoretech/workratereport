@@ -15,11 +15,28 @@ The state of the project for the next agent (or person). Update it with every ph
 - **⚠️ `wrangler.toml` [vars] reconciliation (learned 2026-10-22, cost hours):** because the repo ships `wrangler.toml` with a `[vars]` section, Cloudflare reconciles **plain-text** project env vars against that file — a plain var **not declared in `[vars]` is silently dropped after the next deployment**. This ate `ADMIN_GOOGLE_SUB` twice (each time right after a deploy triggered post-PATCH; the PATCH echo showed 8 keys, the next GET showed 7). Vars matching `[vars]` (`CONTENT_REPO`, `CONTENT_BRANCH`) and **all secrets** are exempt. **Rule: every production env var beyond `CONTENT_*` must be a Pages secret (`wrangler pages secret put`), never plain text.** Diagnose with `GET …/pages/projects/workrate-report` → `deployment_configs.production.env_vars`.
 - **New-hostname DNS:** for the first minutes after creation, `pages.dev` names can return NXDOMAIN (Cloudflare's nameservers update unevenly; 60 s negative TTL). Check with `dig @1.1.1.1` before assuming a problem.
 
+## 🎬 Redesign in progress (started 2026-12-23)
+
+The owner chose the **Titantron** look (arena video wall) and wants rankings to start in **their own order**. One PR per step, the owner merges, never stacked:
+
+1. **Menu** (branch `feat/current-menu`): CURRENT, Rankings, diagprint effects, Ctrl K, `/current/`.
+2. **Look:** video-wall home page, new logo, icons, badges, avatars, share image.
+3. **New photos** for every active wrestler: newest good free one, each checked by eye (name searches return the wrong people).
+4. **CURRENT pages:** champions, roster, official links, "checked on" date.
+5. **Rankings page:** owner's rank, Meltzer's numbers, fan ratings. Never fill in the owner's ranks.
+6. **Wrestlers in batches** of about 25, champions first. None goes live without a photo, a bio, the official bio link (where there is one) and Wikipedia.
+7. **Match links:** official video, streaming, event page, plus a weekly dead-video check. Seven matches still say Peacock.
+
+- **Champions and rosters come from the promotions' own sites**, never Wikipedia (owner, 2026-12-23). House of Glory's champion is unconfirmed, so leave it blank.
+- **Logos:** NXT and HOG now have free Commons logos (`LOGO_FILE` in `scripts/fetch-promotion-data.mjs`). No free MLW, NWA or Evolve logo was found, so those keep our badge.
+- **Menu code:** content in `src/lib/site.ts`, markup in `src/components/HeaderMenu.astro`, behaviour in `public/js/menu.js`, jump data from `src/pages/data/jump.json.ts`. Tests: `npm test` after a build (also in CI).
+- **Red behind text:** use `--red-plate` with `--canvas` text. The contrast guard darkens it per theme and the audit checks it.
+
 ## ✅ Resume checklist
 
 1. Read this file, `README.md`, then `BLUEPRINT.md` (§11 decisions, §12 nav/effects/themes).
 2. `git status`, `git log --oneline -5`; check PRs with `GH_TOKEN=$(gh auth token -u darkstardevx) gh pr list -R cybercoretech/workratereport`.
-3. `npm install && npm run check && npm run build` before changing anything.
+3. `npm install && npm run check && npm run build && npm test` before changing anything.
 4. Before committing, `git config --show-scope --get user.email` must be `global  19244308+darkstardevx@users.noreply.github.com`. Abort otherwise.
 5. Work on a branch, one PR per phase, never stacked. The user merges. Open PRs against `cybercoretech/workratereport` using the `darkstardevx` account.
 6. Every change updates README, BLUEPRINT (if the plan changes), this file, the Wiki page `~/Wiki/src/web/workrate-report.md`, and the vault note `~/Vaults/blackbox-notes/Projects/Workrate-Report.md`.

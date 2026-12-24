@@ -21,6 +21,8 @@ const PROMOS = {
 };
 // Logos on Wikidata that are out of date (TNA's is still the Impact Wrestling mark).
 const SKIP_LOGO = new Set(['wwf', 'tna']);
+// Free Commons logos that Wikidata doesn't link to, checked by hand.
+const LOGO_FILE = { nxt: 'WWE NXT 2024 Logo.svg', hog: 'House of Glory wrestling logo.png' };
 const FREE = /^(cc0|public domain|pd\b|pd-|cc by(-sa)?(\s|-)?\d|cc-by(-sa)?-\d|cc by(-sa)?$|attribution)/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url, params) {
@@ -67,7 +69,7 @@ for (const [slug, qid] of Object.entries(PROMOS)) {
     labels(values(e, 'P159').map((v) => v.id).slice(0, 1)), labels(values(e, 'P17').map((v) => v.id).slice(0, 1)),
   ]);
   // WWF: WWE's current mark isn't the WWF's. TNA: Wikidata still has the Impact logo.
-  const lg = SKIP_LOGO.has(slug) ? null : await logo(slug, values(e, 'P154')[0]);
+  const lg = SKIP_LOGO.has(slug) ? null : await logo(slug, LOGO_FILE[slug] ?? values(e, 'P154')[0]);
   out[slug] = {
     qid, label: e.labels?.en?.value ?? null,
     founded: date(values(e, 'P571')[0]), dissolved: date(values(e, 'P576')[0]),

@@ -5,12 +5,54 @@ export type Match = CollectionEntry<'matches'>;
 
 export const CONTACT = 'info@cybercoretech.net';
 
-/** Primary sections: drives the header, drawer and footer (BLUEPRINT §2). */
+/** The promotions under CURRENT, in menu order (slugs in src/content/promotions). */
+export const CURRENT = ['wwe', 'nxt', 'evolve', 'aew', 'mlw', 'hog', 'nwa'] as const;
+
+export async function currentPromotions() {
+  const all = await getCollection('promotions');
+  return CURRENT.map((id) => {
+    const p = all.find((x) => x.id === id);
+    if (!p) throw new Error(`CURRENT lists "${id}", but src/content/promotions/${id}.md is missing`);
+    return p;
+  });
+}
+
+/** Desktop header menus: [link, label, note]. CURRENT also lists its promotions. */
+export const MENUS: { id: string; label: string; items: [string, string, string][] }[] = [
+  { id: 'matches', label: 'Matches', items: [
+    ['/matches/', 'Match Guide', 'Start here'], ['/matches/all/', 'All matches', 'Newest first'],
+    ['/matches/modern/', 'Modern era', 'WWE, AEW, NJPW and more'], ['/matches/classic/', 'Classic era', 'NWA, WCW, WWF and ECW'],
+    ['/matches/promotion/', 'By promotion', 'Pick a company'], ['/matches/year/', 'By year', 'Pick a year'],
+    ['/watch/', 'Watch', 'Official video and where to stream'] ] },
+  { id: 'current', label: 'Current', items: [['/current/', 'All current promotions', 'Everyone on one page']] },
+  { id: 'rankings', label: 'Rankings', items: [
+    ['/matches/top-rated/', 'Top rated matches', 'Best first'], ['/me-vs-meltzer/', 'Me vs. Meltzer', 'Where the ratings differ'],
+    ['/ratings/', 'How we rate', 'What the stars mean'] ] },
+  { id: 'wrestlers', label: 'Wrestlers', items: [
+    ['/wrestlers/all/', 'A to Z', 'Every profile'], ['/wrestlers/modern/', 'Modern roster', 'Today’s stars'],
+    ['/wrestlers/legends/', 'Legends', 'The ones who built it'], ['/wrestlers/factions/', 'Factions', 'Horsemen, nWo and more'] ] },
+  { id: 'vault', label: 'Vault', items: [
+    ['/vault/', 'Classic Vault', 'Start here'],
+    ['/vault/jcp-nwa/', 'JCP / NWA', 'Crockett country'], ['/vault/wcw/', 'WCW', 'Clash to Nitro'], ['/vault/wwf/', 'WWF', 'Golden era to Attitude'],
+    ['/vault/ecw/', 'ECW', 'The land of extreme'], ['/vault/territories/', 'Territories', 'Memphis, Mid-South and more'],
+    ['/vault/events/', 'Events', 'The big cards'], ['/vault/feuds/', 'Feuds', 'The great rivalries'] ] },
+  { id: 'more', label: 'More', items: [
+    ['/dna/', 'Territory DNA', 'Then meets now'], ['/on-this-day/', 'On this day', 'Matches from today’s date'],
+    ['/promotions/', 'All promotions', 'Past and present'], ['/lists/', 'Lists', 'Ranked and themed'], ['/columns/', 'Columns', 'Longer reads'],
+    ['/about/', 'About', 'Who writes this'] ] },
+];
+
+/** Every section: drives the drawer, the jump list and the footer (BLUEPRINT §2). */
 export const SECTIONS = [
   { href: '/matches/', label: 'Matches', sub: [
     ['/matches/all/', 'All matches'], ['/matches/top-rated/', 'Top rated'],
     ['/matches/modern/', 'Modern era'], ['/matches/classic/', 'Classic era'],
     ['/matches/promotion/', 'By promotion'], ['/matches/year/', 'By year'] ] },
+  { href: '/current/', label: 'Current', sub: [
+    ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aew/', 'AEW'],
+    ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
+  { href: '/matches/top-rated/', label: 'Rankings', sub: [
+    ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate'] ] },
   { href: '/wrestlers/', label: 'Wrestlers', sub: [
     ['/wrestlers/all/', 'A–Z'], ['/wrestlers/modern/', 'Modern roster'],
     ['/wrestlers/legends/', 'Legends'], ['/wrestlers/factions/', 'Factions'] ] },
@@ -19,12 +61,11 @@ export const SECTIONS = [
     ['/vault/territories/', 'Territories'], ['/vault/events/', 'Events'], ['/vault/feuds/', 'Feuds'] ] },
   { href: '/promotions/', label: 'Promotions', sub: [] },
   { href: '/dna/', label: 'Territory DNA', sub: [] },
-  { href: '/me-vs-meltzer/', label: 'Me vs. Meltzer', sub: [], inline: false },
-  { href: '/on-this-day/', label: 'On this day', sub: [], inline: false },
+  { href: '/me-vs-meltzer/', label: 'Me vs. Meltzer', sub: [] },
+  { href: '/on-this-day/', label: 'On this day', sub: [] },
   { href: '/watch/', label: 'Watch', sub: [['/watch/starter-paths/', 'Starter paths'], ['/watch/then-and-now/', 'Then & Now'], ['/watch/services/', 'Where to watch']] },
-  // Drawer and footer only (the inline header nav has no room for these).
-  { href: '/lists/', label: 'Lists', sub: [], inline: false },
-  { href: '/columns/', label: 'Columns', sub: [['/columns/i-was-there/', 'I Was There'], ['/columns/analysis/', 'Analysis']], inline: false },
+  { href: '/lists/', label: 'Lists', sub: [] },
+  { href: '/columns/', label: 'Columns', sub: [['/columns/i-was-there/', 'I Was There'], ['/columns/analysis/', 'Analysis']] },
 ] as const;
 
 export const byDateDesc = (a: Match, b: Match) => b.data.date.valueOf() - a.data.date.valueOf();

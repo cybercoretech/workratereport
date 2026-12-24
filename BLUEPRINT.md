@@ -109,7 +109,9 @@ Every hub ends with "See all →" links into its sub-pages, and every sub-page h
 
 ### Main navigation
 
-`Matches · Wrestlers · Classic Vault · Territory DNA · Lists · Columns · Watch`
+`Matches · Current · Rankings · Wrestlers · Vault · More` (since 2026-12-23; the drawer lists every section)
+
+**Current** = the promotions running today, in this order: WWE, NXT, Evolve, AEW, MLW, HOG, NWA. **Rankings** opens the top-rated list, Me vs. Meltzer and How we rate until the rankings page is built; that page will start in the owner's own order.
 
 ---
 
@@ -397,6 +399,10 @@ Added 2026-10-16 at the user's request: a hamburger menu, lots of strong CSS/JS 
 - **The icon is three ring ropes** (red, white, blue). On open, the top and bottom ropes swing into an X and the middle rope "snaps" out like a rope being hit.
 - **The menu is a drawer** that slides in from the right with a canvas-texture background. Each section from §2 is a group: tap **Classic Vault** and it expands to JCP/NWA · WCW · Territories · Events · Feuds. The current page is marked with `aria-current`.
 - **Behavior from NCV:** `aria-expanded` and `aria-label` switch between Open/Close; Escape and outside clicks close it; focus goes back to the button; the page behind can't scroll; links close the drawer. The menu also holds the **theme picker** and the **effects toggle**.
+
+### 12.1b Header menus and Ctrl K
+
+From 1180px up, each header item opens a panel, with the effects from the diagprint site: a red sweep on the button, links that rise in one by one, a glow that follows the pointer, and sparks. Hover, click, touch and keyboard all work (arrows, Enter, Escape), and the panels still open without JS. **Ctrl K** (⌘ K on a Mac), or the search button, opens a jump list; the last entry always searches the whole site. Without JS the search button is a plain link to `/search/`.
 
 ### 12.2 Effects ("Pyro")
 

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Svg from '../components/Svg.astro';
+import HeaderMenu from '../components/HeaderMenu.astro';
 import { SECTIONS, CONTACT, matches } from '../lib/site';
 import { text } from '../lib/ratings';
 import { readFileSync } from 'node:fs';
@@ -66,6 +67,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
     // Before first paint: last theme's palette (no flash) and the effects preference.
     (() => {
       const r = document.documentElement;
+      r.classList.add('js');
       try {
         const vars = JSON.parse(localStorage.getItem('wr-theme-palette') || 'null');
         if (vars && localStorage.getItem('cybercore-theme') && !new URLSearchParams(location.search).get('theme')) {
@@ -79,6 +81,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <script is:inline src={`/js/contrast.js?v=${v('contrast.js')}`} defer></script>
   <script is:inline src={`/js/theme.js?v=${v('theme.js')}`} defer></script>
   <script is:inline src={`/js/nav.js?v=${v('nav.js')}`} defer></script>
+  <script is:inline src={`/js/menu.js?v=${v('menu.js')}`} defer></script>
   <script is:inline src={`/js/pyro.js?v=${v('pyro.js')}`} defer></script>
   <script is:inline src={`/js/onthisday.js?v=${v('onthisday.js')}`} defer></script>
   <script is:inline src={`/js/member.js?v=${v('member.js')}`} defer></script>
@@ -90,20 +93,18 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="The Workrate Report, home"><Svg name="emblem" /><span class="brand-word" aria-hidden="true"><small>The</small><b>Workrate Report</b></span></a>
-      <nav class="inline-nav" aria-label="Main sections">
-        {SECTIONS.filter((s) => !('inline' in s)).map((s) => <a href={s.href} aria-current={isActive(s.href) ? 'page' : undefined}>{s.label}</a>)}
-      </nav>
+      <HeaderMenu />
       <div class="header-tools">
         <div class="theme-picker" data-theme-picker>
           <button class="theme-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="themeMenuHeader">
             <span class="swatch" aria-hidden="true"></span>
-            <span class="tb-label">Theme ·</span>
+            <span class="visually-hidden">Change theme:</span>
             <span data-active-theme>TEN POUNDS OF GOLD</span>
           </button>
           <div id="themeMenuHeader" class="theme-menu" role="listbox" aria-label="Theme" hidden></div>
         </div>
         <span class="account-slot" data-account><a class="account-btn signin" href="/account/">Sign in</a></span>
-        <a class="search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+        <a class="search-link" href="/search/" data-jump aria-label="Search and jump" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><kbd aria-hidden="true">Ctrl K</kbd></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteDrawer" aria-label="Open site navigation">
           <span></span><span></span><span></span>
         </button>
@@ -166,6 +167,15 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
     <p class="drawer-contact">Corrections or questions: <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
   </aside>
 
+  <dialog id="jump" class="jump" aria-label="Search and jump">
+    <div class="jump-box">
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="jumpList" aria-autocomplete="list" aria-label="Jump to a wrestler, promotion, match or page" placeholder="Wrestler, promotion, match…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <div id="jumpList" role="listbox" aria-label="Results"></div>
+      <p class="visually-hidden" role="status"></p>
+      <p class="jump-help"><kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+    </div>
+  </dialog>
+
   <main id="main" data-pagefind-body={search ? '' : undefined}>
     {search && <span hidden data-pagefind-filter="type">{search}</span>}
     <slot />
@@ -179,7 +189,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
           <Svg name="emblem" />
           <p>Then &amp; Now. Match ratings from a fan who's watched since 1980.</p>
         </div>
-        {SECTIONS.slice(0, 3).map((s) => (
+        {SECTIONS.filter((s) => ['/matches/', '/wrestlers/', '/vault/'].includes(s.href)).map((s) => (
           <div>
             <h4><a href={s.href}>{s.label}</a></h4>
             <ul>{s.sub.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
