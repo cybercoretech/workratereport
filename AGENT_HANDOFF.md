@@ -65,8 +65,9 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **Desk publishing goes live right away** (user, 2026-10-16): commits to `main` via the GitHub API, limited to `src/content/matches|wrestlers/`. This is the only exception to branch + PR.
 - **Cloudflare resources:** the user approved Claude creating them with wrangler (D1 created 2026-10-16).
 - **Real belts, not drawings** (user, 2026-12-24): title pages show the real belts under fair use, credited, with a takedown contact on `/credits/#belts`. Prefer Wikipedia's pictures. Do not bulk-copy TheSmackDownHotel. Missing: UWF. European and Mid-South only have a photo with the champion.
-- **Forum is next** (user, 2026-12-24): Google login, member accounts and avatars, including **uploading your own**. Presets exist; uploads do not.
-- **Forum = option C** (user, 2026-10-16): NCV-style D1 forum + an automatic "Discuss this match" thread per review, with fan ratings. Build it in Phase 3B.
+- **Forum built** on `feat/forum` (user, 2026-12-24: Google login, accounts, **own avatar uploads**, live right away, reportable). **Apply `0003_forum.sql` to the live database before merging.** The Google app was last known to be in **Testing**, so only the owner can sign in until they press **Publish app**.
+- **Running Functions locally on this machine:** `wrangler pages dev` picks up `~/wrangler.jsonc` and `~/.env`, even from a scratch folder. Build with `wrangler pages functions build` and run the result in Miniflare (`convertV4MiniflareOptions`, `modulesRoot` set to the bundle's folder) instead.
+- **Forum = option C** (user, 2026-10-16): NCV-style D1 forum + an automatic "Discuss this match" thread per review, with fan ratings. Built 2026-12-24.
 - **Roster:** 138 wrestlers (user, 2026-10-16: "top stars and some mid-card guys that pushed to the top; no generic wrestlers, jobbers or crappy gimmicks"). Chris Benoit and Jimmy Snuka are **permanently excluded** (user confirmed 2026-10-16: sensitive, avoid blowback). For any of their matches, ask the user: skip / name-only / case by case.
 - **Stack:** Astro 7.3.8 static, plain JS in `public/js` (no framework, no animation library), Google Fonts (Anton, Inter, Source Serif 4).
 
@@ -161,7 +162,7 @@ New repo (`cybercoretech`), 2026-10-21/22:
 
 **Content / product work:**
 
-2. **Phase 3B community remainder:** the forum (option C: D1 forum + automatic "Discuss this match" thread per review + fan ratings — fan ratings shipped in 3B-A, the forum has not).
+2. **Phase 3B community remainder:** the forum (option C: done 2026-12-24).
 3. **Content for the author:** Vault promotion histories, starter paths, hand-picked lists, columns (the `paths`, `lists`, `columns` collections are scaffolded but empty), plus `verify:` flags still to clear.
 
 ## Owner's queue (2026-12-23), after the photos/Titantron PR

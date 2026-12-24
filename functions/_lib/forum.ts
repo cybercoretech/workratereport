@@ -1,0 +1,101 @@
+// Shared by every forum route: rooms, input rules, who may do what, and the
+// shape of the threads and posts we send out.
+import { fail, type Env } from './env';
+import { allow, currentMember, now, type Member } from './members';
+import ROOMS from './rooms.json';
+
+export { ROOMS };
+export const MATCH_ROOM = 'matches';
+export const PAGE = 25;
+export const isRoom = (id: unknown): id is string => ROOMS.some((r) => r.id === id);
+export const isMod = (m: Member | null) => m?.role === 'admin' || m?.role === 'moderator';
+
+/** One line of plain text, or null when it's too short or too long. */
+export function line(v: unknown, min: number, max: number) {
+  if (typeof v !== 'string') return null;
+  const s = v.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim();
+  return s.length >= min && s.length <= max ? s : null;
+}
+/** Post text: line breaks kept, control and text-direction characters dropped. */
+export function text(v: unknown, max = 5000) {
+  if (typeof v !== 'string') return null;
+  const s = v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\n{4,}/g, '\n\n\n').trim();
+  return s.length >= 2 && s.length <= max ? s : null;
+}
+export const idOf = (v: unknown) => (/^\d{1,12}$/.test(String(v)) ? Number(v) : 0);
+export const pageOf = (url: string) => Math.min(2000, Math.max(1, Math.floor(Number(new URL(url).searchParams.get('page')) || 1)));
+
+/** Checks for every write: our own site, JSON, signed in. */
+export async function writer(env: Env, request: Request): Promise<{ me: Member; body: Record<string, unknown> } | Response> {
+  if (request.headers.get('origin') !== new URL(request.url).origin) return fail(403, 'Bad origin');
+  if (!(request.headers.get('content-type') ?? '').startsWith('application/json')) return fail(415, 'Send JSON');
+  const me = await currentMember(env, request);
+  if (!me) return fail(401, 'Sign in first');
+  try {
+    const body = await request.json();
+    return { me, body: body && typeof body === 'object' ? (body as Record<string, unknown>) : {} };
+  } catch { return fail(400, 'Bad JSON'); }
+}
+
+/** Slows spam down: lower limits and few links while an account is new. */
+export async function mayPost(env: Env, me: Member, body: string, thread = false) {
+  if (isMod(me)) return null;
+  const age = now() - me.created, fresh = age < 86400;
+  const links = (body.match(/https?:\/\//gi) ?? []).length;
+  if (links > (age < 3 * 86400 ? 1 : 6)) return fail(422, age < 3 * 86400 ? 'New members can share one link per post' : 'That’s too many links for one post');
+  if (thread && !(await allow(env, `thread:${me.id}`, fresh ? 2 : 6, 3600))) return fail(429, 'You’ve started a lot of threads. Try again in an hour.');
+  if (!(await allow(env, `burst:${me.id}`, 5, 60))) return fail(429, 'Slow down a little. Try again in a minute.');
+  if (!(await allow(env, `post:${me.id}`, fresh ? 15 : 60, 3600))) return fail(429, 'You’ve posted a lot this hour. Take a breather.');
+  return null;
+}
+
+export const THREAD_SQL = `SELECT t.id, t.room, t.match_id, t.title, t.spoiler, t.pinned, t.locked, t.hidden, t.posts, t.created, t.last_post,
+    m.handle, m.display_name, m.avatar,
+    (SELECT COALESCE(NULLIF(l.display_name, ''), l.handle) FROM forum_posts p JOIN members l ON l.id = p.author WHERE p.thread = t.id AND p.state = 'ok' ORDER BY p.id DESC LIMIT 1) AS last_by
+  FROM forum_threads t LEFT JOIN members m ON m.id = t.author`;
+interface ThreadRow { id: number; room: string; match_id: string | null; title: string; spoiler: number; pinned: number; locked: number; hidden: number; posts: number; created: number; last_post: number; handle: string | null; display_name: string | null; avatar: string | null; last_by: string | null; seen?: number | null }
+const person = (r: { handle: string | null; display_name: string | null; avatar: string | null }) => (r.handle ? { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar } : null);
+export const threadOut = (t: ThreadRow) => ({
+  id: t.id, room: t.room, match: t.match_id, title: t.title, spoiler: !!t.spoiler, pinned: !!t.pinned, locked: !!t.locked, hidden: !!t.hidden,
+  posts: t.posts, created: t.created, last_post: t.last_post, last_by: t.last_by, author: person(t),
+  ...(t.seen === undefined || t.seen === null ? {} : { unread: Math.max(0, t.posts - t.seen) }),
+});
+export async function threads(env: Env, where: string, args: unknown[], limit: number, offset = 0) {
+  const { results } = await env.DB.prepare(`${THREAD_SQL} ${where} LIMIT ${limit} OFFSET ${offset}`).bind(...args).all<ThreadRow>();
+  return results.map(threadOut);
+}
+
+interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; thanks: number; mine: number }
+/** One page of a thread. Deleted and hidden posts keep their place but lose their text. */
+export async function postsOf(env: Env, thread: number, page: number, me: Member | null) {
+  const { results } = await env.DB.prepare(`SELECT p.id, p.body, p.state, p.created, p.edited, p.author, m.handle, m.display_name, m.avatar, m.role,
+      (SELECT COUNT(*) FROM forum_thanks x WHERE x.post = p.id) AS thanks,
+      EXISTS(SELECT 1 FROM forum_thanks x WHERE x.post = p.id AND x.member = ?2) AS mine
+    FROM forum_posts p LEFT JOIN members m ON m.id = p.author WHERE p.thread = ?1 ORDER BY p.id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`)
+    .bind(thread, me?.id ?? '').all<PostRow>();
+  return results.map((p) => {
+    const gone = p.state !== 'ok';
+    return {
+      id: p.id, state: p.state, body: gone && !(p.state === 'hidden' && isMod(me)) ? '' : p.body, created: p.created, edited: p.edited,
+      author: p.state === 'deleted' ? null : person(p), staff: p.role === 'admin' || p.role === 'moderator', thanks: p.thanks, thanked: !!p.mine, own: !!me && p.author === me.id,
+    };
+  });
+}
+
+/** Marks a page of a thread as read. True when the member follows the thread. */
+export async function markSeen(env: Env, thread: number, me: Member | null, seen: number) {
+  if (!me) return false;
+  return Boolean(await env.DB.prepare('UPDATE forum_follows SET seen = MAX(seen, ?3) WHERE member = ?1 AND thread = ?2 RETURNING seen').bind(me.id, thread, seen).first());
+}
+
+/** Adds a post, bumps its thread and keeps the writer following it. */
+export async function addPost(env: Env, thread: number, me: Member, body: string) {
+  const t = now();
+  const res = await env.DB.batch<{ id: number }>([
+    env.DB.prepare('INSERT INTO forum_posts (thread, author, body, created) VALUES (?1, ?2, ?3, ?4) RETURNING id').bind(thread, me.id, body, t),
+    env.DB.prepare('UPDATE forum_threads SET posts = posts + 1, last_post = ?2 WHERE id = ?1').bind(thread, t),
+    env.DB.prepare(`INSERT INTO forum_follows (member, thread, seen) SELECT ?1, id, posts FROM forum_threads WHERE id = ?2
+      ON CONFLICT(member, thread) DO UPDATE SET seen = excluded.seen`).bind(me.id, thread),
+  ]);
+  return res[0].results[0].id;
+}

@@ -1,0 +1,25 @@
+---
+// Start a thread.
+import '../../styles/forum.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import { ROOMS } from '../../lib/site';
+---
+<Base title="Start a thread" section="/forum/" noindex description="Start a thread in The Workrate Report forum.">
+  <Crumbs trail={[['Forum', '/forum/'], ['Start a thread']]} />
+  <section class="section wrap" data-forum="new">
+    <h1>Start a thread</h1>
+    <div data-gate><p class="placeholder">Checking who you are…</p></div>
+    <form class="f-write" novalidate hidden>
+      <label class="field">Room<select name="room">{ROOMS.filter((r) => r.id !== 'matches').map((r) => <option value={r.id}>{r.name}</option>)}</select></label>
+      <label class="field">Title<input name="title" maxlength="120" required autocomplete="off" /></label>
+      <label class="field">Your post<textarea name="body" rows="9" maxlength="5000" required></textarea></label>
+      <div class="f-tools"><button type="button" class="linkish" data-wrap>Hide selection as a spoiler</button><span>Links work. Start a line with &gt; to quote.</span></div>
+      <label class="check"><input type="checkbox" name="spoiler" /> This thread gives away results</label>
+      <p class="muted">Keep results out of the title. To talk about a match we’ve reviewed, use the thread under <a href="/matches/all/">its review</a>.</p>
+      <div class="f-send"><button class="btn" type="submit">Start thread</button><p class="desk-msg" role="status" aria-live="polite"></p></div>
+    </form>
+  </section>
+  <ForumScripts slot="scripts" />
+</Base>

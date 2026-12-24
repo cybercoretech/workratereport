@@ -164,6 +164,9 @@ p { margin: 0 0 1em; }
 .spark { position: fixed; z-index: 95; width: 5px; height: 9px; pointer-events: none; }
 .header-tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 @media (min-width: 1180px) { .inline-nav { display: flex; } .header-tools { margin-left: 8px; } }
+/* Seven menus are a squeeze on small laptops. */
+@media (min-width: 1180px) and (max-width: 1259px) { .site-header .mb-live { display: none; } }
+@media (min-width: 1180px) and (max-width: 1349px) { .site-header .mb { padding: 0 6px; } .site-header .header-tools { gap: 6px; } .site-header .brand-word b { font-size: 20px; } }
 
 /* hamburger = three ring ropes */
 .menu-toggle {
@@ -679,6 +682,8 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 .account-btn img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
 .account-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-btn.signin { white-space: nowrap; padding: 0 14px; color: var(--gold); border-color: color-mix(in oklab, var(--gold), transparent 50%); }
+/* Signed in, the avatar is enough until there's room for the name. */
+@media (max-width: 1499px) { .account-btn:not(.signin) span { display: none; } .account-btn:not(.signin) { padding: 0 7px; } }
 .account-btn:hover { border-color: var(--gold); color: var(--canvas); }
 @media (max-width: 640px) { .account-btn span { display: none; } .account-btn { padding: 0 8px; } .account-btn.signin { font-size: 11px; padding: 0 10px; } }
 .ratings-bar.three { max-width: 1040px; }
@@ -696,8 +701,8 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 .google-btn:hover { color: #1f1f1f; box-shadow: 0 2px 10px #0006; }
 .account-signin { max-width: 640px; margin: 20px auto; }
 .avatar-pick { display: flex; flex-wrap: wrap; gap: 10px; }
-.avatar-pick label { cursor: pointer; }
-.avatar-pick input { position: absolute; opacity: 0; }
+.avatar-pick label { position: relative; cursor: pointer; }
+.avatar-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0; }
 .avatar-pick img { border-radius: 14px; border: 3px solid transparent; transition: transform .15s, border-color .15s; }
 .avatar-pick input:checked + img { border-color: var(--gold); transform: scale(1.06); }
 .avatar-pick input:focus-visible + img { outline: 2px solid var(--gold); outline-offset: 2px; }

@@ -146,10 +146,11 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 
 ## 👥 Members (Google sign-in)
 
-`/account/` signs members in with Google, then lets them set a handle, display name, avatar (12 presets), bio, favorites and profile visibility. Public profiles live at `/u/<handle>/`. Signed-in members rate matches 0–5 in quarter stars, and match pages show **Mine · Meltzer · Fans**.
+`/account/` signs members in with Google, then lets them set a handle, display name, avatar (12 presets, or upload your own), bio, favorites and profile visibility. Public profiles live at `/u/<handle>/`. Signed-in members rate matches 0–5 in quarter stars, and match pages show **Mine · Meltzer · Fans**.
 
 - Only `openid email` is requested from Google. Email stays private, and names and access tokens aren't stored.
 - Authorization-code flow with PKCE (S256) and a one-use state bound to the browser; sessions are random tokens stored as SHA-256 hashes, 90 days, HttpOnly Secure SameSite=Lax.
+- While the Google app is in **Testing**, only its listed test users can sign in. Press **Publish app** on the Audience page of Google Auth Platform to let everybody in.
 - Writes need our Origin; profile and rating writes are rate-limited; open redirects are blocked.
 
 ### One-time Google setup
@@ -158,6 +159,23 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 2. Download its JSON and run `node scripts/configure-google.mjs <file>`. Then delete the file.
 3. Optional: make the owner admin — `echo -n '<their google sub>' | npx wrangler pages secret put ADMIN_GOOGLE_SUB --project-name workrate-report`. **It has to be a secret**: plain-text vars that `wrangler.toml`'s `[vars]` doesn't declare are dropped after the next deploy (see AGENT_HANDOFF). The role applies on the owner's next sign-in (promotion runs in the callback).
 4. Redeploy.
+
+## 💬 Forum
+
+`/forum/` has eight rooms, and every review has its own "Discuss this match" thread underneath it. Anyone can read; members post. Rooms live in one file, `functions/_lib/rooms.json`, used by the menu, the pages and the server.
+
+- **Members** can start threads, reply, quote, hide spoilers (`||like this||`), thank, follow, edit, delete and report.
+- **Moderators** (role `moderator` or `admin` in `members`) can remove or restore posts and threads, pin, lock, move, reset avatars and suspend members, from the thread itself or `/forum/mod/`.
+- **Avatars** are cropped to a 256 px JPEG in the browser, which also strips location data. The server refuses anything else and stores the copy in D1, so no R2 bucket is needed.
+- **Limits:** 5 posts a minute, 60 an hour (15 on day one), 6 new threads an hour (2 on day one), one link per post for the first three days.
+
+A new migration must reach the live database **before** the code that needs it is merged:
+
+```sh
+npx wrangler d1 migrations apply workrate-report --remote
+```
+
+`tests/forum.test.mjs` runs the real API against the real migrations on an in-memory database.
 
 ## 📖 Wrestler bios
 
@@ -190,9 +208,9 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 | `src/components/` | Stars, cards, grids, video facade, breadcrumbs; `brand/` = theme-following SVGs |
 | `src/styles/global.css` | Tokens, layout and all effect styles |
 | `public/js/` | `theme.js` (theme engine), `nav.js` (drawer), `menu.js` (header menus, Ctrl K), `pyro.js` (effects), `desk.js` (Author's Desk). Cache-busted by content hash |
-| `functions/` | Cloudflare Pages Functions: `/api/desk/*` (login, session, publish match, add wrestler, log) and `_lib/` helpers |
+| `functions/` | Cloudflare Pages Functions: `/api/desk/*` (login, session, publish match, add wrestler, log), `/api/forum/*`, members and ratings, and `_lib/` helpers |
 | `tests/` | `npm test`: checks on the built site |
-| `migrations/` | D1 schema (`workrate-report` database): 0001 desk, 0002 members, sessions, OAuth state, fan ratings, rate limits |
+| `migrations/` | D1 schema (`workrate-report` database): 0001 desk, 0002 members, sessions, OAuth state, fan ratings, rate limits, 0003 forum and avatars |
 | `scripts/` | `set-desk-password.mjs`, `fetch-wrestler-data.mjs`, `fetch-tribute-photos.mjs`, `fetch-title-photos.mjs`, `fetch_title_history.py`, `fetch-promotion-data.mjs`, `contrast-audit.mjs` |
 | `src/data/` | `wrestler-facts.json`, `promotion-facts.json` (generated: Wikidata facts, photo and logo credits) |
 | `public/promotions/` | Free-license promotion logos (see `/credits/`) |
