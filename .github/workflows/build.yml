@@ -23,5 +23,7 @@ jobs:
       # (e.g. a rating above 5 fails here).
       - run: npm run check
       - run: npm run build
+      # Menu, CURRENT page and Ctrl K jump list, checked against the built site.
+      - run: npm test
       # Every theme in the picker must meet WCAG contrast after the guard.
       - run: node scripts/contrast-audit.mjs

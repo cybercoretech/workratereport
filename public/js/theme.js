@@ -29,7 +29,7 @@
   // Registry slot → site variable (BLUEPRINT §12.3)
   const VARS = { bg: '--ink', white: '--canvas', panel: '--panel', line: '--line', muted: '--muted',
     orange: '--gold', red: '--red', cyan: '--blue', hot_pink: '--hot', acid_green: '--acid', purple: '--purple',
-    red_text: '--red-text', cyan_text: '--blue-text' };
+    red_text: '--red-text', cyan_text: '--blue-text', red_plate: '--red-plate' };
   const SURFACE = ['bg', 'white', 'panel', 'line', 'muted'];
   const LABELS = { mashup: 'SIGNATURE MASHUPS', 'cybercore-tech': 'CYBERCORE TECH / MASTER MIX', cyberdyne: 'CYBERDYNE',
     cyberpunk: 'CYBERPUNK', default: 'DEFAULT / CLASSICS', dystopian: 'DYSTOPIAN', neosynth: 'NEOSYNTH',

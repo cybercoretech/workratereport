@@ -13,6 +13,7 @@ A pro wrestling match-review site. It covers modern wrestling first (WWE, AEW, N
 - **Live:** 🌐 **https://workrate-report.pages.dev/** (Cloudflare Pages, auto-deploys from `main`).
 - **Phase 2A · Author's Desk:** a private `/desk/` page to write and publish reviews and columns from the browser.
 - **Phase 3:** On This Day (homepage block, ticker item, calendar, 366 day pages), the Me vs. Meltzer scoreboard (agreement, average gap, by promotion), and an optional ring-bell sound on video play.
+- **CURRENT menu:** drop-down header menus, a `/current/` page for the seven promotions running today (WWE, NXT, Evolve, AEW, MLW, HOG, NWA), and a Ctrl K jump list for every wrestler, promotion, match and page.
 - **Promotions page:** 26 companies (majors, independents, Vault, territories) with bios, founders, owners, standout stars, official sites and free-license logos.
 - **Phase 2B · Depth:** search, 149 wrestler profiles with photos and bios, Lists, Columns, Starter Paths, Then & Now, Vault events and feuds, ECW and ROH, and a contrast guard on all 90 themes.
 
@@ -36,6 +37,7 @@ npm install
 npm run dev       # http://localhost:4321 with live reload
 npm run check     # type check (site + functions) + content schema
 npm run build     # static site → dist/
+npm test          # menu, /current/ and Ctrl K checks (run after a build)
 npm run preview   # serve dist/
 ```
 
@@ -160,11 +162,13 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 | `src/content/` | Matches, wrestlers, promotions, factions, Territory DNA, lists, columns, starter paths, events, feuds (Markdown + frontmatter) |
 | `src/content.config.ts` | The content schema, including the 5-star cap |
 | `src/pages/` | Every route: hubs plus sub-pages (BLUEPRINT §2) |
-| `src/layouts/Base.astro` | Header, hamburger drawer, theme pickers, ticker, footer |
+| `src/layouts/Base.astro` | Header, hamburger drawer, theme pickers, ticker, footer, Ctrl K dialog |
+| `src/lib/site.ts` | Menu content: `CURRENT`, `MENUS` (header) and `SECTIONS` (drawer, footer) |
 | `src/components/` | Stars, cards, grids, video facade, breadcrumbs; `brand/` = theme-following SVGs |
 | `src/styles/global.css` | Tokens, layout and all effect styles |
-| `public/js/` | `theme.js` (theme engine), `nav.js` (drawer), `pyro.js` (effects), `desk.js` (Author's Desk). Cache-busted by content hash |
+| `public/js/` | `theme.js` (theme engine), `nav.js` (drawer), `menu.js` (header menus, Ctrl K), `pyro.js` (effects), `desk.js` (Author's Desk). Cache-busted by content hash |
 | `functions/` | Cloudflare Pages Functions: `/api/desk/*` (login, session, publish match, add wrestler, log) and `_lib/` helpers |
+| `tests/` | `npm test`: checks on the built site |
 | `migrations/` | D1 schema (`workrate-report` database): 0001 desk, 0002 members, sessions, OAuth state, fan ratings, rate limits |
 | `scripts/` | `set-desk-password.mjs`, `fetch-wrestler-data.mjs`, `fetch-promotion-data.mjs`, `contrast-audit.mjs` |
 | `src/data/` | `wrestler-facts.json`, `promotion-facts.json` (generated: Wikidata facts, photo and logo credits) |

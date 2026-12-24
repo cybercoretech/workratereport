@@ -19,7 +19,7 @@
   /** Move fg toward white (or black) until it reaches `target` against bg. */
   function fix(fg, bg, target) {
     if (ratio(fg, bg) >= target) return fg;
-    const pole = lum(bg) < 0.4 ? 'ffffff' : '000000';
+    const pole = ratio('ffffff', bg) >= ratio('000000', bg) ? 'ffffff' : '000000';
     for (let t = 0.05; t <= 1.0001; t += 0.05) {
       const c = mix(fg, pole, t);
       if (ratio(c, bg) >= target) return c;
@@ -36,12 +36,13 @@
     // uses separate readable copies, red_text and cyan_text.
     ['red_text', ['bg'], 4.5],             // Modern Era badges, DUD stamps
     ['cyan_text', ['bg'], 4.5],            // Territory DNA badges
+    ['red_plate', ['white'], 4.5],         // red behind menu text (darkened, not the text)
     ['hot_pink', ['bg'], 4.5],             // warnings, draft badges
     ['acid_green', ['bg'], 4.5],           // success messages
   ];
 
   function guard(p) {
-    const out = { ...p, red_text: p.red, cyan_text: p.cyan };
+    const out = { ...p, red_text: p.red, cyan_text: p.cyan, red_plate: p.red };
     const changes = [];
     for (const [fg, bgs] of RULES.map((r) => [r[0], r[1]])) {
       const target = RULES.find((r) => r[0] === fg)[2];
