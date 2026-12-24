@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import Svg from '../components/Svg.astro';
+import BrandMark from '../components/BrandMark.astro';
 import HeaderMenu from '../components/HeaderMenu.astro';
 import { SECTIONS, CONTACT, matches } from '../lib/site';
 import { text } from '../lib/ratings';
@@ -25,7 +25,7 @@ interface Props {
 const { title, description = 'Pro wrestling match reviews, then and now: modern classics and the NWA, WCW, WWF and ECW vault, rated out of five stars by a fan since 1980.', section, vault = false, noindex = false, search } = Astro.props;
 const pageTitle = title === 'Home' ? 'The Workrate Report: Then & Now' : `${title} · The Workrate Report`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = new URL('/brand/og-card.png', Astro.site);
+const og = new URL('/brand/og-card.png?v=wrw', Astro.site);
 
 // Ticker: newest reviews + anything with a Meltzer rating
 const all = await matches();
@@ -55,9 +55,10 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <meta property="og:image" content={og} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WRW: Workrate Report Wrestling" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,7 +93,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="The Workrate Report, home"><Svg name="emblem" /><span class="brand-word" aria-hidden="true"><small>The</small><b>Workrate Report</b></span></a>
+      <a class="brand" href="/" aria-label="The Workrate Report, home"><BrandMark /><span class="brand-word" aria-hidden="true"><small>The</small><b>Workrate Report</b></span></a>
       <HeaderMenu />
       <div class="header-tools">
         <div class="theme-picker" data-theme-picker>
@@ -124,7 +125,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <div class="drawer-scrim" hidden></div>
   <aside id="siteDrawer" class="drawer" data-open="false" aria-label="Site navigation">
     <div class="drawer-head">
-      <span class="brand"><Svg name="emblem" /><span class="brand-word"><small>The</small><b>Workrate Report</b></span></span>
+      <span class="brand"><BrandMark /><span class="brand-word"><small>The</small><b>Workrate Report</b></span></span>
       <button class="drawer-close" type="button" aria-label="Close site navigation">×</button>
     </div>
     <form class="drawer-search" action="/search/" method="get" role="search">
@@ -186,7 +187,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <Svg name="emblem" />
+          <img src="/brand/wrw-logo.webp" alt="WRW: Workrate Report Wrestling" width="740" height="460" loading="lazy" />
           <p>Then &amp; Now. Match ratings from a fan who's watched since 1980.</p>
         </div>
         {SECTIONS.filter((s) => ['/matches/', '/wrestlers/', '/vault/'].includes(s.href)).map((s) => (

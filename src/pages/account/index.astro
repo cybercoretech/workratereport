@@ -36,7 +36,7 @@ const labels: Record<string, string> = { belt: 'Title belt', mask: 'Luchador mas
             <label class="field">Handle (your profile address)<input name="handle" required maxlength="24" autocomplete="off" /></label>
             <label class="field">Display name<input name="display_name" maxlength="40" /></label>
             <fieldset class="field wide"><legend>Avatar</legend>
-              <div class="avatar-pick">{avatars.map((a) => <label><input type="radio" name="avatar" value={a} /><img src={`/avatars/${a}.svg`} alt={labels[a]} width="64" height="64" /></label>)}</div>
+              <div class="avatar-pick">{avatars.map((a) => <label><input type="radio" name="avatar" value={a} /><img src={`/avatars/${a}.webp`} alt={labels[a]} width="64" height="64" /></label>)}</div>
             </fieldset>
             <label class="field wide">About you<textarea name="bio" rows="4" maxlength="500" placeholder="Watching since the Superdome days…"></textarea></label>
           </div>

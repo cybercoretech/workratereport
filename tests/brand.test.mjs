@@ -1,0 +1,48 @@
+// The WRW brand: header mark, icons, share card, belt and member avatars.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+
+const html = (p) => readFileSync(`dist${p}index.html`, 'utf8');
+const png = (f) => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars'];
+
+test('header, drawer and footer show the WRW logo', () => {
+  const home = html('/');
+  const header = home.slice(home.indexOf('<header class="site-header"'), home.indexOf('</header>'));
+  assert.match(header, /src="\/brand\/wrw-mark\.webp"/);
+  assert.match(header, /aria-label="The Workrate Report, home"/);
+  assert.match(home.slice(home.indexOf('id="siteDrawer"')), /wrw-mark\.webp/);
+  assert.match(home.slice(home.indexOf('<footer class="site-footer"')), /src="\/brand\/wrw-logo\.webp"[^>]*alt="WRW: Workrate Report Wrestling"/);
+});
+
+test('icons and share card exist at the right sizes', () => {
+  assert.deepEqual(png('dist/favicon-32.png'), [32, 32]);
+  assert.deepEqual(png('dist/favicon-192.png'), [192, 192]);
+  assert.deepEqual(png('dist/apple-touch-icon.png'), [180, 180]);
+  assert.deepEqual(png('dist/brand/og-card.png'), [1200, 630]);
+  assert.ok(!existsSync('dist/favicon.svg'), 'the old WR icon is gone');
+  assert.doesNotMatch(html('/'), /favicon\.svg/);
+});
+
+test('every member avatar has art, and nothing asks for the old files', () => {
+  const account = html('/account/');
+  for (const a of AVATARS) {
+    assert.ok(existsSync(`dist/avatars/${a}.webp`), a);
+    assert.ok(!existsSync(`dist/avatars/${a}.svg`), a);
+    assert.ok(account.includes(`/avatars/${a}.webp`), a);
+  }
+  assert.doesNotMatch(readFileSync('public/js/member.js', 'utf8'), /\/avatars\/[^`]*\.svg/);
+});
+
+test('champion plates use the metal belt', () => {
+  assert.match(html('/wrestlers/mjf/'), /class="champ-text"><small><img src="\/brand\/belt\.webp"[^>]*alt=""/);
+});
+
+test('brand images stay light', () => {
+  const kb = (f) => statSync(f).size / 1024;
+  assert.ok(kb('dist/brand/wrw-mark.webp') < 40);
+  assert.ok(kb('dist/brand/wrw-logo.webp') < 90);
+  assert.ok(kb('dist/brand/belt.webp') < 12);
+  for (const a of AVATARS) assert.ok(kb(`dist/avatars/${a}.webp`) < 40, a);
+});
