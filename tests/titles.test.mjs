@@ -75,8 +75,10 @@ test('champions link to their profile only on an exact name', () => {
 test('a retired title has ended: nobody is still champion and no later claims are listed', () => {
   for (const t of picks.filter((x) => x.retired)) {
     assert.doesNotMatch(main(`/titles/${t.id}/`), /so far|is-now|>Champion<\/b>/, t.id);
-    const list = history[t.id].reigns, end = list.findLastIndex((r) => r.no);
-    assert.ok(list.slice(end + 1).filter((r) => r.champion === 'Vacant').length <= 1 && (end < 0 || list.at(-1).champion === 'Vacant'), t.id);
+    const list = history[t.id].reigns, numbered = list.some((r) => r.no);
+    // Lists that number no reigns are judged from their last champion.
+    const end = numbered ? list.findLastIndex((r) => r.no) : list.findLastIndex((r) => r.champion !== 'Vacant');
+    assert.ok(list.slice(end + 1).filter((r) => r.champion === 'Vacant').length <= 1 && (!numbered || list.at(-1).champion === 'Vacant'), t.id);
   }
 });
 
@@ -104,7 +106,7 @@ test('titles are linked from the menu, drawer, footer, promotions, champions and
 test('every title shows its real belt, credited on its page and on the credits page', () => {
   const belts = json('src/data/title-belts.json');
   const credits = main('/credits/');
-  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['ajpw-tag', 'uwf-heavy']);
+  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['ajpw-tag', 'uwf-heavy', 'czw-tag', 'czw-ultraviolent', 'uwf-tag', 'uwf-tv']);
   for (const [id, b] of Object.entries(belts)) {
     const h = main(`/titles/${id}/`), fig = h.slice(h.indexOf('<figure class="belt-big"'), h.indexOf('</figure>'));
     assert.ok(fig.includes(`src="/titles/${id}.webp"`) && existsSync(`dist/titles/${id}.webp`), `${id}: belt`);

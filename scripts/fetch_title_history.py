@@ -31,6 +31,10 @@ RECENT = (datetime.now() - timedelta(days=45)).strftime('%Y-%m-%d')
 SKIP = {'style', 'script', 'sup'}
 # Dates Wikipedia has wrong, checked on the promotion's own site: (title, number) -> date.
 FIX = {('ajpw-gaora', 35): '2026-11-03'}  # all-japan.co.jp/champ/
+# Changes Wikipedia's table is missing, added after its last row when that row is older.
+EXTRA = {'czw-tag': [  # czwrestling.com/roster/ (vacant) and Wikipedia's "2026 in professional wrestling"
+    {'no': 74, 'champion': 'Post Game (Mike Walker and Vinny Tallota)', 'date': '2026-02-28', 'reign': 3, 'event': 'CZW Blacklight', 'place': None, 'days': 119},
+    {'no': None, 'champion': 'Vacant', 'date': '2026-06-27'}]}
 
 
 class Tables(HTMLParser):
@@ -153,7 +157,7 @@ def reigns(rows):
         name, no = names(who[0]), tidy(get('no')[0])
         if name.lower() in ('champion', 'champions') or not name:
             continue
-        gone = re.match(r'(vacated|deactivated|vacant|unified|retired|abandoned|inactive|held up)\b', name, re.I)
+        gone = re.match(r'(?:title )?(vacated|deactivated|vacant|unified|retired|abandoned|inactive|held up)\b', name, re.I)
         days = re.match(r'[<+]?\s*([\d,]+)', tidy(get('days')[0]).replace('≈', ''))
         event = tidy(get('event')[0])
         row = {'no': int(no) if no.isdigit() else None, 'champion': 'Vacant' if gone else name, 'date': when}
@@ -235,6 +239,7 @@ def main():
             continue
         for r in found:
             r['date'] = FIX.get((p['id'], r['no']), r['date'])
+        found += [r for r in EXTRA.get(p['id'], []) if r['date'] > found[-1]['date']]
         if p.get('retired'):
             # Stop at the vacancy that closed the title: later claims are not reigns.
             last = max((i for i, r in enumerate(found) if r['no']), default=len(found))

@@ -384,5 +384,81 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "credit": "ゾーヒョー"
+ },
+ "czw-world": {
+  "owner": "Combat Zone Wrestling",
+  "file": "Rickey Shane Page with CZW championship.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rickey_Shane_Page_with_CZW_championship.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Tabercil"
+ },
+ "gcw-world": {
+  "owner": "Game Changer Wrestling",
+  "file": "GCW World Championship.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:GCW_World_Championship.jpg"
+ },
+ "gcw-tag": {
+  "owner": "Game Changer Wrestling",
+  "file": "GCW Tag Team Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:GCW_Tag_Team_Championship.png"
+ },
+ "gcw-ultraviolent": {
+  "owner": "Game Changer Wrestling",
+  "file": "Otis Cogar GCW Ultraviolent Champion.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Otis_Cogar_GCW_Ultraviolent_Champion.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "KMcWrestling Photography"
+ },
+ "revpro-heavy": {
+  "owner": "Revolution Pro Wrestling",
+  "file": "Will Ospreay, June 2022 (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Will_Ospreay,_June_2022_(cropped).jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "credit": "Carter Sterling"
+ },
+ "revpro-women": {
+  "owner": "Revolution Pro Wrestling",
+  "file": "Undisputed British Women's Championship.jpeg",
+  "source": "https://en.wikipedia.org/wiki/File:Undisputed_British_Women%27s_Championship.jpeg"
+ },
+ "revpro-tag": {
+  "owner": "Revolution Pro Wrestling",
+  "file": "Progress SSS 16 2022 - Day 2 170.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Progress_SSS_16_2022_-_Day_2_170.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Puretkc"
+ },
+ "revpro-cruiser": {
+  "owner": "Revolution Pro Wrestling",
+  "file": "エル・ファンタズモ201911.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%E3%82%A8%E3%83%AB%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%BA%E3%83%A2201911.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "ハイエナジー"
+ },
+ "pwg-world": {
+  "owner": "Pro Wrestling Guerrilla",
+  "file": "PWG World Championship 2014.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:PWG_World_Championship_2014.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Tabercil"
+ },
+ "pwg-tag": {
+  "owner": "Pro Wrestling Guerrilla",
+  "file": "Pentagon Jr. PWG Tag Team champion.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pentagon_Jr._PWG_Tag_Team_champion.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "credit": "Mike Kalasnik"
+ },
+ "mid-south-la": {
+  "owner": "the promotion or its successor",
+  "file": "NWA Louisiana Heavyweight Championship.png",
+  "source": "https://en.wikipedia.org/wiki/File:NWA_Louisiana_Heavyweight_Championship.png"
  }
 }

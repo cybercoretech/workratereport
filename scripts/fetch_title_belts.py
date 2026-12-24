@@ -37,7 +37,11 @@ F={
 'wcw-world':['WCW World Championship.png'],'wcw-tag':['WCW Tag Team Title.png'],'wcw-tv':['WCWworldtvbelt.JPG'],'wcw-cruiser':['Cruiserweight Championship.png'],
 'ecw-world':['ECW World Heavyweight Championship.png'],'ecw-tag':['ECW Tag Team Championship.png'],'ecw-tv':['ECW World Television Championship.png'],
 'awa-world':['AWAchampbelt.JPG'],'awa-tag':['AWA World Tag Team Championship.png'],'wcwa-world':['WCWA World Heavyweight Championship.png'],
-'memphis-southern':['AWA Southern Heavyweight hampionship.png'],'uswa-world':['USWA-UH.jpg']}
+'memphis-southern':['AWA Southern Heavyweight hampionship.png'],'uswa-world':['USWA-UH.jpg'],
+'czw-world':['Rickey Shane Page with CZW championship.jpg'],'gcw-world':['GCW World Championship.jpg'],'gcw-tag':['GCW Tag Team Championship.png'],
+'gcw-ultraviolent':['Otis Cogar GCW Ultraviolent Champion.jpg'],'revpro-heavy':['Will Ospreay, June 2022 (cropped).jpg'],
+'revpro-women':["Undisputed British Women's Championship.jpeg"],'revpro-tag':['Progress SSS 16 2022 - Day 2 170.jpg'],'revpro-cruiser':['エル・ファンタズモ201911.jpg'],
+'pwg-world':['PWG World Championship 2014.jpg'],'pwg-tag':['Pentagon Jr. PWG Tag Team champion.jpg'],'mid-south-la':['NWA Louisiana Heavyweight Championship.png']}
 raw=json.load(open(ROOT/'src/data/title-picks.json')); T=raw if isinstance(raw,list) else raw['titles']
 print('no pick:',[t['id'] for t in T if t['id'] not in F],'unknown:',[k for k in F if k not in {t['id'] for t in T}],flush=True)
 only=[a for a in sys.argv[1:] if a in F]
