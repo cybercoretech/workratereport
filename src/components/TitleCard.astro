@@ -1,12 +1,13 @@
 ---
-// One title: our own belt drawing, its name and who holds it (or when it closed).
-import { beltSrc, holderOf, reignsOf, type TitlePick } from '../lib/titles';
+// One title: its belt, its name and who holds it (or when it closed).
+import BeltPic from './BeltPic.astro';
+import { holderOf, reignsOf, type TitlePick } from '../lib/titles';
 interface Props { t: TitlePick }
 const { t } = Astro.props;
 const holder = holderOf(t), all = reignsOf(t.id);
 const line = holder ? holder.champion : t.retired ? `${all[0].date.slice(0, 4)}–${all.at(-1)!.date.slice(0, 4)}` : 'Vacant';
 ---
 <a class="belt-card" href={`/titles/${t.id}/`}>
-  <img src={beltSrc(t.id)} alt="" width="720" height="380" loading="lazy" decoding="async" />
+  <BeltPic t={t} />
   <span><b>{t.name}</b><small>{line}</small></span>
 </a>

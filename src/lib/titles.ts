@@ -1,8 +1,10 @@
 // Title histories: facts read from Wikipedia's tables by scripts/fetch_title_history.py,
-// the list of titles in src/data/title-picks.json and our own belt drawings.
+// the list of titles in src/data/title-picks.json and pictures of the real belts
+// (src/data/title-belts.json says who owns each one and where it came from).
 import { getCollection } from 'astro:content';
 import picks from '../data/title-picks.json';
 import history from '../data/title-history.json';
+import belts from '../data/title-belts.json';
 import photos from '../data/title-photos.json';
 import { checked } from './champions';
 import type { Photo } from './facts';
@@ -14,7 +16,11 @@ export interface Piece { text: string; id?: string }
 export const titles = picks as TitlePick[];
 const all = history as Record<string, { page: string; reigns: Reign[] }>;
 export const VACANT = 'Vacant';
-export const beltSrc = (id: string) => `/titles/${id}.webp`;
+/** A picture of the real belt. `license` is only set when the picture is free to use. */
+export interface Belt { owner: string; file: string; source: string; image?: string; license?: string; license_url?: string | null; credit?: string }
+export const beltOf = (id: string) => (belts as Record<string, Belt>)[id] as Belt | undefined;
+export const beltSrc = (id: string) => (beltOf(id) ? `/titles/${id}.webp` : null);
+export const allBelts = titles.flatMap((t) => { const belt = beltOf(t.id); return belt ? [{ t, belt }] : []; });
 export const wikiUrl = (t: TitlePick) => `https://en.wikipedia.org/wiki/${encodeURIComponent(all[t.id].page.replaceAll(' ', '_'))}`;
 export const titleFor = (promotion: string, current: string) => titles.find((t) => t.promotion === promotion && t.current === current);
 export const titlesIn = (promotion: string) => titles.filter((t) => t.promotion === promotion);

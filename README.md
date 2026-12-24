@@ -117,8 +117,9 @@ Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides 
 - `src/data/title-picks.json` lists the titles: id, promotion, Wikipedia page, belt lettering, and `current` (its name in `champions.json`) or `retired`.
 - `src/data/title-history.json` is generated. After a title change, update `champions.json` first, then run `python3 scripts/fetch_title_history.py --fresh <title-id>`. It keeps facts only (who, when, where, how long), never Wikipedia's wording.
 - **No spoilers:** the script leaves out future dates and any change from the last 45 days that `champions.json` does not confirm. Only add a taped change to `champions.json` once it has aired.
-- Belts are our own drawings: `brand/tools/make_title_belts.py [title-id ...]`. Never copy or trace a real belt.
-- Photos of champions: add to `src/data/title-photo-picks.json`, run `node scripts/fetch-title-photos.mjs`, and look at every photo. Pick photos of people, not close-ups of a belt, because the design belongs to the promotion.
+- Belts are pictures of the real ones (owner's decision, 2026-12-24), mostly from Wikipedia under **fair use**: one small picture per title, credited to the promotion, background changed, never used in the logo, share images or anything for sale. `src/data/title-belts.json` holds the owner and source; only set `license` when the picture is really free. Tools: `scripts/fetch_title_belts.py`, then `brand/tools/cut_title_belts.py [title-id ...]`. If an owner asks, delete the entry and its `public/titles/<id>.webp`; the page then shows the title's name.
+- The WRW belt on `/titles/` is our own design: `brand/tools/wrw_belt/` (sculpt, then a Blender render).
+- Photos of champions: add to `src/data/title-photo-picks.json`, run `node scripts/fetch-title-photos.mjs`, and look at every photo.
 - Names link to a profile only on an exact match (`ALIAS` in `src/lib/titles.ts` holds old ring names). Every reign on record is listed, including those of people we do not profile.
 
 ### In memory (`/tributes/`)
@@ -196,7 +197,7 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 | `src/data/` | `wrestler-facts.json`, `promotion-facts.json` (generated: Wikidata facts, photo and logo credits) |
 | `public/promotions/` | Free-license promotion logos (see `/credits/`) |
 | `public/wrestlers/` | Wrestler photos (free licenses, see `/credits/`) |
-| `public/titles/` | Our own belt drawings, and `photos/` of champions (free licenses, see `/credits/`) |
+| `public/titles/` | Pictures of the real belts (see `title-belts.json`), and `photos/` of champions (free licenses, see `/credits/`) |
 | `public/tributes/` | Photos for the In memory pages (free licenses, see `/credits/`) |
 | `wrangler.toml` | Pages config: D1 binding, repo/branch vars (no secrets) |
 | `brand/` | Source graphics and generators |

@@ -6,7 +6,7 @@ import InfoPage from '../../components/InfoPage.astro';
 import { allPhotos } from '../../lib/facts';
 import { allTributePhotos } from '../../lib/tributes';
 import { allLogos } from '../../lib/promos';
-import { titlePhotos } from '../../lib/titles';
+import { titlePhotos, allBelts } from '../../lib/titles';
 const promoNames = Object.fromEntries((await getCollection('promotions')).map((p) => [p.id, p.data.name]));
 const logos = allLogos().filter((l) => promoNames[l.slug]);
 const names = Object.fromEntries((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
@@ -33,12 +33,22 @@ const photos = allPhotos().filter((p) => names[p.slug]).sort((a, b) => names[a.s
     ))}
   </div>
   <h2 style="margin-top:48px">Title history</h2>
-  <p>Belt drawings on the <a href="/titles/">Title history</a> pages are our own artwork and copy no real belt. Dates and places come from Wikipedia's title lists, linked on each page. These photos of champions are resized copies under the same terms.</p>
+  <p>Dates and places on the <a href="/titles/">Title history</a> pages come from Wikipedia's title lists, linked on each page. These photos of champions are resized copies under the same terms.</p>
   <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
     {titlePhotos.map((photo) => (
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
         <div><b><a href={`/titles/${photo.title}/`}>{photo.alt}</a></b>{photo.credit} · {photo.license_url ? <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> : photo.license} · <a href={photo.source} rel="noopener" target="_blank">source</a></div>
+      </div>
+    ))}
+  </div>
+  <h2 style="margin-top:48px" id="belts">Title belts</h2>
+  <p>The belt designs, and most of these pictures, belong to the promotions named. <b>Unless a license is shown they are not free to reuse.</b> We show one small picture of each belt, with the background changed, to identify the title its page is about, which we believe is fair use. We are not affiliated with any promotion. If you own one and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a> and we will take it down. The WRW belt is our own artwork.</p>
+  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+    {allBelts.map(({ t, belt }) => (
+      <div class="credit-item">
+        <img src={`/titles/${t.id}.webp`} alt="" loading="lazy" width="64" height="34" style="object-fit:contain;height:34px" />
+        <div><b><a href={`/titles/${t.id}/`}>{t.name}</a></b>Design © {belt.owner} · {belt.license ? <>{belt.credit} · {belt.license_url ? <a href={belt.license_url} rel="license noopener" target="_blank">{belt.license}</a> : belt.license} · background changed</> : <>{belt.image && `${belt.image} · `}fair use</>} · <a href={belt.source} rel="noopener" target="_blank">source</a></div>
       </div>
     ))}
   </div>

@@ -1,7 +1,7 @@
 // Title histories: data, links, belts and the no-spoiler rule. Run `npm run build` first.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 
 const page = (path) => (existsSync(`dist${path}index.html`) ? readFileSync(`dist${path}index.html`, 'utf8') : '');
 const main = (path) => { const h = page(path); return h.slice(h.indexOf('<main'), h.indexOf('</main>')); };
@@ -13,15 +13,12 @@ const nameOf = (id) => readFileSync(`src/content/wrestlers/${id}.md`, 'utf8').ma
 const words = (s) => s.normalize('NFD').replace(/[^\p{L}\p{N} ]/gu, '').toLowerCase().split(' ').filter((w) => w.length > 2);
 const same = (a, b) => words(a).some((w) => words(b).includes(w));
 
-test('every title has a page with one h1, its belt and its full list of reigns', () => {
+test('every title has a page with one h1 and its full list of reigns', () => {
   assert.ok(picks.length > 60);
   for (const t of picks) {
     const h = main(`/titles/${t.id}/`);
     assert.equal((h.match(/<h1/g) ?? []).length, 1, t.id);
-    assert.ok(h.includes(`src="/titles/${t.id}.webp"`), `${t.id}: belt`);
-    assert.ok(existsSync(`dist/titles/${t.id}.webp`), `${t.id}: belt file`);
     assert.equal((h.match(/<tr data-reign/g) ?? []).length, history[t.id].reigns.length, `${t.id}: rows`);
-    assert.match(h, /Our own artwork/, t.id);
   }
 });
 
@@ -102,6 +99,31 @@ test('titles are linked from the menu, drawer, footer, promotions, champions and
   assert.ok(punk.includes('href="/titles/wwe-championship/"') && punk.includes('href="/titles/roh-world/"'));
   // Reigns the promotion does not count stay out of the totals.
   assert.match(main('/wrestlers/bob-backlund/').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /WWE Championship 2 reigns/);
+});
+
+test('every title shows its real belt, credited on its page and on the credits page', () => {
+  const belts = json('src/data/title-belts.json');
+  const credits = main('/credits/');
+  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['uwf-heavy']);
+  for (const [id, b] of Object.entries(belts)) {
+    const h = main(`/titles/${id}/`), fig = h.slice(h.indexOf('<figure class="belt-big"'), h.indexOf('</figure>'));
+    assert.ok(fig.includes(`src="/titles/${id}.webp"`) && existsSync(`dist/titles/${id}.webp`), `${id}: belt`);
+    assert.ok(statSync(`public/titles/${id}.webp`).size < 130 * 1024, `${id}: too heavy`);
+    assert.ok(b.owner && fig.includes(`Belt design © ${b.owner}`), `${id}: owner`);
+    assert.match(b.source, /^https:\/\/(en|commons)\.wiki[mp]edia\.org\/wiki\/File:/, id);
+    const src = b.source.replaceAll('&', '&#38;');
+    for (const p of [fig, credits]) assert.ok(p.includes(b.source) || p.includes(src), `${id}: source`);
+    // Only a real free license may be shown as one.
+    if (b.license) assert.match(b.license, /^(cc0|public domain|cc by(-sa)? \d)/i, id);
+    assert.equal(/background changed/.test(fig), !!b.license, id);
+  }
+  assert.match(credits, /id="belts"[\s\S]*fair use[\s\S]*take it down/);
+  assert.match(main('/titles/uwf-heavy/'), /belt-none/);
+});
+
+test('belt pictures stay off the home page and share images', () => {
+  assert.doesNotMatch(page('/').match(/property="og:image"[^>]*/)[0], /titles/);
+  for (const t of picks) assert.doesNotMatch(page(`/titles/${t.id}/`).match(/property="og:image"[^>]*/)[0], /titles/, t.id);
 });
 
 test('every belt file belongs to a title', () => {
