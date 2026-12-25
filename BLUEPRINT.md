@@ -280,7 +280,7 @@ Approved as the launch set (2026-10-16). **Before publishing each one, still ver
 
 ## 7. Brand system
 
-All graphics are original and live in `brand/`. Regenerate the WRW set with `brand/tools/make_wrw.py`, and the stars, stamps and ropes with `brand/tools/make_brand.py`.
+All graphics are original and live in `brand/`. Regenerate the WRW set with `brand/tools/make_wrw.py`, the avatars with `brand/tools/avatars/make.py` (Blender), and the stars, stamps and ropes with `brand/tools/make_brand.py`.
 
 ### Colors
 
@@ -309,7 +309,7 @@ The site supports a light mode (canvas background) and a dark mode (ink backgrou
 | `public/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | Tab and home-screen icons: a single W |
 | `public/brand/og-card.png` | Social share preview (1200×630) |
 | `public/brand/belt.webp` | Our own title belt, on champion plates |
-| `public/avatars/*.webp` | 12 member avatars |
+| `public/avatars/*.webp` | 12 member avatars, also used as the forum's room pictures |
 | `star-*.svg`, `rating-dud.svg`, `rating-negative.svg` | Rating stars and stamps |
 | `divider-ropes.svg` | Ring-rope section divider |
 
