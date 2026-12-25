@@ -13,6 +13,10 @@
       "at": null,
       "text": "Independent, as Alberto El Patrón. Runs his own promotion, LM52, in Mexico"
     },
+    "alex-hammerstone": {
+      "at": null,
+      "text": "Independent"
+    },
     "alex-windsor": {
       "at": "aew",
       "text": "AEW"
@@ -97,6 +101,14 @@
       "at": "aew",
       "text": "AEW commentator, with occasional matches"
     },
+    "carmelo-hayes": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
+    "cash-wheeler": {
+      "at": "aew",
+      "text": "AEW"
+    },
     "chad-gable": {
       "at": "wwe",
       "text": "WWE, on Raw"
@@ -112,6 +124,10 @@
     "christian": {
       "at": "aew",
       "text": "AEW"
+    },
+    "claudio-castagnoli": {
+      "at": "aew",
+      "text": "AEW and CMLL"
     },
     "cm-punk": {
       "at": "wwe",
@@ -130,6 +146,10 @@
       "text": "WWE, on SmackDown"
     },
     "darby-allin": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "dax-harwood": {
       "at": "aew",
       "text": "AEW"
     },
@@ -156,6 +176,10 @@
     "el-grande-americano": {
       "at": "aaa",
       "text": "AAA and WWE"
+    },
+    "el-hijo-del-vikingo": {
+      "at": "aaa",
+      "text": "AAA"
     },
     "finn-balor": {
       "at": "wwe",
@@ -225,6 +249,10 @@
       "at": "nxt",
       "text": "NXT"
     },
+    "jacob-fatu": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
     "jacy-jayne": {
       "at": "wwe",
       "text": "WWE, on SmackDown"
@@ -261,6 +289,10 @@
       "at": "wwe",
       "text": "WWE, on Raw"
     },
+    "jimmy-uso": {
+      "at": "wwe",
+      "text": "WWE, on Raw"
+    },
     "john-cena": {
       "at": "wwe",
       "text": "Retired. WWE brand ambassador"
@@ -277,9 +309,17 @@
       "at": "nxt",
       "text": "NXT"
     },
+    "juice-robinson": {
+      "at": "aew",
+      "text": "AEW"
+    },
     "jushin-thunder-liger": {
       "at": "njpw",
       "text": "Retired. Trains wrestlers for New Japan"
+    },
+    "kamille": {
+      "at": "aew",
+      "text": "AEW"
     },
     "kane": {
       "at": null,
@@ -429,6 +469,10 @@
       "at": "wwe",
       "text": "WWE, on Raw"
     },
+    "orange-cassidy": {
+      "at": "aew",
+      "text": "AEW"
+    },
     "penta": {
       "at": "wwe",
       "text": "WWE"
@@ -450,6 +494,10 @@
       "text": "WWE, and AAA's on-screen general manager"
     },
     "rhea-ripley": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
+    },
+    "ricky-saints": {
       "at": "wwe",
       "text": "WWE, on SmackDown"
     },
@@ -488,6 +536,10 @@
     "shinsuke-nakamura": {
       "at": "wwe",
       "text": "WWE"
+    },
+    "shota-umino": {
+      "at": "njpw",
+      "text": "New Japan"
     },
     "shotzi": {
       "at": "tna",
@@ -560,6 +612,10 @@
     "volador-jr": {
       "at": "cmll",
       "text": "CMLL"
+    },
+    "wheeler-yuta": {
+      "at": "aew",
+      "text": "AEW"
     },
     "will-ospreay": {
       "at": "aew",

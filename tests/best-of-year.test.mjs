@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const page = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const all = readdirSync('src/content/matches');
-const YEARS = ['2024', '2025', '2026'];
+const YEARS = ['2023', '2024', '2025', '2026'];
 const of = (y) => all.filter((f) => f.startsWith(`${y}-`));
 for (const y of YEARS) assert.ok(of(y).length >= 20, `the ${y} list`);
 const files = YEARS.flatMap(of);
@@ -47,6 +47,8 @@ const PEOPLE = {
   2025: ['kyle-fletcher', 'gabe-kidd', 'bandido', 'hirooki-goto', 'oba-femi', 'trick-williams', 'mariah-may',
     'mistico', 'volador-jr', 'montez-ford', 'angelo-dawkins', 'natalia-markova'],
   2024: ['pac', 'kris-statlander', 'kenta', 'hazuki', 'dijak', 'josh-briggs', 'ec3', 'matt-cardona'],
+  2023: ['alex-hammerstone', 'jacob-fatu', 'el-hijo-del-vikingo', 'jimmy-uso', 'carmelo-hayes', 'cash-wheeler', 'dax-harwood',
+    'juice-robinson', 'kamille', 'orange-cassidy', 'ricky-saints', 'shota-umino', 'claudio-castagnoli', 'wheeler-yuta'],
 };
 for (const [year, people] of Object.entries(PEOPLE)) {
   test(`the wrestlers behind the ${year} list have a bio, a photo and a link from their match`, () => {
@@ -72,4 +74,13 @@ test('masked wrestlers are never unmasked', () => {
     assert.doesNotMatch(h, /Urive|Alvirde/, slug);
     assert.doesNotMatch(h, /Birth name|Real name/i, slug);
   }
+});
+
+test('the 2023 Forbidden Door match that never happened is gone, and its old address leads to the real one', () => {
+  const old = '2023-06-25-ospreay-danielson-forbidden-door';
+  assert.ok(!all.includes(`${old}.md`));
+  const line = readFileSync('dist/_redirects', 'utf8').split('\n').find((l) => l.startsWith(`/matches/${old}/`));
+  const [, to, code] = line.split(/\s+/);
+  assert.equal(code, '301');
+  assert.match(page(to), /Danielson vs\. Kazuchika Okada/);
 });

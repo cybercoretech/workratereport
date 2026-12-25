@@ -59,7 +59,11 @@ const PIN = { 'konosuke-takeshita': 'Q11598665', 'yota-tsuji': 'Q52320073', 'yuy
   'angelo-dawkins': 'Q17161649', 'natalia-markova': 'Q111525646',
   // The best matches of 2024.
   'pac': 'Q2896228', 'kris-statlander': 'Q79453077', 'kenta': 'Q3114150', 'hazuki': 'Q17350344', 'dijak': 'Q19842927',
-  'josh-briggs': 'Q101216324', 'ec3': 'Q1370964', 'matt-cardona': 'Q139880' };
+  'josh-briggs': 'Q101216324', 'ec3': 'Q1370964', 'matt-cardona': 'Q139880',
+  // The best matches of 2023.
+  'alex-hammerstone': 'Q64387191', 'jacob-fatu': 'Q62059165', 'el-hijo-del-vikingo': 'Q60672956', 'jimmy-uso': 'Q2627833', 'carmelo-hayes': 'Q105095158',
+  'cash-wheeler': 'Q18225677', 'dax-harwood': 'Q17231196', 'juice-robinson': 'Q3180169', 'kamille': 'Q109980678', 'orange-cassidy': 'Q66481446',
+  'ricky-saints': 'Q95996088', 'shota-umino': 'Q65985076', 'claudio-castagnoli': 'Q123969', 'wheeler-yuta': 'Q110806856' };
 // Second-chance searches by real name, for one-word ring names that search badly.
 const REAL = {
   asuka: 'Kanako Urai', goldberg: 'Bill Goldberg', gunther: 'Walter Hahn', kane: 'Glenn Jacobs', lita: 'Amy Dumas',
