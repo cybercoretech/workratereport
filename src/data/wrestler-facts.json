@@ -119,6 +119,39 @@
     "retired_wp": null,
     "legal_name_wp": "José Alberto Rodríguez Chucuan"
   },
+  "alex-hammerstone": {
+    "qid": "Q64387191",
+    "wikidata_label": "Alexander Hammerstone",
+    "birth_name": null,
+    "born": "1991-01-17",
+    "died": null,
+    "birthplace": "Glendale",
+    "height_cm": null,
+    "debut": "2013",
+    "photo": {
+      "src": "/wrestlers/alex-hammerstone.jpg",
+      "width": 400,
+      "height": 400,
+      "credit": "J O Y F U L 🐻 V I O L E N C E",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alexander_Hammerstone_in_February_2024.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Alexander_Hammerstone",
+    "wikipedia_title": "Alexander Hammerstone",
+    "birth_name_wp": "Alex Rohde",
+    "ring_names": [
+      "Alexander Hammerstone",
+      "Alex Hammerstone",
+      "Hammerstone"
+    ],
+    "trained_by": [
+      "Hawaiian Lion"
+    ],
+    "debut_wp": "2013",
+    "retired_wp": null,
+    "legal_name_wp": "Alex Rohde"
+  },
   "alex-windsor": {
     "qid": "Q115273183",
     "wikidata_label": "Alex Windsor",
@@ -1168,6 +1201,77 @@
     "retired_wp": null,
     "legal_name_wp": "Bryan Lloyd Danielson"
   },
+  "carmelo-hayes": {
+    "qid": "Q105095158",
+    "wikidata_label": "Carmelo Hayes",
+    "birth_name": null,
+    "born": "1994-08-01",
+    "died": null,
+    "birthplace": null,
+    "height_cm": 178,
+    "debut": "2014",
+    "photo": {
+      "src": "/wrestlers/carmelo-hayes.jpg",
+      "width": 400,
+      "height": 534,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carmelo_Hayes_RR25_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Carmelo_Hayes",
+    "wikipedia_title": "Carmelo Hayes",
+    "birth_name_wp": "Christian Brigham",
+    "ring_names": [
+      "Carmelo Hayes",
+      "Christian Casanova"
+    ],
+    "trained_by": [
+      "Brian Fury",
+      "New England Pro Wrestling Academy",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2014",
+    "retired_wp": null,
+    "legal_name_wp": "Christian Brigham"
+  },
+  "cash-wheeler": {
+    "qid": "Q18225677",
+    "wikidata_label": "Dash Wilder",
+    "birth_name": null,
+    "born": "1987-05-17",
+    "died": null,
+    "birthplace": "Asheville",
+    "height_cm": 178,
+    "debut": "2005",
+    "photo": {
+      "src": "/wrestlers/cash-wheeler.jpg",
+      "width": 400,
+      "height": 468,
+      "credit": "Carter Sterling",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cash_Wheeler,_June_2022_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Cash_Wheeler",
+    "wikipedia_title": "Cash Wheeler",
+    "birth_name_wp": "Daniel Marshall Wheeler",
+    "ring_names": [
+      "Brett Storm",
+      "Cash Wheeler",
+      "Daniel Wheeler",
+      "Dash Wilder",
+      "Steven Walters"
+    ],
+    "trained_by": [
+      "Matt Bloom",
+      "WWE Performance Center",
+      "debut = 2005"
+    ],
+    "debut_wp": "2005",
+    "retired_wp": null,
+    "legal_name_wp": "Daniel Marshall Wheeler"
+  },
   "chad-gable": {
     "qid": "Q5087022",
     "wikidata_label": "Chas Betts",
@@ -1322,6 +1426,47 @@
     "debut_wp": "1995",
     "retired_wp": null,
     "legal_name_wp": "William Jason Reso"
+  },
+  "claudio-castagnoli": {
+    "qid": "Q123969",
+    "wikidata_label": "Claudio Castagnoli",
+    "birth_name": null,
+    "born": "1980-12-27",
+    "died": null,
+    "birthplace": "Lucerne",
+    "height_cm": 196,
+    "debut": "2000",
+    "photo": {
+      "src": "/wrestlers/claudio-castagnoli.jpg",
+      "width": 400,
+      "height": 597,
+      "credit": "Carter Sterling",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Claudio_Castagnoli,_June_2022_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Claudio_Castagnoli",
+    "wikipedia_title": "Claudio Castagnoli",
+    "birth_name_wp": "Claudio Castagnoli",
+    "ring_names": [
+      "Antonio Cesaro",
+      "Castaglerious",
+      "Cesaro",
+      "Claudio Castagnoli",
+      "Double C",
+      "Tenshi Takami",
+      "Very Mysterious Ice Cream"
+    ],
+    "trained_by": [
+      "Chris Hero",
+      "Dave Taylor",
+      "Mike Quackenbush",
+      "SigMasta Rappo",
+      "Skayde"
+    ],
+    "debut_wp": "2000",
+    "retired_wp": null,
+    "legal_name_wp": "Claudio Castagnoli"
   },
   "cm-punk": {
     "qid": "Q215447",
@@ -1540,6 +1685,42 @@
     "debut_wp": "2014",
     "retired_wp": null,
     "legal_name_wp": "Samuel Ratsch"
+  },
+  "dax-harwood": {
+    "qid": "Q17231196",
+    "wikidata_label": "Scott Dawson",
+    "birth_name": null,
+    "born": "1984-06-30",
+    "died": null,
+    "birthplace": "Whiteville",
+    "height_cm": 178,
+    "debut": "2004",
+    "photo": {
+      "src": "/wrestlers/dax-harwood.jpg",
+      "width": 400,
+      "height": 533,
+      "credit": "Carter Sterling",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dax_Harwood,_June_2022_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Dax_Harwood",
+    "wikipedia_title": "Dax Harwood",
+    "birth_name_wp": "David Michael Harwood",
+    "ring_names": [
+      "Dax Harwood",
+      "Dennis Laundry",
+      "KC Anderson",
+      "KC McKnight",
+      "Scott Dawson"
+    ],
+    "trained_by": [
+      "The Maestro",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2004",
+    "retired_wp": null,
+    "legal_name_wp": "David Michael Harwood"
   },
   "diamond-dallas-page": {
     "qid": "Q382078",
@@ -1857,6 +2038,39 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:El_Grande_Americano_-_August_2025.jpg"
     }
+  },
+  "el-hijo-del-vikingo": {
+    "qid": "Q60672956",
+    "wikidata_label": "El Hijo del Vikingo",
+    "birth_name": null,
+    "born": "1997-04-29",
+    "died": null,
+    "birthplace": "Puebla",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/el-hijo-del-vikingo.jpg",
+      "width": 400,
+      "height": 533,
+      "credit": "Earl Gardner",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Hijo_del_Vikingo,_Jan_2023_(headshot).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Hijo_del_Vikingo",
+    "wikipedia_title": "El Hijo del Vikingo",
+    "birth_name_wp": "Emmanuel Roman Morales",
+    "ring_names": [
+      "Aracno",
+      "El Hijo de King Vikingo",
+      "El Hijo del Vikingo",
+      "Hijo del Vikingo"
+    ],
+    "trained_by": [
+      "King Vikingo"
+    ],
+    "debut_wp": "2012",
+    "retired_wp": null
   },
   "finn-balor": {
     "qid": "Q984334",
@@ -2557,6 +2771,41 @@
     "retired_wp": null,
     "legal_name_wp": "Jackson Drake"
   },
+  "jacob-fatu": {
+    "qid": "Q62059165",
+    "wikidata_label": "Jacob Fatu",
+    "birth_name": null,
+    "born": "1992-04-18",
+    "died": null,
+    "birthplace": "Sacramento",
+    "height_cm": 185,
+    "debut": "2012",
+    "photo": {
+      "src": "/wrestlers/jacob-fatu.jpg",
+      "width": 400,
+      "height": 581,
+      "credit": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jacob_Fatu_RR25_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Jacob_Fatu",
+    "wikipedia_title": "Jacob Fatu",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Fatu",
+      "Jacob Fatu"
+    ],
+    "trained_by": [
+      "Rikishi",
+      "Black Pearl",
+      "Gangrel",
+      "Sinn Bodhi"
+    ],
+    "debut_wp": "2012",
+    "retired_wp": null,
+    "legal_name_wp": "Jacob Fatu"
+  },
   "jacy-jayne": {
     "qid": "Q109279345",
     "wikidata_label": "Jacy Jayne",
@@ -2968,6 +3217,42 @@
     "retired_wp": null,
     "legal_name_wp": "Joshua Samuel Fatu"
   },
+  "jimmy-uso": {
+    "qid": "Q2627833",
+    "wikidata_label": "Jimmy Uso",
+    "birth_name": null,
+    "born": "1985-08-22",
+    "died": null,
+    "birthplace": "San Francisco",
+    "height_cm": 191,
+    "debut": "2007",
+    "photo": {
+      "src": "/wrestlers/jimmy-uso.jpg",
+      "width": 400,
+      "height": 625,
+      "credit": "Carter Sterling",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jimmy_Uso_2024_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Jimmy_Uso",
+    "wikipedia_title": "Jimmy Uso",
+    "birth_name_wp": "Jonathan Solofa Fatu",
+    "ring_names": [
+      "Jimmy Uso",
+      "Jon Fatu",
+      "Jonathan Fatu"
+    ],
+    "trained_by": [
+      "Rikishi",
+      "Booker T",
+      "Wild Samoan Training Center",
+      "Florida Championship Wrestling"
+    ],
+    "debut_wp": "2007",
+    "retired_wp": null,
+    "legal_name_wp": "Jonathan Solofa Fatu"
+  },
   "john-cena": {
     "qid": "Q44437",
     "wikidata_label": "John Cena",
@@ -3106,6 +3391,46 @@
     "retired_wp": null,
     "legal_name_wp": "Joshua Bruns"
   },
+  "juice-robinson": {
+    "qid": "Q3180169",
+    "wikidata_label": "Juice Robinson",
+    "birth_name": "Joseph Ryan Robinson",
+    "born": "1989-04-10",
+    "died": null,
+    "birthplace": "Joliet",
+    "height_cm": 191,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/juice-robinson.jpg",
+      "width": 400,
+      "height": 562,
+      "credit": "All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Juice_Robinson_DYNAMITE_2024_06_12_020_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Juice_Robinson",
+    "wikipedia_title": "Juice Robinson",
+    "birth_name_wp": "Joseph Ryan Robinson",
+    "ring_names": [
+      "CJP",
+      "CJ Parker",
+      "Juice",
+      "Juice Robinson",
+      "Red Death Mask"
+    ],
+    "trained_by": [
+      "Danny Daniels",
+      "Hiroshi Tanahashi",
+      "Kota Ibushi",
+      "NJPW Dojo",
+      "Truth Martini",
+      "WWE Performance Center"
+    ],
+    "debut_wp": "2008",
+    "retired_wp": null,
+    "legal_name_wp": "Joseph Ryan Robinson"
+  },
   "junkyard-dog": {
     "qid": "Q598243",
     "wikidata_label": "Junkyard Dog",
@@ -3181,6 +3506,40 @@
     "debut_wp": "1984",
     "retired_wp": "2020",
     "legal_name_wp": "Keiichi Yamada"
+  },
+  "kamille": {
+    "qid": "Q109980678",
+    "wikidata_label": "Kamille",
+    "birth_name": "Kailey Dawn Farmer",
+    "born": null,
+    "died": null,
+    "birthplace": "Durham",
+    "height_cm": null,
+    "debut": "2017",
+    "photo": {
+      "src": "/wrestlers/kamille.jpg",
+      "width": 400,
+      "height": 593,
+      "credit": "Brandon Oliver",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kamille_2021_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Kamille_(wrestler)",
+    "wikipedia_title": "Kamille (wrestler)",
+    "birth_name_wp": "Kailey Dawn Farmer",
+    "ring_names": [
+      "Kailey Dawn",
+      "Kamilla Kaine",
+      "Kamille",
+      "Kamille Brickhouse"
+    ],
+    "trained_by": [
+      "Team 3D Academy"
+    ],
+    "debut_wp": "2017",
+    "retired_wp": null,
+    "legal_name_wp": "Kailey Dawn Latimer"
   },
   "kane": {
     "qid": "Q44354",
@@ -4923,6 +5282,43 @@
     "retired_wp": "1990",
     "legal_name_wp": "Alan Robert Rogowski"
   },
+  "orange-cassidy": {
+    "qid": "Q66481446",
+    "wikidata_label": "Orange Cassidy",
+    "birth_name": "James Cipperly",
+    "born": null,
+    "died": null,
+    "birthplace": "Stewartsville",
+    "height_cm": 178,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/orange-cassidy.jpg",
+      "width": 400,
+      "height": 534,
+      "credit": "Super Festivals",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Orange_Cassidy_Photo_Op_Nightmare_Weekend_Chicago_2025.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Orange_Cassidy",
+    "wikipedia_title": "Orange Cassidy",
+    "birth_name_wp": "James Cipperly",
+    "ring_names": [
+      "Fire Ant",
+      "JC Ryder",
+      "Orange Cassidy",
+      "Tiff Sanfers"
+    ],
+    "trained_by": [
+      "Chris Hero",
+      "Mike Quackenbush",
+      "Bryan Wenzel",
+      "Skayde"
+    ],
+    "debut_wp": "2004",
+    "retired_wp": null,
+    "legal_name_wp": "James Cipperly"
+  },
   "owen-hart": {
     "qid": "Q317365",
     "wikidata_label": "Owen Hart",
@@ -5424,6 +5820,38 @@
     "debut_wp": "1977",
     "retired_wp": null,
     "legal_name_wp": "Richard Wendell Morton"
+  },
+  "ricky-saints": {
+    "qid": "Q95996088",
+    "wikidata_label": "Ricky Starks",
+    "birth_name": null,
+    "born": "1990-02-21",
+    "died": null,
+    "birthplace": "New Orleans",
+    "height_cm": 183,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/ricky-saints.jpg",
+      "width": 400,
+      "height": 500,
+      "credit": "Adam Marantz/All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:WMC_AEWSTARKS-CHAMP.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Ricky_Starks",
+    "wikipedia_title": "Ricky Starks",
+    "birth_name_wp": "Richard Starks",
+    "ring_names": [
+      "Ricky Saints",
+      "Ricky Starks"
+    ],
+    "trained_by": [
+      "Mr. Mexico II"
+    ],
+    "debut_wp": "2012",
+    "retired_wp": null,
+    "legal_name_wp": "Richard Starks"
   },
   "ricky-steamboat": {
     "qid": "Q379538",
@@ -6200,6 +6628,42 @@
     "debut_wp": "2002",
     "retired_wp": null,
     "legal_name_wp": "Shinsuke Nakamura"
+  },
+  "shota-umino": {
+    "qid": "Q65985076",
+    "wikidata_label": "Shota Umino",
+    "birth_name": null,
+    "born": "1997-04-17",
+    "died": null,
+    "birthplace": "Japan",
+    "height_cm": null,
+    "debut": "2017",
+    "photo": {
+      "src": "/wrestlers/shota-umino.jpg",
+      "width": 400,
+      "height": 598,
+      "credit": "ハイエナジー",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20240426_umino_shota_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Shota_Umino",
+    "wikipedia_title": "Shota Umino",
+    "birth_name_wp": "Shota Umino",
+    "ring_names": [
+      "Shota Umino"
+    ],
+    "trained_by": [
+      "Hiroshi Tanahashi",
+      "Hiroyoshi Tenzan",
+      "Jon Moxley",
+      "Jushin Thunder Liger",
+      "NJPW Dojo",
+      "Yuji Nagata"
+    ],
+    "debut_wp": "2017",
+    "retired_wp": null,
+    "legal_name_wp": "Shota Umino"
   },
   "shotzi": {
     "qid": "Q81737982",
@@ -7292,6 +7756,50 @@
     "debut_wp": "1961",
     "retired_wp": "1996",
     "legal_name_wp": "Edward Hugh McDaniel"
+  },
+  "wheeler-yuta": {
+    "qid": "Q110806856",
+    "wikidata_label": "Wheeler Yuta",
+    "birth_name": null,
+    "born": "1996-10-26",
+    "died": null,
+    "birthplace": "Philadelphia",
+    "height_cm": null,
+    "debut": "2014",
+    "photo": {
+      "src": "/wrestlers/wheeler-yuta.jpg",
+      "width": 400,
+      "height": 533,
+      "credit": "Ralph Arvesen",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wheeler_Yuta_(2021-07-14)_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Wheeler_Yuta",
+    "wikipedia_title": "Wheeler Yuta",
+    "birth_name_wp": "Paul Soren Gruber",
+    "ring_names": [
+      "Alex Kai",
+      "Hackman",
+      "Kabuki Ni",
+      "Jimmy Yuta",
+      "Sylverhawk",
+      "Wheeler Yuta",
+      "Wyldkat",
+      "Yuta"
+    ],
+    "trained_by": [
+      "[https://www.facebook.com/ac.collins.420/ AC Collins]",
+      "Chuck Taylor",
+      "Drew Gulak",
+      "Mike Quackenbush",
+      "Orange Cassidy",
+      "Tracy Williams",
+      "World Famous CB"
+    ],
+    "debut_wp": "2014",
+    "retired_wp": null,
+    "legal_name_wp": "Paul Soren Gruber"
   },
   "will-ospreay": {
     "qid": "Q21622285",
