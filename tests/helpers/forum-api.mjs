@@ -23,12 +23,22 @@ class Statement {
   async first() { return this.rows()[0] ?? null; }
   async run() { return { results: this.rows() }; }
 }
+/** The safety model: says "safe" unless a test sets ai.say to an answer, a function of the text, or an Error. */
+export const ai = { say: 'safe', asked: [] };
 export let db, env;
 export const DAY = 86400, now = () => Math.floor(Date.now() / 1000);
 beforeEach(() => {
   db = new DatabaseSync(':memory:');
   for (const f of readdirSync('migrations').sort()) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
+  ai.say = 'safe'; ai.asked = [];
   env = {
+    AI: { run: async (model, { messages }) => {
+      const text = messages.map((m) => m.content).join('\n');
+      ai.asked.push({ model, text });
+      const say = typeof ai.say === 'function' ? ai.say(text) : ai.say;
+      if (say instanceof Error) throw say;
+      return { response: typeof say === 'string' ? `\n\n${say}` : say };
+    } },
     SESSION_SECRET: 'test-secret',
     DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },
     ASSETS: { fetch: async () => Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },

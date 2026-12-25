@@ -2,6 +2,7 @@
 import { fail, json, type Env } from '../../_lib/env';
 import { now } from '../../_lib/members';
 import { MATCH_ROOM, PAGE, addPost, isRoom, line, mayPost, pageOf, text, threads, writer } from '../../_lib/forum';
+import { enforce, heldText, judgePost } from '../../_lib/ref';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const q = new URL(request.url).searchParams, page = pageOf(request.url), room = q.get('room'), find = line(q.get('q'), 2, 60);
@@ -28,9 +29,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!body) return fail(422, 'Write between 2 and 5,000 characters');
   const no = await mayPost(env, w.me, `${title} ${body}`, true);
   if (no) return no;
-  const t = now();
-  const row = await env.DB.prepare('INSERT INTO forum_threads (room, title, author, spoiler, created, last_post) VALUES (?1, ?2, ?3, ?4, ?5, ?5) RETURNING id')
-    .bind(w.body.room, title, w.me.id, w.body.spoiler === true ? 1 : 0, t).first<{ id: number }>();
-  await addPost(env, row!.id, w.me, body);
-  return json({ ok: true, id: row!.id }, 201);
+  const t = now(), spoiler = w.body.spoiler === true, call = await judgePost(env, w.me, body, { title, room: w.body.room, spoiler }), hidden = call.do === 'hide';
+  const row = await env.DB.prepare('INSERT INTO forum_threads (room, title, author, spoiler, created, last_post, hidden) VALUES (?1, ?2, ?3, ?4, ?5, ?5, ?6) RETURNING id')
+    .bind(w.body.room, title, w.me.id, spoiler ? 1 : 0, t, hidden ? 1 : 0).first<{ id: number }>();
+  await enforce(env, w.me, call, await addPost(env, row!.id, w.me, body, hidden), row!.id, true);
+  return hidden ? json({ ok: true, id: row!.id, held: heldText(call) }, 202) : json({ ok: true, id: row!.id }, 201);
 };

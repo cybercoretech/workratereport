@@ -1,6 +1,8 @@
 export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
+  /** Workers AI, for The Ref's safety check. */
+  AI?: Ai;
   CONTENT_REPO: string;
   CONTENT_BRANCH: string;
   /** pbkdf2-sha256$<iterations>$<salt b64>$<hash b64>, from scripts/set-desk-password.mjs */
