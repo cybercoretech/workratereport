@@ -1,24 +1,28 @@
 ---
-// The frame of the main page and the forum: a classic 2000s board in two styles,
-// WRW night (follows the site theme) and 2003 blue. The choice is kept in the browser.
+// The frame of the main page, the forum and the site's sections: a classic 2000s board in two
+// styles, WRW night (follows the site theme) and 2003 blue. The choice is kept in the browser.
+// `section` (such as /matches/) adds that section's own menu under the main one.
+import { SECTIONS } from '../lib/site';
 import '../styles/forum.css';
-interface Props { index?: boolean; home?: boolean }
-const { home = false, index = home } = Astro.props;
-const name = home ? 'The Workrate Report' : 'The Workrate Report forum';
+interface Props { index?: boolean; home?: boolean; section?: string }
+const { section, home = false, index = home } = Astro.props;
+const site = home || Boolean(section), menu = SECTIONS.find((s) => s.href === section);
+const name = site ? 'The Workrate Report' : 'The Workrate Report forum';
 const here = Astro.url.pathname.replace(/\/?$/, '/');
-const links = home ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Champions'], ['/wrestlers/', 'Wrestlers'], ['/vault/', 'Vault'], ['/forum/', 'Forum']] : [['/forum/', 'Forum index'], ['/forum/new/', 'New topic'], ['/forum/titles/', 'Titles and ranks'], ['/forum/rules/', 'House rules']];
+const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Champions'], ['/wrestlers/', 'Wrestlers'], ['/vault/', 'Vault'], ['/forum/', 'Forum']] : [['/forum/', 'Forum index'], ['/forum/new/', 'New topic'], ['/forum/titles/', 'Titles and ranks'], ['/forum/rules/', 'House rules']];
 ---
 <script is:inline>try { if (localStorage.getItem('wr-board') === 'blue') document.documentElement.dataset.board = 'blue'; } catch {}</script>
 <div class:list={['board', 'wrap', index && 'is-index']}>
   <div class="b-banner">
-    <a href={home ? '/' : '/forum/'}><img src="/brand/wrw-logo.webp" alt={home ? 'WRW home' : 'WRW forum index'} width="190" height="130" /></a>
+    <a href={site ? '/' : '/forum/'}><img src="/brand/wrw-logo.webp" alt={site ? 'WRW home' : 'WRW forum index'} width="190" height="130" /></a>
     <div>{index ? <h1>{name}</h1> : <p class="b-name">{name}</p>}<p>By a fan. For the fans. Since 1980.</p></div>
     <img class="b-belt" src="/board/belts/wrw.webp" alt="" width="760" height="352" />
   </div>
   <div class="b-bar">
-    <nav aria-label={home ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}{!home && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>
+    <nav aria-label={site ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : section === href ? 'true' : undefined}>{label}</a>)}{!site && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>
     <div class="b-style" role="group" aria-label="Style"><span>Style</span><button type="button" data-board-style="night" aria-pressed="true">WRW night</button><button type="button" data-board-style="blue" aria-pressed="false">2003 blue</button></div>
   </div>
+  {menu && <nav class="b-sub" aria-label={`${menu.label} menu`}>{menu.sub.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : here.startsWith(href) ? 'true' : undefined}>{label}</a>)}</nav>}
   <div class="b-page"><slot /></div>
-  {!home && <p class="b-foot"><a href="/forum/mod/" data-staff-link>Staff login</a></p>}
+  {!site && <p class="b-foot"><a href="/forum/mod/" data-staff-link>Staff login</a></p>}
 </div>
