@@ -41,7 +41,8 @@ test('no menu or drawer link is dead', () => {
 
 test('/current/ shows exactly the eight promotions', () => {
   const main = between(page('/current/'), '<main', '</main>');
-  assert.deepEqual(hrefs(main).filter((h) => /^\/promotions\/.+/.test(h)), CURRENT.map((id) => `/promotions/${id}/`));
+  // The video wall links to each one too, so count every promotion once.
+  assert.deepEqual([...new Set(hrefs(main).filter((h) => /^\/promotions\/.+/.test(h)))], CURRENT.map((id) => `/promotions/${id}/`));
 });
 
 test('every Ctrl K entry opens a real page', () => {

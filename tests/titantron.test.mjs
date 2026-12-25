@@ -1,17 +1,17 @@
-// The Titantron video wall on the home page. Run `npm run build` first.
+// The Titantron video wall on the Current page. Run `npm run build` first.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
-const html = readFileSync('dist/index.html', 'utf8');
+const html = readFileSync('dist/current/index.html', 'utf8');
 const { titles } = JSON.parse(readFileSync('src/data/champions.json', 'utf8'));
 const attr = (tag, name) => (tag.match(new RegExp(`${name}="([^"]*)"`)) ?? [])[1]?.replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 const buttons = html.match(/<button[^>]*data-tron [^>]*>/g) ?? [];
 
-test('the home page opens on the Titantron', () => {
+test('the Current page opens on the Titantron', () => {
   const main = html.split('<main')[1];
   assert.ok(main.includes('class="tron'), 'video wall');
-  assert.ok(main.indexOf('class="tron') < main.indexOf('id="motw"'), 'above the match of the week');
+  assert.ok(main.indexOf('class="tron') < main.indexOf('id="current-champions"'), 'above the list of champions');
   assert.equal((main.match(/<h1/g) ?? []).length, 1);
 });
 

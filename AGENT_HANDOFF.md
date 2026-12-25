@@ -171,6 +171,14 @@ New repo (`cybercoretech`), 2026-10-21/22:
 2. **Phase 3B community remainder:** the forum (option C: done 2026-12-24).
 3. **Content for the author:** Vault promotion histories, starter paths, hand-picked lists, columns (the `paths`, `lists`, `columns` collections are scaffolded but empty), plus `verify:` flags still to clear.
 
+## The whole site in the forum's style (owner's pick 2026-12-24)
+
+The owner chose **A: Portal** from three mockups. One PR per step:
+
+1. **Main page:** `src/pages/index.astro` is a three-column portal inside `Board` (`home`), with `Block`, `MatchRows` and `RoomRow`; styles in `src/styles/portal.css`. Forum rooms and who's online load live through `forum.js` (`data-forum="front"`). The WRW night / 2003 blue switch is shared with the forum (`wr-board`). The Titantron moved to the top of `/current/`.
+2. **Next:** match lists and match pages, then wrestlers, titles, the Vault. The tribute pages keep their own quiet look.
+3. **Forum belts with histories** that pass between members: the rules are waiting for the owner. Today only Fan Favorite is winnable (most thanks last month), and no past holders are stored.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

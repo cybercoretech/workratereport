@@ -123,7 +123,7 @@ test('every title shows its real belt, credited on its page and on the credits p
   assert.match(main('/titles/uwf-heavy/'), /belt-none/);
 });
 
-test('belt pictures stay off the home page and share images', () => {
+test('belt pictures stay off share images', () => {
   assert.doesNotMatch(page('/').match(/property="og:image"[^>]*/)[0], /titles/);
   for (const t of picks) assert.doesNotMatch(page(`/titles/${t.id}/`).match(/property="og:image"[^>]*/)[0], /titles/, t.id);
 });

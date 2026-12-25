@@ -1,5 +1,5 @@
 ---
-// The home page's arena video wall: current champions, drawn one lamp at a
+// The Current page's arena video wall: current champions, drawn one lamp at a
 // time by /js/titantron.js. Without scripts it is a still photo and a lineup.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -50,10 +50,10 @@ const v = createHash('sha256').update(readFileSync('public/js/titantron.js')).di
       ))}
       <button type="button" class="tron-pause" data-tron-pause aria-pressed="false" hidden>Pause</button>
     </div>
-    <h1><span>By a fan.</span> <em>For the fans.</em> <span>Since 1980.</span></h1>
+    <h1><span>On the</span> <em>road now</em></h1>
     <div>
-      <p class="lede">Today's champions, the legends who built it, and the matches worth your time, from a fan who's been watching since 1980.</p>
-      <div class="btn-row"><a class="btn" href="/matches/">Match Guide</a><a class="btn ghost" href="/current/">See who's current</a><a class="btn ghost" href="/vault/">Enter the Vault</a></div>
+      <p class="lede">The companies running shows today, and the people who hold their titles.</p>
+      <div class="btn-row"><a class="btn" href="/matches/">Match Guide</a><a class="btn ghost" href="/titles/">Title history</a><a class="btn ghost" href="/vault/">Enter the Vault</a></div>
       <div class="stat-row">
         <div class="stat"><b data-count={matches}>{matches}</b><span>Matches logged</span></div>
         <div class="stat"><b data-count={wrestlers}>{wrestlers}</b><span>Wrestlers</span></div>
@@ -63,7 +63,7 @@ const v = createHash('sha256').update(readFileSync('public/js/titantron.js')).di
   </div>
 </section>
 <section class="tron-band" aria-labelledby="who-holds"><div class="wrap">
-  <div class="tron-band-head"><h2 id="who-holds">Who holds the gold</h2><p>Champions checked {fmtFactDate(checked)}. <a href="/current/">All current promotions</a></p></div>
+  <div class="tron-band-head"><h2 id="who-holds">Who holds the gold</h2><p>Champions checked {fmtFactDate(checked)}. <a href="#current-champions">Every title</a></p></div>
   <div class="tron-plates">{plates.map(({ p, title, holder }) => (
     <a class="tron-plate" href={`/promotions/${p.id}/`} style={`--c:${PROMO_COLOR[p.id]}`}>
       <PromoLogo slug={p.id} short={p.data.short} size="xs" />

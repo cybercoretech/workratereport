@@ -1,19 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
+import Titantron from '../../components/Titantron.astro';
 import TitleList from '../../components/TitleList.astro';
-import { currentPromotions } from '../../lib/site';
+import { currentPromotions, matches } from '../../lib/site';
 import { titlesOf, checked } from '../../lib/champions';
 import { fmtFactDate } from '../../lib/facts';
 const promos = await currentPromotions();
 ---
 <Base title="Current promotions" section="/current/" description="The wrestling companies running shows today: WWE, NXT, Evolve, AAA, AEW, MLW, House of Glory and the NWA.">
   <Crumbs trail={[['Current']]} />
-  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">Current</p><h1>On the <em>road now</em></h1>
-    <p class="lede">The companies running shows today. Pick one for its history, its stars and its official site.</p>
-  </div></section>
+  <div style="height:16px"></div>
+  <Titantron matches={(await matches()).length} wrestlers={(await getCollection('wrestlers')).length} />
   <section class="section wrap">
     <div class="grid">{promos.map((p) => (
       <a class="card pcard reveal" href={`/promotions/${p.id}/`}>
@@ -23,7 +23,7 @@ const promos = await currentPromotions();
         <p class="summary">{p.data.summary}</p>
       </a>
     ))}</div>
-    <h2 style="margin-top:64px">Current champions</h2>
+    <h2 id="current-champions" style="margin-top:64px">Current champions</h2>
     <p class="muted">Checked {fmtFactDate(checked)} against the promotions' own sites and results.</p>
     {promos.map((p) => <section class="champ-group" aria-label={`${p.data.short} champions`}>
       <PromoLogo slug={p.id} short={p.data.short} />

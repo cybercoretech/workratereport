@@ -136,7 +136,7 @@ It writes `src/data/wrestler-facts.json` and `public/wrestlers/<slug>.jpg` (400p
 
 `src/data/champions.json` lists every current title with its promotion, holders and source. It feeds the "Current champion" plates on cards and profiles, `/current/`, each promotion page and the video wall on the home page. `src/data/now.json` holds where each living modern wrestler works today. Both are edited by hand; update `checked` when you do.
 
-The Titantron picks its faces from the `ORDER` list in `src/components/Titantron.astro`. Anyone who loses their title drops off by themselves. It has a pause button, and stays still when Pyro is off or reduced motion is on.
+The Titantron sits at the top of `/current/`. The main page is a forum-style portal (`src/pages/index.astro`, `src/styles/portal.css`) that shares its two styles with the forum. The Titantron picks its faces from the `ORDER` list in `src/components/Titantron.astro`. Anyone who loses their title drops off by themselves. It has a pause button, and stays still when Pyro is off or reduced motion is on.
 
 ## 🏢 Promotions
 

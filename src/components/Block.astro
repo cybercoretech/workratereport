@@ -1,0 +1,6 @@
+---
+// One titled box on the main page's board.
+interface Props { id: string; title: string; class?: string }
+const { id, title, class: extra } = Astro.props;
+---
+<section class:list={['p-block', extra]} aria-labelledby={id}><h2 id={id}>{title}</h2><div><slot /></div><Fragment set:html="<!--/block-->" /></section>
