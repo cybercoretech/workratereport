@@ -1,5 +1,6 @@
 // The staff desk. GET lists open reports and muted or suspended members;
 // GET ?member=<handle> is one member's record. POST takes an action.
+import { keepBelts } from '../../_lib/belts';
 import { fail, json, type Env } from '../../_lib/env';
 import { allow, currentMember, now } from '../../_lib/members';
 import { idOf, line, writer } from '../../_lib/forum';
@@ -67,7 +68,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!good && (!Number.isInteger(days) || days < 1 || days > most)) return fail(422, `Pick 1 to ${most} days`);
   const until = good ? 0 : t + days * 86400, length = good ? 'For good' : `${days} ${days === 1 ? 'day' : 'days'}`;
   if (action === 'mute') return done(env.DB.prepare('UPDATE members SET muted_until = ?2 WHERE id = ?1').bind(m.id, until), notice(env, m.id, 'mute', `You can’t post for ${length.toLowerCase()}. Reason: ${reason}`), log(`${length}: ${reason}`));
-  return done(
+  const res = await done(
     env.DB.prepare('UPDATE members SET banned = 1, banned_until = ?2, ban_reason = ?3, updated = ?4 WHERE id = ?1').bind(m.id, until, reason, t),
     env.DB.prepare('DELETE FROM member_sessions WHERE member = ?1').bind(m.id),
     ...(w.body.posts === true ? [
@@ -76,4 +77,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     ] : []),
     log(`${length}${w.body.posts === true ? ', posts removed' : ''}: ${reason}`),
   );
+  await keepBelts(env); // a suspended champion gives the belt up
+  return res;
 };

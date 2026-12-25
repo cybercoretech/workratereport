@@ -176,20 +176,25 @@
     const thanks = s.signedIn && !p.own && p.state === 'ok'
       ? `<button type="button" class="b-btn f-thanks" data-act="thanks" aria-pressed="${p.thanked}">Thanks${p.thanks ? ` <b>${p.thanks}</b>` : ''}</button>`
       : p.thanks ? `<span class="f-thanked">Thanks: <b>${p.thanks}</b></span>` : '';
+    const score = p.ratings ? `<b>${p.rating.toFixed(1)}★</b> from ${count(p.ratings, 'rating')}` : 'Not rated yet';
+    const rate = p.state !== 'ok' ? '' : s.signedIn && !p.own
+      ? `<span class="f-rate" role="group" aria-label="Rate this post">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-act="rate" data-n="${n}" class="${n <= p.my_stars ? 'is-on' : ''}" aria-pressed="${n === p.my_stars}" aria-label="${count(n, 'star')}" title="${n === p.my_stars ? 'Take your rating back' : count(n, 'star')}">★</button>`).join('')}</span><span class="f-score" role="status">${score}</span>`
+      : p.ratings ? `<span class="f-score">${score}</span>` : '';
     const r = p.rank, role = { Founder: 'is-founder', SuperMod: 'is-super', Moderator: 'is-mod' }[r?.role] ?? '';
     return `<li class="f-post${p.state === 'hidden' ? ' is-hidden' : ''}" id="p${p.id}">
       <div class="f-who"><b class="f-name ${role}">${person(p.author)}</b>${face(p.author, 112)}
         ${r ? `<div class="f-rank"><span>${esc(r.name)}</span>${r.belt ? `<a href="/forum/titles/"><img class="f-belt" src="/board/belts/${esc(r.belt)}-small.webp" alt="${esc(r.name)} belt" width="380" height="178" loading="lazy" decoding="async"></a>` : ''}
-          ${r.stars ? `<span class="f-stars" role="img" aria-label="Rank ${r.stars} of 7">${'★'.repeat(r.stars)}</span>` : ''}${r.role && r.role !== r.name ? `<span>${r.role}</span>` : ''}<span class="f-total">Posts: ${r.posts.toLocaleString()}</span></div>` : ''}</div>
+          ${r.also ? `<span>Also ${esc(r.also.join(' and '))}</span>` : ''}${r.stars ? `<span class="f-stars" role="img" aria-label="Rank ${r.stars} of 7">${'★'.repeat(r.stars)}</span>` : ''}${r.role && r.role !== r.name ? `<span>${r.role}</span>` : ''}<span class="f-total">Posts: ${r.posts.toLocaleString()}</span></div>` : ''}</div>
       <article aria-label="Post by ${esc(p.author?.name ?? 'former member')}">
         <header><span>Posted: ${when(p.created)}${p.moderated ? ', edited by the staff' : p.edited ? ', edited' : ''}${p.state === 'hidden' ? ` ${tag('Removed')}` : ''}</span><a class="f-when" href="#p${p.id}">Link</a></header>
         <div class="f-body">${format(p.body)}</div>
         ${p.signature ? `<p class="f-sig">${signature(p.signature)}</p>` : ''}
-        ${thanks || act.length ? `<footer>${thanks}${act.join('')}</footer>` : ''}${mod.length ? `<footer class="f-staff"><b>Staff</b>${mod.join('')}</footer>` : ''}</article></li>`;
+        ${rate || thanks || act.length ? `<footer>${rate}${thanks}${act.join('')}</footer>` : ''}${mod.length ? `<footer class="f-staff"><b>Staff</b>${mod.join('')}</footer>` : ''}</article></li>`;
   }
   /** Fills `ol` with posts and wires their buttons. `reply` is the reply box, `reload` redraws. */
   function posts(ol, s, reload) {
     ol.innerHTML = s.posts.map((p) => postHtml(p, s)).join('');
+    const redraw = (li, p) => { const t = document.createElement('template'); t.innerHTML = postHtml(p, s); li.replaceWith(t.content); };
     ol.onclick = async (ev) => {
       const b = ev.target.closest('[data-act]');
       if (!b) return;
@@ -219,13 +224,20 @@
         });
         return;
       }
+      if (act === 'rate') {
+        const n = Number(b.dataset.n), r = await api(`/post/${p.id}`, 'PUT', { stars: n === p.my_stars ? 0 : n });
+        if (!r.ok) { li.querySelector('.f-score').textContent = r.error || 'That didn’t go through. Try again.'; return; }
+        Object.assign(p, { rating: r.rating, ratings: r.ratings, my_stars: r.my_stars });
+        redraw(li, p); ol.querySelector(`#p${p.id} [data-n="${n}"]`)?.focus();
+        return;
+      }
       // Deleting asks once more on the same button.
       if (act === 'delete' && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Really delete it?'; return; }
       b.disabled = true;
       let r;
       if (act === 'thanks') {
         r = await api(`/post/${p.id}`, 'PUT', { thanks: !p.thanked });
-        if (r.ok) { p.thanks = r.thanks; p.thanked = r.thanked; const t = document.createElement('template'); t.innerHTML = postHtml(p, s); li.replaceWith(t.content); ol.querySelector(`#p${p.id} .f-thanks`)?.focus(); }
+        if (r.ok) { p.thanks = r.thanks; p.thanked = r.thanked; redraw(li, p); ol.querySelector(`#p${p.id} .f-thanks`)?.focus(); }
       } else {
         r = act === 'delete' ? await api(`/post/${p.id}`, 'DELETE') : await api(`/post/${p.id}`, 'PATCH', { state: act === 'hide' ? 'hidden' : 'ok' });
         if (r.ok && r.whole) location.href = '/forum/'; else if (r.ok) reload();
@@ -277,6 +289,26 @@
         <p>${count(n.online, 'member')} online in the last 15 minutes${n.names.length ? `: ${n.names.map((m) => `<span class="${role[m.role] ?? ''}">${person(m)}</span>`).join(', ')}${others > 0 ? ` and ${others} more` : ''}` : ''}.</p>
         <p class="b-key">Key: <span class="is-founder">Founder</span>, <span class="is-super">SuperMod</span>, <span class="is-mod">Moderator</span></p>`;
       if (r.reports) document.querySelectorAll('.b-bar [data-staff-link]').forEach((a) => { a.textContent = `Staff desk (${r.reports})`; });
+    },
+    async titles(el) {
+      const r = await api('/titles');
+      const date = (t) => new Date(t * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+      const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`;
+      const d = new Date(), first = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toLocaleDateString(undefined, { month: 'long', day: 'numeric', timeZone: 'UTC' });
+      el.querySelectorAll('[data-belt]').forEach((li) => {
+        const champ = li.querySelector('[data-champ]'), all = r.belts?.[li.dataset.belt] ?? [], now = all.find((x) => !x.lost), fan = li.dataset.kind === 'fan';
+        if (!r.ok) { champ.innerHTML = problem(r); return; }
+        const how = (x) => (!x.votes ? '' : x.score === null ? count(x.votes, 'thank-you', 'thanks') : `${x.score.toFixed(2)}★ from ${count(x.votes, 'rating')}`);
+        champ.innerHTML = now
+          ? `${face(now.who, 64)}<p><b>${person(now.who)}</b><br>${now.no > 1 ? `${nth(now.no)} reign, since` : 'Champion since'} ${date(now.won)} (${count(now.days, 'day')})${now.defenses ? `<br>${count(now.defenses, 'title defense')}` : ''}${how(now) ? `<br>Won with ${how(now)}` : ''}</p>`
+          : `<p><b>Vacant</b><br>${fan ? `The next champion is crowned on ${first}.` : 'Nobody carries it right now.'}</p>`;
+        if (!all.length) return;
+        const best = Math.max(...all.map((x) => x.days)), long = best > 0 && all.length > 1 ? all.find((x) => x.days === best) : null;
+        li.querySelector('[data-history]').innerHTML = `<details><summary>Title history (${count(all.length, 'reign')})</summary>
+          ${long ? `<p>Longest reign: ${person(long.who)}, ${count(long.days, 'day')}.</p>` : ''}
+          <table class="b-table"><thead><tr><th scope="col">Champion</th><th scope="col">Won</th><th scope="col">Days</th></tr></thead>
+          <tbody>${all.slice().reverse().map((x) => `<tr><td>${person(x.who)}${x.no > 1 ? ` (${x.no})` : ''}${how(x) ? `<br><small>${how(x)}</small>` : ''}</td><td>${date(x.won)}</td><td>${x.days.toLocaleString()}${x.lost ? '' : '+'}${x.defenses ? `<br><small>${count(x.defenses, 'defense')}</small>` : ''}</td></tr>`).join('')}</tbody></table></details>`;
+      });
     },
     async room(el) {
       const r = await api(`/threads?room=${el.dataset.room}&page=${Number(params.get('page')) || 1}`), out = el.querySelector('[data-latest]');

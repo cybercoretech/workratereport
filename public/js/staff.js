@@ -222,7 +222,7 @@
     const box = me.notices ?? [];
     if (!box.length && !me.muted_until) return;
     page.insertAdjacentHTML('afterbegin', `<section class="s-notices" aria-label="Messages from the staff">${me.muted_until ? `<p><b>You’re muted until ${day(me.muted_until)}.</b> You can read, but not post.</p>` : ''}
-      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', care: 'Are you OK?' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
+      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', care: 'Are you OK?' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
     page.querySelector('.s-notices').addEventListener('click', async (ev) => {
       const d = ev.target.closest('button')?.closest('[data-notice]');
       if (!d) return;

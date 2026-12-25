@@ -1,5 +1,5 @@
 // One post: PATCH to edit it, DELETE to remove your own, PUT { thanks } to
-// thank its writer. Staff can edit, hide and restore posts by anyone below them.
+// thank its writer, PUT { stars } to rate it (0 takes your rating back). Staff can edit, hide and restore posts by anyone below them.
 import { fail, json, type Env } from '../../../_lib/env';
 import { allow, now } from '../../../_lib/members';
 import { logged, notice, outranks, staffOnly } from '../../../_lib/staff';
@@ -70,6 +70,17 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env, params })
   if (w instanceof Response) return w;
   const p = await load(env, idOf(params.id));
   if (!p || p.state !== 'ok' || p.hidden) return fail(404, 'No such post');
+  if ('stars' in w.body) {
+    const { stars } = w.body, t = now();
+    if (p.author === w.me.id) return fail(422, 'You can’t rate your own post');
+    if (typeof stars !== 'number' || !Number.isInteger(stars) || stars < 0 || stars > 5) return fail(422, 'Rate it 1 to 5 stars');
+    if (!isMod(w.me) && w.me.created > t - 86400) return fail(403, 'You can rate posts once your account is a day old');
+    if (!(await allow(env, `stars:${w.me.id}`, 120, 3600))) return fail(429, 'That’s a lot of ratings. Try again later.');
+    await (stars ? env.DB.prepare('INSERT INTO forum_ratings (post, member, stars, at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(post, member) DO UPDATE SET stars = ?3, at = ?4').bind(p.id, w.me.id, stars, t)
+      : env.DB.prepare('DELETE FROM forum_ratings WHERE post = ?1 AND member = ?2').bind(p.id, w.me.id)).run();
+    const r = await env.DB.prepare('SELECT AVG(stars) AS rating, COUNT(*) AS ratings FROM forum_ratings WHERE post = ?1').bind(p.id).first<{ rating: number | null; ratings: number }>();
+    return json({ ok: true, ...r, my_stars: stars });
+  }
   if (p.author === w.me.id) return fail(422, 'You can’t thank yourself');
   if (!(await allow(env, `thanks:${w.me.id}`, 120, 3600))) return fail(429, 'That’s a lot of thanks. Try again later.');
   const on = w.body.thanks === true;

@@ -177,7 +177,7 @@ The owner chose **A: Portal** from three mockups. One PR per step:
 
 1. **Main page:** `src/pages/index.astro` is a three-column portal inside `Board` (`home`), with `Block`, `MatchRows` and `RoomRow`; styles in `src/styles/portal.css`. Forum rooms and who's online load live through `forum.js` (`data-forum="front"`). The WRW night / 2003 blue switch is shared with the forum (`wr-board`). The Titantron moved to the top of `/current/`.
 2. **Next:** match lists and match pages, then wrestlers, titles, the Vault. The tribute pages keep their own quiet look.
-3. **Forum belts with histories** that pass between members: the rules are waiting for the owner. Today only Fan Favorite is winnable (most thanks last month), and no past holders are stored.
+3. **Forum belts with histories** (owner approved 2026-12-24): posts are rated 1 to 5 stars, and five member belts change hands on the 1st of the month (UTC). Rules in `functions/_lib/belts.ts`, belts and minimums in `functions/_lib/board.json` (`kind`, `rooms`, `contest`), tables in `migrations/0006_belts.sql` (**apply to the live database before merging**). There is no timer: the first forum visit of a month settles the last one. Staff belts (Global, Internet, Online, Forum, Video) come from roles and get histories too. Tests: `tests/belts.test.mjs`.
 
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 

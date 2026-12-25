@@ -1,32 +1,24 @@
 // Ranks, title belts, the board's numbers and who's online.
 import type { Env } from './env';
 import { now, type Member } from './members';
+import { STAFF } from './belts';
 import BOARD from './board.json';
 
 const beltName = (slug: string) => BOARD.titles.find((t) => t.slug === slug)?.name;
 export const ONLINE = 15 * 60;
 
-export interface Rank { name: string; posts: number; stars?: number; belt?: string; role?: string }
+export interface Rank { name: string; posts: number; stars?: number; belt?: string; also?: string[]; role?: string }
 /** What shows under a member's name. Belts come from the role, never from the member's own settings. */
-export function rankOf(m: { role: string | null; title: string | null }, posts: number, favorite: boolean): Rank {
+export function rankOf(m: { role: string | null; title: string | null }, posts: number, held: string[] = []): Rank {
   if (m.role === 'admin') return { name: beltName('wrw')!, belt: 'wrw', role: 'Founder', posts };
   if (m.role === 'supermod') return { name: beltName('global')!, belt: 'global', role: 'SuperMod', posts };
   if (m.role === 'moderator') {
-    const belt = m.title && !['wrw', 'global', 'fan-favorite'].includes(m.title) && beltName(m.title) ? m.title : null;
+    const belt = STAFF.some((t) => t.slug === m.title) ? m.title : null;
     return belt ? { name: beltName(belt)!, belt, role: 'Moderator', posts } : { name: 'Moderator', role: 'Moderator', posts };
   }
-  if (favorite) return { name: beltName('fan-favorite')!, belt: 'fan-favorite', posts };
+  if (held.length) return { name: beltName(held[0])!, belt: held[0], ...(held.length > 1 && { also: held.slice(1).map((s) => beltName(s)!) }), posts };
   const stars = BOARD.ranks.filter((r) => posts >= r.posts).length;
   return { name: BOARD.ranks[stars - 1].name, stars, posts };
-}
-
-/** The fan whose posts from last month (UTC) were thanked most. Ties go to whoever joined first. */
-export async function fanFavorite(env: Env) {
-  const d = new Date(), month = (n: number) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1) / 1000;
-  const row = await env.DB.prepare(`SELECT m.id FROM forum_posts p JOIN forum_thanks x ON x.post = p.id JOIN members m ON m.id = p.author
-    WHERE p.created >= ?1 AND p.created < ?2 AND p.state = 'ok' AND m.role = 'member' AND m.banned = 0
-    GROUP BY m.id ORDER BY COUNT(*) DESC, m.created, m.id LIMIT 1`).bind(month(-1), month(0)).first<{ id: string }>();
-  return row?.id ?? null;
 }
 
 /** Notes that a member is here, at most once every five minutes. */
