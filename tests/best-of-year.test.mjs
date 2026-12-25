@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const page = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const all = readdirSync('src/content/matches');
-const YEARS = ['2025', '2026'];
+const YEARS = ['2024', '2025', '2026'];
 const of = (y) => all.filter((f) => f.startsWith(`${y}-`));
 for (const y of YEARS) assert.ok(of(y).length >= 20, `the ${y} list`);
 const files = YEARS.flatMap(of);
@@ -43,16 +43,27 @@ test('each match says who picked it, with a link, and the owner’s rating stays
   }
 });
 
-test('the wrestlers behind the 2025 list have a bio, a photo and a link from their match', () => {
-  const people = ['kyle-fletcher', 'gabe-kidd', 'bandido', 'hirooki-goto', 'oba-femi', 'trick-williams', 'mariah-may',
-    'mistico', 'volador-jr', 'montez-ford', 'angelo-dawkins', 'natalia-markova'];
-  for (const slug of people) {
-    const h = page(`/wrestlers/${slug}/`);
-    const bio = h.split('<div class="prose">')[1]?.split('</div>')[0] ?? '';
-    assert.ok((bio.match(/<p/g) ?? []).length >= 3, `${slug}: bio`);
-    assert.ok(h.includes(`/wrestlers/${slug}.jpg`), `${slug}: photo`);
-    assert.ok(of('2025').some((f) => page(`/matches/${f.slice(0, -3)}/`).includes(`href="/wrestlers/${slug}/"`)), `${slug}: linked`);
-  }
+const PEOPLE = {
+  2025: ['kyle-fletcher', 'gabe-kidd', 'bandido', 'hirooki-goto', 'oba-femi', 'trick-williams', 'mariah-may',
+    'mistico', 'volador-jr', 'montez-ford', 'angelo-dawkins', 'natalia-markova'],
+  2024: ['pac', 'kris-statlander', 'kenta', 'hazuki', 'dijak', 'josh-briggs', 'ec3', 'matt-cardona'],
+};
+for (const [year, people] of Object.entries(PEOPLE)) {
+  test(`the wrestlers behind the ${year} list have a bio, a photo and a link from their match`, () => {
+    for (const slug of people) {
+      const h = page(`/wrestlers/${slug}/`);
+      const bio = h.split('<div class="prose">')[1]?.split('</div>')[0] ?? '';
+      assert.ok((bio.match(/<p/g) ?? []).length >= 3, `${slug}: bio`);
+      assert.ok(h.includes(`/wrestlers/${slug}.jpg`), `${slug}: photo`);
+      assert.ok(of(year).some((f) => page(`/matches/${f.slice(0, -3)}/`).includes(`href="/wrestlers/${slug}/"`)), `${slug}: linked`);
+    }
+  });
+}
+
+test('PAC is remembered: his page says he died in September 2026, and lists no current promotion', () => {
+  const h = page('/wrestlers/pac/');
+  assert.match(h.split('<div class="prose">')[1], /died on September 27, 2026/);
+  assert.equal(JSON.parse(readFileSync('src/data/now.json', 'utf8')).people.pac, undefined);
 });
 
 test('masked wrestlers are never unmasked', () => {

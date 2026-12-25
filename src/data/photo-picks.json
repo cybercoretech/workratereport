@@ -113,8 +113,14 @@
   "darby-allin": {
     "file": "Darby Allin AEW (cropped).jpg"
   },
+  "dijak": {
+    "file": "Chris Dijak Axxess 2018 crop.jpg"
+  },
   "drew-mcintyre": {
     "file": "Drew McIntyre RR25 (cropped).jpg"
+  },
+  "ec3": {
+    "file": "EC3 Impact Grand Champion 2017.jpg"
   },
   "eddie-kingston": {
     "file": "Eddie Kingston Worlds End 2023 12 30 004 (cropped).jpg"
@@ -157,6 +163,9 @@
       0.8,
       0.65
     ]
+  },
+  "hazuki": {
+    "file": "Hazuki2025.jpg"
   },
   "hiromu-takahashi": {
     "file": "Hiromu Takahashi Collision in Philadelphia.jpg"
@@ -230,6 +239,9 @@
       0.6
     ]
   },
+  "josh-briggs": {
+    "file": "Josh Briggs, July 2019 (cropped).jpg"
+  },
   "jushin-thunder-liger": {
     "file": "Jushin Thunder Liger 2019 nakayama (cropped).jpg"
   },
@@ -260,6 +272,9 @@
       0.75
     ]
   },
+  "kenta": {
+    "file": "KENTA (52828172837) (cropped).jpg"
+  },
   "kento-miyahara": {
     "file": "20230701miyahara2.jpg",
     "crop": [
@@ -280,6 +295,9 @@
   },
   "kota-ibushi": {
     "file": "Kota Ibushi 2023 07 19-0001 (cropped).jpg"
+  },
+  "kris-statlander": {
+    "file": "Kris Statlander, July 2022 (cropped).jpg"
   },
   "kurt-angle": {
     "file": "Kurt Angle Photo Op GalaxyCon Richmond 2025.jpg"
@@ -304,6 +322,9 @@
   },
   "masha-slamovich": {
     "file": "Masha Slamovich JCW (cropped).jpg"
+  },
+  "matt-cardona": {
+    "file": "Matt Cardona in March 2022.jpg"
   },
   "matt-hardy": {
     "file": "Matt Hardy Photo Op GalaxyCon Richmond 2026.jpg",
@@ -361,6 +382,9 @@
   },
   "oba-femi": {
     "file": "Oba Femi 2024 (cropped).jpg"
+  },
+  "pac": {
+    "file": "Benjamin \"Pac\" Satterley, November 26, 2025 (cropped).jpg"
   },
   "penta": {
     "file": "Penta RR25.jpg"

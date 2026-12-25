@@ -133,9 +133,17 @@
       "at": "aew",
       "text": "AEW"
     },
+    "dijak": {
+      "at": null,
+      "text": "Independent, in MLW and Progress"
+    },
     "drew-mcintyre": {
       "at": "wwe",
       "text": "WWE, on SmackDown"
+    },
+    "ec3": {
+      "at": null,
+      "text": "Independent. Runs Exodus Pro"
     },
     "eddie-kingston": {
       "at": "aew",
@@ -180,6 +188,10 @@
     "harlem-lewis": {
       "at": "evolve",
       "text": "WWE Evolve"
+    },
+    "hazuki": {
+      "at": null,
+      "text": "Stardom and Spark Joshi"
     },
     "hijo-de-dr-wagner-jr": {
       "at": "aaa",
@@ -261,6 +273,10 @@
       "at": "mlw",
       "text": "MLW"
     },
+    "josh-briggs": {
+      "at": "nxt",
+      "text": "NXT"
+    },
     "jushin-thunder-liger": {
       "at": "njpw",
       "text": "Retired. Trains wrestlers for New Japan"
@@ -285,6 +301,10 @@
       "at": "aew",
       "text": "AEW"
     },
+    "kenta": {
+      "at": "noah",
+      "text": "Pro Wrestling Noah"
+    },
     "kento-miyahara": {
       "at": "ajpw",
       "text": "All Japan Pro Wrestling"
@@ -302,6 +322,10 @@
       "text": "AEW, and New Japan"
     },
     "kota-ibushi": {
+      "at": "aew",
+      "text": "AEW"
+    },
+    "kris-statlander": {
       "at": "aew",
       "text": "AEW"
     },
@@ -344,6 +368,10 @@
     "masha-slamovich": {
       "at": "mlw",
       "text": "MLW, as Masha"
+    },
+    "matt-cardona": {
+      "at": "wwe",
+      "text": "WWE, on SmackDown"
     },
     "matt-hardy": {
       "at": "tna",
