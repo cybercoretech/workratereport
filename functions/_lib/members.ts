@@ -70,7 +70,8 @@ export const publicMember = (m: Member) => ({
   watching_since: m.watching_since, signature: m.signature, role: m.role, joined: m.created,
 });
 
-export const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars'];
+// The bot's own face, the-ref, isn't here: nobody else may wear it.
+export const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
 
 /** Same-origin path only: blocks open redirects. */
 export const safeReturn = (v: string | null) => (v && /^\/(?!\/)[\w\-./?=&%#]*$/.test(v) ? v : '/');

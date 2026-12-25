@@ -309,7 +309,7 @@ The site supports a light mode (canvas background) and a dark mode (ink backgrou
 | `public/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | Tab and home-screen icons: a single W |
 | `public/brand/og-card.png` | Social share preview (1200×630) |
 | `public/brand/belt.webp` | Our own title belt, on champion plates |
-| `public/avatars/*.webp` | 12 member avatars, also used as the forum's room pictures |
+| `public/avatars/*.webp` | 16 member avatars (12 objects, also used as the forum's room pictures, and 4 characters), plus `the-ref.webp`, the bot's face, which members can't pick |
 | `star-*.svg`, `rating-dud.svg`, `rating-negative.svg` | Rating stars and stamps |
 | `divider-ropes.svg` | Ring-rope section divider |
 

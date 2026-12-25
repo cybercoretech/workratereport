@@ -150,7 +150,7 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 
 ## 👥 Members (Google sign-in)
 
-`/account/` signs members in with Google, then lets them set a handle, display name, avatar (12 presets, or upload your own), bio, favorites and profile visibility. Public profiles live at `/u/<handle>/`. Signed-in members rate matches 0–5 in quarter stars, and match pages show **Mine · Meltzer · Fans**.
+`/account/` signs members in with Google, then lets them set a handle, display name, avatar (16 presets, or upload your own), bio, favorites and profile visibility. Public profiles live at `/u/<handle>/`. Signed-in members rate matches 0–5 in quarter stars, and match pages show **Mine · Meltzer · Fans**.
 
 - Only `openid email` is requested from Google. Email stays private, and names and access tokens aren't stored.
 - Authorization-code flow with PKCE (S256) and a one-use state bound to the browser; sessions are random tokens stored as SHA-256 hashes, 90 days, HttpOnly Secure SameSite=Lax.
@@ -233,7 +233,7 @@ All original: every shape is drawn in code, and nothing is traced from a real pr
 | `brand/wrw/` | Full-size masters: logo, logo for light backgrounds, mark without the name, icon, title belt |
 | `brand/svg/`, `brand/png/` | Rating stars, DUD/MINUS stamps, rope divider |
 | `brand/fonts/` | Squada One, Saira Extra Condensed and Anton (SIL Open Font License, texts alongside) |
-| `brand/tools/` | `make_wrw.py` (the WRW set: logo, icons, share card, belt), `avatars/make.py` (the 12 avatars, modelled and rendered in Blender), `make_brand.py` + `textpath.py` generators, `themeable.py` (theme-following copies for the site) |
+| `brand/tools/` | `make_wrw.py` (the WRW set: logo, icons, share card, belt), `avatars/make.py` (the avatars and characters, modelled and rendered in Blender), `make_brand.py` + `textpath.py` generators, `themeable.py` (theme-following copies for the site) |
 
 ### 🔁 Regenerate the graphics
 
