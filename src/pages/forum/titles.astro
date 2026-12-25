@@ -1,17 +1,46 @@
 ---
-// The title belts, the fan ranks and the smilies (functions/_lib/board.json).
+// The title belts with their champions and histories (filled in by forum.js),
+// how a belt changes hands, the fan ranks and the smilies (functions/_lib/board.json).
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Board from '../../components/Board.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
 import BOARD from '../../../functions/_lib/board.json';
+const { ratings, raters } = BOARD.contest;
+const groups = [
+  { title: '', text: '', belts: BOARD.titles.filter((t) => t.kind === 'owner') },
+  { title: 'Belts you can win', text: 'These change hands on the 1st of every month. Write the best posts and take one home.', belts: BOARD.titles.filter((t) => t.kind === 'fan') },
+  { title: 'Staff belts', text: 'These come with the job. Darkstar decides who carries them.', belts: BOARD.titles.filter((t) => ['super', 'staff'].includes(t.kind)) },
+];
 ---
-<Base title="Titles and ranks" section="/forum/" description="The WRW title belts, the fan ranks and the smilies of The Workrate Report forum.">
+<Base title="Titles and ranks" section="/forum/" description="The WRW title belts, who holds them now, every champion before them, and how to win one in The Workrate Report forum.">
   <Crumbs trail={[['Forum', '/forum/'], ['Titles and ranks']]} />
   <Board>
     <h1>The title belts</h1>
-    <p class="b-lede">Staff carry a championship, and it shows under their name on every post. These are our own designs.</p>
-    <ul class="b-belts">{BOARD.titles.map((t, i) => <li><img src={`/board/belts/${t.slug}.webp`} alt={`${t.name} belt`} width="760" height="352" loading={i ? 'lazy' : 'eager'} decoding="async" /><h2>{t.name}</h2><p>{t.note}</p></li>)}</ul>
+    <p class="b-lede">Who holds the gold, and everyone who held it before. The belts are our own designs, and a champion’s belt shows under their name on every post. <a href="#how">How to win one</a></p>
+    <div data-forum="titles">
+      {groups.map((g, n) => <>
+        {g.title && <><h2>{g.title}</h2><p class="b-lede">{g.text}</p></>}
+        <ul class="b-belts">{g.belts.map((t, i) => (
+          <li data-belt={t.slug} data-kind={t.kind}>
+            <img src={`/board/belts/${t.slug}.webp`} alt={`${t.name} belt`} width="760" height="352" loading={n + i ? 'lazy' : 'eager'} decoding="async" />
+            <h3>{t.name}</h3><p>{t.note}</p>
+            <div class="b-champ" data-champ><p>Checking who holds it…</p></div>
+            <div data-history></div>
+          </li>
+        ))}</ul>
+      </>)}
+    </div>
+    <h2 id="how">How a belt changes hands</h2>
+    <div class="b-rules">
+      <ul>
+        <li>Rate any post 1 to 5 stars, right under it. You can’t rate your own, and new accounts can rate after a day.</li>
+        <li>On the 1st of the month we look at last month’s posts. The member with the best average wins the belt.</li>
+        <li>To qualify, your posts need at least {ratings} ratings from {raters} different people. Fan Favorite counts thanks instead.</li>
+        <li>Win again and it’s a title defense. On a tie, the champion keeps the belt, as they do when nobody qualifies.</li>
+        <li>One person can hold several belts. Staff can’t win these, and a champion who is suspended or joins the staff gives the belt up.</li>
+      </ul>
+    </div>
     <h2>Fan ranks</h2>
     <p class="b-lede">Everyone climbs the card by posting. Deleted and removed posts don’t count.</p>
     <table class="b-table b-ranks"><thead><tr><th scope="col">Rank</th><th scope="col" class="b-num">Posts</th><th scope="col">Stars</th></tr></thead>

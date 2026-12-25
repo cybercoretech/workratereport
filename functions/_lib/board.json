@@ -1,16 +1,17 @@
 {
+  "contest": { "ratings": 5, "raters": 3 },
   "titles": [
-    { "slug": "wrw", "name": "WRW Champion", "note": "Darkstar only. Founder and master admin." },
-    { "slug": "global", "name": "WRW Global Champion", "note": "The SuperMod, Darkstar’s right hand." },
-    { "slug": "internet", "name": "WRW Internet Champion", "note": "Staff title" },
-    { "slug": "streaming", "name": "WRW Streaming Champion", "note": "Staff title" },
-    { "slug": "united-states", "name": "WRW United States Champion", "note": "Staff title" },
-    { "slug": "television", "name": "WRW Television Champion", "note": "Staff title" },
-    { "slug": "online", "name": "WRW Online Champion", "note": "Staff title" },
-    { "slug": "extreme-fiber", "name": "WRW Extreme Fiber Champion", "note": "Staff title" },
-    { "slug": "forum", "name": "WRW Forum Champion", "note": "Staff title" },
-    { "slug": "video", "name": "WRW Video Champion", "note": "Staff title" },
-    { "slug": "fan-favorite", "name": "WRW Fan Favorite Champion", "note": "The only belt a fan can win. It goes to the member whose posts from last month got the most thanks." }
+    { "slug": "wrw", "name": "WRW Champion", "kind": "owner", "note": "Darkstar only. Founder and master admin." },
+    { "slug": "united-states", "name": "WRW United States Champion", "kind": "fan", "note": "The best rated posts anywhere in the forum." },
+    { "slug": "television", "name": "WRW Television Champion", "kind": "fan", "note": "The best rated posts in Show Night.", "rooms": ["live"] },
+    { "slug": "streaming", "name": "WRW Streaming Champion", "kind": "fan", "note": "The best rated posts in Match Talk.", "rooms": ["matches"] },
+    { "slug": "extreme-fiber", "name": "WRW Extreme Fiber Champion", "kind": "fan", "note": "The best rated posts in Modern Era, The Vault, and Japan, Mexico & Indies.", "rooms": ["modern", "vault", "world"] },
+    { "slug": "fan-favorite", "name": "WRW Fan Favorite Champion", "kind": "fan", "note": "The most thanks, in any room.", "by": "thanks" },
+    { "slug": "global", "name": "WRW Global Champion", "kind": "super", "note": "The SuperMod, Darkstar’s right hand." },
+    { "slug": "internet", "name": "WRW Internet Champion", "kind": "staff", "note": "A moderator’s belt." },
+    { "slug": "online", "name": "WRW Online Champion", "kind": "staff", "note": "A moderator’s belt." },
+    { "slug": "forum", "name": "WRW Forum Champion", "kind": "staff", "note": "A moderator’s belt." },
+    { "slug": "video", "name": "WRW Video Champion", "kind": "staff", "note": "A moderator’s belt." }
   ],
   "ranks": [
     { "name": "Dark Match", "posts": 0 },

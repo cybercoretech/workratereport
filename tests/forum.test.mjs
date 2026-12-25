@@ -245,7 +245,6 @@ test('nobody can hand themselves a belt, a role or a rank', async () => {
 test('last month’s most thanked fan holds the Fan Favorite belt', async () => {
   const id = await start(), d = new Date(), last = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 15) / 1000;
   await call('bob', 'thread', 'POST', { id, body: { body: 'Hello' } });
-  assert.equal((await rankOf('ann', id)).belt, undefined);
   const thank = (post, ...who) => who.forEach((w) => db.prepare('INSERT INTO forum_thanks VALUES (?, ?)').run(post, `id-${w}`));
   const [a] = fill('ann', 1, { created: last }), [b] = fill('bob', 1, { created: last }), [m] = fill('mod', 1, { created: last }), [old] = fill('bob', 1, { created: last - 60 * DAY });
   thank(a, 'bob', 'mod'); thank(b, 'ann'); thank(m, 'ann', 'bob', 'boss'); thank(old, 'ann', 'mod', 'boss');

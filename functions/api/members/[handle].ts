@@ -1,5 +1,6 @@
 // A member's public profile, respecting their visibility setting.
 import { fail, json, type Env } from '../../_lib/env';
+import { reigns } from '../../_lib/belts';
 import { currentMember, now, publicMember, type Member } from '../../_lib/members';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
@@ -12,5 +13,5 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
     return json({ ok: true, member: { handle: m.handle, display_name: m.display_name || m.handle, avatar: m.avatar, hidden: true } });
   }
   const { results } = await env.DB.prepare('SELECT match_id, rating, updated FROM fan_ratings WHERE member = ?1 ORDER BY updated DESC LIMIT 50').bind(m.id).all();
-  return json({ ok: true, member: publicMember(m), ratings: results, self });
+  return json({ ok: true, member: publicMember(m), ratings: results, reigns: (await reigns(env, m.id)).map(({ who, ...r }) => r), self });
 };

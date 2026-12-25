@@ -4,9 +4,9 @@ import { fail, json, type Env } from '../../_lib/env';
 import { currentMember, now } from '../../_lib/members';
 import { writer } from '../../_lib/forum';
 import { logged, notice, staffOnly } from '../../_lib/staff';
+import { STAFF as BELTS, keepBelts } from '../../_lib/belts';
 import BOARD from '../../_lib/board.json';
 
-const BELTS = BOARD.titles.filter((t) => !['wrw', 'global', 'fan-favorite'].includes(t.slug));
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const no = staffOnly(await currentMember(env, request), 3);
@@ -48,5 +48,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     ...(role !== 'member' && role !== m.role ? [notice(env, m.id, 'role', `You’re on the staff now: ${name}${belt ? ` and ${belt}` : ''}. Choose Staff login in the forum menu to set up your second sign-in step.`)] : []),
     logged(env, w.me, 'role', { about: m.id, detail: belt ? `${name}, ${belt}` : name }),
   ]);
+  await keepBelts(env); // writes the change into the belts' histories
   return json({ ok: true });
 };
