@@ -10,8 +10,9 @@ export interface Rank { name: string; posts: number; stars?: number; belt?: stri
 /** What shows under a member's name. Belts come from the role, never from the member's own settings. */
 export function rankOf(m: { role: string | null; title: string | null }, posts: number, favorite: boolean): Rank {
   if (m.role === 'admin') return { name: beltName('wrw')!, belt: 'wrw', role: 'Founder', posts };
+  if (m.role === 'supermod') return { name: beltName('global')!, belt: 'global', role: 'SuperMod', posts };
   if (m.role === 'moderator') {
-    const belt = m.title && !['wrw', 'fan-favorite'].includes(m.title) && beltName(m.title) ? m.title : null;
+    const belt = m.title && !['wrw', 'global', 'fan-favorite'].includes(m.title) && beltName(m.title) ? m.title : null;
     return belt ? { name: beltName(belt)!, belt, role: 'Moderator', posts } : { name: 'Moderator', role: 'Moderator', posts };
   }
   if (favorite) return { name: beltName('fan-favorite')!, belt: 'fan-favorite', posts };

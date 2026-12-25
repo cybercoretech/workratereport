@@ -3,13 +3,13 @@
 import { fail, type Env } from './env';
 import { fanFavorite, rankOf } from './board';
 import { allow, currentMember, now, type Member } from './members';
+import { isMod, outranks } from './staff';
 import ROOMS from './rooms.json';
 
-export { ROOMS };
+export { ROOMS, isMod };
 export const MATCH_ROOM = 'matches';
 export const PAGE = 25;
 export const isRoom = (id: unknown): id is string => ROOMS.some((r) => r.id === id);
-export const isMod = (m: Member | null) => m?.role === 'admin' || m?.role === 'moderator';
 
 /** One line of plain text, or null when it's too short or too long. */
 export function line(v: unknown, min: number, max: number) {
@@ -40,6 +40,7 @@ export async function writer(env: Env, request: Request): Promise<{ me: Member; 
 
 /** Slows spam down: lower limits and few links while an account is new. */
 export async function mayPost(env: Env, me: Member, body: string, thread = false) {
+  if (me.muted_until > now()) return fail(403, `The staff muted you until ${new Date(me.muted_until * 1000).toUTCString().slice(5, 16)}. You can still read.`);
   if (isMod(me)) return null;
   const age = now() - me.created, fresh = age < 86400;
   const links = (body.match(/https?:\/\//gi) ?? []).length;
@@ -66,12 +67,12 @@ export async function threads(env: Env, where: string, args: unknown[], limit: n
   return results.map(threadOut);
 }
 
-interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; signature: string | null; title: string | null; total: number; thanks: number; mine: number }
+interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; moderated: number; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; signature: string | null; title: string | null; total: number; thanks: number; mine: number }
 /** One page of a thread. Deleted and hidden posts keep their place but lose their text. */
 export async function postsOf(env: Env, thread: number, page: number, me: Member | null) {
   const [{ results }, favorite] = await Promise.all([env.DB.prepare(`WITH page AS (SELECT * FROM forum_posts WHERE thread = ?1 ORDER BY id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}),
       n AS (SELECT author, COUNT(*) AS total FROM forum_posts WHERE state = 'ok' AND author IN (SELECT author FROM page) GROUP BY author)
-    SELECT p.id, p.body, p.state, p.created, p.edited, p.author, m.handle, m.display_name, m.avatar, m.role, m.signature, m.title, COALESCE(n.total, 0) AS total,
+    SELECT p.id, p.body, p.state, p.created, p.edited, p.moderated, p.author, m.handle, m.display_name, m.avatar, m.role, m.signature, m.title, COALESCE(n.total, 0) AS total,
       (SELECT COUNT(*) FROM forum_thanks x WHERE x.post = p.id) AS thanks,
       EXISTS(SELECT 1 FROM forum_thanks x WHERE x.post = p.id AND x.member = ?2) AS mine
     FROM page p LEFT JOIN members m ON m.id = p.author LEFT JOIN n ON n.author = p.author ORDER BY p.id`)
@@ -79,8 +80,8 @@ export async function postsOf(env: Env, thread: number, page: number, me: Member
   return results.map((p) => {
     const gone = p.state !== 'ok';
     return {
-      id: p.id, state: p.state, body: gone && !(p.state === 'hidden' && isMod(me)) ? '' : p.body, created: p.created, edited: p.edited,
-      author: p.state === 'deleted' ? null : person(p), staff: p.role === 'admin' || p.role === 'moderator', thanks: p.thanks, thanked: !!p.mine, own: !!me && p.author === me.id,
+      id: p.id, state: p.state, body: gone && !(p.state === 'hidden' && isMod(me)) ? '' : p.body, created: p.created, edited: p.edited, moderated: !!p.moderated,
+      author: p.state === 'deleted' ? null : person(p), manage: isMod(me) && (p.author === me!.id || outranks(me, p.role)), thanks: p.thanks, thanked: !!p.mine, own: !!me && p.author === me.id,
       signature: gone ? '' : p.signature ?? '', rank: gone || !p.handle ? null : rankOf(p, p.total, p.author === favorite),
     };
   });

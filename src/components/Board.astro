@@ -15,8 +15,9 @@ const links = [['/forum/', 'Forum index'], ['/forum/new/', 'New topic'], ['/foru
     <img class="b-belt" src="/board/belts/wrw.webp" alt="" width="760" height="352" />
   </div>
   <div class="b-bar">
-    <nav aria-label="Forum menu">{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}<a href="/forum/mod/" data-mod-link hidden>Staff desk</a></nav>
+    <nav aria-label="Forum menu">{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}<a href="/forum/mod/" data-staff-link hidden>Staff login</a></nav>
     <div class="b-style" role="group" aria-label="Board style"><span>Board style</span><button type="button" data-board-style="night" aria-pressed="true">WRW night</button><button type="button" data-board-style="blue" aria-pressed="false">2003 blue</button></div>
   </div>
   <div class="b-page"><slot /></div>
+  <p class="b-foot"><a href="/forum/mod/" data-staff-link>Staff login</a></p>
 </div>

@@ -20,13 +20,16 @@ export interface Member {
   favorite_era: string; favorite_promotion: string; favorite_wrestler: string; watching_since: number | null;
   visibility: string; role: string; banned: number; created: number; google_sub: string;
   signature: string; title: string; last_seen: number;
+  muted_until: number; banned_until: number; ban_reason: string;
+  /** From the session: its key, when it signed in, and until when the staff tools are unlocked. */
+  session: string; signed_in: number; staff_until: number;
 }
 
 export async function currentMember(env: Env, request: Request): Promise<Member | null> {
   const token = cookie(request, MEMBER_COOKIE);
   if (!token || token.length > 100) return null;
   const row = await env.DB.prepare(
-    `SELECT m.* FROM member_sessions s JOIN members m ON m.id = s.member WHERE s.token_hash = ?1 AND s.expires > ?2`,
+    `SELECT m.*, s.token_hash AS session, s.created AS signed_in, s.staff_until FROM member_sessions s JOIN members m ON m.id = s.member WHERE s.token_hash = ?1 AND s.expires > ?2`,
   ).bind(await sha256(token), now()).first<Member>();
   if (!row || row.banned) return null;
   return row;
