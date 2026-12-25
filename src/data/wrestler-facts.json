@@ -1573,6 +1573,42 @@
     "retired_wp": "2020",
     "legal_name_wp": "Dallas Page"
   },
+  "dijak": {
+    "qid": "Q19842927",
+    "wikidata_label": "Donovan Dijak",
+    "birth_name": null,
+    "born": "1987-04-23",
+    "died": null,
+    "birthplace": "Leominster",
+    "height_cm": 201,
+    "debut": "2012",
+    "photo": {
+      "src": "/wrestlers/dijak.jpg",
+      "width": 400,
+      "height": 711,
+      "credit": "Shared Account",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Dijak_Axxess_2018_crop.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Dijak",
+    "wikipedia_title": "Dijak",
+    "birth_name_wp": "Christopher James Dijak",
+    "ring_names": [
+      "Chris Dijak",
+      "Dijak",
+      "Dominik Dijakovic",
+      "Donovan Dijak",
+      "T-Bar"
+    ],
+    "trained_by": [
+      "Brian Fury",
+      "Todd Hanson"
+    ],
+    "debut_wp": "2013",
+    "retired_wp": null,
+    "legal_name_wp": "Christopher James Dijak"
+  },
   "drew-mcintyre": {
     "qid": "Q311944",
     "wikidata_label": "Drew McIntyre",
@@ -1644,6 +1680,47 @@
     "debut_wp": "1967",
     "retired_wp": "2010",
     "legal_name_wp": "Virgil Riley Runnels Jr."
+  },
+  "ec3": {
+    "qid": "Q1370964",
+    "wikidata_label": "Ethan Carter III",
+    "birth_name": null,
+    "born": "1983-03-18",
+    "died": null,
+    "birthplace": "Willoughby",
+    "height_cm": 183,
+    "debut": "2002",
+    "photo": {
+      "src": "/wrestlers/ec3.jpg",
+      "width": 400,
+      "height": 602,
+      "credit": "Brandon Oliver",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:EC3_Impact_Grand_Champion_2017.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Ethan_Carter_III",
+    "wikipedia_title": "Ethan Carter III",
+    "birth_name_wp": "Michael Hutter",
+    "ring_names": [
+      "Agent D",
+      "Derrick Bateman",
+      "EC3",
+      "E-Singh-3",
+      "Ethan Carter III",
+      "Michael Hutter",
+      "Mike Hutter"
+    ],
+    "trained_by": [
+      "Florida Championship Wrestling",
+      "Bryan Danielson",
+      "J-Rocc",
+      "Rip Rogers",
+      "Al Snow"
+    ],
+    "debut_wp": "2002",
+    "retired_wp": null,
+    "legal_name_wp": "Michael Hutter"
   },
   "eddie-guerrero": {
     "qid": "Q44374",
@@ -2100,6 +2177,42 @@
     "debut_wp": "1959",
     "retired_wp": "1990",
     "legal_name_wp": "Harley Leland Race"
+  },
+  "hazuki": {
+    "qid": "Q17350344",
+    "wikidata_label": "Hazuki",
+    "birth_name": null,
+    "born": "1997-09-29",
+    "died": null,
+    "birthplace": "Fukuoka",
+    "height_cm": null,
+    "debut": "2014",
+    "photo": {
+      "src": "/wrestlers/hazuki.jpg",
+      "width": 400,
+      "height": 600,
+      "credit": "KevMullen23",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hazuki2025.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Hazuki_(wrestler)",
+    "wikipedia_title": "Hazuki (wrestler)",
+    "birth_name_wp": null,
+    "ring_names": [
+      "Hazuki",
+      "HZK",
+      "Reo Hazuki",
+      "Shinba",
+      "Teotleco",
+      "World Tiger IV (II)"
+    ],
+    "trained_by": [
+      "Fuka Kakimoto"
+    ],
+    "debut_wp": "2014",
+    "retired_wp": null,
+    "legal_name_wp": "Reo Hazuki"
   },
   "hijo-de-dr-wagner-jr": {
     "qid": "Q16212582",
@@ -2957,6 +3070,42 @@
     "retired_wp": null,
     "legal_name_wp": "Joshua Bishop"
   },
+  "josh-briggs": {
+    "qid": "Q101216324",
+    "wikidata_label": "Josh Briggs",
+    "birth_name": null,
+    "born": "1993-03-05",
+    "died": null,
+    "birthplace": "Bullhead City",
+    "height_cm": 203,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/josh-briggs.jpg",
+      "width": 400,
+      "height": 533,
+      "credit": "grenwail",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Josh_Briggs,_July_2019_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Josh_Briggs",
+    "wikipedia_title": "Josh Briggs",
+    "birth_name_wp": "Joshua Bruns",
+    "ring_names": [
+      "Josh Briggs"
+    ],
+    "trained_by": [
+      "Brian Fury",
+      "Mike Hollow",
+      "Matt Bloom",
+      "Shawn Michaels",
+      "Steve Corino",
+      "Norman Smiley"
+    ],
+    "debut_wp": "2016",
+    "retired_wp": null,
+    "legal_name_wp": "Joshua Bruns"
+  },
   "junkyard-dog": {
     "qid": "Q598243",
     "wikidata_label": "Junkyard Dog",
@@ -3243,6 +3392,42 @@
     "retired_wp": null,
     "legal_name_wp": "Tyson Smith"
   },
+  "kenta": {
+    "qid": "Q3114150",
+    "wikidata_label": "Kenta Kobayashi",
+    "birth_name": "小林 健太",
+    "born": "1981-03-12",
+    "died": null,
+    "birthplace": "Sōka-shi",
+    "height_cm": 174,
+    "debut": "2000",
+    "photo": {
+      "src": "/wrestlers/kenta.jpg",
+      "width": 400,
+      "height": 559,
+      "credit": "Ian D'Andrea from Philadelphia, PA",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:KENTA_(52828172837)_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Kenta_Kobayashi",
+    "wikipedia_title": "Kenta Kobayashi",
+    "birth_name_wp": "Kenta Kobayashi",
+    "ring_names": [
+      "Halimao",
+      "Hideo Itami",
+      "Kenta",
+      "Kenta Kobayashi"
+    ],
+    "trained_by": [
+      "All Japan Dojo",
+      "Kenta Kobashi",
+      "Yoshihiro Takayama"
+    ],
+    "debut_wp": "2000",
+    "retired_wp": null,
+    "legal_name_wp": "Kenta Kobayashi"
+  },
   "kento-miyahara": {
     "qid": "Q11453386",
     "wikidata_label": "Kento Miyahara",
@@ -3524,6 +3709,41 @@
     "debut_wp": "2004",
     "retired_wp": null,
     "legal_name_wp": "Kota Ibushi"
+  },
+  "kris-statlander": {
+    "qid": "Q79453077",
+    "wikidata_label": "Kris Statlander",
+    "birth_name": null,
+    "born": "1995-08-07",
+    "died": null,
+    "birthplace": "West Islip",
+    "height_cm": 175,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/kris-statlander.jpg",
+      "width": 400,
+      "height": 400,
+      "credit": "Super Festivals",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kris_Statlander,_July_2022_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Kris_Statlander",
+    "wikipedia_title": "Kris Statlander",
+    "birth_name_wp": "Kristen Stadtlander",
+    "ring_names": [
+      "Kris Stadtlander",
+      "Kris Statlander",
+      "Kristen",
+      "Liza Viero"
+    ],
+    "trained_by": [
+      "Brian Myers",
+      "Pat Buck"
+    ],
+    "debut_wp": "2016",
+    "retired_wp": null,
+    "legal_name_wp": "Kristen Stadtlander"
   },
   "kurt-angle": {
     "qid": "Q44453",
@@ -3987,6 +4207,42 @@
     "debut_wp": "2016",
     "retired_wp": null,
     "legal_name_wp": "Anna Khozina"
+  },
+  "matt-cardona": {
+    "qid": "Q139880",
+    "wikidata_label": "Matt Cardona",
+    "birth_name": "Matthew Brett Cardona",
+    "born": "1985-05-14",
+    "died": null,
+    "birthplace": "Merrick",
+    "height_cm": 188,
+    "debut": "2004",
+    "photo": {
+      "src": "/wrestlers/matt-cardona.jpg",
+      "width": 400,
+      "height": 610,
+      "credit": "River City Wrestling",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Matt_Cardona_in_March_2022.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Matt_Cardona",
+    "wikipedia_title": "Matt Cardona",
+    "birth_name_wp": "Matthew Brett Cardona",
+    "ring_names": [
+      "Brett Major",
+      "Brett Majors",
+      "Brett Matthews",
+      "Matt Cardona",
+      "Zack Ryder"
+    ],
+    "trained_by": [
+      "Dave Taylor",
+      "Mikey Whipwreck"
+    ],
+    "debut_wp": "2004",
+    "retired_wp": null,
+    "legal_name_wp": "Matthew Brett Cardona"
   },
   "matt-hardy": {
     "qid": "Q26621",
@@ -4702,6 +4958,46 @@
     "debut_wp": "1988",
     "retired_wp": null,
     "legal_name_wp": "Owen James Hart"
+  },
+  "pac": {
+    "qid": "Q2896228",
+    "wikidata_label": "PAC",
+    "birth_name": null,
+    "born": "1986-08-22",
+    "died": "2026-09-27",
+    "birthplace": "Newcastle upon Tyne",
+    "height_cm": 172,
+    "debut": "2004",
+    "photo": {
+      "src": "/wrestlers/pac.jpg",
+      "width": 400,
+      "height": 646,
+      "credit": "Feniin",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Benjamin_%22Pac%22_Satterley,_November_26,_2025_(cropped).jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Pac_(wrestler)",
+    "wikipedia_title": "Pac (wrestler)",
+    "birth_name_wp": "Benjamin Satterley",
+    "ring_names": [
+      "Adrian Neville",
+      "Ben Sacilly",
+      "Benjamin Satterley",
+      "Darkside Hayabusa",
+      "Jungle Pac",
+      "Neville",
+      "Pac",
+      "Steve Lyndon"
+    ],
+    "trained_by": [
+      "IWF Training School",
+      "FWA Academy",
+      "Mark Sloan"
+    ],
+    "debut_wp": "2004",
+    "retired_wp": null,
+    "legal_name_wp": "Benjamin Satterley"
   },
   "penta": {
     "qid": "Q18686112",
