@@ -52,7 +52,11 @@
   }
   if (typeof module !== 'undefined') { module.exports = { format, quoted, ago, signature, SMILIES }; return; }
 
-  const M = window.WRMember, api = (path, method = 'GET', body) => M.json(`/api/forum${path}`, method === 'GET' ? {} : { method, body: JSON.stringify(body ?? {}) });
+  const M = window.WRMember, api = async (path, method = 'GET', body) => {
+    const r = await M.json(`/api/forum${path}`, method === 'GET' ? {} : { method, body: JSON.stringify(body ?? {}) });
+    if (r.locked) window.WRStaff?.login(); // the staff tools timed out
+    return r;
+  };
   const params = new URLSearchParams(location.search);
   const signIn = () => `/account/?return=${encodeURIComponent(location.pathname + location.search)}`;
   const when = (t) => `<time datetime="${new Date(t * 1000).toISOString()}" title="${esc(new Date(t * 1000).toLocaleString())}">${ago(t)}</time>`;
@@ -102,12 +106,12 @@
     <div class="f-send"><button class="btn" type="submit">${button}</button><p class="desk-msg" role="status" aria-live="polite"></p></div></form>`;
   const say = (form, text, bad = true) => { const p = form.querySelector('.desk-msg'); p.className = `desk-msg${bad ? ' warn' : ''}`; p.textContent = text; };
   /** Sends a form once at a time, and keeps unsent words if it fails. */
-  function onSend(form, send) {
+  function onSend(form, send, wait = 'Posting…') {
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const b = form.querySelector('[type=submit]');
       if (b.disabled) return;
-      b.disabled = true; say(form, 'Posting…', false);
+      b.disabled = true; say(form, wait, false);
       const r = await send().catch(() => ({}));
       if (!r.ok) { say(form, r.error || 'That didn’t go through. Your words are still here, so try again.'); b.disabled = false; }
     });
@@ -151,6 +155,7 @@
     d.showModal();
   }
   window.WRReport = report;
+  window.WRForum = { api, esc, format, face, when, tag, onSend, say, problem };
 
   /* ---------- posts ---------- */
   function postHtml(p, s) {
@@ -159,20 +164,24 @@
     const btn = (act, word) => `<button type="button" class="b-btn" data-act="${act}">${word}</button>`, act = [], mod = [];
     if (s.signedIn && p.state === 'ok') {
       if (!s.closed) act.push(btn('quote', 'Quote'));
-      if (p.own) act.push(btn('edit', 'Edit'), btn('delete', 'Delete'));
+      if (p.own) act.push(...(p.moderated && !s.mod ? [] : [btn('edit', 'Edit')]), btn('delete', 'Delete'));
       else act.push(btn('report', 'Report'));
     }
-    if (s.mod) mod.push(p.state === 'ok' ? btn('hide', 'Remove') : btn('restore', 'Restore'));
+    if (p.manage) {
+      if (p.state === 'ok' && !p.own) mod.push(btn('edit', 'Edit'));
+      mod.push(p.state === 'ok' ? btn('hide', 'Remove') : btn('restore', 'Restore'));
+      if (!p.own) mod.push(btn('member', 'Member tools'));
+    }
     const thanks = s.signedIn && !p.own && p.state === 'ok'
       ? `<button type="button" class="b-btn f-thanks" data-act="thanks" aria-pressed="${p.thanked}">Thanks${p.thanks ? ` <b>${p.thanks}</b>` : ''}</button>`
       : p.thanks ? `<span class="f-thanked">Thanks: <b>${p.thanks}</b></span>` : '';
-    const r = p.rank, role = { Founder: 'is-founder', Moderator: 'is-mod' }[r?.role] ?? '';
+    const r = p.rank, role = { Founder: 'is-founder', SuperMod: 'is-super', Moderator: 'is-mod' }[r?.role] ?? '';
     return `<li class="f-post${p.state === 'hidden' ? ' is-hidden' : ''}" id="p${p.id}">
       <div class="f-who"><b class="f-name ${role}">${person(p.author)}</b>${face(p.author, 112)}
         ${r ? `<div class="f-rank"><span>${esc(r.name)}</span>${r.belt ? `<a href="/forum/titles/"><img class="f-belt" src="/board/belts/${esc(r.belt)}-small.webp" alt="${esc(r.name)} belt" width="380" height="178" loading="lazy" decoding="async"></a>` : ''}
           ${r.stars ? `<span class="f-stars" role="img" aria-label="Rank ${r.stars} of 7">${'★'.repeat(r.stars)}</span>` : ''}${r.role && r.role !== r.name ? `<span>${r.role}</span>` : ''}<span class="f-total">Posts: ${r.posts.toLocaleString()}</span></div>` : ''}</div>
       <article aria-label="Post by ${esc(p.author?.name ?? 'former member')}">
-        <header><span>Posted: ${when(p.created)}${p.edited ? ', edited' : ''}${p.state === 'hidden' ? ` ${tag('Removed')}` : ''}</span><a class="f-when" href="#p${p.id}">Link</a></header>
+        <header><span>Posted: ${when(p.created)}${p.moderated ? ', edited by the staff' : p.edited ? ', edited' : ''}${p.state === 'hidden' ? ` ${tag('Removed')}` : ''}</span><a class="f-when" href="#p${p.id}">Link</a></header>
         <div class="f-body">${format(p.body)}</div>
         ${p.signature ? `<p class="f-sig">${signature(p.signature)}</p>` : ''}
         ${thanks || act.length ? `<footer>${thanks}${act.join('')}</footer>` : ''}${mod.length ? `<footer class="f-staff"><b>Staff</b>${mod.join('')}</footer>` : ''}</article></li>`;
@@ -185,6 +194,7 @@
       if (!b) return;
       const li = b.closest('.f-post'), p = s.posts.find((x) => `p${x.id}` === li.id), act = b.dataset.act;
       if (act === 'report') return report({ post: p.id });
+      if (act === 'member') return window.WRStaff.member(p.author.handle, reload);
       if (act === 'quote') {
         const a = ol.parentElement.querySelector('.f-reply textarea');
         if (!a) return;
@@ -194,7 +204,7 @@
       }
       if (act === 'edit') {
         const box = li.querySelector('.f-body');
-        box.innerHTML = composer('Edit your post', 'Save changes');
+        box.innerHTML = composer(p.own ? 'Edit your post' : `Edit ${esc(p.author?.name ?? 'this')}’s post`, 'Save changes');
         li.querySelectorAll('footer, .f-sig').forEach((x) => { x.hidden = true; });
         const form = box.querySelector('form');
         form.elements.body.value = p.body; form.elements.body.focus();
@@ -203,7 +213,7 @@
         form.querySelector('[type=submit]').after(cancel);
         onSend(form, async () => {
           const r = await api(`/post/${p.id}`, 'PATCH', { body: form.elements.body.value });
-          if (r.ok) { p.body = r.body; p.edited = Date.now() / 1000; posts(ol, s, reload); }
+          if (r.ok) { p.body = r.body; p.moderated = r.moderated; p.edited = Date.now() / 1000; posts(ol, s, reload); }
           return r;
         });
         return;
@@ -261,11 +271,11 @@
         box.hidden = false;
       }
       if (r.following.length) { el.querySelector('[data-following]').innerHTML = list(r.following, true, ''); el.querySelector('[data-following-box]').hidden = false; }
-      const n = r.stats, others = n.online - n.names.length, role = { admin: 'is-founder', moderator: 'is-mod' };
+      const n = r.stats, others = n.online - n.names.length, role = { admin: 'is-founder', supermod: 'is-super', moderator: 'is-mod' };
       feet.innerHTML = `<p>${count(n.posts, 'post')} in ${count(n.topics, 'topic')}. ${count(n.members, 'member')} signed up.${n.newest ? ` Newest member: <b>${person(n.newest)}</b>.` : ''}</p>
         <p>${count(n.online, 'member')} online in the last 15 minutes${n.names.length ? `: ${n.names.map((m) => `<span class="${role[m.role] ?? ''}">${person(m)}</span>`).join(', ')}${others > 0 ? ` and ${others} more` : ''}` : ''}.</p>
-        <p class="b-key">Key: <span class="is-founder">Founder</span>, <span class="is-mod">Moderator</span></p>`;
-      if (r.reports) document.querySelectorAll('[data-mod-link]').forEach((a) => { a.textContent = `Staff desk (${r.reports})`; });
+        <p class="b-key">Key: <span class="is-founder">Founder</span>, <span class="is-super">SuperMod</span>, <span class="is-mod">Moderator</span></p>`;
+      if (r.reports) document.querySelectorAll('.b-bar [data-staff-link]').forEach((a) => { a.textContent = `Staff desk (${r.reports})`; });
     },
     async room(el) {
       const r = await api(`/threads?room=${el.dataset.room}&page=${Number(params.get('page')) || 1}`), out = el.querySelector('[data-latest]');
@@ -322,28 +332,7 @@
       const want = location.hash.match(/^#p(\d+)$/)?.[1];
       if (want) toPost(want);
     },
-    async mod(el) {
-      const r = await api('/mod');
-      if (!r.ok) { el.innerHTML = problem(r); return; }
-      const card = (x) => `<li class="panel f-report" data-id="${x.id}" data-handle="${esc(x.handle)}" data-post="${x.post ?? ''}">
-        <p><b>${esc(x.reason)}</b></p><p class="muted">Reported by ${esc(x.reporter ?? 'a former member')}, ${when(x.created)}</p>
-        <div class="f-about">${face({ avatar: x.avatar }, 56)}<div><p>${x.handle ? `<a href="/u/${encodeURIComponent(x.handle)}/">${esc(x.display_name || x.handle)}</a>` : 'Former member'}${x.banned ? tag('Suspended') : ''}${x.post ? ` in <a href="/forum/t/${x.thread}/#p${x.post}">${esc(x.title)}</a>` : ', profile or avatar'}</p>${x.body ? `<div class="f-body">${format(x.body)}</div>` : ''}</div></div>
-        <div class="f-send">${x.post && x.state === 'ok' ? '<button type="button" class="btn" data-do="hide">Remove post</button>' : ''}
-          ${x.handle ? `<button type="button" class="btn ghost" data-do="avatar">Reset avatar</button>${x.banned || x.role === 'admin' ? '' : '<button type="button" class="btn ghost" data-do="ban">Suspend and remove posts</button>'}` : ''}
-          <button type="button" class="btn ghost" data-do="resolve">Close report</button><span class="desk-msg" role="status"></span></div></li>`;
-      el.innerHTML = `<h2>Open reports</h2>${r.reports.length ? `<ul class="f-reports">${r.reports.map(card).join('')}</ul>` : '<p class="placeholder">No open reports.</p>'}
-        <h2>Suspended members</h2>${r.banned.length ? `<ul class="f-banned">${r.banned.map((m) => `<li data-handle="${esc(m.handle)}"><span>${esc(m.display_name || m.handle)} (@${esc(m.handle)})</span><button type="button" class="linkish" data-do="unban">Lift suspension</button><span class="desk-msg" role="status"></span></li>`).join('')}</ul>` : '<p class="placeholder">Nobody is suspended.</p>'}`;
-      el.onclick = async (ev) => {
-        const b = ev.target.closest('[data-do]');
-        if (!b) return;
-        const li = b.closest('li'), act = b.dataset.do;
-        if (act === 'ban' && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Really suspend them?'; return; }
-        b.disabled = true;
-        const x = act === 'hide' ? await api(`/post/${li.dataset.post}`, 'PATCH', { state: 'hidden' })
-          : await api('/mod', 'POST', { action: act, report: li.dataset.id, handle: li.dataset.handle, posts: act === 'ban' });
-        if (!x.ok) { b.disabled = false; li.querySelector('.desk-msg').textContent = x.error || 'Try again'; } else if (act === 'resolve' || act === 'unban') pages.mod(el); else b.textContent = 'Done';
-      };
-    },
+    mod: (el) => window.WRStaff.desk(el),
   };
 
   /* ---------- under a review ---------- */
@@ -371,8 +360,9 @@
   const pressed = () => document.querySelectorAll('[data-board-style]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.boardStyle === (document.documentElement.dataset.board || 'night')));
   pressed();
 
-  M.ready.then((me) => {
-    if (['admin', 'moderator'].includes(me?.role)) document.querySelectorAll('[data-mod-link]').forEach((a) => { a.hidden = false; });
+  // staff.js loads after this file, so wait for the page's scripts as well as the member.
+  const scripts = new Promise((go) => { if (document.readyState === 'complete') go(); else document.addEventListener('DOMContentLoaded', go); });
+  Promise.all([M.ready, scripts]).then(() => {
     document.querySelectorAll('[data-forum]').forEach((el) => pages[el.dataset.forum](el));
     // Reviews are read far more than they're answered: load talk only when it's near.
     const near = new IntersectionObserver((seen) => seen.forEach((x) => { if (x.isIntersecting) { near.unobserve(x.target); matchThread(x.target); } }), { rootMargin: '600px' });

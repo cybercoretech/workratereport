@@ -1,13 +1,14 @@
-// One post: PATCH to edit your own, DELETE to remove it (moderators can hide
-// or restore any post), PUT { thanks } to thank its writer.
+// One post: PATCH to edit it, DELETE to remove your own, PUT { thanks } to
+// thank its writer. Staff can edit, hide and restore posts by anyone below them.
 import { fail, json, type Env } from '../../../_lib/env';
 import { allow, now } from '../../../_lib/members';
+import { logged, outranks, staffOnly } from '../../../_lib/staff';
 import { idOf, isMod, mayPost, text, writer } from '../../../_lib/forum';
 
-interface Row { id: number; thread: number; author: string | null; state: string; first: number; posts: number; locked: number; hidden: number }
-const load = (env: Env, id: number) => env.DB.prepare(`SELECT p.id, p.thread, p.author, p.state, t.posts, t.locked, t.hidden,
+interface Row { id: number; thread: number; author: string | null; role: string | null; body: string; state: string; moderated: number; first: number; posts: number; locked: number; hidden: number }
+const load = (env: Env, id: number) => env.DB.prepare(`SELECT p.id, p.thread, p.author, p.body, p.state, p.moderated, m.role, t.posts, t.locked, t.hidden,
   (t.match_id IS NULL AND p.id = (SELECT MIN(id) FROM forum_posts WHERE thread = p.thread)) AS first
-  FROM forum_posts p JOIN forum_threads t ON t.id = p.thread WHERE p.id = ?1`).bind(id).first<Row>();
+  FROM forum_posts p JOIN forum_threads t ON t.id = p.thread LEFT JOIN members m ON m.id = p.author WHERE p.id = ?1`).bind(id).first<Row>();
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params }) => {
   const w = await writer(env, request);
@@ -15,19 +16,29 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
   const p = await load(env, idOf(params.id));
   if (!p) return fail(404, 'No such post');
   if (w.body.state !== undefined) {
-    if (!isMod(w.me)) return fail(403, 'Moderators only');
+    const no = staffOnly(w.me);
+    if (no) return no;
+    if (p.author !== w.me.id && !outranks(w.me, p.role)) return fail(403, 'You can only do that to people below you on the staff');
     if (!['ok', 'hidden'].includes(String(w.body.state)) || p.state === 'deleted') return fail(422, 'That can’t be done');
-    await env.DB.prepare('UPDATE forum_posts SET state = ?2 WHERE id = ?1').bind(p.id, w.body.state).run();
+    await env.DB.batch([
+      env.DB.prepare('UPDATE forum_posts SET state = ?2 WHERE id = ?1').bind(p.id, w.body.state),
+      logged(env, w.me, w.body.state === 'ok' ? 'restore' : 'hide', { about: p.author, post: p.id, thread: p.thread }),
+    ]);
     return json({ ok: true });
   }
-  if (p.author !== w.me.id) return fail(403, 'You can only edit your own posts');
+  const mine = p.author === w.me.id;
+  if (!mine && !outranks(w.me, p.role)) return staffOnly(w.me) ?? fail(403, 'You can only edit posts by people below you on the staff');
+  if (mine && p.moderated && !isMod(w.me)) return fail(403, 'The staff changed this post, so it can’t be edited. You can still delete it.');
   if (p.state !== 'ok' || p.hidden || (p.locked && !isMod(w.me))) return fail(403, 'This post can’t be edited');
   const body = text(w.body.body);
   if (!body) return fail(422, 'Write between 2 and 5,000 characters');
   const no = await mayPost(env, w.me, body);
   if (no) return no;
-  await env.DB.prepare('UPDATE forum_posts SET body = ?2, edited = ?3 WHERE id = ?1').bind(p.id, body, now()).run();
-  return json({ ok: true, body });
+  await env.DB.batch([
+    env.DB.prepare('UPDATE forum_posts SET body = ?2, edited = ?3, moderated = MAX(moderated, ?4) WHERE id = ?1').bind(p.id, body, now(), mine ? 0 : 1),
+    ...(mine ? [] : [logged(env, w.me, 'edit', { about: p.author, post: p.id, thread: p.thread, detail: p.body })]),
+  ]);
+  return json({ ok: true, body, moderated: !mine || Boolean(p.moderated) });
 };
 
 export const onRequestDelete: PagesFunction<Env> = async ({ request, env, params }) => {
@@ -37,7 +48,7 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env, params
   if (!p || p.state === 'deleted') return fail(404, 'No such post');
   if (p.author !== w.me.id) return fail(403, 'You can only delete your own posts');
   // The words are really erased. A thread nobody answered goes with its first post.
-  const jobs = [env.DB.prepare("UPDATE forum_posts SET state = 'deleted', body = '' WHERE id = ?1").bind(p.id)];
+  const jobs = [env.DB.prepare("UPDATE forum_posts SET state = 'deleted', body = '' WHERE id = ?1").bind(p.id), env.DB.prepare("UPDATE staff_log SET detail = '' WHERE post = ?1").bind(p.id)];
   const whole = Boolean(p.first) && p.posts === 1;
   if (whole) jobs.push(env.DB.prepare('UPDATE forum_threads SET hidden = 1 WHERE id = ?1').bind(p.thread));
   await env.DB.batch(jobs);

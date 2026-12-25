@@ -1,6 +1,8 @@
 // The signed-in member's own profile: GET to read, PATCH to update.
 import { fail, json, type Env } from '../_lib/env';
 import { line } from '../_lib/forum';
+import { impersonates } from '../_lib/names';
+import { hasRole, isMod } from '../_lib/staff';
 import { AVATARS, allow, currentMember, now, publicMember } from '../_lib/members';
 
 const RESERVED = new Set(['admin', 'administrator', 'mod', 'moderator', 'staff', 'workrate', 'workratereport', 'desk', 'support', 'official', 'meltzer']);
@@ -9,7 +11,8 @@ const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.replace(/[\u0
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const m = await currentMember(env, request);
   if (!m) return json({ ok: true, member: null, google: Boolean(env.GOOGLE_CLIENT_ID) });
-  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility } });
+  const { results: notices } = await env.DB.prepare('SELECT id, kind, text, created FROM member_notices WHERE member = ?1 AND seen IS NULL ORDER BY id LIMIT 10').bind(m.id).all();
+  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility, notices, muted_until: m.muted_until > now() ? m.muted_until : 0, ...(hasRole(m) && { unlocked: isMod(m) }) } });
 };
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
@@ -24,12 +27,13 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
   if (b.handle !== undefined) {
     const h = String(b.handle).trim().toLowerCase();
     if (!/^[a-z0-9][a-z0-9_-]{2,23}$/.test(h)) errors.push('Handle: 3–24 letters, numbers, - or _, starting with a letter or number');
-    else if (RESERVED.has(h)) errors.push('That handle is reserved');
+    else if (h !== m.handle && (RESERVED.has(h) || await impersonates(env, m, h))) errors.push('That handle is reserved');
     else if (h !== m.handle && (await env.DB.prepare('SELECT 1 FROM members WHERE handle = ?1').bind(h).first())) errors.push('That handle is taken');
     else set.handle = h;
   }
   const text: [string, number][] = [['display_name', 40], ['bio', 500], ['favorite_era', 40], ['favorite_promotion', 60], ['favorite_wrestler', 60]];
   for (const [k, n] of text) if (b[k] !== undefined) set[k] = clip(b[k], n) ?? '';
+  if (typeof set.display_name === 'string' && set.display_name !== m.display_name && await impersonates(env, m, set.display_name)) errors.push('That name is reserved for the staff');
   if (b.signature !== undefined) {
     const sig = line(b.signature, 0, 160);
     if (sig === null) errors.push('Signature: 160 characters at most'); else set.signature = sig;

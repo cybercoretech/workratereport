@@ -87,8 +87,8 @@
     el.innerHTML = `
       <div class="member-head">
         <img class="member-avatar" src="${avatar(m.avatar)}" alt="" width="128" height="128" />
-        <div><p class="eyebrow">${m.role === 'admin' ? 'The Workrate Report' : 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>
-        ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : me ? '<button type="button" class="linkish" data-report-member>Report this member</button>' : ''}</div>
+        <div><p class="eyebrow">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>
+        ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : me ? '<button type="button" class="linkish" data-report-member>Report this member</button>' : ''}${!r.self && me?.unlocked ? ' <button type="button" class="linkish" data-member-tools>Member tools</button>' : ''}</div>
       </div>
       ${m.hidden ? '<p class="placeholder">This profile is private.</p>' : `
         ${m.bio ? `<div class="prose member-bio">${esc(m.bio).replace(/\n/g, '<br />')}</div>` : ''}

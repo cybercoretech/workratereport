@@ -1,52 +1,8 @@
-// Runs the real forum API against the real migrations, on an in-memory SQLite
-// database that stands in for D1. No network and no Google.
-import { test, beforeEach } from 'node:test';
+// The forum: topics, posts, reports, avatars, ranks and the board pages.
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
-import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
-import { build } from 'esbuild';
-
-const SITE = 'https://site.test';
-const load = async (file) => {
-  const out = await build({ entryPoints: [`functions/${file}`], bundle: true, format: 'esm', platform: 'neutral', write: false, logLevel: 'error' });
-  return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
-};
-const names = { front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me' };
-const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k, f]) => [k, await load(`${f}.ts`)])));
-
-class Statement {
-  constructor(db, sql, args = []) { Object.assign(this, { db, sql, args }); }
-  bind(...args) { return new Statement(this.db, this.sql, args); }
-  rows() { return this.db.prepare(this.sql).all(...this.args); }
-  async all() { return { results: this.rows() }; }
-  async first() { return this.rows()[0] ?? null; }
-  async run() { return { results: this.rows() }; }
-}
-let db, env;
-const DAY = 86400, now = () => Math.floor(Date.now() / 1000);
-beforeEach(() => {
-  db = new DatabaseSync(':memory:');
-  for (const f of readdirSync('migrations').sort()) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
-  env = {
-    DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },
-    ASSETS: { fetch: async () => Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
-  };
-  join('ann'); join('bob'); join('mod', 'moderator'); join('boss', 'admin'); join('newbie', 'member', 60);
-});
-function join(handle, role = 'member', age = 30 * DAY) {
-  db.prepare('INSERT INTO members (id, google_sub, email, handle, role, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)').run(`id-${handle}`, `sub-${handle}`, `${handle}@private.test`, handle, role, now() - age, now());
-  db.prepare('INSERT INTO member_sessions VALUES (?, ?, ?, ?)').run(createHash('sha256').update(`token-${handle}`).digest('base64url'), `id-${handle}`, now(), now() + DAY);
-}
-/** call('ann', 'thread', 'POST', { id: 1, body: {…} }) → { status, …json } */
-async function call(who, route, method, { id, query = '', body, origin = SITE, type = 'application/json', raw } = {}) {
-  const headers = { ...(who && { cookie: `wr_member=token-${who}` }), ...(method !== 'GET' && { origin, 'content-type': type }) };
-  const request = new Request(`${SITE}/x${query}`, { method, headers, body: method === 'GET' ? undefined : raw ?? JSON.stringify(body ?? {}) });
-  const res = await api[route][`onRequest${method[0]}${method.slice(1).toLowerCase()}`]({ request, env, params: { id: String(id), token: String(id) } });
-  if (!(res.headers.get('content-type') ?? '').includes('json')) return { status: res.status, headers: res.headers, bytes: new Uint8Array(await res.arrayBuffer()) };
-  return { status: res.status, ...(await res.json()) };
-}
-const start = async (who = 'ann', extra = {}) => (await call(who, 'threads', 'POST', { body: { room: 'main-event', title: 'Best opener ever?', body: 'Mine is Bret and Owen.', ...extra } })).id;
+import { DAY, call, db, now, start } from './helpers/forum-api.mjs';
 
 test('a signed-out visitor can read but not write', async () => {
   const id = await start();
@@ -174,9 +130,9 @@ test('reports reach the moderators only, once per person', async () => {
 
 test('a suspended member is signed out, can’t post, and the owner can’t be suspended', async () => {
   const id = await start('bob');
-  assert.equal((await call('ann', 'mod', 'POST', { body: { action: 'ban', handle: 'bob' } })).status, 403);
-  assert.equal((await call('mod', 'mod', 'POST', { body: { action: 'ban', handle: 'boss' } })).status, 403);
-  assert.equal((await call('mod', 'mod', 'POST', { body: { action: 'ban', handle: 'bob', posts: true } })).status, 200);
+  assert.equal((await call('ann', 'mod', 'POST', { body: { action: 'ban', handle: 'bob', days: 1, reason: 'Spam' } })).status, 403);
+  assert.equal((await call('mod', 'mod', 'POST', { body: { action: 'ban', handle: 'boss', days: 1, reason: 'Spam' } })).status, 403);
+  assert.equal((await call('mod', 'mod', 'POST', { body: { action: 'ban', handle: 'bob', days: 1, reason: 'Spam', posts: true } })).status, 200);
   assert.equal((await call('bob', 'threads', 'POST', { body: { room: 'main-event', title: 'I am back', body: 'Hello' } })).status, 401);
   assert.equal((await call(null, 'thread', 'GET', { id })).status, 404);
 });
@@ -316,7 +272,7 @@ test('the index shows each room’s last topic and the board’s numbers', async
   const r = await call(null, 'front', 'GET'), room = (id) => r.rooms.find((x) => x.id === id);
   assert.deepEqual([room('main-event').last.id, room('vault').last.id, room('live').last], [b, v, null]);
   assert.equal(room('main-event').last.title, 'Newer topic');
-  assert.deepEqual([r.stats.topics, r.stats.posts, r.stats.members], [3, 3, 5]);
+  assert.deepEqual([r.stats.topics, r.stats.posts, r.stats.members], [3, 3, 6]);
   await call('mod', 'thread', 'PATCH', { id: b, body: { hidden: true } });
   assert.equal((await call(null, 'front', 'GET')).rooms[0].last.id, a);
 });

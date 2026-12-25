@@ -1,0 +1,52 @@
+// The real forum and staff API on the real migrations, with an in-memory SQLite
+// database standing in for D1. No network and no Google.
+import { beforeEach } from 'node:test';
+import { DatabaseSync } from 'node:sqlite';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { build } from 'esbuild';
+
+export const SITE = 'https://site.test';
+const load = async (file) => {
+  const out = await build({ entryPoints: [`functions/${file}`], bundle: true, format: 'esm', platform: 'neutral', mainFields: ['browser', 'module', 'main'], write: false, logLevel: 'error' });
+  return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
+};
+const names = { front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
+const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k, f]) => [k, await load(`${f}.ts`)])));
+
+class Statement {
+  constructor(db, sql, args = []) { Object.assign(this, { db, sql, args }); }
+  bind(...args) { return new Statement(this.db, this.sql, args); }
+  rows() { return this.db.prepare(this.sql).all(...this.args); }
+  async all() { return { results: this.rows() }; }
+  async first() { return this.rows()[0] ?? null; }
+  async run() { return { results: this.rows() }; }
+}
+export let db, env;
+export const DAY = 86400, now = () => Math.floor(Date.now() / 1000);
+beforeEach(() => {
+  db = new DatabaseSync(':memory:');
+  for (const f of readdirSync('migrations').sort()) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
+  env = {
+    SESSION_SECRET: 'test-secret',
+    DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },
+    ASSETS: { fetch: async () => Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
+  };
+  join('ann'); join('bob'); join('mod', 'moderator'); join('deputy', 'supermod'); join('boss', 'admin'); join('newbie', 'member', 60);
+});
+/** Adds a member with a live session. Staff start with their tools unlocked; see lock(). */
+export function join(handle, role = 'member', age = 30 * DAY) {
+  db.prepare('INSERT INTO members (id, google_sub, email, handle, role, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)').run(`id-${handle}`, `sub-${handle}`, `${handle}@private.test`, handle, role, now() - age, now());
+  db.prepare('INSERT INTO member_sessions (token_hash, member, created, expires, staff_until) VALUES (?, ?, ?, ?, ?)').run(createHash('sha256').update(`token-${handle}`).digest('base64url'), `id-${handle}`, now(), now() + DAY, role === 'member' ? 0 : now() + 3600);
+}
+/** Staff who signed in with Google but haven't passed the second step. */
+export const lock = (handle) => db.prepare('UPDATE member_sessions SET staff_until = 0 WHERE member = ?').run(`id-${handle}`);
+/** call('ann', 'thread', 'POST', { id: 1, body: {…} }) → { status, …json } */
+export async function call(who, route, method, { id, query = '', body, origin = SITE, type = 'application/json', raw, cookie } = {}) {
+  const headers = { ...((who || cookie) && { cookie: cookie ?? `wr_member=token-${who}` }), ...(method !== 'GET' && { origin, 'content-type': type }) };
+  const request = new Request(`${SITE}/x${query}`, { method, headers, body: method === 'GET' ? undefined : raw ?? JSON.stringify(body ?? {}) });
+  const res = await api[route][`onRequest${method[0]}${method.slice(1).toLowerCase()}`]({ request, env, params: { id: String(id), token: String(id), handle: String(id) } });
+  if (!(res.headers.get('content-type') ?? '').includes('json')) return { status: res.status, headers: res.headers, bytes: new Uint8Array(await res.arrayBuffer()) };
+  return { status: res.status, ...(await res.json()) };
+}
+export const start = async (who = 'ann', extra = {}) => (await call(who, 'threads', 'POST', { body: { room: 'main-event', title: 'Best opener ever?', body: 'Mine is Bret and Owen.', ...extra } })).id;

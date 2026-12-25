@@ -32,8 +32,15 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!info.sub || !info.email || info.email_verified !== true) return page('Your Google account needs a verified email address.');
 
   // Access tokens and names are never stored. Email is kept privately.
-  let member = await env.DB.prepare('SELECT id, banned FROM members WHERE google_sub = ?1').bind(info.sub).first<{ id: string; banned: number }>();
-  if (member?.banned) return page('This account has been suspended.', 403);
+  let member = await env.DB.prepare('SELECT id, banned, banned_until, ban_reason FROM members WHERE google_sub = ?1').bind(info.sub).first<{ id: string; banned: number; banned_until?: number; ban_reason?: string }>();
+  if (member?.banned && member.banned_until && member.banned_until <= now()) {
+    await env.DB.prepare("UPDATE members SET banned = 0, banned_until = 0, ban_reason = '' WHERE id = ?1").bind(member.id).run();
+    member.banned = 0;
+  }
+  if (member?.banned) {
+    const why = (member.ban_reason ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    return page(`The staff suspended this account${member.banned_until ? ` until ${new Date(member.banned_until * 1000).toUTCString().slice(5, 16)}` : ''}.${why ? ` Reason: ${why}` : ''}</p><p>Think we got it wrong? The <a style="color:#d4a537" href="/forum/rules/">house rules</a> say how to reach us.`, 403);
+  }
   if (!member) {
     const id = randomToken(12), t = now();
     let handle = '';

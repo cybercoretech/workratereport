@@ -1,10 +1,10 @@
 // A member's public profile, respecting their visibility setting.
 import { fail, json, type Env } from '../../_lib/env';
-import { currentMember, publicMember, type Member } from '../../_lib/members';
+import { currentMember, now, publicMember, type Member } from '../../_lib/members';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
   const handle = String(params.handle).toLowerCase();
-  const m = await env.DB.prepare('SELECT * FROM members WHERE handle = ?1 AND banned = 0').bind(handle).first<Member>();
+  const m = await env.DB.prepare('SELECT * FROM members WHERE handle = ?1 AND (banned = 0 OR (banned_until > 0 AND banned_until <= ?2))').bind(handle, now()).first<Member>();
   if (!m) return fail(404, 'No member with that handle');
   const viewer = await currentMember(env, request);
   const self = viewer?.id === m.id;

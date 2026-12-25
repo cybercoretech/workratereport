@@ -3,6 +3,7 @@
 import { fail, json, type Env } from '../../../_lib/env';
 import { currentMember } from '../../../_lib/members';
 import { here } from '../../../_lib/board';
+import { logged, outranks, staffOnly } from '../../../_lib/staff';
 import { MATCH_ROOM, PAGE, addPost, idOf, isMod, isRoom, line, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
 
 const load = async (env: Env, id: number) => (await threads(env, 'WHERE t.id = ?1', [id], 1))[0];
@@ -43,9 +44,12 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env, params })
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params }) => {
   const w = await writer(env, request);
   if (w instanceof Response) return w;
-  if (!isMod(w.me)) return fail(403, 'Moderators only');
+  const no = staffOnly(w.me);
+  if (no) return no;
   const id = idOf(params.id), t = await load(env, id);
   if (!t) return fail(404, 'No such topic');
+  const by = await env.DB.prepare('SELECT m.id, m.role FROM forum_threads t JOIN members m ON m.id = t.author WHERE t.id = ?1').bind(id).first<{ id: string; role: string }>();
+  if (by && by.id !== w.me.id && !outranks(w.me, by.role)) return fail(403, 'You can only change topics by people below you on the staff');
   const set: Record<string, unknown> = {};
   for (const k of ['pinned', 'locked', 'hidden', 'spoiler'] as const) if (typeof w.body[k] === 'boolean') set[k] = w.body[k] ? 1 : 0;
   if (w.body.room !== undefined) {
@@ -59,6 +63,11 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
   }
   const keys = Object.keys(set);
   if (!keys.length) return fail(422, 'Nothing to change');
-  await env.DB.prepare(`UPDATE forum_threads SET ${keys.map((k, i) => `${k} = ?${i + 1}`).join(', ')} WHERE id = ?${keys.length + 1}`).bind(...keys.map((k) => set[k]), id).run();
+  const words: Record<string, [string, string]> = { pinned: ['unpinned', 'pinned'], locked: ['unlocked', 'locked'], hidden: ['restored', 'removed'], spoiler: ['spoilers cleared', 'spoilers marked'] };
+  const detail = keys.map((k) => (k === 'room' ? `moved from ${t.room} to ${set.room}` : k === 'title' ? `renamed from “${t.title}”` : words[k][Number(set[k])])).join(', ');
+  await env.DB.batch([
+    env.DB.prepare(`UPDATE forum_threads SET ${keys.map((k, i) => `${k} = ?${i + 1}`).join(', ')} WHERE id = ?${keys.length + 1}`).bind(...keys.map((k) => set[k]), id),
+    logged(env, w.me, 'topic', { about: by?.id, thread: id, detail }),
+  ]);
   return json({ ok: true, thread: await load(env, id) });
 };
