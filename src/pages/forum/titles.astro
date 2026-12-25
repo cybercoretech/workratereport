@@ -1,0 +1,24 @@
+---
+// The title belts, the fan ranks and the smilies (functions/_lib/board.json).
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Board from '../../components/Board.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import BOARD from '../../../functions/_lib/board.json';
+---
+<Base title="Titles and ranks" section="/forum/" description="The WRW title belts, the fan ranks and the smilies of The Workrate Report forum.">
+  <Crumbs trail={[['Forum', '/forum/'], ['Titles and ranks']]} />
+  <Board>
+    <h1>The title belts</h1>
+    <p class="b-lede">Staff carry a championship, and it shows under their name on every post. These are our own designs.</p>
+    <ul class="b-belts">{BOARD.titles.map((t, i) => <li><img src={`/board/belts/${t.slug}.webp`} alt={`${t.name} belt`} width="760" height="352" loading={i ? 'lazy' : 'eager'} decoding="async" /><h2>{t.name}</h2><p>{t.note}</p></li>)}</ul>
+    <h2>Fan ranks</h2>
+    <p class="b-lede">Everyone climbs the card by posting. Deleted and removed posts don’t count.</p>
+    <table class="b-table b-ranks"><thead><tr><th scope="col">Rank</th><th scope="col" class="b-num">Posts</th><th scope="col">Stars</th></tr></thead>
+      <tbody>{BOARD.ranks.map((r, i) => <tr><th scope="row">{r.name}</th><td class="b-num">{r.posts.toLocaleString('en-US')}+</td><td><span class="f-stars" role="img" aria-label={`${i + 1} of ${BOARD.ranks.length}`}>{'★'.repeat(i + 1)}</span></td></tr>)}</tbody></table>
+    <h2>Smilies</h2>
+    <p class="b-lede">Type the code in a post or your signature, or pick one under the reply box.</p>
+    <ul class="b-smilies">{BOARD.smilies.map((s) => <li><img src={`/board/smilies/${s}.svg`} alt="" width="46" height="46" loading="lazy" /><code>:{s}:</code></li>)}</ul>
+  </Board>
+  <ForumScripts slot="scripts" />
+</Base>

@@ -1,10 +1,10 @@
 ---
-// Thread shell. /forum/t/<id>/ is served this page by functions/forum/t/[[path]].ts.
-import '../../../styles/forum.css';
+// Topic shell. /forum/t/<id>/ is served this page by functions/forum/t/[[path]].ts.
 import Base from '../../../layouts/Base.astro';
+import Board from '../../../components/Board.astro';
 import ForumScripts from '../../../components/ForumScripts.astro';
 ---
-<Base title="Forum thread" section="/forum/" description="A thread in The Workrate Report forum.">
-  <section class="section wrap" data-forum="thread"><p class="placeholder">Loading the thread…</p></section>
+<Base title="Forum topic" section="/forum/" description="A topic in The Workrate Report forum.">
+  <Board><div data-forum="thread"><p class="placeholder">Loading the topic…</p></div></Board>
   <ForumScripts slot="scripts" />
 </Base>

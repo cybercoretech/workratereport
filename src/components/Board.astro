@@ -1,0 +1,22 @@
+---
+// The forum's frame: a classic 2000s board in two styles, WRW night (follows
+// the site theme) and 2003 blue. The choice is kept in the browser.
+import '../styles/forum.css';
+interface Props { index?: boolean }
+const { index = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const links = [['/forum/', 'Forum index'], ['/forum/new/', 'New topic'], ['/forum/titles/', 'Titles and ranks'], ['/forum/rules/', 'House rules']];
+---
+<script is:inline>try { if (localStorage.getItem('wr-board') === 'blue') document.documentElement.dataset.board = 'blue'; } catch {}</script>
+<div class:list={['board', 'wrap', index && 'is-index']}>
+  <div class="b-banner">
+    <a href="/forum/"><img src="/brand/wrw-logo.webp" alt="WRW forum index" width="190" height="130" /></a>
+    <div>{index ? <h1>The Workrate Report forum</h1> : <p class="b-name">The Workrate Report forum</p>}<p>By a fan. For the fans. Since 1980.</p></div>
+    <img class="b-belt" src="/board/belts/wrw.webp" alt="" width="760" height="352" />
+  </div>
+  <div class="b-bar">
+    <nav aria-label="Forum menu">{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}<a href="/forum/mod/" data-mod-link hidden>Staff desk</a></nav>
+    <div class="b-style" role="group" aria-label="Board style"><span>Board style</span><button type="button" data-board-style="night" aria-pressed="true">WRW night</button><button type="button" data-board-style="blue" aria-pressed="false">2003 blue</button></div>
+  </div>
+  <div class="b-page"><slot /></div>
+</div>

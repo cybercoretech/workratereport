@@ -2,14 +2,17 @@
 // PATCH for moderators (pin, lock, hide, move, spoiler, title).
 import { fail, json, type Env } from '../../../_lib/env';
 import { currentMember } from '../../../_lib/members';
+import { here } from '../../../_lib/board';
 import { MATCH_ROOM, PAGE, addPost, idOf, isMod, isRoom, line, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
 
 const load = async (env: Env, id: number) => (await threads(env, 'WHERE t.id = ?1', [id], 1))[0];
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
   const id = idOf(params.id), me = await currentMember(env, request), t = await load(env, id);
-  if (!t || (t.hidden && !isMod(me))) return fail(404, 'That thread doesn’t exist or was removed');
+  if (!t || (t.hidden && !isMod(me))) return fail(404, 'That topic doesn’t exist or was removed');
   const pages = Math.max(1, Math.ceil(t.posts / PAGE)), page = Math.min(pageOf(request.url), pages);
+  await here(env, me);
+  await env.DB.prepare('UPDATE forum_threads SET views = views + 1 WHERE id = ?1').bind(id).run();
   const following = await markSeen(env, id, me, Math.min(t.posts, page * PAGE));
   return json({ ok: true, thread: t, page, pages, posts: await postsOf(env, id, page, me), signedIn: Boolean(me), mod: isMod(me), following });
 };
@@ -18,8 +21,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }
   const w = await writer(env, request);
   if (w instanceof Response) return w;
   const id = idOf(params.id), t = await load(env, id);
-  if (!t || t.hidden) return fail(404, 'That thread doesn’t exist or was removed');
-  if (t.locked && !isMod(w.me)) return fail(403, 'This thread is locked');
+  if (!t || t.hidden) return fail(404, 'That topic doesn’t exist or was removed');
+  if (t.locked && !isMod(w.me)) return fail(403, 'This topic is locked');
   const body = text(w.body.body);
   if (!body) return fail(422, 'Write between 2 and 5,000 characters');
   const no = await mayPost(env, w.me, body);
@@ -42,7 +45,7 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
   if (w instanceof Response) return w;
   if (!isMod(w.me)) return fail(403, 'Moderators only');
   const id = idOf(params.id), t = await load(env, id);
-  if (!t) return fail(404, 'No such thread');
+  if (!t) return fail(404, 'No such topic');
   const set: Record<string, unknown> = {};
   for (const k of ['pinned', 'locked', 'hidden', 'spoiler'] as const) if (typeof w.body[k] === 'boolean') set[k] = w.body[k] ? 1 : 0;
   if (w.body.room !== undefined) {

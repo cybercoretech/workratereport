@@ -19,6 +19,7 @@ export interface Member {
   id: string; handle: string; display_name: string; bio: string; avatar: string;
   favorite_era: string; favorite_promotion: string; favorite_wrestler: string; watching_since: number | null;
   visibility: string; role: string; banned: number; created: number; google_sub: string;
+  signature: string; title: string; last_seen: number;
 }
 
 export async function currentMember(env: Env, request: Request): Promise<Member | null> {
@@ -63,7 +64,7 @@ export async function allow(env: Env, bucket: string, limit: number, windowSecs:
 export const publicMember = (m: Member) => ({
   handle: m.handle, display_name: m.display_name || m.handle, bio: m.bio, avatar: m.avatar,
   favorite_era: m.favorite_era, favorite_promotion: m.favorite_promotion, favorite_wrestler: m.favorite_wrestler,
-  watching_since: m.watching_since, role: m.role, joined: m.created,
+  watching_since: m.watching_since, signature: m.signature, role: m.role, joined: m.created,
 });
 
 export const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars'];

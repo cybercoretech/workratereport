@@ -44,7 +44,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
     ['/vault/ecw/', 'ECW', 'The land of extreme'], ['/vault/territories/', 'Territories', 'Memphis, Mid-South and more'],
     ['/vault/events/', 'Events', 'The big cards'], ['/vault/feuds/', 'Feuds', 'The great rivalries'] ] },
   { id: 'forum', label: 'Forum', items: [
-    ['/forum/', 'All rooms', 'Latest threads'], ...ROOMS.map((r): [string, string, string] => [`/forum/r/${r.id}/`, r.name, r.note])] },
+    ['/forum/', 'All rooms', 'The forum index'], ...ROOMS.map((r): [string, string, string] => [`/forum/r/${r.id}/`, r.name, r.note])] },
   { id: 'more', label: 'More', items: [
     ['/dna/', 'Territory DNA', 'Then meets now'], ['/on-this-day/', 'On this day', 'Matches from today’s date'],
     ['/promotions/', 'All promotions', 'Past and present'], ['/lists/', 'Lists', 'Ranked and themed'], ['/columns/', 'Columns', 'Longer reads'],
@@ -60,7 +60,7 @@ export const SECTIONS = [
   { href: '/current/', label: 'Current', sub: [
     ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
-  { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/rules/', 'House rules']] },
+  { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/titles/', 'Titles and ranks'], ['/forum/rules/', 'House rules']] },
   { href: '/matches/top-rated/', label: 'Rankings', sub: [
     ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate'] ] },
   { href: '/wrestlers/', label: 'Wrestlers', sub: [
