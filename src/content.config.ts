@@ -105,6 +105,10 @@ const factions = defineCollection({
   }),
 });
 
+const cite = z.object({ name: z.string(), url: z.string().startsWith('https://') });
+const charge = z.object({ date: z.coerce.date(), event: z.string(), text: z.string(), match: reference('matches').optional(), sources: z.array(cite).min(1) });
+const factCard = z.object({ when: z.string(), title: z.string(), text: z.string(), wrestler: reference('wrestlers').optional(), sources: z.array(cite).min(1) });
+
 const dna = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/dna' }),
   schema: z.object({
@@ -113,7 +117,13 @@ const dna = defineCollection({
     classic: reference('wrestlers'),
     flagship: z.boolean().default(false),
     summary: z.string(),
-    traits: z.array(z.object({ trait: z.string(), modern: z.string(), classic: z.string() })).default([]),
+    traits: z.array(z.object({ trait: z.string(), modern: z.string(), classic: z.string(), sources: z.array(cite).default([]) })).default([]),
+    // Documented facts only: every entry below names at least one source.
+    tape: z.array(z.object({ label: z.string(), modern: z.string(), classic: z.string(), sources: z.array(cite).min(1) })).default([]),
+    charges: z.array(z.object({ tactic: z.string(), about: z.string(), modern: z.array(charge), classic: z.array(charge) })).default([]),
+    groups: z.array(z.object({ id: z.string(), title: z.string(), about: z.string(), modern: z.array(factCard), classic: z.array(factCard) })).default([]),
+    threads: z.array(z.object({ title: z.string(), text: z.string(), sources: z.array(cite).min(1) })).default([]),
+    quotes: z.array(z.object({ who: z.string(), when: z.string(), text: z.string(), source: cite })).default([]),
     draft: z.boolean().default(true),
   }),
 });

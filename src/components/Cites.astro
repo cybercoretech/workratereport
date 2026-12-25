@@ -1,0 +1,6 @@
+---
+// Small source links under a documented fact.
+interface Props { list: { name: string; url: string }[] }
+const { list } = Astro.props;
+---
+<span class="cites">{list.map((c) => <a href={c.url} target="_blank" rel="noopener">{c.name}<span class="visually-hidden"> (source, opens in a new tab)</span></a>)}</span>

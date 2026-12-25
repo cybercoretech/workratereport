@@ -1,0 +1,28 @@
+---
+// Two columns of documented cards, one per wrestler. Rival cards show the rival's photo.
+import Cites from './Cites.astro';
+import WrestlerPhoto from './WrestlerPhoto.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { g: CollectionEntry<'dna'>['data']['groups'][number]; names: { modern: string; classic: string } }
+const { g, names } = Astro.props;
+---
+<div class="rap-pair">
+  {(['modern', 'classic'] as const).map((side) => (
+    <div class={`rap-side ${side}`}>
+      <h3>{names[side]}</h3>
+      <ul class="dcards">
+        {g[side].map((c) => (
+          <li class:list={['dcard', c.wrestler && 'has-photo']} data-side={side}>
+            {c.wrestler && <WrestlerPhoto slug={c.wrestler.id} name={c.title} />}
+            <div>
+              <p class="when">{c.when}</p>
+              <h4>{c.wrestler ? <a href={`/wrestlers/${c.wrestler.id}/`}>{c.title}</a> : c.title}</h4>
+              <p>{c.text}</p>
+              <Cites list={c.sources} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
