@@ -1,24 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Board from '../../../components/Board.astro';
 import Crumbs from '../../../components/Crumbs.astro';
-import { matches } from '../../../lib/site';
-const all = await matches();
-const promos = (await getCollection('promotions')).sort((a, b) => a.data.order - b.data.order);
-const count = (id: string) => all.filter((m) => m.data.promotion.id === id).length;
+import ForumScripts from '../../../components/ForumScripts.astro';
+import PromoLogo from '../../../components/PromoLogo.astro';
+import { matches, fmtDate } from '../../../lib/site';
+import '../../../styles/portal.css';
+const all = await matches(); // newest first
+const promos = (await getCollection('promotions')).sort((a, b) => a.data.order - b.data.order).map((p) => ({ ...p, list: all.filter((m) => m.data.promotion.id === p.id) }));
 const groups = [['modern', 'Modern'], ['vault', 'Classic Vault'], ['territory', 'Territories']] as const;
 ---
 <Base title="Matches by promotion" section="/matches/">
   <Crumbs trail={[['Match Guide', '/matches/'], ['By promotion']]} />
-  <section class="section wrap">
-    <p class="eyebrow">Match Guide</p><h1>By promotion</h1>
-    {groups.map(([g, label]) => (
-      <>
-        <h2 style="margin-top:40px">{label}</h2>
-        <div class="tiles">{promos.filter((p) => p.data.group === g).map((p) => (
-          <a class="tile reveal" href={`/matches/promotion/${p.id}/`} style={`--tile:var(${g === 'modern' ? '--red' : '--gold'})`}><span class="count">{count(p.id)}</span><b>{p.data.short}</b><span>{p.data.years}</span></a>
-        ))}</div>
-      </>
-    ))}
-  </section>
+  <Board section="/matches/">
+    <h1>By promotion</h1>
+    <table class="b-table p-matches">
+      <thead><tr><th scope="col" colspan="2">Promotion</th><th scope="col" class="b-num">Matches</th><th scope="col" class="b-last">Newest match</th></tr></thead>
+      {groups.map(([g, label]) => (
+        <tbody>
+          <tr class="b-group"><th scope="rowgroup" colspan="4"><h2>{label}</h2></th></tr>
+          {promos.filter((p) => p.data.group === g).map((p) => (
+            <tr>
+              <td class="p-logo"><PromoLogo slug={p.id} short={p.data.short} size="xs" /></td>
+              <td class="b-main"><h3><a href={`/matches/promotion/${p.id}/`}>{p.data.name}</a></h3><p>{p.data.years}<span class="p-small">{p.list.length} {p.list.length === 1 ? 'match' : 'matches'}</span></p></td>
+              <td class="b-num">{p.list.length}</td>
+              <td class="b-last">{p.list[0] ? <><a href={`/matches/${p.list[0].id}/`}>{p.list[0].data.title}</a><br />{fmtDate(p.list[0].data.date)}</> : 'None yet'}</td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>

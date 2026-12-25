@@ -1,12 +1,13 @@
 ---
 import { getCollection, getEntry, getEntries, render } from 'astro:content';
-import '../../styles/forum.css';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Stars from '../../components/Stars.astro';
 import Video from '../../components/Video.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
-import SectionHead from '../../components/SectionHead.astro';
+import Block from '../../components/Block.astro';
+import Board from '../../components/Board.astro';
+import MatchRows from '../../components/MatchRows.astro';
+import { pictureFor } from '../../lib/facts';
 import ForumScripts from '../../components/ForumScripts.astro';
 import { fmtDate, matches } from '../../lib/site';
 import { value, isFiveStar } from '../../lib/ratings';
@@ -22,8 +23,9 @@ const dna = await getEntries(m.dna);
 const { Content } = await render(match);
 const hasReview = (match.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
 
-// Tale of the tape: split "A vs. B" (tags and multi-man fall back to the full title)
-const [sideA, sideB] = m.title.split(/\s+vs\.\s+/);
+// Tale of the tape: two photos face off; tags and multi-man matches line everyone up.
+const faces = people.map((w) => ({ id: w.id, name: w.data.name, photo: pictureFor(w.id) }));
+const shown = faces.filter((f) => f.photo), duel = faces.length === 2 && shown.length === 2;
 // Me vs. Meltzer meter: 0% = I rated it higher, 100% = Meltzer did.
 const both = m.my_rating !== null && m.meltzer_rating !== null;
 const diff = both ? value(m.meltzer_rating) - value(m.my_rating) : 0;
@@ -36,91 +38,86 @@ const typeLabel = m.type.replace(/-/g, ' ');
 ---
 <Base title={m.title} description={m.summary ?? `${m.title} at ${m.event}, ${fmtDate(m.date)}.`} section={vault ? '/vault/' : '/matches/'} vault={vault} search="Match">
   <Crumbs trail={[[vault ? 'Classic Vault' : 'Match Guide', vault ? '/vault/' : '/matches/'], [promo?.data.short ?? '', `/matches/promotion/${m.promotion.id}/`], [m.title]]} />
-  <header class:list={['tape hero', vault && 'vault-hero', isFiveStar(m.meltzer_rating) || isFiveStar(m.my_rating) ? 'five-star-burst' : '']} style={`view-transition-name: match-${match.id}`}>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="badges" style="justify-content:center;margin-bottom:22px">
-        <span class:list={['badge', vault ? 'classic' : 'modern']}>{vault ? 'Classic Vault' : 'Modern era'}</span>
-        {dna.length > 0 && <span class="badge dna">Territory DNA</span>}
-        {m.type !== 'singles' && <span class="badge classic">{typeLabel}</span>}
-      </div>
-      <h1 class="visually-hidden">{m.title}</h1>
-      {sideB ? (
-        <div class="tape-names" aria-hidden="true">
-          <p class="side a">{sideA}</p><span class="vs">VS</span><p class="side b">{sideB}</p>
+  <Board section="/matches/">
+    <header id="tape" class:list={['m-tape', isFiveStar(m.meltzer_rating) || isFiveStar(m.my_rating) ? 'five-star-burst' : '']} style={`view-transition-name: match-${match.id}`}>
+      <p class="m-kind">{vault ? 'Classic Vault' : 'Modern era'}{dna.length > 0 && ', Territory DNA'}</p>
+      {duel ? <div class="p-versus">{shown.map((f, i) => <>{i === 1 && <b>vs.</b>}<img src={f.photo!.src} width={f.photo!.width} height={f.photo!.height} alt="" /></>)}</div>
+        : shown.length > 0 && <div class="m-crowd">{shown.map((f) => <img src={f.photo!.src} width={f.photo!.width} height={f.photo!.height} alt="" />)}</div>}
+      <h1>{m.title}</h1>
+      <p>{m.event}, {fmtDate(m.date)}{m.venue && <><br />{m.venue}</>}</p>
+    </header>
+
+    <table class="b-table m-ratings" id="ratings">
+      <thead><tr><th scope="col">My rating</th><th scope="col">Dave Meltzer, Wrestling Observer</th><th scope="col">Fans</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-who="My rating"><Stars rating={m.my_rating} size="lg" /></td>
+          <td data-who="Dave Meltzer, Wrestling Observer">{m.meltzer_rating === null ? <span class="unrated">Not on file</span> : <Stars rating={m.meltzer_rating} size="lg" />}</td>
+          <td data-who="Fans"><div class="fan-panel" data-fan-rating={match.id}><span class="unrated">Loading fan ratings…</span></div></td>
+        </tr>
+        {both && (
+          <tr><td colspan="3">
+            <div class="meter" role="img" aria-label={diff === 0 ? 'We agree' : diff > 0 ? `Meltzer rated it ${diff} stars higher` : `I rated it ${-diff} stars higher`}>
+              <div class="meter-track"><span class="meter-knot" style={`--pos:${pos}%`}></span></div>
+              <div class="meter-labels"><span>I rated it higher</span><span>Meltzer rated it higher</span></div>
+            </div>
+          </td></tr>
+        )}
+      </tbody>
+    </table>
+
+    <div class="m-cols">
+      <div>
+        <Block id="watch" title={m.youtube ? 'Watch it' : 'Where to watch'}>
+          {m.youtube ? <><Video id={m.youtube} title={m.title} />{m.video_note && <p class="video-note">{m.video_note}</p>}</> : <>
+            {m.where_to_watch.length ? <ul class="m-dots">{m.where_to_watch.map((w) => <li>{w}</li>)}</ul> : <p>Legal viewing options are being checked.</p>}
+            <p class="video-note">We only embed official uploads and link to licensed services. <a href="/copyright/">Our policy</a></p>
+          </>}
+        </Block>
+        {m.picked_by.length > 0 && (
+          <Block id="picks" title="Who picked it">
+            <ul class="m-list" data-picks>{m.picked_by.map((p) => <li><a href={p.url} rel="noopener" target="_blank">{p.who}</a>: {p.note}</li>)}</ul>
+          </Block>
+        )}
+        <div class="m-talk">
+          <p class="f-heads" aria-hidden="true"><span>Author</span><span>Message</span></p>
+          <div class="f-post m-review">
+            <div class="f-who"><b class="f-name is-founder"><a href="/about/">Darkstar</a></b><img class="f-face" src="/avatars/belt.webp" alt="" width="112" height="112" loading="lazy" />
+              <div class="f-rank"><span>WRW Champion</span><a href="/forum/titles/"><img class="f-belt" src="/board/belts/wrw-small.webp" alt="WRW Champion belt" width="380" height="178" loading="lazy" /></a><span>Founder</span></div></div>
+            <article aria-labelledby="review">
+              <header><h2 id="review">The review</h2></header>
+              <div class="f-body">{hasReview ? <div class="prose"><Content /></div> : <p class="placeholder">The review for this match is being written.</p>}</div>
+            </article>
+          </div>
+
+          <section id="discuss" data-pagefind-ignore aria-labelledby="talk">
+            <h2 id="talk">Discuss this match</h2>
+            <div data-match-thread={match.id}><p class="placeholder">Loading the discussion…</p></div>
+          </section>
         </div>
-      ) : <p class="tape-names side" aria-hidden="true">{m.title}</p>}
-      <p class="tape-event">{m.event} · {fmtDate(m.date)}{m.venue && ` · ${m.venue}`}</p>
-      <div class="ratings-bar three">
-        <div class="panel"><span class="rating-who">My rating</span><Stars rating={m.my_rating} size="lg" /></div>
-        <div class="panel"><span class="rating-who">Dave Meltzer, Wrestling Observer</span>{m.meltzer_rating === null ? <span class="unrated">Not on file</span> : <Stars rating={m.meltzer_rating} size="lg" />}</div>
-        <div class="panel fan-panel" data-fan-rating={match.id}><span class="rating-who">Fans</span><span class="unrated">Loading fan ratings…</span></div>
       </div>
-      {both && (
-        <div class="meter" role="img" aria-label={diff === 0 ? 'We agree' : diff > 0 ? `Meltzer rated it ${diff} stars higher` : `I rated it ${-diff} stars higher`}>
-          <div class="meter-track"><span class="meter-knot" style={`--pos:${pos}%`}></span></div>
-          <div class="meter-labels"><span>I rated it higher</span><span>Meltzer rated it higher</span></div>
-        </div>
-      )}
+      <aside aria-label="About this match">
+        <Block id="facts" title="The facts">
+          <table class="facts">
+            <tbody>
+              <tr><th scope="row">Promotion</th><td><a href={`/matches/promotion/${m.promotion.id}/`}>{promo?.data.name}</a></td></tr>
+              <tr><th scope="row">Event</th><td>{m.event}</td></tr>
+              <tr><th scope="row">Date</th><td><a href={`/matches/year/${m.date.getUTCFullYear()}/`}>{fmtDate(m.date)}</a></td></tr>
+              {m.venue && <tr><th scope="row">Venue</th><td>{m.venue}</td></tr>}
+              {m.title_match && <tr><th scope="row">Stakes</th><td>{m.title_match}</td></tr>}
+              <tr><th scope="row">Type</th><td style="text-transform:capitalize">{typeLabel}</td></tr>
+              {m.duration && <tr><th scope="row">Time</th><td>{m.duration}</td></tr>}
+              {m.result && <tr><th scope="row">Result</th><td>{m.result}</td></tr>}
+            </tbody>
+          </table>
+        </Block>
+        <Block id="people" title="In this match"><ul class="m-list m-people">{faces.map((f) => <li><a href={`/wrestlers/${f.id}/`}>{f.photo ? <img src={f.photo.src} width={f.photo.width} height={f.photo.height} alt="" loading="lazy" /> : <i></i>}{f.name}</a></li>)}</ul></Block>
+        {dna.length > 0 && <Block id="dna" title="Territory DNA"><ul class="m-list">{dna.map((d) => <li><a href={`/dna/${d.id}/`}>{d.data.title}</a></li>)}</ul></Block>}
+        {m.verify.length > 0 && <Block id="verify" title="Being verified"><ul class="m-list">{m.verify.map((v) => <li>{v}</li>)}</ul></Block>}
+      </aside>
     </div>
-  </header>
 
-  <section class="section wrap match-layout">
-    <article>
-      {m.youtube ? <><Video id={m.youtube} title={m.title} />{m.video_note && <p class="video-note muted" style="font-size:14px">{m.video_note}</p>}</> : (
-        <div class="panel watch-box">
-          <p class="eyebrow">Where to watch</p>
-          {m.where_to_watch.length ? <ul>{m.where_to_watch.map((w) => <li>{w}</li>)}</ul> : <p class="muted">Legal viewing options are being checked.</p>}
-          <p class="muted" style="font-size:14px;margin:0">We only embed official uploads and link to licensed services. <a href="/copyright/">Our policy</a></p>
-        </div>
-      )}
-      {m.picked_by.length > 0 && (
-        <div class="section" style="padding-bottom:0">
-          <h2>Who picked it</h2>
-          <ul class="prose" data-picks>{m.picked_by.map((p) => <li><a href={p.url} rel="noopener" target="_blank">{p.who}</a>: {p.note}</li>)}</ul>
-        </div>
-      )}
-      <div class="section" style="padding-bottom:0;margin-top:28px">
-        <h2>The review</h2>
-        {hasReview ? <div class="prose"><Content /></div> : <p class="placeholder">The review for this match is being written.</p>}
-      </div>
-    </article>
-    <aside class="panel">
-      <p class="eyebrow">The facts</p>
-      <table class="facts">
-        <tbody>
-          <tr><th scope="row">Promotion</th><td><a href={`/matches/promotion/${m.promotion.id}/`}>{promo?.data.name}</a></td></tr>
-          <tr><th scope="row">Event</th><td>{m.event}</td></tr>
-          <tr><th scope="row">Date</th><td><a href={`/matches/year/${m.date.getUTCFullYear()}/`}>{fmtDate(m.date)}</a></td></tr>
-          {m.venue && <tr><th scope="row">Venue</th><td>{m.venue}</td></tr>}
-          {m.title_match && <tr><th scope="row">Stakes</th><td>{m.title_match}</td></tr>}
-          <tr><th scope="row">Type</th><td style="text-transform:capitalize">{typeLabel}</td></tr>
-          {m.duration && <tr><th scope="row">Time</th><td>{m.duration}</td></tr>}
-          {m.result && <tr><th scope="row">Result</th><td>{m.result}</td></tr>}
-        </tbody>
-      </table>
-      <p class="eyebrow" style="margin-top:24px">In this match</p>
-      <ul class="chips">{people.map((w) => <li><a href={`/wrestlers/${w.id}/`}>{w.data.name}</a></li>)}</ul>
-      {dna.length > 0 && (<>
-        <p class="eyebrow" style="margin-top:24px">Territory DNA</p>
-        <ul class="chips">{dna.map((d) => <li><a href={`/dna/${d.id}/`}>{d.data.title}</a></li>)}</ul>
-      </>)}
-      {m.verify.length > 0 && (
-        <p class="muted" style="font-size:13px;margin-top:24px"><span class="badge verify">Being verified</span><br />{m.verify.join(' · ')}</p>
-      )}
-    </aside>
-  </section>
-
-  <section class="section wrap" id="discuss" data-pagefind-ignore>
-    <h2>Discuss this match</h2>
-    <div data-match-thread={match.id}><p class="placeholder">Loading the discussion…</p></div>
-  </section>
-
-  {related.length > 0 && (
-    <section class="section wrap">
-      <SectionHead eyebrow="Related" title="More from these wrestlers" />
-      <MatchGrid list={related} />
-    </section>
-  )}
+    {related.length > 0 && <MatchRows id="related" title="More from these wrestlers" list={related} ratings />}
+  </Board>
   <ForumScripts slot="scripts" />
 </Base>

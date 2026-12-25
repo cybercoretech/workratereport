@@ -1,14 +1,32 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Board from '../../../components/Board.astro';
 import Crumbs from '../../../components/Crumbs.astro';
-import { matches, year } from '../../../lib/site';
+import ForumScripts from '../../../components/ForumScripts.astro';
+import { pictureFor } from '../../../lib/facts';
+import { matches, year, byBest } from '../../../lib/site';
+import '../../../styles/portal.css';
 const all = await matches();
-const years = [...new Set(all.map(year))].sort((a, b) => b - a);
+const rows = [...new Set(all.map(year))].sort((a, b) => b - a).map((y) => {
+  const list = all.filter((m) => year(m) === y).sort(byBest);
+  return { y, n: list.length, best: list[0], pics: list[0].data.wrestlers.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2) };
+});
 ---
 <Base title="Matches by year" section="/matches/">
   <Crumbs trail={[['Match Guide', '/matches/'], ['By year']]} />
-  <section class="section wrap">
-    <p class="eyebrow">Match Guide</p><h1>By year</h1>
-    <div class="tiles">{years.map((y) => <a class="tile reveal" href={`/matches/year/${y}/`}><span class="count">{all.filter((m) => year(m) === y).length}</span><b>{y}</b></a>)}</div>
-  </section>
+  <Board section="/matches/">
+    <h1>By year</h1>
+    <table class="b-table p-matches">
+      <thead><tr><th scope="col" colspan="2">Year</th><th scope="col" class="b-num">Matches</th><th scope="col" class="b-last">First on the list</th></tr></thead>
+      <tbody>{rows.map(({ y, n, best, pics }) => (
+        <tr>
+          <td class="b-icon"><span class="p-faces">{pics.length ? pics.map((p) => <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />) : <img src="/avatars/bell.webp" alt="" width="60" height="60" loading="lazy" />}</span></td>
+          <td class="b-main"><h2><a href={`/matches/year/${y}/`}>{y}</a></h2><p class="p-small">{n} {n === 1 ? 'match' : 'matches'}</p></td>
+          <td class="b-num">{n}</td>
+          <td class="b-last"><a href={`/matches/${best.id}/`}>{best.data.title}</a><br />{best.data.event}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>

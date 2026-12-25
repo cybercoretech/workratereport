@@ -1,26 +1,30 @@
 ---
 // Matches as board rows: who's in it, the event, the rating and the date.
+// `full` is for the match lists: it adds the stakes, drawn stars and what the filters read.
+import Stars from './Stars.astro';
+import '../styles/portal.css';
 import { pictureFor } from '../lib/facts';
 import { fmtDate, type Match } from '../lib/site';
 import { getCollection } from 'astro:content';
-interface Props { id: string; title: string; list: Match[]; ratings?: boolean }
-const { id, title, list, ratings = false } = Astro.props;
+interface Props { id: string; title: string; list: Match[]; ratings?: boolean; full?: boolean; empty?: string }
+const { id, title, list, full = false, ratings = full, empty = 'No matches here yet. Reviews are on the way.' } = Astro.props;
 const shorts = new Map((await getCollection('promotions')).map((p) => [p.id, p.data.short]));
 const faces = (m: Match) => m.data.wrestlers.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2);
 const stars = (r: number | 'dud') => (r === 'dud' ? 'DUD' : `${r}★`);
 ---
-<table class="b-table p-matches">
+{list.length ? <table class:list={['b-table p-matches', full && 'is-full']}>
   <thead><tr><th scope="col" colspan="2"><h2 id={id}>{title}</h2></th><th scope="col" class="b-num">Promotion</th>{ratings && <th scope="col" class="b-num">Rating</th>}<th scope="col" class="b-last">Date</th></tr></thead>
   <tbody>{list.map((m) => {
     const { my_rating: mine, meltzer_rating: dave, picked_by: picks } = m.data, day = m.data.date.toISOString().slice(0, 10), pics = faces(m);
     return (
-      <tr>
+      <tr {...full && { 'data-match': '', 'data-era': m.data.era, 'data-promotion': m.data.promotion.id, 'data-year': m.data.date.getUTCFullYear(), 'data-type': m.data.type, 'data-rating': mine ?? '', 'data-search': `${m.data.title} ${m.data.event}`.toLowerCase() }}>
         <td class="b-icon"><span class="p-faces">{pics.length ? pics.map((p) => <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />) : <img src="/avatars/bell.webp" alt="" width="60" height="60" loading="lazy" />}</span></td>
-        <td class="b-main"><h3><a href={`/matches/${m.id}/`}>{m.data.title}</a></h3><p>{m.data.event}<span class="p-small">{shorts.get(m.data.promotion.id)}{ratings && (mine !== null ? `, ${stars(mine)} from me` : dave !== null ? `, ${stars(dave)} from Meltzer` : '')}</span><span class="b-small">{fmtDate(m.data.date)}</span></p></td>
+        <td class="b-main"><h3><a href={`/matches/${m.id}/`}>{m.data.title}</a></h3><p>{m.data.event}{full && m.data.title_match && <><br />{m.data.title_match}</>}<span class="p-small">{shorts.get(m.data.promotion.id)}{ratings && (mine !== null ? `, ${stars(mine)} from me` : dave !== null ? `, ${stars(dave)} from Meltzer` : '')}</span><span class="b-small">{fmtDate(m.data.date)}</span></p></td>
         <td class="b-num">{shorts.get(m.data.promotion.id)}</td>
-        {ratings && <td class="b-num">{mine !== null ? <>{stars(mine)}<br /><small>Mine</small></> : dave !== null ? <>{stars(dave)}<br /><small>Meltzer</small></> : <small>Not rated</small>}</td>}
+        {ratings && full && <td class="b-num">{mine === null && dave === null ? <small>Not rated</small> : <>{mine !== null && <Stars rating={mine} who="Mine" />}{dave !== null && <Stars rating={dave} who="Meltzer" />}</>}</td>}
+        {ratings && !full && <td class="b-num">{mine !== null ? <>{stars(mine)}<br /><small>Mine</small></> : dave !== null ? <>{stars(dave)}<br /><small>Meltzer</small></> : <small>Not rated</small>}</td>}
         <td class="b-last"><time datetime={day}>{fmtDate(m.data.date)}</time>{m.data.youtube && <><br />Official video</>}{picks.length > 1 && <><br />Picked by {picks.length} critics</>}</td>
       </tr>
     );
   })}</tbody>
-</table><Fragment set:html="<!--/block-->" />
+</table> : <section class="p-block" aria-labelledby={id}><h2 id={id}>{title}</h2><div><p>{empty}</p></div></section>}<Fragment set:html="<!--/block-->" />
