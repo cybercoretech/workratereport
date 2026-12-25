@@ -9,6 +9,10 @@ compatibility_date = "2026-10-01"
 CONTENT_REPO = "cybercoretech/workratereport"
 CONTENT_BRANCH = "main"
 
+# The Ref's safety check (functions/_lib/ref.ts). Free up to 10,000 neurons a day.
+[ai]
+binding = "AI"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "workrate-report"

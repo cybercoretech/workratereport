@@ -4,6 +4,7 @@ import { fail, json, type Env } from '../../_lib/env';
 import { allow, currentMember, now } from '../../_lib/members';
 import { idOf, line, writer } from '../../_lib/forum';
 import { level, logged, longest, notice, outranks, staffOnly } from '../../_lib/staff';
+import { REF } from '../../_lib/ref';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const me = await currentMember(env, request), no = staffOnly(me);
@@ -14,7 +15,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       .bind(handle).first<{ id: string; role: string; banned: number; banned_until: number }>();
     if (!m) return fail(404, 'No member with that handle');
     const { results } = await env.DB.prepare(`SELECT l.action, l.detail, l.created, a.handle AS actor FROM staff_log l LEFT JOIN members a ON a.id = l.actor
-      WHERE l.about = ?1 AND l.action IN ('warn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
+      WHERE l.about = ?1 AND l.action IN ('warn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide', 'ref-hide', 'ref-refuse') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
     const { id, ...member } = m;
     return json({ ok: true, member: { ...member, banned: Boolean(m.banned) && (!m.banned_until || m.banned_until > t) }, history: results.map((h) => (h.action === 'edit' ? { ...h, detail: '' } : h)), manage: outranks(me, m.role), longest: longest(me!.role), forGood: me!.role === 'admin' });
   }
@@ -26,7 +27,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     env.DB.prepare('SELECT handle, display_name, muted_until FROM members WHERE muted_until > ?1 ORDER BY muted_until LIMIT 100').bind(t),
   ]);
   const at = level(me!.role);
-  return json({ ok: true, role: me!.role, reports: (reports.results as { role: string }[]).map((r) => ({ ...r, manage: level(r.role) < at })), banned: banned.results, muted: muted.results });
+  return json({ ok: true, role: me!.role, reports: (reports.results as { role: string; reason: string; reporter: string | null }[]).map((r) => {
+    const ref = !r.reporter && r.reason.startsWith(REF);
+    return { ...r, ref, reason: ref ? r.reason.slice(REF.length) : r.reason, manage: level(r.role) < at };
+  }), banned: banned.results, muted: muted.results });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {

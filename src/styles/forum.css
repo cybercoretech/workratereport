@@ -242,6 +242,8 @@ html[data-board=blue] .board :is(.is-super, .is-super a) { color: #00614a !impor
 .s-log li > :first-child { min-width: 0; overflow-wrap: anywhere; }
 .s-log li > :last-child { flex: none; }
 .s-detail { display: block; color: var(--soft); }
+.s-ref { display: flex; align-items: center; gap: 8px; }
+.s-ref img { border-radius: 50%; }
 .s-notices { margin-bottom: 18px; padding: 4px 16px; border: 2px solid var(--b-new); background: var(--b-row); }
 .s-notices div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; padding-bottom: 8px; }
 .s-notices p { margin: 10px 0; overflow-wrap: anywhere; }

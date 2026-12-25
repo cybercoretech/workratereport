@@ -113,6 +113,7 @@
       if (b.disabled) return;
       b.disabled = true; say(form, wait, false);
       const r = await send().catch(() => ({}));
+      if (r.held) { say(form, r.held); b.disabled = false; return; }
       if (!r.ok) { say(form, r.error || 'That didn’t go through. Your words are still here, so try again.'); b.disabled = false; }
     });
   }
@@ -160,7 +161,7 @@
   /* ---------- posts ---------- */
   function postHtml(p, s) {
     if (p.state === 'deleted') return `<li class="f-post is-gone" id="p${p.id}"><p>This post was deleted by its writer.</p></li>`;
-    if (p.state === 'hidden' && !s.mod) return `<li class="f-post is-gone" id="p${p.id}"><p>A moderator removed this post.</p></li>`;
+    if (p.state === 'hidden' && !s.mod) return `<li class="f-post is-gone" id="p${p.id}"><p>This post was removed.</p></li>`;
     const btn = (act, word) => `<button type="button" class="b-btn" data-act="${act}">${word}</button>`, act = [], mod = [];
     if (s.signedIn && p.state === 'ok') {
       if (!s.closed) act.push(btn('quote', 'Quote'));
@@ -213,7 +214,7 @@
         form.querySelector('[type=submit]').after(cancel);
         onSend(form, async () => {
           const r = await api(`/post/${p.id}`, 'PATCH', { body: form.elements.body.value });
-          if (r.ok) { p.body = r.body; p.moderated = r.moderated; p.edited = Date.now() / 1000; posts(ol, s, reload); }
+          if (r.held) { p.state = 'hidden'; p.body = r.body = ''; posts(ol, s, reload); } else if (r.ok) { p.body = r.body; p.moderated = r.moderated; p.edited = Date.now() / 1000; posts(ol, s, reload); }
           return r;
         });
         return;
@@ -239,7 +240,7 @@
     const form = el.querySelector('form');
     onSend(form, async () => {
       const r = await api(url, 'POST', { body: form.elements.body.value });
-      if (r.ok) await s.done(r);
+      if (r.ok && !r.held) await s.done(r);
       return r;
     });
   }
@@ -291,7 +292,7 @@
       if (want && [...form.elements.room.options].some((o) => o.value === want)) form.elements.room.value = want;
       onSend(form, async () => {
         const f = form.elements, r = await api('/threads', 'POST', { room: f.room.value, title: f.title.value, body: f.body.value, spoiler: f.spoiler.checked });
-        if (r.ok) location.href = `/forum/t/${r.id}/`;
+        if (r.ok && !r.held) location.href = `/forum/t/${r.id}/`;
         return r;
       });
     },

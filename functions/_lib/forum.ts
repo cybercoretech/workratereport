@@ -94,11 +94,11 @@ export async function markSeen(env: Env, thread: number, me: Member | null, seen
 }
 
 /** Adds a post, bumps its thread and keeps the writer following it. */
-export async function addPost(env: Env, thread: number, me: Member, body: string) {
+export async function addPost(env: Env, thread: number, me: Member, body: string, hidden = false) {
   const t = now();
   const res = await env.DB.batch<{ id: number }>([
-    env.DB.prepare('INSERT INTO forum_posts (thread, author, body, created) VALUES (?1, ?2, ?3, ?4) RETURNING id').bind(thread, me.id, body, t),
-    env.DB.prepare('UPDATE forum_threads SET posts = posts + 1, last_post = ?2 WHERE id = ?1').bind(thread, t),
+    env.DB.prepare('INSERT INTO forum_posts (thread, author, body, created, state) VALUES (?1, ?2, ?3, ?4, ?5) RETURNING id').bind(thread, me.id, body, t, hidden ? 'hidden' : 'ok'),
+    env.DB.prepare('UPDATE forum_threads SET posts = posts + 1, last_post = CASE WHEN ?3 THEN last_post ELSE ?2 END WHERE id = ?1').bind(thread, t, hidden ? 1 : 0),
     env.DB.prepare(`INSERT INTO forum_follows (member, thread, seen) SELECT ?1, id, posts FROM forum_threads WHERE id = ?2
       ON CONFLICT(member, thread) DO UPDATE SET seen = excluded.seen`).bind(me.id, thread),
   ]);

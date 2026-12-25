@@ -4,6 +4,7 @@ import { line } from '../_lib/forum';
 import { impersonates } from '../_lib/names';
 import { hasRole, isMod } from '../_lib/staff';
 import { AVATARS, allow, currentMember, now, publicMember } from '../_lib/members';
+import { enforceProfile, judge } from '../_lib/ref';
 
 const RESERVED = new Set(['admin', 'administrator', 'mod', 'moderator', 'staff', 'workrate', 'workratereport', 'desk', 'support', 'official', 'meltzer']);
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : undefined);
@@ -52,6 +53,10 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
     if (['public', 'members', 'private'].includes(String(b.visibility))) set.visibility = b.visibility; else errors.push('Visibility must be public, members or private');
   }
   if (errors.length) return fail(422, 'Please fix these first', { errors });
+  // The Ref reads only the words that changed.
+  const words = ['handle', 'display_name', 'bio', 'favorite_era', 'favorite_promotion', 'favorite_wrestler', 'signature'].filter((k) => set[k] && set[k] !== (m as unknown as Record<string, unknown>)[k]).map((k) => set[k]).join('\n');
+  const refused = await enforceProfile(env, m, await judge(env, m, words));
+  if (refused) return fail(422, 'Please fix these first', { errors: [refused] });
   const keys = Object.keys(set);
   if (keys.length) {
     await env.DB.prepare(`UPDATE members SET ${keys.map((k, i) => `${k} = ?${i + 1}`).join(', ')}, updated = ?${keys.length + 1} WHERE id = ?${keys.length + 2}`)
