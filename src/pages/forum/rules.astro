@@ -1,14 +1,24 @@
 ---
-import InfoPage from '../../components/InfoPage.astro';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Board from '../../components/Board.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
 import { CONTACT } from '../../lib/site';
 ---
-<InfoPage title="House rules" eyebrow="Forum" description="How we talk to each other in The Workrate Report forum.">
+<Base title="House rules" section="/forum/" description="How we talk to each other in The Workrate Report forum.">
+  <Crumbs trail={[['Forum', '/forum/'], ['House rules']]} />
+  <Board>
+  <h1>House rules</h1>
+  <div class="b-rules">
   <p><strong>Argue about wrestling, not about people.</strong> Tear a match apart if you like. Insults, slurs, threats and harassment get removed, and so do the people who post them.</p>
   <p><strong>Wrestlers are people too.</strong> Criticize the work. Leave out bodies, families, rumors about private lives, and the real names of masked wrestlers who keep them private.</p>
   <p><strong>Don’t spoil it.</strong> Keep results out of titles. Tick the spoiler box, or hide the words in your post, until everyone has had a fair chance to watch.</p>
   <p><strong>No pirate links.</strong> Link to official video and licensed services only. Quote a few lines of an article and link to the rest.</p>
-  <p><strong>Your avatar follows the same rules.</strong> Nothing sexual, hateful or gory, and no private photos of other people.</p>
+  <p><strong>Your avatar and signature follow the same rules.</strong> Nothing sexual, hateful or gory, and no private photos of other people.</p>
   <p><strong>No spam.</strong> New members can share one link per post for their first three days.</p>
-  <p><strong>See something wrong?</strong> Use Report under the post or on the member’s profile. A moderator can remove posts and avatars, lock threads and suspend accounts. If you think we got it wrong, email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+  <p><strong>See something wrong?</strong> Use Report under the post or on the member’s profile. A moderator can remove posts and avatars, lock topics and suspend accounts. If you think we got it wrong, email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
   <p class="muted">Members must be 13 or older. Posts are their writers’ own words, not the site’s.</p>
-</InfoPage>
+  </div>
+  </Board>
+  <ForumScripts slot="scripts" />
+</Base>

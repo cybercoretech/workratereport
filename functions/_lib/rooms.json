@@ -1,10 +1,10 @@
 [
-  { "id": "main-event", "name": "Main Event", "note": "Anything wrestling" },
-  { "id": "matches", "name": "Match Talk", "note": "Every review has its own thread here" },
-  { "id": "live", "name": "Show Night", "note": "Talk along while it airs. Expect spoilers" },
-  { "id": "modern", "name": "Modern Era", "note": "WWE, AEW, TNA and today’s scene" },
-  { "id": "vault", "name": "The Vault", "note": "Territories, WCW, ECW and the golden years" },
-  { "id": "world", "name": "Japan, Mexico & Indies", "note": "Puroresu, lucha and the independents" },
-  { "id": "ratings", "name": "Star Ratings Debate", "note": "Five stars or a DUD? Make your case" },
-  { "id": "booking", "name": "Fantasy Booking", "note": "Book the card you always wanted" }
+  { "id": "main-event", "name": "Main Event", "note": "Anything wrestling", "group": "The ring", "icon": "mic" },
+  { "id": "matches", "name": "Match Talk", "note": "Every review has its own topic here", "group": "The ring", "icon": "bell" },
+  { "id": "live", "name": "Show Night", "note": "Talk along while it airs. Expect spoilers", "group": "The ring", "icon": "turnbuckle" },
+  { "id": "modern", "name": "Modern Era", "note": "WWE, AEW, TNA and today’s scene", "group": "The eras", "icon": "boots" },
+  { "id": "vault", "name": "The Vault", "note": "Territories, WCW, ECW and the golden years", "group": "The eras", "icon": "ladder" },
+  { "id": "world", "name": "Japan, Mexico & Indies", "note": "Puroresu, lucha and the independents", "group": "The eras", "icon": "mask" },
+  { "id": "ratings", "name": "Star Ratings Debate", "note": "Five stars or a DUD? Make your case", "group": "The crowd", "icon": "stars" },
+  { "id": "booking", "name": "Fantasy Booking", "note": "Book the card you always wanted", "group": "The crowd", "icon": "chair" }
 ]

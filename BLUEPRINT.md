@@ -514,7 +514,7 @@ Modeled on Neon Coffin Video's Midnight Lounge (`~/Webdev/NeonCoffinVideo/websit
 
 The user chose **C (A + B hybrid)**: an NCV-style D1 forum plus an automatic "Discuss this match" thread on every review, alongside fan ratings (§13.2). The comparison is kept below for the record.
 
-**Built 2026-12-24** (migration `0003_forum.sql`, `functions/api/forum/`, `public/js/forum.js`, `src/pages/forum/`). Rooms: Main Event, Match Talk, Show Night, Modern Era, The Vault, Japan, Mexico & Indies, Star Ratings Debate, Fantasy Booking. A match thread is stored only when somebody first posts. Uploaded avatars go live at once and can be reported or reset; they are 256 px JPEGs in D1, not R2. Deleting a post erases its words. Not built: email notices, direct messages, picture posts.
+**Built 2026-12-24** (migration `0003_forum.sql`, `functions/api/forum/`, `public/js/forum.js`, `src/pages/forum/`). Rooms: Main Event, Match Talk, Show Night, Modern Era, The Vault, Japan, Mexico & Indies, Star Ratings Debate, Fantasy Booking. A match thread is stored only when somebody first posts. Uploaded avatars go live at once and can be reported or reset; they are 256 px JPEGs in D1, not R2. Deleting a post erases its words. Not built: email notices, direct messages, picture posts. Redrawn as a phpBB-style board with ranks and title belts (migration `0004_board.sql`).
 
 | Option | What it is | Pros | Cons |
 |---|---|---|---|

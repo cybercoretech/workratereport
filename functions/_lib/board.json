@@ -1,0 +1,25 @@
+{
+  "titles": [
+    { "slug": "wrw", "name": "WRW Champion", "note": "Darkstar only. Founder and master admin." },
+    { "slug": "global", "name": "WRW Global Champion", "note": "Staff title" },
+    { "slug": "internet", "name": "WRW Internet Champion", "note": "Staff title" },
+    { "slug": "streaming", "name": "WRW Streaming Champion", "note": "Staff title" },
+    { "slug": "united-states", "name": "WRW United States Champion", "note": "Staff title" },
+    { "slug": "television", "name": "WRW Television Champion", "note": "Staff title" },
+    { "slug": "online", "name": "WRW Online Champion", "note": "Staff title" },
+    { "slug": "extreme-fiber", "name": "WRW Extreme Fiber Champion", "note": "Staff title" },
+    { "slug": "forum", "name": "WRW Forum Champion", "note": "Staff title" },
+    { "slug": "video", "name": "WRW Video Champion", "note": "Staff title" },
+    { "slug": "fan-favorite", "name": "WRW Fan Favorite Champion", "note": "The only belt a fan can win. It goes to the member whose posts from last month got the most thanks." }
+  ],
+  "ranks": [
+    { "name": "Dark Match", "posts": 0 },
+    { "name": "Curtain Jerker", "posts": 10 },
+    { "name": "Mid-Carder", "posts": 50 },
+    { "name": "Upper Mid-Carder", "posts": 150 },
+    { "name": "Main Eventer", "posts": 400 },
+    { "name": "Ring General", "posts": 1000 },
+    { "name": "Hall of Famer", "posts": 2500 }
+  ],
+  "smilies": ["smile", "markout", "holy", "heat", "work", "cool", "mask", "bump", "resthold", "heartbreak", "juice", "ref", "five", "dud"]
+}

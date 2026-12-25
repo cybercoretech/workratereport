@@ -17,7 +17,7 @@
     if (params.get('welcome')) $('#welcome').hidden = false;
     const f = $('#profileForm');
     const fill = (m) => {
-      for (const k of ['handle', 'display_name', 'bio', 'favorite_era', 'favorite_promotion', 'favorite_wrestler']) f.elements[k].value = m[k] ?? '';
+      for (const k of ['handle', 'display_name', 'bio', 'favorite_era', 'favorite_promotion', 'favorite_wrestler', 'signature']) f.elements[k].value = m[k] ?? '';
       f.elements.watching_since.value = m.watching_since ?? '';
       [...f.querySelectorAll('input[name=avatar]')].forEach((r) => { r.checked = `preset:${r.value}` === m.avatar; });
       [...f.querySelectorAll('input[name=visibility]')].forEach((r) => { r.checked = r.value === (m.visibility || 'public'); });
@@ -70,7 +70,7 @@
       const msg = $('#profileMsg');
       msg.className = 'desk-msg'; msg.textContent = 'Saving…';
       const body = {
-        handle: f.elements.handle.value, display_name: f.elements.display_name.value, bio: f.elements.bio.value,
+        handle: f.elements.handle.value, display_name: f.elements.display_name.value, signature: f.elements.signature.value, bio: f.elements.bio.value,
         favorite_era: f.elements.favorite_era.value, favorite_promotion: f.elements.favorite_promotion.value, favorite_wrestler: f.elements.favorite_wrestler.value,
         watching_since: f.elements.watching_since.value, avatar: f.querySelector('input[name=avatar]:checked')?.value,
         visibility: f.querySelector('input[name=visibility]:checked')?.value,

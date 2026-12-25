@@ -238,3 +238,125 @@ test('every review has a discussion and the forum pages are built', () => {
   const rooms = JSON.parse(readFileSync('functions/_lib/rooms.json', 'utf8'));
   for (const p of ['', 't/', 'new/', 'mod/', 'rules/', ...rooms.map((r) => `r/${r.id}/`)]) assert.ok(readFileSync(`dist/forum/${p}index.html`, 'utf8').length > 1000, p);
 });
+
+/* ---------- the board: ranks, belts, signatures, stats and smilies ---------- */
+const board = () => JSON.parse(readFileSync('functions/_lib/board.json', 'utf8'));
+/** Gives a member posts straight in the database: fill('ann', 12) or fill('ann', 3, { state: 'hidden' }). */
+function fill(who, n, { state = 'ok', created = now(), thread } = {}) {
+  const t = thread ?? db.prepare("INSERT INTO forum_threads (room, title, created, last_post) VALUES ('vault', 'Filler', 1, 1) RETURNING id").get().id;
+  return Array.from({ length: n }, () => db.prepare("INSERT INTO forum_posts (thread, author, body, state, created) VALUES (?, ?, 'x', ?, ?) RETURNING id").get(t, `id-${who}`, state, created).id);
+}
+const rankOf = async (who, id) => (await call(null, 'thread', 'GET', { id })).posts.find((p) => p.author?.handle === who).rank;
+
+test('fans climb the ranks by posting, and hidden posts don’t count', async () => {
+  const id = await start();
+  assert.deepEqual(await rankOf('ann', id), { name: 'Dark Match', stars: 1, posts: 1 });
+  fill('ann', 40, { state: 'hidden' });
+  assert.equal((await rankOf('ann', id)).name, 'Dark Match');
+  fill('ann', 9);
+  assert.deepEqual(await rankOf('ann', id), { name: 'Curtain Jerker', stars: 2, posts: 10 });
+  fill('ann', 2490);
+  assert.equal((await rankOf('ann', id)).name, 'Hall of Famer');
+});
+
+test('the owner holds the WRW title and moderators hold the belt they were given', async () => {
+  const id = await start('boss');
+  await call('mod', 'thread', 'POST', { id, body: { body: 'Hello all' } });
+  assert.deepEqual(await rankOf('boss', id), { name: 'WRW Champion', belt: 'wrw', role: 'Founder', posts: 1 });
+  assert.deepEqual(await rankOf('mod', id), { name: 'Moderator', role: 'Moderator', posts: 1 });
+  db.exec("UPDATE members SET title = 'internet' WHERE handle = 'mod'");
+  assert.deepEqual(await rankOf('mod', id), { name: 'WRW Internet Champion', belt: 'internet', role: 'Moderator', posts: 1 });
+  db.exec("UPDATE members SET title = 'wrw' WHERE handle = 'mod'");
+  assert.equal((await rankOf('mod', id)).belt, undefined, 'only the owner can hold the WRW title');
+});
+
+test('nobody can hand themselves a belt, a role or a rank', async () => {
+  const id = await start();
+  await call('ann', 'me', 'PATCH', { body: { title: 'internet', role: 'admin', bio: 'Hi' } });
+  db.exec("UPDATE members SET title = 'internet' WHERE handle = 'ann'");
+  assert.deepEqual(await rankOf('ann', id), { name: 'Dark Match', stars: 1, posts: 1 });
+  assert.equal(db.prepare("SELECT role FROM members WHERE handle = 'ann'").get().role, 'member');
+});
+
+test('last month’s most thanked fan holds the Fan Favorite belt', async () => {
+  const id = await start(), d = new Date(), last = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 15) / 1000;
+  await call('bob', 'thread', 'POST', { id, body: { body: 'Hello' } });
+  assert.equal((await rankOf('ann', id)).belt, undefined);
+  const thank = (post, ...who) => who.forEach((w) => db.prepare('INSERT INTO forum_thanks VALUES (?, ?)').run(post, `id-${w}`));
+  const [a] = fill('ann', 1, { created: last }), [b] = fill('bob', 1, { created: last }), [m] = fill('mod', 1, { created: last }), [old] = fill('bob', 1, { created: last - 60 * DAY });
+  thank(a, 'bob', 'mod'); thank(b, 'ann'); thank(m, 'ann', 'bob', 'boss'); thank(old, 'ann', 'mod', 'boss');
+  const ann = await rankOf('ann', id);
+  assert.deepEqual([ann.belt, ann.name], ['fan-favorite', 'WRW Fan Favorite Champion']);
+  assert.equal((await rankOf('bob', id)).belt, undefined);
+});
+
+test('signatures are short, plain and shown under posts', async () => {
+  const id = await start();
+  assert.equal((await call('ann', 'me', 'PATCH', { body: { signature: 'x'.repeat(161) } })).status, 422);
+  const r = await call('ann', 'me', 'PATCH', { body: { signature: '  Ring the\n\u202ebell!  ' } });
+  assert.equal(r.member.signature, 'Ring the bell!');
+  assert.equal((await call(null, 'thread', 'GET', { id })).posts[0].signature, 'Ring the bell!');
+  await call('ann', 'me', 'PATCH', { body: { signature: '' } });
+  assert.equal((await call(null, 'thread', 'GET', { id })).posts[0].signature, '');
+});
+
+test('removed and deleted posts send no signature or rank', async () => {
+  const id = await start(), { post } = await call('bob', 'thread', 'POST', { id, body: { body: 'Bad words' } });
+  await call('bob', 'me', 'PATCH', { body: { signature: 'Mine' } });
+  for (const act of [() => call('mod', 'post', 'PATCH', { id: post, body: { state: 'hidden' } }), () => call('bob', 'post', 'DELETE', { id: post })]) {
+    await act();
+    const p = (await call(null, 'thread', 'GET', { id })).posts[1];
+    assert.deepEqual([p.signature, p.rank], ['', null]);
+  }
+});
+
+test('the index shows each room’s last topic and the board’s numbers', async () => {
+  const a = await start(), b = await start('bob', { title: 'Newer topic' }), v = await start('bob', { title: 'Old school', room: 'vault' });
+  db.exec(`UPDATE forum_threads SET last_post = last_post - 100 + id`);
+  const r = await call(null, 'front', 'GET'), room = (id) => r.rooms.find((x) => x.id === id);
+  assert.deepEqual([room('main-event').last.id, room('vault').last.id, room('live').last], [b, v, null]);
+  assert.equal(room('main-event').last.title, 'Newer topic');
+  assert.deepEqual([r.stats.topics, r.stats.posts, r.stats.members], [3, 3, 5]);
+  await call('mod', 'thread', 'PATCH', { id: b, body: { hidden: true } });
+  assert.equal((await call(null, 'front', 'GET')).rooms[0].last.id, a);
+});
+
+test('who’s online names recent members, but only counts private ones', async () => {
+  db.exec("UPDATE members SET visibility = 'private' WHERE handle = 'bob'");
+  db.exec("UPDATE members SET last_seen = 5 WHERE handle = 'mod'");
+  await call('ann', 'front', 'GET'); await call('bob', 'front', 'GET');
+  const { stats } = await call(null, 'front', 'GET');
+  assert.equal(stats.online, 2);
+  assert.deepEqual(stats.names, [{ handle: 'ann', name: 'ann', role: 'member' }]);
+});
+
+test('topic views are counted, and unanswered topics can be listed', async () => {
+  const id = await start(), quiet = await start('bob', { title: 'Anyone there?' });
+  await call('bob', 'thread', 'POST', { id, body: { body: 'A reply' } });
+  await call(null, 'thread', 'GET', { id }); await call(null, 'thread', 'GET', { id });
+  const list = (query) => call(null, 'threads', 'GET', { query }).then((r) => r.threads);
+  assert.equal((await list('?room=main-event')).find((t) => t.id === id).views, 2);
+  assert.deepEqual((await list('?view=unanswered')).map((t) => t.id), [quiet]);
+  assert.equal((await list('?view=latest')).length, 2);
+});
+
+test('smilies become pictures, but not inside links or when they’re made up', () => {
+  const { format, signature, SMILIES } = client();
+  assert.match(format('What a match :five:'), /<img class="f-smile" src="\/board\/smilies\/five\.svg" alt=":five:"/);
+  assert.equal(format('Ends at 10:30: ok :nope: :constructor:'), '<p>Ends at 10:30: ok :nope: :constructor:</p>');
+  assert.doesNotMatch(format('https://a.test/:heat:/x'), /<img/);
+  assert.deepEqual(SMILIES, board().smilies);
+  for (const s of SMILIES) assert.match(readFileSync(`public/board/smilies/${s}.svg`, 'utf8'), /^<svg /, s);
+  assert.equal(signature('<b>Hi</b> https://a.test'), '&lt;b&gt;Hi&lt;/b&gt; https://a.test');
+});
+
+test('every belt has its pictures and a place on the titles page', () => {
+  const page = readFileSync('dist/forum/titles/index.html', 'utf8'), { titles, ranks } = board();
+  assert.equal(titles.length, 11);
+  for (const t of titles) {
+    for (const size of ['', '-small']) assert.ok(readFileSync(`dist/board/belts/${t.slug}${size}.webp`).length > 3000, t.slug);
+    assert.ok(page.includes(t.name) && page.includes(`/board/belts/${t.slug}.webp`), t.name);
+  }
+  for (const r of ranks) assert.ok(page.includes(r.name), r.name);
+  for (const p of ['', 't/', 'new/', 'mod/', 'rules/', 'titles/', 'r/vault/']) assert.match(readFileSync(`dist/forum/${p}index.html`, 'utf8'), /data-board-style="blue"/, p);
+});

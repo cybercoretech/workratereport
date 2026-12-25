@@ -1,6 +1,7 @@
 // Shared by every forum route: rooms, input rules, who may do what, and the
 // shape of the threads and posts we send out.
 import { fail, type Env } from './env';
+import { fanFavorite, rankOf } from './board';
 import { allow, currentMember, now, type Member } from './members';
 import ROOMS from './rooms.json';
 
@@ -43,21 +44,21 @@ export async function mayPost(env: Env, me: Member, body: string, thread = false
   const age = now() - me.created, fresh = age < 86400;
   const links = (body.match(/https?:\/\//gi) ?? []).length;
   if (links > (age < 3 * 86400 ? 1 : 6)) return fail(422, age < 3 * 86400 ? 'New members can share one link per post' : 'That’s too many links for one post');
-  if (thread && !(await allow(env, `thread:${me.id}`, fresh ? 2 : 6, 3600))) return fail(429, 'You’ve started a lot of threads. Try again in an hour.');
+  if (thread && !(await allow(env, `thread:${me.id}`, fresh ? 2 : 6, 3600))) return fail(429, 'You’ve started a lot of topics. Try again in an hour.');
   if (!(await allow(env, `burst:${me.id}`, 5, 60))) return fail(429, 'Slow down a little. Try again in a minute.');
   if (!(await allow(env, `post:${me.id}`, fresh ? 15 : 60, 3600))) return fail(429, 'You’ve posted a lot this hour. Take a breather.');
   return null;
 }
 
-export const THREAD_SQL = `SELECT t.id, t.room, t.match_id, t.title, t.spoiler, t.pinned, t.locked, t.hidden, t.posts, t.created, t.last_post,
+export const THREAD_SQL = `SELECT t.id, t.room, t.match_id, t.title, t.spoiler, t.pinned, t.locked, t.hidden, t.posts, t.views, t.created, t.last_post,
     m.handle, m.display_name, m.avatar,
     (SELECT COALESCE(NULLIF(l.display_name, ''), l.handle) FROM forum_posts p JOIN members l ON l.id = p.author WHERE p.thread = t.id AND p.state = 'ok' ORDER BY p.id DESC LIMIT 1) AS last_by
   FROM forum_threads t LEFT JOIN members m ON m.id = t.author`;
-interface ThreadRow { id: number; room: string; match_id: string | null; title: string; spoiler: number; pinned: number; locked: number; hidden: number; posts: number; created: number; last_post: number; handle: string | null; display_name: string | null; avatar: string | null; last_by: string | null; seen?: number | null }
+interface ThreadRow { id: number; room: string; match_id: string | null; title: string; spoiler: number; pinned: number; locked: number; hidden: number; posts: number; views: number; created: number; last_post: number; handle: string | null; display_name: string | null; avatar: string | null; last_by: string | null; seen?: number | null }
 const person = (r: { handle: string | null; display_name: string | null; avatar: string | null }) => (r.handle ? { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar } : null);
 export const threadOut = (t: ThreadRow) => ({
   id: t.id, room: t.room, match: t.match_id, title: t.title, spoiler: !!t.spoiler, pinned: !!t.pinned, locked: !!t.locked, hidden: !!t.hidden,
-  posts: t.posts, created: t.created, last_post: t.last_post, last_by: t.last_by, author: person(t),
+  posts: t.posts, views: t.views, created: t.created, last_post: t.last_post, last_by: t.last_by, author: person(t),
   ...(t.seen === undefined || t.seen === null ? {} : { unread: Math.max(0, t.posts - t.seen) }),
 });
 export async function threads(env: Env, where: string, args: unknown[], limit: number, offset = 0) {
@@ -65,19 +66,22 @@ export async function threads(env: Env, where: string, args: unknown[], limit: n
   return results.map(threadOut);
 }
 
-interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; thanks: number; mine: number }
+interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; signature: string | null; title: string | null; total: number; thanks: number; mine: number }
 /** One page of a thread. Deleted and hidden posts keep their place but lose their text. */
 export async function postsOf(env: Env, thread: number, page: number, me: Member | null) {
-  const { results } = await env.DB.prepare(`SELECT p.id, p.body, p.state, p.created, p.edited, p.author, m.handle, m.display_name, m.avatar, m.role,
+  const [{ results }, favorite] = await Promise.all([env.DB.prepare(`WITH page AS (SELECT * FROM forum_posts WHERE thread = ?1 ORDER BY id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}),
+      n AS (SELECT author, COUNT(*) AS total FROM forum_posts WHERE state = 'ok' AND author IN (SELECT author FROM page) GROUP BY author)
+    SELECT p.id, p.body, p.state, p.created, p.edited, p.author, m.handle, m.display_name, m.avatar, m.role, m.signature, m.title, COALESCE(n.total, 0) AS total,
       (SELECT COUNT(*) FROM forum_thanks x WHERE x.post = p.id) AS thanks,
       EXISTS(SELECT 1 FROM forum_thanks x WHERE x.post = p.id AND x.member = ?2) AS mine
-    FROM forum_posts p LEFT JOIN members m ON m.id = p.author WHERE p.thread = ?1 ORDER BY p.id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`)
-    .bind(thread, me?.id ?? '').all<PostRow>();
+    FROM page p LEFT JOIN members m ON m.id = p.author LEFT JOIN n ON n.author = p.author ORDER BY p.id`)
+    .bind(thread, me?.id ?? '').all<PostRow>(), fanFavorite(env)]);
   return results.map((p) => {
     const gone = p.state !== 'ok';
     return {
       id: p.id, state: p.state, body: gone && !(p.state === 'hidden' && isMod(me)) ? '' : p.body, created: p.created, edited: p.edited,
       author: p.state === 'deleted' ? null : person(p), staff: p.role === 'admin' || p.role === 'moderator', thanks: p.thanks, thanked: !!p.mine, own: !!me && p.author === me.id,
+      signature: gone ? '' : p.signature ?? '', rank: gone || !p.handle ? null : rankOf(p, p.total, p.author === favorite),
     };
   });
 }

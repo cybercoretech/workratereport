@@ -1,5 +1,6 @@
 // The signed-in member's own profile: GET to read, PATCH to update.
 import { fail, json, type Env } from '../_lib/env';
+import { line } from '../_lib/forum';
 import { AVATARS, allow, currentMember, now, publicMember } from '../_lib/members';
 
 const RESERVED = new Set(['admin', 'administrator', 'mod', 'moderator', 'staff', 'workrate', 'workratereport', 'desk', 'support', 'official', 'meltzer']);
@@ -29,6 +30,10 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
   }
   const text: [string, number][] = [['display_name', 40], ['bio', 500], ['favorite_era', 40], ['favorite_promotion', 60], ['favorite_wrestler', 60]];
   for (const [k, n] of text) if (b[k] !== undefined) set[k] = clip(b[k], n) ?? '';
+  if (b.signature !== undefined) {
+    const sig = line(b.signature, 0, 160);
+    if (sig === null) errors.push('Signature: 160 characters at most'); else set.signature = sig;
+  }
   if (b.avatar !== undefined) {
     const a = String(b.avatar).replace(/^preset:/, '');
     // Sending your uploaded picture back unchanged is fine; new ones go through /api/avatar.

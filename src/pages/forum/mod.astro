@@ -1,12 +1,12 @@
 ---
-// Moderator desk. The page is empty until the server confirms the role.
-import '../../styles/forum.css';
+// The staff desk. The page is empty until the server confirms the role.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import Board from '../../components/Board.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
 ---
-<Base title="Moderator desk" section="/forum/" noindex description="Reports and suspensions.">
-  <Crumbs trail={[['Forum', '/forum/'], ['Moderator desk']]} />
-  <section class="section wrap"><h1>Moderator desk</h1><div data-forum="mod"><p class="placeholder">Loading reports…</p></div></section>
+<Base title="Staff desk" section="/forum/" noindex description="Reports and suspensions.">
+  <Crumbs trail={[['Forum', '/forum/'], ['Staff desk']]} />
+  <Board><h1>Staff desk</h1><div data-forum="mod"><p class="placeholder">Loading reports…</p></div></Board>
   <ForumScripts slot="scripts" />
 </Base>
