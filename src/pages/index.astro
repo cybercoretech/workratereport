@@ -1,97 +1,96 @@
 ---
+// The main page: a 2000s portal in the forum's style, blocks around the match
+// of the week. Everything but the forum rooms is built from the site's own files.
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Titantron from '../components/Titantron.astro';
-import SectionHead from '../components/SectionHead.astro';
-import MatchGrid from '../components/MatchGrid.astro';
-import MatchCard from '../components/MatchCard.astro';
+import Block from '../components/Block.astro';
+import Board from '../components/Board.astro';
+import ForumScripts from '../components/ForumScripts.astro';
+import MatchRows from '../components/MatchRows.astro';
+import PromoLogo from '../components/PromoLogo.astro';
+import RoomRow from '../components/RoomRow.astro';
 import Stars from '../components/Stars.astro';
-import Divider from '../components/Divider.astro';
 import { tributePhoto } from '../lib/tributes';
-import '../styles/tributes.css';
-import { matches, pick, byRatingDesc, fmtDate } from '../lib/site';
+import { pictureFor } from '../lib/facts';
+import { titlesOf } from '../lib/champions';
+import { beltSrc, titleFor, titles } from '../lib/titles';
+import { ROOMS, currentPromotions, matches, pick, byRatingDesc, fmtDate } from '../lib/site';
+import '../styles/portal.css';
 
 const all = await matches();
 const motw = all.find((m) => m.data.featured && m.data.era === 'modern') ?? all[0];
-const motwPromo = await getEntry(motw.data.promotion);
-const modern = pick(all.filter((m) => m.data.era === 'modern' && m.id !== motw.id), 6);
+const corners = motw.data.wrestlers.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2);
+const latest = all.filter((m) => m.data.era === 'modern' && m.id !== motw.id).slice(0, 6);
 const vault = pick(all.filter((m) => m.data.era === 'classic'), 3, byRatingDesc);
-const dna = (await getCollection('dna')).find((d) => d.data.flagship);
-const dnaModern = dna && (await getEntry(dna.data.modern));
-const dnaClassic = dna && (await getEntry(dna.data.classic));
-const meltzer = all.filter((m) => m.data.meltzer_rating !== null && m.data.my_rating !== null);
+
 const wrestlers = await getCollection('wrestlers');
+const names = new Map(wrestlers.map((w) => [w.id, w.data.name.replace(/"/g, '')]));
+const promos = await currentPromotions();
+// The top title of each company, and WWE's second world title. Vacant ones drop off by themselves.
+const champs = promos.flatMap((p) => titlesOf(p.id).slice(0, p.id === 'wwe' ? 2 : 1).flatMap((t) => {
+  const [slug] = t.holders, photo = slug && pictureFor(slug), pickd = titleFor(p.id, t.title);
+  return photo ? [{ slug, photo, name: names.get(slug)!, title: t.title, short: p.data.short, belt: pickd && beltSrc(pickd.id) }] : [];
+}));
+
+const dna = (await getCollection('dna')).find((d) => d.data.flagship)!;
+const pair = [await getEntry(dna.data.modern), await getEntry(dna.data.classic)].map((w) => ({ id: w!.id, photo: pictureFor(w!.id) }));
+const wyatt = pictureFor('bray-wyatt')!;
+const numbers = [[all.length, 'matches'], [wrestlers.length, 'wrestlers'], [(await getCollection('promotions')).length, 'promotions'], [titles.length, 'title histories']] as const;
+const MENU = [['/matches/', 'Match Guide'], ['/matches/top-rated/', 'Top rated'], ['/matches/year/', 'By year'], ['/wrestlers/all/', 'Wrestlers A to Z'], ['/titles/', 'Title history'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/dna/', 'Territory DNA'], ['/on-this-day/', 'On this day'], ['/watch/', 'Watch']];
+const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].includes(r.id));
 ---
 <Base title="Home">
-  <Titantron matches={all.length} wrestlers={wrestlers.length} />
-
-  <section class="section wrap five-star-burst" aria-labelledby="motw">
-    <SectionHead eyebrow="Match of the Week" title={`<span id="motw">${motw.data.title}</span>`} href={`/matches/${motw.id}/`} cta="Read the review" />
-    <div class="vault-panel reveal">
-      <div class="card-meta"><span class="promo">{motwPromo?.data.short}</span><span>{motw.data.event}</span><span>{fmtDate(motw.data.date)}</span></div>
-      {motw.data.summary && <p class="lede" style="margin-top:14px">{motw.data.summary}</p>}
-      <div class="card-ratings" style="gap:12px 30px">
-        <span><Stars rating={motw.data.my_rating} who="Mine" size="lg" /></span>
-        {motw.data.meltzer_rating !== null && <span><Stars rating={motw.data.meltzer_rating} who="Meltzer" size="lg" /></span>}
+  <Board home>
+    <div class="portal">
+      <div class="p-left">
+        <Block id="menu" title="Main menu"><ul class="p-menu">{MENU.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></Block>
+        <Block id="promotions" title="Current promotions"><ul class="p-promos">{promos.map((p) => <li><a href={`/promotions/${p.id}/`}>{p.id !== 'nwa' && <PromoLogo slug={p.id} short={p.data.short} size="xs" />}<span>{p.data.short}</span></a></li>)}</ul></Block>
+        <Block id="memory" title="In memory" class="p-memory">
+          <a href="/tributes/bray-wyatt/"><img src={wyatt.src} alt="" width={wyatt.width} height={wyatt.height} loading="lazy" /><b>Bray Wyatt</b><small>1987–2023</small></a>
+          <a href="/tributes/bronson-reed/"><img src={tributePhoto('reed-2022').src} alt="" width="697" height="992" loading="lazy" /><b>Bronson Reed</b><small>1988–2026</small></a>
+          <p><a href="/tributes/">Everyone we lost in 2026</a></p>
+        </Block>
+      </div>
+      <div class="p-mid">
+        <Block id="motw" title="Match of the week" class="p-main">
+          {corners.length === 2 && <div class="p-versus">{corners.map((c, i) => <>{i === 1 && <b>vs.</b>}<img src={c.src} width={c.width} height={c.height} alt="" /></>)}</div>}
+          <h3><a href={`/matches/${motw.id}/`}>{motw.data.title}</a></h3>
+          <p>{motw.data.event}, {fmtDate(motw.data.date)}</p>
+          {motw.data.summary && <p>{motw.data.summary}</p>}
+          <div class="p-stars">{motw.data.my_rating !== null && <Stars rating={motw.data.my_rating} who="Mine" />}{motw.data.meltzer_rating !== null && <Stars rating={motw.data.meltzer_rating} who="Meltzer" />}</div>
+          <p class="p-btns"><a class="btn" href={`/matches/${motw.id}/`}>Read the review</a><a class="btn ghost" href={`/matches/${motw.id}/#discuss`}>Talk about it</a></p>
+        </Block>
+        <MatchRows id="latest" title="Latest matches" list={latest} ratings />
+        <p class="p-more"><a href="/matches/all/">All {all.length} matches</a></p>
+      </div>
+      <div class="p-right">
+        <Block id="champions" title="Current champions">
+          <ul class="p-champs">{champs.map((c) => (
+            <li data-title={c.title} data-champ={c.slug}><img src={c.photo.src} width={c.photo.width} height={c.photo.height} alt="" loading="lazy" /><div><a href={`/wrestlers/${c.slug}/`}>{c.name}</a><span>{c.title.startsWith(c.short) || c.title.includes('WWE') ? c.title : `${c.short} ${c.title}`}</span>{c.belt && <img class="p-belt" src={c.belt} width="720" height="380" alt="" loading="lazy" />}</div></li>
+          ))}</ul>
+          <p><a href="/current/">Every current champion</a></p>
+        </Block>
       </div>
     </div>
-  </section>
-
-  <section class="section wrap" aria-label="Latest matches">
-    <SectionHead eyebrow="Modern era" title="Latest matches" href="/matches/all/" />
-    <MatchGrid list={modern} />
-  </section>
-
-  <section class="section wrap" aria-label="In memory">
-    <SectionHead eyebrow="In memory" title="Gone, never forgotten" href="/tributes/" cta="Everyone we lost in 2026" />
-    <div class="tdoors">
-      <a class="tdoor reveal" href="/tributes/bray-wyatt/"><img src={tributePhoto('wyatt-lantern').src} alt="" width="1600" height="1200" loading="lazy" /><span><small>1987–2023</small><b>Bray Wyatt</b></span></a>
-      <a class="tdoor reveal" href="/tributes/bronson-reed/"><img src={tributePhoto('reed-2022').src} alt="" width="697" height="992" loading="lazy" /><span><small>1988–2026</small><b>Bronson Reed</b></span></a>
+    <div class="p-pair">
+      <div><MatchRows id="vault" title="From the Vault" list={vault} /></div>
+      <div>
+        <Block id="dna" title="Territory DNA" class="p-dna">{pair.map((w) => w.photo && <img src={w.photo.src} width={w.photo.width} height={w.photo.height} alt="" loading="lazy" />)}<p><a href={`/dna/${dna.id}/`}>{dna.data.title}</a>{dna.data.summary}</p></Block>
+        <Block id="numbers" title="The numbers"><ul class="p-numbers">{numbers.map(([n, what]) => <li><b>{n}</b> {what}</li>)}</ul></Block>
+      </div>
     </div>
-  </section>
-
-  <Divider />
-
-  <section class="section wrap vault-scope" aria-label="From the Vault">
-    <SectionHead eyebrow="Classic Vault · NWA · WCW · WWF · ECW" title="From the Vault" href="/vault/" cta="Open the Vault" />
-    <MatchGrid list={vault} />
-  </section>
-
-  {dna && dnaModern && dnaClassic && (
-    <section class="section wrap" aria-label="Territory DNA">
-      <SectionHead eyebrow="Territory DNA" title={dna.data.title} href={`/dna/${dna.id}/`} cta="Read the comparison" />
-      <a class="card featured reveal" href={`/dna/${dna.id}/`}>
-        <div class="dna-pair">
-          <div class="dna-side modern"><span class="era">Modern</span><h3>{dnaModern.data.name}</h3></div>
-          <div class="dna-link" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M15 6c30 12-30 36 0 48M45 6c-30 12 30 36 0 48" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/><path d="M20 18h20M18 30h24M20 42h20" stroke="var(--gold)" stroke-width="2"/></svg></div>
-          <div class="dna-side classic"><span class="era">Classic</span><h3>{dnaClassic.data.name}</h3></div>
-        </div>
-        <p class="summary" style="text-align:center">{dna.data.summary}</p>
-      </a>
-    </section>
-  )}
-
-  <section class="section wrap" aria-label="On this day">
-    <SectionHead eyebrow="On this day" title="Wrestling history" href="/on-this-day/" cta="Every day" />
-    <div data-otd="home"><p class="placeholder">Loading today's matches…</p></div>
-  </section>
-
-  {meltzer.length > 0 && (
-    <section class="section wrap" aria-label="Me vs. Meltzer">
-      <SectionHead eyebrow="Me vs. Meltzer" title="Where we disagree" href="/me-vs-meltzer/" />
-      <div class="grid wide">{meltzer.slice(0, 2).map((m) => <MatchCard match={m} />)}</div>
-    </section>
-  )}
-
-  <section class="section wrap" aria-label="Browse">
-    <SectionHead eyebrow="Browse" title="Pick your era" />
-    <div class="tiles">
-      <a class="tile reveal" href="/matches/modern/" style="--tile:var(--red)"><b>Modern era</b><span>WWE · AEW · NJPW · TNA · Indies</span></a>
-      <a class="tile reveal" href="/vault/jcp-nwa/" style="--tile:var(--gold)"><b>JCP / NWA</b><span>Starrcade, the Bash, the Horsemen</span></a>
-      <a class="tile reveal" href="/vault/wcw/" style="--tile:var(--gold)"><b>WCW</b><span>Clash of the Champions to Nitro</span></a>
-      <a class="tile reveal" href="/vault/wwf/" style="--tile:var(--hot)"><b>WWF</b><span>Golden Era, New Generation, Attitude</span></a>
-      <a class="tile reveal" href="/vault/ecw/" style="--tile:var(--red)"><b>ECW</b><span>Extreme, from the ECW Arena</span></a>
-      <a class="tile reveal" href="/matches/top-rated/" style="--tile:var(--blue)"><b>Top rated</b><span>The best of the best</span></a>
+    <div data-forum="front">
+      <section data-following-box hidden><h2>Topics you follow</h2><div data-following></div></section>
+      <table class="b-table b-rooms">
+        <thead><tr><th scope="col" colspan="2"><h2 id="rooms">Forum</h2></th><th scope="col" class="b-num">Topics</th><th scope="col" class="b-num">Posts</th><th scope="col" class="b-last">Last post</th></tr></thead>
+        <tbody>{rooms.map((r) => <RoomRow room={r} level="h3" />)}</tbody>
+      </table><Fragment set:html="<!--/block-->" />
+      <p class="p-more"><a href="/forum/">All {ROOMS.length} rooms</a></p>
+      <table class="b-table b-online">
+        <thead><tr><th scope="col" colspan="2">Who is online</th></tr></thead>
+        <tbody><tr><td class="b-icon"><span class="b-dot is-new"><img src="/avatars/ropes.webp" alt="" width="60" height="60" /></span></td><td data-stats><p>Counting the crowd…</p></td></tr></tbody>
+      </table>
     </div>
-  </section>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>

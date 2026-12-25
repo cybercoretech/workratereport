@@ -60,7 +60,8 @@ test('brand images stay light', () => {
 test('the tagline is about fans, not only ratings', () => {
   const home = html('/');
   const h1 = home.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  assert.equal(h1, 'By a fan. For the fans. Since 1980.');
+  assert.equal(h1, 'The Workrate Report');
+  assert.match(home, /<\/h1><p>By a fan\. For the fans\. Since 1980\.<\/p>/);
   assert.match(home, /<title>The Workrate Report: By a fan\. For the fans\. Since 1980\.<\/title>/);
   assert.doesNotMatch(home, /Every match\. <em>|Match ratings from a fan|Pro wrestling match reviews/);
 });

@@ -1,0 +1,26 @@
+---
+// Matches as board rows: who's in it, the event, the rating and the date.
+import { pictureFor } from '../lib/facts';
+import { fmtDate, type Match } from '../lib/site';
+import { getCollection } from 'astro:content';
+interface Props { id: string; title: string; list: Match[]; ratings?: boolean }
+const { id, title, list, ratings = false } = Astro.props;
+const shorts = new Map((await getCollection('promotions')).map((p) => [p.id, p.data.short]));
+const faces = (m: Match) => m.data.wrestlers.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2);
+const stars = (r: number | 'dud') => (r === 'dud' ? 'DUD' : `${r}★`);
+---
+<table class="b-table p-matches">
+  <thead><tr><th scope="col" colspan="2"><h2 id={id}>{title}</h2></th><th scope="col" class="b-num">Promotion</th>{ratings && <th scope="col" class="b-num">Rating</th>}<th scope="col" class="b-last">Date</th></tr></thead>
+  <tbody>{list.map((m) => {
+    const { my_rating: mine, meltzer_rating: dave, picked_by: picks } = m.data, day = m.data.date.toISOString().slice(0, 10), pics = faces(m);
+    return (
+      <tr>
+        <td class="b-icon"><span class="p-faces">{pics.length ? pics.map((p) => <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />) : <img src="/avatars/bell.webp" alt="" width="60" height="60" loading="lazy" />}</span></td>
+        <td class="b-main"><h3><a href={`/matches/${m.id}/`}>{m.data.title}</a></h3><p>{m.data.event}<span class="p-small">{shorts.get(m.data.promotion.id)}{ratings && (mine !== null ? `, ${stars(mine)} from me` : dave !== null ? `, ${stars(dave)} from Meltzer` : '')}</span><span class="b-small">{fmtDate(m.data.date)}</span></p></td>
+        <td class="b-num">{shorts.get(m.data.promotion.id)}</td>
+        {ratings && <td class="b-num">{mine !== null ? <>{stars(mine)}<br /><small>Mine</small></> : dave !== null ? <>{stars(dave)}<br /><small>Meltzer</small></> : <small>Not rated</small>}</td>}
+        <td class="b-last"><time datetime={day}>{fmtDate(m.data.date)}</time>{m.data.youtube && <><br />Official video</>}{picks.length > 1 && <><br />Picked by {picks.length} critics</>}</td>
+      </tr>
+    );
+  })}</tbody>
+</table><Fragment set:html="<!--/block-->" />

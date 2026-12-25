@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Board from '../../components/Board.astro';
+import RoomRow from '../../components/RoomRow.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
 import { ROOMS } from '../../lib/site';
 const groups = [...new Set(ROOMS.map((r) => r.group))];
@@ -23,11 +24,7 @@ const groups = [...new Set(ROOMS.map((r) => r.group))];
           <tbody>
             <tr class="b-group"><th scope="colgroup" colspan="5">{g}</th></tr>
             {ROOMS.filter((r) => r.group === g).map((r) => (
-              <tr data-room={r.id}>
-                <td class="b-icon"><span class="b-dot"><img src={`/avatars/${r.icon}.webp`} alt="" width="60" height="60" /><span class="visually-hidden" data-state></span></span></td>
-                <td class="b-main"><h2><a href={`/forum/r/${r.id}/`}>{r.name}</a></h2><p>{r.note}.</p></td>
-                <td class="b-num" data-topics>…</td><td class="b-num" data-posts>…</td><td class="b-last">…</td>
-              </tr>
+              <RoomRow room={r} />
             ))}
           </tbody>
         ))}

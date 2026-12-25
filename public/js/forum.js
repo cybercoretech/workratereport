@@ -264,8 +264,8 @@
         tr.querySelector('[data-posts]').textContent = room.posts.toLocaleString();
         tr.querySelector('.b-last').innerHTML = t ? `<a href="/forum/t/${t.id}/">${esc(t.title)}</a><br>${t.last_by ? `by ${esc(t.last_by)}, ` : ''}${when(t.last_post)}` : 'No posts yet';
       }
-      if (hits) {
-        const box = el.querySelector('[data-found]');
+      const box = el.querySelector('[data-found]'); // the main page has no search box
+      if (hits && box) {
         if (find) el.querySelector('input[name=q]').value = find;
         box.querySelector('h2').textContent = find ? `Topics matching “${find}”` : view === 'latest' ? 'Latest topics' : 'Topics waiting for a reply';
         box.querySelector('div').innerHTML = hits.ok ? list(hits.threads, true, find ? 'No topic titles match. Try one word, like a wrestler’s last name.' : view === 'latest' ? 'Nobody has posted yet. <a href="/forum/new/">Start the first topic</a>.' : 'Every topic has a reply.') : problem(hits);

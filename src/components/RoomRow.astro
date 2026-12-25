@@ -1,0 +1,11 @@
+---
+// A forum room. forum.js fills in the counts and the last post.
+import { ROOMS } from '../lib/site';
+interface Props { room: (typeof ROOMS)[number]; level?: 'h2' | 'h3' }
+const { room: r, level: H = 'h2' } = Astro.props;
+---
+<tr data-room={r.id}>
+  <td class="b-icon"><span class="b-dot"><img src={`/avatars/${r.icon}.webp`} alt="" width="60" height="60" /><span class="visually-hidden" data-state></span></span></td>
+  <td class="b-main"><H><a href={`/forum/r/${r.id}/`}>{r.name}</a></H><p>{r.note}.</p></td>
+  <td class="b-num" data-topics>…</td><td class="b-num" data-posts>…</td><td class="b-last">…</td>
+</tr>
