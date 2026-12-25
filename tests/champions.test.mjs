@@ -9,14 +9,14 @@ const main = (path) => page(path).split('<main')[1].split('</main>')[0];
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll("'", '&#39;');
 const has = (html, s) => html.includes(s) || html.includes(esc(s));
 
-test('every champion shows the title and the promotion logo on their profile and card', () => {
+test('every champion shows the title and the promotion logo on their profile and in the roster', () => {
   const { titles } = json('src/data/champions.json');
   const facts = json('src/data/promotion-facts.json');
   const roster = page('/wrestlers/modern/');
   for (const { title, promotion, holders } of titles) {
     for (const slug of holders) {
       const hero = main(`/wrestlers/${slug}/`);
-      const card = roster.slice(roster.indexOf(`featured" href="/wrestlers/${slug}/"`) + 1 || roster.indexOf(`reveal" href="/wrestlers/${slug}/"`)).split('</a>')[0];
+      const card = roster.split(`data-wrestler="${slug}"`)[1].split('</tr>')[0];
       for (const [where, html] of [['profile', hero], ['card', card]]) {
         const plates = html.split('class="champ-plate').slice(1);
         assert.ok(plates.some((p) => has(p.slice(0, 900), title)), `${slug} ${where}: ${title}`);

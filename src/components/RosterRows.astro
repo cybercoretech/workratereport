@@ -1,0 +1,37 @@
+---
+// Wrestlers as board rows: photo, where they are now, the belts they hold, their
+// signature match and how many matches we have. `letters` groups them A to Z.
+import { getEntries, type CollectionEntry } from 'astro:content';
+import ChampPlates from './ChampPlates.astro';
+import { nowFor } from '../lib/champions';
+import { initials, pictureFor } from '../lib/facts';
+import { byName, letterOf } from '../lib/roster';
+import { matches } from '../lib/site';
+import '../styles/portal.css';
+type W = CollectionEntry<'wrestlers'>;
+interface Props { id: string; title: string; list: W[]; letters?: boolean }
+const { id, title, list, letters = false } = Astro.props;
+const all = await matches();
+const rows = await Promise.all((letters ? [...list].sort(byName) : list).map(async (w) => ({
+  w, photo: pictureFor(w.id), n: all.filter((m) => m.data.wrestlers.some((x) => x.id === w.id)).length,
+  now: nowFor(w.id)?.text ?? (await getEntries(w.data.promotions)).map((p) => p.data.short).join(', '),
+})));
+const groups = letters ? [...new Set(rows.map((r) => letterOf(r.w)))].map((l) => ({ l, rows: rows.filter((r) => letterOf(r.w) === l) })) : [{ l: '', rows }];
+---
+{letters && <ul class="p-jump" aria-label="Jump to a letter">{groups.map((g) => <li><a href={`#letter-${g.l}`}>{g.l}</a></li>)}</ul>}
+<table class="b-table p-matches p-roster">
+  <thead><tr><th scope="col" colspan="2"><h2 id={id}>{title}</h2></th><th scope="col" class="b-last">Signature match</th><th scope="col" class="b-num">Matches</th></tr></thead>
+  {groups.map((g) => (
+    <tbody>
+      {letters && <tr class="b-group" id={`letter-${g.l}`}><th scope="rowgroup" colspan="4">{g.l}</th></tr>}
+      {g.rows.map(({ w, photo, n, now }) => (
+        <tr data-wrestler={w.id}>
+          <td class="b-icon">{photo ? <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" /> : <span class="p-initials" aria-hidden="true">{initials(w.data.name)}</span>}</td>
+          <td class="b-main"><h3><a href={`/wrestlers/${w.id}/`}>{w.data.name}</a></h3><p>{now}{n > 0 && <span class="p-small">{n} {n === 1 ? 'match' : 'matches'}</span>}</p><ChampPlates slug={w.id} /></td>
+          <td class="b-last">{w.data.signature_match}</td>
+          <td class="b-num">{n}</td>
+        </tr>
+      ))}
+    </tbody>
+  ))}
+</table><Fragment set:html="<!--/block-->" />

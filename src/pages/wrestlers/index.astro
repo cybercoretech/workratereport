@@ -1,35 +1,45 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Block from '../../components/Block.astro';
+import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import WrestlerCard from '../../components/WrestlerCard.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import RosterRows from '../../components/RosterRows.astro';
+import { pictureFor } from '../../lib/facts';
+import { byName, letterOf } from '../../lib/roster';
 import { matches } from '../../lib/site';
+import '../../styles/portal.css';
 const all = await matches();
-const ws = (await getCollection('wrestlers')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const ws = (await getCollection('wrestlers')).sort(byName);
 const factions = await getCollection('factions');
 const count = (id: string) => all.filter((m) => m.data.wrestlers.some((w) => w.id === id)).length;
 const featured = ws.filter((w) => w.data.featured);
+const busy = ws.filter((w) => !featured.includes(w)).map((w) => ({ w, n: count(w.id) })).sort((a, b) => b.n - a.n).slice(0, 8).map((x) => x.w);
+const faces = featured.flatMap((w) => { const photo = pictureFor(w.id); return photo ? [{ w, photo }] : []; }).slice(0, 8);
+const groups = [['/wrestlers/all/', 'Everybody', ws.length], ...([['modern', 'modern', 'Modern roster'], ['legends', 'classic', 'Legends']] as const).map(([p, era, label]) => [`/wrestlers/${p}/`, label, ws.filter((w) => w.data.eras.includes(era)).length])] as [string, string, number][];
 ---
 <Base title="Wrestlers" section="/wrestlers/">
   <Crumbs trail={[['Wrestlers']]} />
-  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">Wrestlers</p><h1>The <em>roster</em></h1>
-    <p class="lede">From the Nature Boy to the Aerial Assassin: profiles, signature matches and where to start with each wrestler.</p>
-    <div class="btn-row"><a class="btn" href="/wrestlers/all/">A–Z</a><a class="btn ghost" href="/wrestlers/legends/">Legends</a></div>
-  </div></section>
-  <section class="section wrap">
-    <SectionHead eyebrow="Spotlight" title="Featured" href="/wrestlers/all/" />
-    <div class="grid">{featured.slice(0, 8).map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div>
-  </section>
-  <section class="section wrap">
-    <SectionHead eyebrow="Stables" title="Factions" href="/wrestlers/factions/" />
-    <div class="tiles">{factions.map((f) => <a class="tile reveal" href={`/wrestlers/factions/${f.id}/`}><b>{f.data.name}</b><span>{f.data.years}</span></a>)}</div>
-  </section>
-  <section class="section wrap">
-    <div class="tiles">
-      <a class="tile reveal" href="/wrestlers/modern/" style="--tile:var(--red)"><span class="count">{ws.filter((w) => w.data.eras.includes('modern')).length}</span><b>Modern roster</b></a>
-      <a class="tile reveal" href="/wrestlers/legends/" style="--tile:var(--gold)"><span class="count">{ws.filter((w) => w.data.eras.includes('classic')).length}</span><b>Legends</b></a>
+  <Board section="/wrestlers/">
+    <header class="m-tape">
+      <div class="m-crowd">{faces.map(({ w, photo }) => <a href={`/wrestlers/${w.id}/`}><img src={photo.src} width={photo.width} height={photo.height} alt={w.data.name.replace(/"/g, '')} /></a>)}</div>
+      <h1>The roster</h1>
+      <p>From the Nature Boy to the Aerial Assassin: profiles, signature matches and where to start with each wrestler.</p>
+    </header>
+    <div class="portal m-guide">
+      <div class="p-mid">
+        <RosterRows id="featured" title="Featured" list={featured} />
+        <RosterRows id="busy" title="Most matches on file" list={busy} />
+        <p class="p-more"><a href="/wrestlers/all/">All {ws.length} wrestlers</a></p>
+      </div>
+      <div class="p-right">
+        <Block id="groups" title="The lists"><ul class="p-counts">{groups.map(([href, label, n]) => <li><a href={href}>{label} <b>{n}</b></a></li>)}</ul></Block>
+        <Block id="letters" title="By letter"><ul class="p-jump p-letters">{[...new Set(ws.map(letterOf))].map((l) => <li><a href={`/wrestlers/all/#letter-${l}`}>{l}</a></li>)}</ul></Block>
+        <Block id="factions" title="Factions"><ul class="p-counts">{factions.map((f) => <li><a href={`/wrestlers/factions/${f.id}/`}>{f.data.name}</a></li>)}</ul></Block>
+        <Block id="more" title="See also"><ul class="p-counts"><li><a href="/current/">Current champions</a></li><li><a href="/titles/">Title history</a></li><li><a href="/dna/">Territory DNA</a></li><li><a href="/tributes/">In memory</a></li></ul></Block>
+      </div>
     </div>
-  </section>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>
