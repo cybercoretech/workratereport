@@ -1,8 +1,8 @@
-"""Models and renders the 12 member avatars (also the forum's room pictures) in Blender.
+"""Models and renders the member avatars (also the forum's room pictures) in Blender.
 
     python brand/tools/avatars/make.py [name ...]
 
-Needs Blender 5, numpy and Pillow. No names = all of them. About two minutes.
+Needs Blender 5, numpy and Pillow. No names = all of them. A few minutes.
 """
 import subprocess
 import sys
@@ -13,6 +13,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[2] / 'public/avatars'
 ALL = 'bell belt boots chair emblem ladder mask mic ref ropes stars turnbuckle'.split()
+CHARACTERS = 'luchador announcer manager fan the-ref'.split()
 
 
 def save(png, name):
@@ -20,10 +21,12 @@ def save(png, name):
 
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or ALL
+    names = sys.argv[1:] or ALL + CHARACTERS
     # Two folders: some pictures share a name with the model they're wrapped on.
     with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as out:
         subprocess.run([sys.executable, HERE / 'textures.py', tmp], check=True)
-        subprocess.run(['blender', '-b', '-P', HERE / 'render.py', '--', tmp, out, '640', '40', *names], check=True)
+        for script, group in (('render.py', ALL), ('characters.py', CHARACTERS)):
+            if wanted := [n for n in names if n in group]:
+                subprocess.run(['blender', '-b', '-P', HERE / script, '--', tmp, out, '640', '40', *wanted], check=True)
         for n in names:
             save(f'{out}/{n}.png', n)

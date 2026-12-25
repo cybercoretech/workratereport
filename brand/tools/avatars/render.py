@@ -314,5 +314,11 @@ def emblem():
     star = lambda x, z, r: mesh([(x, -.075, z)] + [(x + (r if i % 2 == 0 else r * .42) * math.cos(pi / 2 + i * pi / 5), .015, z + (r if i % 2 == 0 else r * .42) * math.sin(pi / 2 + i * pi / 5)) for i in range(10)], [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], g, False)
     for x, z in ((-.30, .72), (0, .78), (.30, .72), (-.30, -.70), (0, -.76), (.30, -.70)): star(x, z, .115)
 
-for name in names:
-    globals()[name](); sc.render.filepath = f'{OUT}/{name}.png'; bpy.ops.render.render(write_still=True)
+
+def render(models):
+    for name in names:
+        models[name.replace('-', '_')](); bpy.context.scene.render.filepath = f'{OUT}/{name}.png'; bpy.ops.render.render(write_still=True)
+
+
+if __name__ == '__main__':
+    render(globals())

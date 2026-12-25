@@ -160,6 +160,14 @@ test('avatars that aren’t small, square, clean JPEGs are refused', async () =>
   assert.equal((await upload(null, jpeg())).status, 401);
 });
 
+test('members can pick the characters, but not The Ref’s face', async () => {
+  for (const a of ['luchador', 'announcer', 'manager', 'fan']) {
+    assert.equal((await call('ann', 'me', 'PATCH', { body: { avatar: a } })).status, 200, a);
+    assert.equal((await call('ann', 'me', 'GET')).member.avatar, `preset:${a}`);
+  }
+  assert.equal((await call('ann', 'me', 'PATCH', { body: { avatar: 'the-ref' } })).status, 422);
+});
+
 test('picking a preset or a moderator removing it deletes the upload', async () => {
   const rows = () => db.prepare('SELECT COUNT(*) AS n FROM member_avatars').get().n;
   const { avatar } = await upload('ann', jpeg());

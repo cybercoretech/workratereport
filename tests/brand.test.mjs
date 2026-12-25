@@ -5,7 +5,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 
 const html = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const png = (f) => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
-const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars'];
+const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
 
 test('header, drawer and footer show the WRW logo', () => {
   const home = html('/');
@@ -33,6 +33,15 @@ test('every member avatar has art, and nothing asks for the old files', () => {
     assert.ok(account.includes(`/avatars/${a}.webp`), a);
   }
   assert.doesNotMatch(readFileSync('public/js/member.js', 'utf8'), /\/avatars\/[^`]*\.svg/);
+});
+
+test('The Ref has its own face, and members can’t pick it', () => {
+  assert.ok(statSync('dist/avatars/the-ref.webp').size / 1024 < 40);
+  assert.ok(!html('/account/').includes('the-ref'), 'not in the picker');
+  assert.match(html('/forum/rules/'), /<img[^>]*src="\/avatars\/the-ref\.webp"/);
+  const staff = readFileSync('public/js/staff.js', 'utf8');
+  assert.match(staff, /\/avatars\/the-ref\.webp/);
+  assert.doesNotMatch(staff, /\/avatars\/ref\.webp/);
 });
 
 test('champion plates use the metal belt', () => {
