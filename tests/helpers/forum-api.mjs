@@ -17,7 +17,8 @@ const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async
 class Statement {
   constructor(db, sql, args = []) { Object.assign(this, { db, sql, args }); }
   bind(...args) { return new Statement(this.db, this.sql, args); }
-  rows() { return this.db.prepare(this.sql).all(...this.args); }
+  // D1 stores true and false as 1 and 0; older Node versions refuse them.
+  rows() { return this.db.prepare(this.sql).all(...this.args.map((a) => (typeof a === 'boolean' ? Number(a) : a))); }
   async all() { return { results: this.rows() }; }
   async first() { return this.rows()[0] ?? null; }
   async run() { return { results: this.rows() }; }
