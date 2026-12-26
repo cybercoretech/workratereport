@@ -145,7 +145,7 @@
 
   /* ---------- the desk ---------- */
   const WHAT = { login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
-    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
+    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   function reports(r) {
     const card = (x) => `<li class="panel f-report" data-id="${x.id}" data-handle="${esc(x.handle)}" data-post="${x.post ?? ''}">
@@ -167,6 +167,14 @@
       ${m.role === 'admin' ? '' : `<form class="s-row" novalidate>${fields(m)}<button class="btn" type="submit">Save</button></form><p class="f-tools"><button type="button" class="linkish" data-team-do="reset">Reset staff login</button><button type="button" class="linkish" data-team-do="drop">Take off the staff</button><span class="desk-msg" role="status"></span></p>`}</li>`).join('')}</ul>
       <h3>Add someone</h3><p>They need to have signed in here once. Their handle is on their profile page.</p><form class="s-row" data-add novalidate><label class="field">Handle<input name="handle" maxlength="25" autocapitalize="none" required></label>${fields()}<button class="btn" type="submit">Add to the staff</button><span class="desk-msg" role="status"></span></form></section>`;
   }
+  function tryouts(r) {
+    const link = (u) => (/^https?:\/\//i.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(u)}</a>` : 'None added');
+    const card = (x) => `<li class="panel f-report" data-handle="${esc(x.handle)}"><div class="f-about">${face({ avatar: x.avatar }, 56)}<div><p><b>${esc(x.display_name || x.handle)}</b> ${at(x.handle)}</p><p class="muted">${x.posts} ${x.posts === 1 ? 'post' : 'posts'}, joined ${when(x.created)}. Applied ${when(x.updated)}.</p></div></div>
+      <dl class="s-app"><dt>Quiz score</dt><dd><b>${x.score}/10</b>, ${x.tries === 1 ? 'first try' : `try number ${x.tries}`}</dd><dt>Wants to be</dt><dd>${esc(x.roles.join(', '))}</dd><dt>In their words</dt><dd class="s-words">${esc(x.about)}</dd><dt>Work to show</dt><dd>${link(x.link)}</dd><dt>Time each week</dt><dd>${esc(x.hours)}</dd></dl>
+      <div class="f-send"><button type="button" class="btn" data-tryout-do="offer">Offer a contract</button><button type="button" class="btn ghost" data-tryout-do="decline">Not this time</button><span class="desk-msg" role="status"></span></div></li>`;
+    return `<section id="tryouts"><h2>Tryouts waiting: ${r.waiting.length}</h2><p class="b-lede">Only you see this. Joining the team gives nobody staff tools.</p>${r.waiting.length ? `<ul class="f-reports">${r.waiting.map(card).join('')}</ul>` : '<p class="placeholder">No tryouts waiting.</p>'}
+      ${r.team.length ? `<h3>On the team</h3><ul class="f-banned">${r.team.map((x) => `<li data-handle="${esc(x.handle)}"><span>${esc(x.display_name || x.handle)} (${at(x.handle)}) <span class="muted">${esc(x.roles.join(', '))}${x.state === 'offered' ? '. Hasn’t signed yet' : ''}</span></span><span><button type="button" class="linkish" data-tryout-do="drop">${x.state === 'offered' ? 'Take back the offer' : 'Take off the team'}</button> <span class="desk-msg" role="status"></span></span></li>`).join('')}</ul>` : ''}</section>`;
+  }
   const entry = (e) => `<li><span>${e.action.startsWith('ref-') ? 'The Ref' : at(e.actor)} ${WHAT[e.action] ?? esc(e.action)}${e.about ? ` ${at(e.about)}` : ''}${e.thread ? ` (<a href="/forum/t/${e.thread}/${e.post ? `#p${e.post}` : ''}">see it</a>)` : ''}${e.detail ? `<span class="s-detail">${e.action === 'edit' ? 'It used to say: ' : ''}${esc(e.detail)}</span>` : ''}</span><span class="muted">${when(e.created)}</span></li>`;
   const mine = (s) => `<section><h2>Your staff login</h2><p>Unlocked until ${new Date(s.until * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. ${s.codes} backup ${s.codes === 1 ? 'code' : 'codes'} left.${s.methods.length < 2 ? ' Add a second method so a lost phone can’t lock you out.' : ''}</p>
     <ul class="f-banned">${s.methods.map((m) => `<li><span>${esc(m.name)} <span class="muted">added ${day(m.created)}${m.last_used ? `, last used ${when(m.last_used)}` : ''}</span></span>${s.methods.length > 1 ? `<button type="button" class="linkish" data-remove="${esc(m.id)}">Remove</button>` : ''}</li>`).join('')}</ul>
@@ -176,8 +184,10 @@
     const r = await api('/mod');
     if (r.locked || !M.me) { el.innerHTML = `<p>${M.me ? 'Your staff tools are locked.' : 'This page is for the staff.'}</p><button type="button" class="btn" data-staff-link>Staff login</button>`; login(); return; }
     if (!r.ok) { el.innerHTML = problem(r); return; }
-    const [t, l, s] = await Promise.all([r.role === 'admin' ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff')]), again = () => desk(el);
-    el.innerHTML = `${reports(r)}${t?.ok ? team(t) : ''}${l?.ok ? `<section><h2>Action log</h2>${l.entries.length ? `<ul class="s-log">${l.entries.map(entry).join('')}</ul>${l.more ? '<button type="button" class="btn ghost" data-more>Show older</button>' : ''}` : '<p class="placeholder">Nothing yet.</p>'}</section>` : ''}${s.ok ? mine(s) : ''}`;
+    const [t, l, s, tr] = await Promise.all([r.role === 'admin' ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), r.role === 'admin' ? M.json('/api/staff/tryouts') : null]), again = () => desk(el);
+    el.innerHTML = `${reports(r)}${tr?.ok ? tryouts(tr) : ''}${t?.ok ? team(t) : ''}${l?.ok ? `<section><h2>Action log</h2>${l.entries.length ? `<ul class="s-log">${l.entries.map(entry).join('')}</ul>${l.more ? '<button type="button" class="btn ghost" data-more>Show older</button>' : ''}` : '<p class="placeholder">Nothing yet.</p>'}</section>` : ''}${s.ok ? mine(s) : ''}`;
+    if (location.hash === '#tryouts' && !el.dataset.drawn) el.querySelector('#tryouts')?.scrollIntoView();
+    el.dataset.drawn = '1';
 
     el.onclick = async (ev) => {
       const b = ev.target.closest('button');
@@ -191,6 +201,7 @@
       else if (d.do === 'pictures') { if (await run(() => api('/mod', 'POST', { action: 'pictures', post: li.dataset.post }))) again(); }
       else if (d.do === 'resolve') { if (await run(() => api('/mod', 'POST', { action: 'resolve', report: li.dataset.id }))) again(); }
       else if (d.teamDo) { if (sure(d.teamDo === 'reset' ? 'Really reset it? They’ll be signed out.' : 'Really take them off?') && await run(() => crew(d.teamDo === 'reset' ? { action: 'reset', handle: li.dataset.handle } : { action: 'set', handle: li.dataset.handle, role: 'member' }))) again(); }
+      else if (d.tryoutDo) { if ((d.tryoutDo === 'offer' || sure(d.tryoutDo === 'decline' ? 'Really turn them down?' : 'Really? They’ll be told.')) && await run(() => M.json('/api/staff/tryouts', { method: 'POST', body: JSON.stringify({ action: d.tryoutDo, handle: li.dataset.handle }) }))) again(); }
       else if (d.remove) { if (sure('Really remove it?') && await run(() => staff('remove', { id: d.remove }))) again(); }
       else if (d.me === 'lock') { if (await run(() => staff('lock'))) location.reload(); }
       else if (d.me === 'key') { const x = await run(() => passkey('add', `Passkey ${s.methods.filter((m) => m.kind === 'passkey').length + 1}`)); if (x) again(); }
@@ -223,7 +234,7 @@
     const box = me.notices ?? [];
     if (!box.length && !me.muted_until) return;
     page.insertAdjacentHTML('afterbegin', `<section class="s-notices" aria-label="Messages from the staff">${me.muted_until ? `<p><b>You’re muted until ${day(me.muted_until)}.</b> You can read, but not post.</p>` : ''}
-      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', care: 'Are you OK?' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
+      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', care: 'Are you OK?', tryout: 'News from the tryouts' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}${n.kind === 'tryout' ? ` <a href="${me.role === 'admin' ? '/forum/mod/#tryouts' : '/join/'}">See it</a>` : ''}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
     page.querySelector('.s-notices').addEventListener('click', async (ev) => {
       const d = ev.target.closest('button')?.closest('[data-notice]');
       if (!d) return;

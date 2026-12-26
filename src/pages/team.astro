@@ -1,0 +1,10 @@
+---
+// The team: the owner and everyone who signed a contract. Filled in by public/js/tryout.js.
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
+import '../styles/tryout.css';
+---
+<BoardPage title="The team" description="The people behind The Workrate Report: who they are and what they do." section="/about/" trail={[['The team']]} scripts={['tryout.js']}>
+  <Block id="crew" title="On the team"><ul class="t-crew" data-crew><li class="placeholder">Loading the team…</li></ul></Block>
+  <Block id="crew-join" title="Want in?" class="i-text"><div><p>Get past The Ref’s ten questions, tell us what you’d like to do, and Darkstar takes it from there.</p><p><a class="btn" href="/join/">Try out</a></p></div></Block>
+</BoardPage>

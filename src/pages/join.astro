@@ -1,0 +1,28 @@
+---
+// Join the team: The Ref's tryout. public/js/tryout.js runs it.
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
+import ROLES from '../../functions/_lib/roles.json';
+import '../styles/help.css';
+import '../styles/tryout.css';
+---
+<BoardPage title="Join the team" description="Try out for The Workrate Report team: ten questions from The Ref, a few words about you, and a contract to sign. Fact checkers, writers, historians, artists, developers and video scouts wanted." section="/about/" trail={[['Join the team']]} scripts={['tryout.js']}>
+  <Block id="tryout" title="The Tryout">
+    <div class="h-desk" data-tryout>
+      <div class="h-who"><img src="/avatars/the-ref.webp" alt="" width="640" height="640" /><p><b>The Ref</b><span>Runs the tryouts</span></p></div>
+      <div class="h-side" data-side tabindex="-1">
+        <div class="h-say"><p>So you want to be on the team. I call it down the middle: ten questions every die-hard should know. Get seven right and you’re through.</p></div>
+        <div class="h-say"><p>After that, tell me about yourself, and Darkstar makes the decision.</p></div>
+        <div class="h-say"><p>You need to be signed in and 18 or older. It’s volunteer work: no pay, but you get the credit.</p></div>
+        <div class="t-row" data-act><noscript>The tryout needs JavaScript.</noscript></div>
+      </div>
+    </div>
+  </Block>
+  <Block id="spots" title="Spots on the card"><ul class="t-roles">{ROLES.map((r) => <li><b>{r.name}</b>{r.note}</li>)}</ul></Block>
+  <Block id="perks" title="What you get"><ul class="t-roles">
+    <li><b>Team badge</b>Next to your posts in the forum</li>
+    <li><b>Your name on the Team page</b>With what you do. <a href="/team/">Meet the team</a></li>
+    <li><b>Credit for your work</b>Your name goes on what you write and make</li>
+  </ul></Block>
+  <script is:inline type="application/json" id="tryoutRoles" set:html={JSON.stringify(ROLES.map(({ id, name }) => ({ id, name })))}></script>
+</BoardPage>

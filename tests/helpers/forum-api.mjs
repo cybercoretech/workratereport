@@ -11,7 +11,7 @@ const load = async (file) => {
   const out = await build({ entryPoints: [`functions/${file}`], bundle: true, format: 'esm', platform: 'neutral', mainFields: ['browser', 'module', 'main'], write: false, logLevel: 'error' });
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
 };
-const names = { help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
+const names = { tryout: 'api/tryout', tryouts: 'api/staff/tryouts', crew: 'api/team', help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
 const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k, f]) => [k, await load(`${f}.ts`)])));
 
 class Statement {

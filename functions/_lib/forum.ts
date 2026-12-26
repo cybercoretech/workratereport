@@ -69,7 +69,7 @@ export async function threads(env: Env, where: string, args: unknown[], limit: n
   return results.map(threadOut);
 }
 
-interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; moderated: number; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; signature: string | null; title: string | null; total: number; thanks: number; mine: number; rating: number | null; ratings: number; my_stars: number }
+interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; moderated: number; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; signature: string | null; title: string | null; total: number; thanks: number; mine: number; rating: number | null; ratings: number; my_stars: number; team: number }
 /** One page of a thread. Deleted and hidden posts keep their place but lose their text. */
 export async function postsOf(env: Env, thread: number, page: number, me: Member | null) {
   const [{ results }, held] = await Promise.all([env.DB.prepare(`WITH page AS (SELECT * FROM forum_posts WHERE thread = ?1 ORDER BY id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}),
@@ -78,7 +78,8 @@ export async function postsOf(env: Env, thread: number, page: number, me: Member
       (SELECT COUNT(*) FROM forum_thanks x WHERE x.post = p.id) AS thanks,
       EXISTS(SELECT 1 FROM forum_thanks x WHERE x.post = p.id AND x.member = ?2) AS mine,
       (SELECT AVG(x.stars) FROM forum_ratings x WHERE x.post = p.id) AS rating, (SELECT COUNT(*) FROM forum_ratings x WHERE x.post = p.id) AS ratings,
-      COALESCE((SELECT x.stars FROM forum_ratings x WHERE x.post = p.id AND x.member = ?2), 0) AS my_stars
+      COALESCE((SELECT x.stars FROM forum_ratings x WHERE x.post = p.id AND x.member = ?2), 0) AS my_stars,
+      EXISTS(SELECT 1 FROM tryouts x WHERE x.member = p.author AND x.state = 'signed') AS team
     FROM page p LEFT JOIN members m ON m.id = p.author LEFT JOIN n ON n.author = p.author ORDER BY p.id`)
     .bind(thread, me?.id ?? '').all<PostRow>(), champions(env)]);
   return results.map((p) => {
@@ -86,7 +87,7 @@ export async function postsOf(env: Env, thread: number, page: number, me: Member
     return {
       id: p.id, state: p.state, body: gone && !(p.state === 'hidden' && isMod(me)) ? '' : p.body, created: p.created, edited: p.edited, moderated: !!p.moderated,
       author: p.state === 'deleted' ? null : person(p), manage: isMod(me) && (p.author === me!.id || outranks(me, p.role)), thanks: p.thanks, thanked: !!p.mine, rating: p.rating, ratings: p.ratings, my_stars: p.my_stars, own: !!me && p.author === me.id,
-      signature: gone ? '' : p.signature ?? '', rank: gone || !p.handle ? null : rankOf(p, p.total, held[p.author!]),
+      signature: gone ? '' : p.signature ?? '', rank: gone || !p.handle ? null : { ...rankOf(p, p.total, held[p.author!]), ...(p.team && { team: true }) },
     };
   });
 }

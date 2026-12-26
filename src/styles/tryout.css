@@ -1,0 +1,36 @@
+/* The Tryout, the contract and the team page. The staff desk uses .t-app too (forum.css). */
+.t-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.t-roles li { padding: 12px 14px; border: 1px solid var(--line); background: var(--b-cat); font-size: 14px; line-height: 1.5; } .t-roles b { display: block; font-size: 16px; }
+[data-side]:focus { outline: none; }
+.t-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: flex-end; margin-top: auto; }
+.t-check { display: flex; gap: 10px; align-items: center; min-height: 44px; margin-right: auto; font-size: 15px; cursor: pointer; } .t-check input { width: 20px; height: 20px; accent-color: var(--hot); }
+.t-msg { flex-basis: 100%; margin: 0; font-size: 14px; } .t-msg:empty { display: none; }
+.t-step { margin: 0; font-size: 14px; color: var(--soft); }
+.t-bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-top: 6px; } .t-bar i { height: 7px; background: var(--line); } .t-bar .is-on { background: var(--hot); }
+.t-set { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.t-q { padding: 0; margin: 0 0 12px; font-size: 19px; font-weight: 700; line-height: 1.4; }
+.t-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.t-opts label { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); background: var(--b-cat); font-size: 15px; line-height: 1.35; cursor: pointer; }
+.t-opts input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--hot); }
+.t-opts label:hover { border-color: var(--soft); }
+.t-opts label:has(:checked) { border-color: var(--hot); background: color-mix(in oklab, var(--panel), var(--hot) 24%); font-weight: 700; }
+.t-opts label:has(:focus-visible) { outline: 2px solid var(--hot); outline-offset: 2px; }
+.t-score { display: flex; align-items: center; gap: 20px; } .t-score > b { font: 400 92px/1 var(--display); color: var(--gold); }
+.t-score p { margin: 0; font-size: 15px; } .t-score strong { display: block; margin-bottom: 6px; font: 400 30px/1.1 var(--display); text-transform: uppercase; }
+.t-area { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--b-row); color: var(--text); font: 16px/1.5 var(--ui); } input.t-area { min-height: 46px; }
+/* Paper stays paper in every theme, so its colors are fixed. */
+.t-paper { position: relative; padding: 34px clamp(18px, 5vw, 56px); background: #efe6cf; color: #241c12; font: 16px/1.65 Georgia, 'DejaVu Serif', serif; overflow-wrap: anywhere; }
+.board .t-paper h3 { margin: 0 124px 8px 0; font: 400 34px/1.1 var(--display); color: #7d0a1e; text-transform: uppercase; }
+.t-paper > img { position: absolute; top: 22px; right: 28px; width: 104px; height: auto; }
+.board .t-paper ul { margin: 14px 0; padding-left: 22px; list-style: disc; } .board .t-paper li { display: list-item; }
+.t-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 26px; } .t-sign p { margin: 0; }
+.t-sign span { display: block; min-height: 48px; border-bottom: 2px solid #241c12; font: italic 28px/46px 'Z003', 'URW Chancery L', 'Snell Roundhand', 'Segoe Script', cursive; }
+.t-under { padding: 14px; } .p-block > div:has(> .t-contract) { padding: 0; }
+.t-crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.t-crew li:not(.placeholder) { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; border: 1px solid var(--line); background: var(--b-cat); font-size: 14px; line-height: 1.5; }
+.t-crew img { width: 72px; height: 72px; object-fit: cover; } .t-crew b { display: block; font-size: 17px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .t-opts, .t-sign { grid-template-columns: minmax(0, 1fr); } .t-sign { gap: 18px; }
+  .t-score { gap: 14px; } .t-score > b { font-size: 68px; }
+  .board .t-paper h3 { margin-right: 84px; font-size: 27px; } .t-paper > img { right: 16px; width: 76px; }
+}
