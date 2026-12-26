@@ -8,6 +8,7 @@
 .board .dm-cols h3 { margin: 14px 0 12px; padding-bottom: 6px; border-bottom: 4px solid #3f7fd9; font: 400 24px/1.1 var(--display); text-transform: uppercase; }
 .board .dm-cols h3.is-classic { border-color: #c8102e; text-align: right; }
 
+.dm-cols > .duel { margin-bottom: 0; }
 .duel { margin-bottom: 20px; border: 1px solid var(--line); background: var(--b-row); }
 .dm-foot { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 14px; }
 .dm-foot p { margin: 10px 0; } .dm-foot > :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; }

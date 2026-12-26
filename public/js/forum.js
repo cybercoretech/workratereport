@@ -140,7 +140,7 @@
       try { localStorage.setItem('wr-read', JSON.stringify(Object.fromEntries(Object.entries(all).slice(-600)))); } catch {}
     },
   };
-  const person = (a) => (a ? `<a href="/u/${encodeURIComponent(a.handle)}/">${esc(a.name)}</a>` : 'Former member');
+  const person = (a) => (a?.bot ? esc(a.name) : a ? `<a href="/u/${encodeURIComponent(a.handle)}/">${esc(a.name)}</a>` : 'Former member');
 
   function row(t, showRoom, seen) {
     const fresh = t.unread === undefined ? t.posts > (seen[`t${t.id}`] ?? 0) : t.unread > 0;
@@ -329,7 +329,7 @@
     if (p.manage) {
       if (p.state === 'ok' && !p.own) mod.push(btn('edit', 'Edit'));
       mod.push(p.state === 'ok' ? btn('hide', 'Remove') : btn('restore', 'Restore'));
-      if (!p.own) mod.push(btn('member', 'Member tools'));
+      if (!p.own && p.author?.handle) mod.push(btn('member', 'Member tools'));
     }
     const thanks = s.signedIn && !p.own && p.state === 'ok'
       ? `<button type="button" class="b-btn f-thanks" data-act="thanks" aria-pressed="${p.thanked}">Thanks${p.thanks ? ` <b>${p.thanks}</b>` : ''}</button>`
@@ -340,7 +340,7 @@
       : p.ratings ? `<span class="f-score">${score}</span>` : '';
     const r = p.rank, role = { Founder: 'is-founder', SuperMod: 'is-super', Moderator: 'is-mod' }[r?.role] ?? '';
     return `<li class="f-post${p.state === 'hidden' ? ' is-hidden' : ''}" id="p${p.id}">
-      <div class="f-who"><b class="f-name ${role}">${person(p.author)}</b>${p.author?.player ? `<span class="f-player">WRW character, played by ${esc(p.author.player)}</span>` : ''}${face(p.author, 112)}
+      <div class="f-who"><b class="f-name ${role}">${person(p.author)}</b>${p.author?.bot ? '<span class="f-player">WRW’s referee, a bot</span>' : ''}${p.author?.player ? `<span class="f-player">WRW character, played by ${esc(p.author.player)}</span>` : ''}${face(p.author, 112)}
         ${r ? `<div class="f-rank"><span>${esc(r.name)}</span>${r.belt ? `<a href="/forum/titles/"><img class="f-belt" src="/board/belts/${esc(r.belt)}-small.webp" alt="${esc(r.name)} belt" width="380" height="178" loading="lazy" decoding="async"></a>` : ''}
           ${r.also ? `<span>Also ${esc(r.also.join(' and '))}</span>` : ''}${r.stars ? `<span class="f-stars" role="img" aria-label="Rank ${r.stars} of 7">${'★'.repeat(r.stars)}</span>` : ''}${r.role && r.role !== r.name ? `<span>${r.role}</span>` : ''}${r.team ? '<a class="f-team" href="/team/">WRW Team</a>' : ''}<span class="f-total">Posts: ${r.posts.toLocaleString()}</span></div>` : ''}</div>
       <article aria-label="Post by ${esc(p.author?.name ?? 'former member')}">

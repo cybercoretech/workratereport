@@ -2,6 +2,7 @@
 // There is no timer: the first visit after a round closes counts the votes and draws the next round.
 import type { Env } from './env';
 import { now, type Member } from './members';
+import { SITE } from './topic';
 
 export interface Bracket { id: number; state: 'draft' | 'open' | 'done'; round: number; closes: number; modern: string; classic: string; finished: number | null }
 interface Match { id: number; bracket: number; round: number; slot: number; a: string; b: string; winner: string | null; votes_a: number | null; votes_b: number | null; called: number; why: string }
@@ -37,12 +38,53 @@ export function newSixteen(all: Entrant[], skip: string[]) {
 
 const add = (env: Env, bracket: number, round: number, pairs: string[][]) => pairs.map(([a, b], slot) =>
   env.DB.prepare('INSERT INTO dream_matches (bracket, round, slot, a, b) VALUES (?1, ?2, ?3, ?4, ?5)').bind(bracket, round, slot, a, b));
-const pairs = (list: string[]) => list.flatMap((a, i) => (i % 2 ? [] : [[a, list[i + 1]]]));
+/** A random draw that puts modern (a) against classic (b) for as long as both have someone left. Extras face their own side. */
+export function drawn(names: string[], modern: string[]) {
+  const m = shuffled(names.filter((x) => modern.includes(x))), c = shuffled(names.filter((x) => !modern.includes(x))), n = Math.min(m.length, c.length);
+  const extra = [...m.slice(n), ...c.slice(n)];
+  return [...m.slice(0, n).map((a, i) => [a, c[i]]), ...extra.flatMap((a, i) => (i % 2 ? [] : [[a, extra[i + 1]]]))];
+}
 const tell = 'INSERT INTO member_notices (member, kind, text, created) SELECT m.id, \'dream\', ?1, ?2 FROM members m WHERE m.role = \'admin\'';
+
+/* ---------- The Ref tells the forum ---------- */
+// One topic a bracket (match_id "draw-<id>"), with a post for each draw. The Ref isn't a member, so his posts
+// have no author; the "ref-draw" line in staff_log is what makes one his (see BY_REF in forum.ts).
+const ROUNDS = ['round one', 'the quarterfinals', 'the semifinals', 'the final'];
+const pacific = (t: number, o: Intl.DateTimeFormatOptions) => new Date(t * 1000).toLocaleDateString('en-US', { timeZone: 'Etc/GMT+8', ...o });
+const card = (list: string[][], name: (id: string) => string) => list.map(([a, b]) => `- ${name(a)} vs. ${name(b)}`).join('\n');
+function drawText(round: number, list: string[][], closes: number, name: (id: string) => string) {
+  const vote = `Voting closes Sunday, ${pacific(closes, { month: 'long', day: 'numeric' })}, at 11:59 PM Pacific. [Cast your vote](${SITE}/dream/)`;
+  if (round === FINAL) return `**It’s down to two. This is the final.**\n\n${card(list, name)}\n\n${vote}`;
+  return `**The draw for ${ROUNDS[round]}**\n\n${card(list, name)}\n\n${vote}`;
+}
+function resultText(round: Match[], name: (id: string) => string) {
+  return round.map((m) => {
+    const lost = m.winner === m.a ? m.b : m.a, all = m.votes_a! + m.votes_b!;
+    return `- **${name(m.winner!)}** beat ${name(lost)} ${m.called ? 'on Darkstar’s call' : `with ${Math.round((Math.max(m.votes_a!, m.votes_b!) / all) * 100)}% of the vote`}`;
+  }).join('\n');
+}
+/** Belongs in the same batch as the draw it's about, so both happen or neither does. */
+const say = (env: Env, b: Bracket, body: string, t: number) => [
+  env.DB.prepare('INSERT INTO forum_posts (thread, body, created) SELECT id, ?2, ?3 FROM forum_threads WHERE match_id = ?1').bind(`draw-${b.id}`, body, t),
+  env.DB.prepare("INSERT INTO staff_log (action, post, thread, created) SELECT 'ref-draw', MAX(p.id), t.id, ?2 FROM forum_threads t JOIN forum_posts p ON p.thread = t.id WHERE t.match_id = ?1 GROUP BY t.id").bind(`draw-${b.id}`, t),
+  env.DB.prepare('UPDATE forum_threads SET posts = posts + 1, last_post = ?2 WHERE match_id = ?1').bind(`draw-${b.id}`, t),
+];
+const namer = (all: Entrant[]) => (id: string) => all.find((w) => w.id === id)?.name ?? id;
+const announced = (env: Env, b: Bracket) => env.DB.prepare('SELECT 1 FROM forum_threads WHERE match_id = ?1').bind(`draw-${b.id}`).first();
+/** Starts the bracket's topic with the draw that's on now. */
+async function announce(env: Env, request: Request, b: Bracket) {
+  const list = (await matches(env, b)).filter((m) => m.round === b.round).map((m) => [m.a, m.b]), t = now();
+  try {
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO forum_threads (room, match_id, title, created, last_post) VALUES ('main-event', ?1, ?2, ?3, ?3)").bind(`draw-${b.id}`, `Dream matches: Modern vs. Classic, ${pacific(t, { month: 'long', year: 'numeric' })}`, t),
+      ...say(env, b, drawText(b.round, list, b.closes, namer(await entrants(env, request))), t),
+    ]);
+  } catch (e) { if (!(await announced(env, b))) throw e; } // somebody else's visit got there first
+}
 
 /** Opens a bracket: draws round one and starts the clock. */
 export const openBracket = (env: Env, b: Bracket) => env.DB.batch([
-  ...add(env, b.id, 0, [...pairs(shuffled(JSON.parse(b.modern))), ...pairs(shuffled(JSON.parse(b.classic)))]),
+  ...add(env, b.id, 0, drawn([...JSON.parse(b.modern), ...JSON.parse(b.classic)], JSON.parse(b.modern))),
   env.DB.prepare("UPDATE dream_brackets SET state = 'open', round = 0, closes = ?2 WHERE id = ?1").bind(b.id, closing()),
 ]);
 
@@ -52,7 +94,9 @@ export const latest = (env: Env, draft = false) => env.DB.prepare(`SELECT * FROM
 /** Counts a round that has closed and draws the next. Ties wait for the owner. */
 export async function settle(env: Env, request: Request) {
   const b = await latest(env), t = now();
-  if (b?.state !== 'open' || b.closes > t) return;
+  if (b?.state !== 'open') return;
+  if (!(await announced(env, b))) await announce(env, request, b);
+  if (b.closes > t) return;
   const count = (side: string) => `(SELECT COUNT(*) FROM dream_votes v JOIN members m ON m.id = v.member WHERE v.match = dream_matches.id AND v.pick = dream_matches.${side} AND m.banned = 0)`;
   const here = 'bracket = ?1 AND round = ?2';
   await env.DB.batch([
@@ -65,18 +109,21 @@ export async function settle(env: Env, request: Request) {
   ]);
   const round = (await matches(env, b)).filter((m) => m.round === b.round);
   if (round.some((m) => !m.winner)) return;
-  const won = round.map((m) => m.winner!), half = won.length / 2;
+  const won = round.map((m) => m.winner!);
+  const all = await entrants(env, request), name = namer(all), results = resultText(round, name);
   let jobs;
   if (b.round === FINAL) {
-    const next = newSixteen(await entrants(env, request), [...JSON.parse(b.modern), ...JSON.parse(b.classic)]);
+    const next = newSixteen(all, [...JSON.parse(b.modern), ...JSON.parse(b.classic)]);
     jobs = [
       env.DB.prepare('INSERT INTO dream_brackets (id, modern, classic) VALUES (?1, ?2, ?3)').bind(b.id + 1, JSON.stringify(next.modern), JSON.stringify(next.classic)),
       env.DB.prepare("UPDATE dream_brackets SET state = 'done', finished = ?2 WHERE id = ?1").bind(b.id, t),
       env.DB.prepare(tell).bind('The dream match final is over, and a new 16 is ready. Look it over on the Dream matches page and open it when you’re happy.', t),
+      ...say(env, b, `**That’s the bell. ${name(won[0])} wins the bracket!**\n\n${results}\n\nA new 16 is on the way.`, t),
     ];
   } else {
-    const draw = b.round === FINAL - 1 ? pairs(won) : [...pairs(shuffled(won.slice(0, half))), ...pairs(shuffled(won.slice(half)))];
-    jobs = [...add(env, b.id, b.round + 1, draw), env.DB.prepare('UPDATE dream_brackets SET round = ?2, closes = ?3 WHERE id = ?1').bind(b.id, b.round + 1, closing())];
+    const draw = drawn(won, JSON.parse(b.modern)), closes = closing();
+    jobs = [...add(env, b.id, b.round + 1, draw), env.DB.prepare('UPDATE dream_brackets SET round = ?2, closes = ?3 WHERE id = ?1').bind(b.id, b.round + 1, closes),
+      ...say(env, b, `**That’s the bell. Here are the winners from ${ROUNDS[b.round]}:**\n\n${results}\n\n${drawText(b.round + 1, draw, closes, name)}`, t)];
   }
   // Two visitors can get here together: the unique rows let only the first draw in.
   try { await env.DB.batch(jobs); } catch (e) { const x = await env.DB.prepare('SELECT state, round FROM dream_brackets WHERE id = ?1').bind(b.id).first<Bracket>(); if (x?.state === 'open' && x.round === b.round) throw e; }
