@@ -181,6 +181,10 @@ The owner chose **A: Portal** from three mockups. One PR per step:
 3. **Forum style, section by section.** `Board.astro` takes `section` (a link from `SECTIONS`) and adds that section's own menu row. Matches are done: `MatchRows full` for lists, `matches/[slug].astro` as a topic with the review as the first post. Wrestlers are done: `RosterRows` (with `letters` for A to Z, sorting in `src/lib/roster.ts`) and the profile in `wrestlers/[slug].astro`; tests in `tests/wrestlers.test.mjs`. Titles are done: `TitleRows` (rows by promotion), `Faces` (champions' photos) and `titles/[id].astro`; tests in `tests/title-pages.test.mjs`. Next: the Vault. `MatchGrid`/`MatchCard`/`WrestlerCard`/`TitleCard` stay until those pages move. Tests: `tests/matches.test.mjs`.
 4. **Forum belts with histories** (owner approved 2026-12-24): posts are rated 1 to 5 stars, and five member belts change hands on the 1st of the month (UTC). Rules in `functions/_lib/belts.ts`, belts and minimums in `functions/_lib/board.json` (`kind`, `rooms`, `contest`), tables in `migrations/0006_belts.sql` (applied live 2026-12-25, PR #30 merged). There is no timer: the first forum visit of a month settles the last one. Staff belts (Global, Internet, Online, Forum, Video) come from roles and get histories too. Tests: `tests/belts.test.mjs`.
 
+## What's happening (layout A, owner's pick 2026-12-25)
+
+`/now/` plus the news and dates on the main page: `src/components/Happening.astro`, data in `src/data/happening.json`, tests in `tests/happening.test.mjs`. Rules are in the README. Next: the owner's Highlight and Spotlight posts for the forum, posted only after the owner approves the text.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

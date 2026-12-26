@@ -1,0 +1,62 @@
+// What's happening: news, coming up and results. Run `npm run build` first.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const page = (p) => readFileSync(`dist${p}index.html`, 'utf8').split('<main')[1].split('</main>')[0];
+const data = JSON.parse(readFileSync('src/data/happening.json', 'utf8'));
+const plain = (h) => h.replace(/<[^>]+>/g, ' ').replaceAll('&#39;', "'").replaceAll('&#38;', '&').replace(/\s+/g, ' ');
+const block = (h, id) => { const at = h.indexOf(`id="${id}"`); assert.ok(at > 0, id); return h.slice(at).split('<!--/block-->')[0]; };
+const OFFICIAL = /^https:\/\/(www\.)?(wwe\.com|allelitewrestling\.com|tnawrestling\.com|wrestlekingdom\.njpw\.co\.jp|njpw1972\.com|mlw\.com|houseofglorywrestling\.com|nationalwrestlingalliance\.com|cmll\.com|luchalibreaaa\.com|rohwrestling\.com)\//;
+
+test('every item is dated, sourced and from the promotion itself or two other sources', () => {
+  for (const n of data.news) {
+    assert.match(n.date, /^\d{4}-\d\d-\d\d$/, n.id);
+    assert.ok(n.date <= data.checked, `${n.id}: dated after the last check`);
+    assert.ok(n.sources.some((s) => OFFICIAL.test(s.url)) || n.sources.length >= 2, `${n.id}: sources`);
+  }
+  for (const s of [...data.shows, ...data.results]) assert.match(s.source, OFFICIAL, s.id);
+  const ids = [...data.news, ...data.shows, ...data.results].map((x) => x.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('results are only for shows that have happened', () => {
+  for (const r of data.results) assert.ok(r.date <= data.checked, r.id);
+});
+
+test('the page shows all three parts with sources', () => {
+  const h = page('/now/');
+  assert.equal((h.match(/<h1/g) ?? []).length, 1);
+  for (const n of data.news) { const b = block(h, 'news'); assert.ok(b.includes(n.sources[0].url), n.id); assert.ok(plain(b).includes(n.text), n.id); }
+  for (const s of data.shows) assert.ok(block(h, 'soon').includes(`data-until="${s.date}"`), s.id);
+  assert.match(plain(h), /Every item is checked/);
+});
+
+test('results stay hidden until the reader opens them', () => {
+  const h = page('/now/'), done = block(h, 'done');
+  assert.equal((done.match(/<details/g) ?? []).length, data.results.length);
+  assert.doesNotMatch(done, /<details[^>]*\sopen/);
+});
+
+test('shows are in date order and carry the date that takes them down', () => {
+  const dates = data.shows.map((s) => s.date);
+  assert.deepEqual(dates, [...dates].sort());
+  const next = page('/now/').match(/data-next/g) ?? [];
+  assert.equal(next.length, data.shows.filter((s) => s.big).length);
+});
+
+test('the main page has the headlines and dates, without giving results away', () => {
+  const h = page('/'), news = plain(block(h, 'headlines'));
+  assert.ok(block(h, 'soon').includes('data-until'));
+  for (const n of data.news.filter((x) => x.teaser)) assert.ok(!news.includes(n.headline), `${n.id}: spoiler`);
+  assert.ok(h.includes('href="/now/"'));
+});
+
+test('links and pictures on the page exist, and it is in the menus', () => {
+  const h = page('/now/'), all = readFileSync('dist/index.html', 'utf8');
+  for (const [, l] of h.matchAll(/href="(\/[^"#?]*)/g)) assert.ok(existsSync(`dist${l}${l.endsWith('/') ? 'index.html' : ''}`), l);
+  for (const [, src] of h.matchAll(/<img[^>]*src="(\/[^"]+)"/g)) assert.ok(existsSync(`dist${src}`), src);
+  const menu = all.indexOf('id="menu-current"');
+  assert.ok(all.slice(menu, all.indexOf('<!--/menu-->', menu)).includes('href="/now/"'), 'menu');
+  assert.ok(all.slice(all.indexOf('id="siteDrawer"')).split('</aside>')[0].includes('href="/now/"'), 'drawer');
+});

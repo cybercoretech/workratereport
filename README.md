@@ -115,7 +115,16 @@ node scripts/fetch-wrestler-data.mjs --photos   # fetch hand-picked photos that 
 
 Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides them: the Commons file name, plus an optional crop as fractions (`[x, y, width, height]`). Look at every picture before adding it; a name search also returns other people.
 
-### Title history (`/titles/`)
+### What's happening
+
+`/now/` and the news and dates on the main page come from `src/data/happening.json`. The owner approves every item by merging it.
+
+- `news`: our own words, with `sources` (the promotion's own page, or two others). Add `teaser` when the headline gives away a result.
+- `shows`: date, place and card from the promotion's own page. `big` ones take the top spot in turn. `public/js/happening.js` takes a show down the day after its date.
+- `results`: only after the show has aired, always behind the spoiler button.
+- Set `checked` to the day you checked. No rumors, no taped results.
+
+## Title history (`/titles/`)
 
 - `src/data/title-picks.json` lists the titles: id, promotion, Wikipedia page, belt lettering, and `current` (its name in `champions.json`) or `retired`.
 - `src/data/title-history.json` is generated. After a title change, update `champions.json` first, then run `python3 scripts/fetch_title_history.py --fresh <title-id>`. It keeps facts only (who, when, where, how long), never Wikipedia's wording.
