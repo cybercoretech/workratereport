@@ -144,7 +144,7 @@
   }
 
   /* ---------- the desk ---------- */
-  const WHAT = { switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
+  const WHAT = { dream: 'ran the dream matches:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
     avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   function reports(r) {

@@ -6,6 +6,7 @@ import Block from '../../components/Block.astro';
 import BoardPage from '../../components/BoardPage.astro';
 import { allPhotos, allOfficial } from '../../lib/facts';
 import { allTributePhotos } from '../../lib/tributes';
+import { allDreamPhotos } from '../../lib/dream';
 import { allEraPhotos } from '../../lib/eras';
 import { allLogos } from '../../lib/promos';
 import { titlePhotos, allBelts } from '../../lib/titles';
@@ -53,6 +54,17 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
   <p>Used on the <a href="/about/#eras">era pages</a>, resized. The same terms apply.</p>
   <div class="credits-grid">
     {allEraPhotos().map((photo) => (
+      <div class="credit-item">
+        <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
+        <div><b>{decodeURIComponent(photo.source.split('File:')[1]).replaceAll('_', ' ').replace(/\.\w+$/, '')}</b>{photo.credit} · {photo.license_url ? <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> : photo.license} · <a href={photo.source} rel="noopener" target="_blank">source</a></div>
+      </div>
+    ))}
+  </div>
+  </Block>
+  <Block id="dream-photos" title="Dream match photos">
+  <p>Used on the <a href="/dream/">Dream matches</a> page, cropped. The same terms apply.</p>
+  <div class="credits-grid">
+    {allDreamPhotos().map((photo) => (
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
         <div><b>{decodeURIComponent(photo.source.split('File:')[1]).replaceAll('_', ' ').replace(/\.\w+$/, '')}</b>{photo.credit} · {photo.license_url ? <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> : photo.license} · <a href={photo.source} rel="noopener" target="_blank">source</a></div>

@@ -5960,6 +5960,25 @@
     "retired_wp": "2022",
     "legal_name_wp": "Richard Henry Blood Sr."
   },
+  "ricochet": {
+    "qid": "Q3305005",
+    "wikidata_label": "Ricochet",
+    "birth_name": null,
+    "born": "1988-10-11",
+    "died": null,
+    "birthplace": "Alton",
+    "height_cm": 175,
+    "debut": "2003",
+    "photo": {
+      "src": "/wrestlers/ricochet.jpg",
+      "width": 400,
+      "height": 533,
+      "credit": "All Elite Wrestling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ricochet_ALL_IN_2024_08_25_127_(cropped).jpg"
+    }
+  },
   "road-warrior-animal": {
     "qid": "Q725403",
     "wikidata_label": "Road Warrior Animal",

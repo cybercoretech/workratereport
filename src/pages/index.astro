@@ -3,6 +3,8 @@
 // of the week. Everything but the forum rooms is built from the site's own files.
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { dreamers } from '../lib/dream';
+import '../styles/dream.css';
 import Block from '../components/Block.astro';
 import Board from '../components/Board.astro';
 import ForumScripts from '../components/ForumScripts.astro';
@@ -37,7 +39,8 @@ const dna = (await getCollection('dna')).find((d) => d.data.flagship)!;
 const pair = [await getEntry(dna.data.modern), await getEntry(dna.data.classic)].map((w) => ({ id: w!.id, photo: pictureFor(w!.id) }));
 const wyatt = pictureFor('bray-wyatt')!;
 const numbers = [[all.length, 'matches'], [wrestlers.length, 'wrestlers'], [(await getCollection('promotions')).length, 'promotions'], [titles.length, 'title histories']] as const;
-const MENU = [['/matches/', 'Match Guide'], ['/matches/top-rated/', 'Top rated'], ['/matches/year/', 'By year'], ['/wrestlers/all/', 'Wrestlers A to Z'], ['/titles/', 'Title history'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/dna/', 'Territory DNA'], ['/on-this-day/', 'On this day'], ['/watch/', 'Watch']];
+const dream = (await dreamers()).filter((w) => ['kenny-omega', 'mjf', 'ric-flair', 'steve-austin'].includes(w.id)).sort((a, b) => a.sides.join().localeCompare(b.sides.join()) * -1);
+const MENU = [['/matches/', 'Match Guide'], ['/dream/', 'Dream matches'], ['/matches/top-rated/', 'Top rated'], ['/matches/year/', 'By year'], ['/wrestlers/all/', 'Wrestlers A to Z'], ['/titles/', 'Title history'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/dna/', 'Territory DNA'], ['/on-this-day/', 'On this day'], ['/watch/', 'Watch']];
 const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].includes(r.id));
 ---
 <Base title="Home" description="A pro wrestling fan site: current champions, wrestler profiles, match reviews, a fan forum, and the NWA, WCW, WWF and ECW vault. By a fan, since 1980."
@@ -68,6 +71,7 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
         <p class="p-more"><a href="/matches/all/">All {all.length} matches</a></p>
       </div>
       <div class="p-right">
+        <Block id="dream" title="Dream matches" class="p-dream"><a class="dm-strip" href="/dream/" tabindex="-1" aria-hidden="true">{dream.map((w) => <img src={w.src} alt="" loading="lazy" width="360" height="480" />)}</a><p><b>Modern vs. Classic.</b> Today’s best against the legends, one round a week, and you decide who wins.</p><p class="p-btns"><a class="btn" href="/dream/">See the bracket</a></p></Block>
         <Happening part="soon" />
         <Block id="champions" title="Current champions">
           <ul class="p-champs">{champs.map((c) => (

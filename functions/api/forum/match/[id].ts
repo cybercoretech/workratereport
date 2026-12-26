@@ -3,11 +3,13 @@
 import { fail, json, type Env } from '../../../_lib/env';
 import { currentMember, now } from '../../../_lib/members';
 import { MATCH_ROOM, PAGE, addPost, isMod, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
+import { topicTitle } from '../../../_lib/dream';
 import { keepPictures, readyPictures } from '../../../_lib/pictures';
 import { enforce, heldText, judgePost } from '../../../_lib/ref';
 
 async function title(env: Env, request: Request, id: string) {
   if (!/^[a-z0-9-]{3,100}$/.test(id)) return null;
+  if (/^dream-\d{1,9}$/.test(id)) return topicTitle(env, request, id.slice(6));
   const c = (await (await env.ASSETS.fetch(new URL('/data/catalog.json', request.url))).json()) as { matches: { id: string; data: { title: string; event: string } }[] };
   const m = c.matches.find((x) => x.id === id);
   return m ? `${m.data.title} (${m.data.event})`.slice(0, 160) : null;
