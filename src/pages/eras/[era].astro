@@ -2,26 +2,39 @@
 // One era the owner lived through. Everything on it comes from lib/eras.ts.
 import Block from '../../components/Block.astro';
 import BoardPage from '../../components/BoardPage.astro';
+import EraMoments from '../../components/EraMoments.astro';
+import EraPhoto from '../../components/EraPhoto.astro';
+import EraStars from '../../components/EraStars.astro';
 import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
-import { ERAS, changes, linked, nameOf } from '../../lib/eras';
+import { ERAS, changes, eraPhoto, linked, nameOf } from '../../lib/eras';
 import { fmtFactDate } from '../../lib/facts';
 export const getStaticPaths = () => ERAS.map((era, i) => ({ params: { era: era.id }, props: { era, before: ERAS[i - 1], after: ERAS[i + 1] } }));
 const { era, before, after } = Astro.props;
-const titles = era.titles && changes(era.titles);
+const titles = era.titles?.map((t) => ({ ...t, rows: changes(t) }));
+const cover = era.cover && eraPhoto(era.cover);
+// Long pages get links to their parts.
+const parts = era.lead && [[era.lead.id, era.lead.short], ['stars', 'The stars'], ['women', 'The women'], ['matches', 'Top matches'], ['moments', 'Key moments'], ['gallery', 'From ringside'], ['titles', 'Title changes']];
 const more = ([['Before', before], ['After', after]] as const).filter(([, e]) => e);
 ---
 <BoardPage title={era.title} h1={false} description={`${era.title}, ${era.when}: ${era.card}`} section="/about/" trail={[['About', '/about/'], [era.title]]}>
   <header class="a-hero"><img class="e-bg" src={`/eras/${era.pic}.webp`} width="1400" height="500" alt="" fetchpriority="high" />
-    {era.logo && <img class:list={['e-logo', era.white && 'is-white']} src={`/promotions/${era.logo}.png`} alt="" />}
+    {era.logo && <img class:list={['e-logo', era.white && 'is-white', era.flip && 'is-flip']} src={`/promotions/${era.logo}.png`} alt="" />}
     <div><p><a href="/about/#eras">All eras</a></p><h1>{era.title}</h1><p>{era.when}</p></div></header>
+  {cover && <p class="a-cover">Photo at the top: <a href={cover.source} rel="noopener" target="_blank">{cover.credit}</a>, {cover.license_url ? <a href={cover.license_url} rel="license noopener" target="_blank">{cover.license}</a> : cover.license}. Cropped and faded on the left.</p>}
+  {parts && <nav class="a-jump" aria-label="On this page">{parts.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>}
   <div class:list={['a-cols', !titles && 'is-one']}>
     <div>
       {era.there && <Block id="there" title="I was there"><div class="a-there"><img src={era.there.src} width="1200" height="668" alt={era.there.alt} /><div>{era.there.text.map((t) => <p set:html={linked(t)} />)}{era.there.me && <blockquote>{era.there.me}</blockquote>}</div></div></Block>}
       <Block id="story" title="How I saw it" class="i-text"><div class="prose">{era.story.map((s) => <>{s.head && <h3>{s.head}</h3>}{s.text.map((t) => <p set:html={linked(t)} />)}</>)}</div></Block>
-      {era.moments && <Block id="moments" title="Key moments"><ol class="a-moments">{era.moments.map((m) => <li>{m.date ? <time datetime={m.date}>{fmtFactDate(m.date)}</time> : <span class="a-day">{m.when}</span>}<div><h3>{m.title}</h3><p set:html={linked(m.text)} />{m.me && <blockquote>{m.me}</blockquote>}</div></li>)}</ol></Block>}
+      {era.lead && <Block id={era.lead.id} title={era.lead.title}><div class="prose a-intro">{era.lead.intro.map((t) => <p set:html={linked(t)} />)}</div><EraMoments list={era.lead.steps} /></Block>}
+      {era.stars && <Block id="stars" title="The core stars"><EraStars list={era.stars} /></Block>}
+      {era.women && <Block id="women" title={`The women of ${era.title}`}><EraStars list={era.women} /></Block>}
+      {era.matches && <Block id="matches" title="Top matches"><EraMoments list={era.matches} /></Block>}
+      {era.moments && <Block id="moments" title="Key moments"><EraMoments list={era.moments} /></Block>}
+      {era.gallery && <Block id="gallery" title="From ringside"><div class="a-gallery">{era.gallery.map((p) => <EraPhoto {...p} />)}</div></Block>}
       {era.people && <Block id="people" title="The people who made it"><ul class="a-faces a-people">{era.people.map((id) => <li><a href={`/wrestlers/${id}/`}><WrestlerPhoto slug={id} name={nameOf(id)} /><span>{nameOf(id)}</span></a></li>)}</ul></Block>}
     </div>
-    {titles && <aside><Block id="titles" title="Big title changes"><p class="a-note">{era.titles!.name}</p><ol class="a-titles">{titles.map((t) => <li class={t.mine ? 'is-me' : undefined}>{t.id && <WrestlerPhoto slug={t.id} name={t.champion} />}<div><b>{t.id ? <a href={`/wrestlers/${t.id}/`}>{t.champion}</a> : t.champion}</b><span>{t.event}, {t.place}</span><time datetime={t.date}>{fmtFactDate(t.date)}</time></div></li>)}</ol><p class="a-more"><a href={`/titles/${era.titles!.belt}/`}>Every champion</a></p></Block></aside>}
+    {titles && <aside><Block id="titles" title="Big title changes">{titles.map((b) => <><h3 class="a-note">{b.name}</h3><ol class="a-titles">{b.rows.map((t) => <li class={t.mine ? 'is-me' : undefined}>{t.id && <WrestlerPhoto slug={t.id} name={t.champion} />}<div><b>{t.id ? <a href={`/wrestlers/${t.id}/`}>{t.champion}</a> : t.champion}</b><span>{[t.event, t.place].filter(Boolean).join(', ')}</span><time datetime={t.date}>{fmtFactDate(t.date)}</time></div></li>)}</ol><p class="a-more"><a href={`/titles/${b.belt}/`}>Every champion</a></p></>)}</Block></aside>}
   </div>
   <nav class="a-next" aria-label="More eras">{more.map(([word, e]) => <a href={`/eras/${e.id}/`}><img class="e-bg" src={`/eras/${e.pic}.webp`} width="1400" height="500" alt="" loading="lazy" /><span><small>{word}</small><b>{e.title}</b></span></a>)}</nav>
 </BoardPage>

@@ -1,0 +1,137 @@
+{
+  "ecw-awesome": {
+    "src": "/eras/photos/ecw-awesome.jpg",
+    "width": 1188,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mike_Awesome_Grilles_the_Crowd.jpg"
+  },
+  "ecw-awesome-dive": {
+    "src": "/eras/photos/ecw-awesome-dive.jpg",
+    "width": 1188,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Awesome_Dive!.jpg"
+  },
+  "ecw-dawn-marie": {
+    "src": "/eras/photos/ecw-dawn-marie.jpg",
+    "width": 900,
+    "height": 1148,
+    "credit": "NAPARAZZI",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dawn_Marie_Psaltis.jpg"
+  },
+  "ecw-dreamer": {
+    "src": "/eras/photos/ecw-dreamer.jpg",
+    "width": 1145,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tommy_Dreamer_Giving_Justin_Credible_a_%22Louiedriver%22.jpg"
+  },
+  "ecw-francine": {
+    "src": "/eras/photos/ecw-francine.jpg",
+    "width": 1145,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Candido_and_Francine.jpg"
+  },
+  "ecw-heyman": {
+    "src": "/eras/photos/ecw-heyman.jpg",
+    "width": 1188,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paul_(E)_Heyman_Addressing_Crowd.jpg"
+  },
+  "ecw-new-jack": {
+    "src": "/eras/photos/ecw-new-jack.jpg",
+    "width": 949,
+    "height": 1233,
+    "credit": "Robert Newsome",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Jack_in_the_ECW,_1998.jpg"
+  },
+  "ecw-rude": {
+    "src": "/eras/photos/ecw-rude.jpg",
+    "width": 1178,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ravishing_Rick_Rude_(Oct_17,_1997)..jpg"
+  },
+  "ecw-rvd": {
+    "src": "/eras/photos/ecw-rvd.jpg",
+    "width": 975,
+    "height": 658,
+    "credit": "Robert Newsome",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rob_Van_Dam_in_ECW.jpg"
+  },
+  "ecw-rvd-frog-splash": {
+    "src": "/eras/photos/ecw-rvd-frog-splash.jpg",
+    "width": 1188,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rob_Van_Damn_with_a_5-Star_Frog_Splash.jpg"
+  },
+  "ecw-sabu": {
+    "src": "/eras/photos/ecw-sabu.jpg",
+    "width": 964,
+    "height": 1006,
+    "credit": "Robert Newsome",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sabu_in_ECW.jpg"
+  },
+  "ecw-sabu-moonsault": {
+    "src": "/eras/photos/ecw-sabu-moonsault.jpg",
+    "width": 1188,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sabu_Springboard_Moonsault_on_Rhyno.jpg"
+  },
+  "ecw-sabu-table": {
+    "src": "/eras/photos/ecw-sabu-table.jpg",
+    "width": 1188,
+    "height": 793,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_Sabu_-_Rhyno%27s_Head_About_to_go_Through_Table.jpg"
+  },
+  "ecw-sandman-dreamer": {
+    "src": "/eras/photos/ecw-sandman-dreamer.jpg",
+    "width": 1167,
+    "height": 799,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tommy_Dreamer_%26_Sandman_Posing.jpg"
+  },
+  "ecw-taz-sabu": {
+    "src": "/eras/photos/ecw-taz-sabu.jpg",
+    "width": 1167,
+    "height": 799,
+    "credit": "Mr Jonathan Ice",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taz_(with_one_Z)_Head%26Arm_Tazplexing_Sabu.jpg"
+  }
+}

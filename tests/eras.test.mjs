@@ -10,8 +10,8 @@ const pages = () => cards.map((c) => [c, main(c)]);
 
 test('the About page opens as a student of the game, with a card for each era', () => {
   assert.match(plain(about), /student of the game/i);
-  assert.equal(cards.length, 9);
-  assert.deepEqual([...cards].sort(), readdirSync('dist/eras', { withFileTypes: true }).filter((d) => d.isDirectory()).map(({ name: d }) => `/eras/${d}/`).sort());
+  assert.equal(cards.length, 10);
+  assert.deepEqual([...cards].sort(), readdirSync('dist/eras', { withFileTypes: true }).filter((d) => existsSync(`dist/eras/${d.name}/index.html`)).map(({ name: d }) => `/eras/${d}/`).sort());
 });
 test('every era has its own picture', () => {
   const pics = pages().map(([, h]) => h.match(/src="(\/eras\/[a-z]+\.webp)"/)[1]);
@@ -36,4 +36,24 @@ test('title changes on era pages match the title history', () => {
 });
 test('era pages lead back to the cards and on to their neighbors', () => {
   for (const [c, h] of pages()) { assert.match(h, /href="\/about\/#eras"/, c); assert.match(h, /class="a-next"/, c); }
+});
+test('the ECW page covers the people, matches and moments the owner asked for', () => {
+  const h = main('/eras/ecw/'), t = plain(h);
+  for (const w of ['Paul E', 'The Franchise', 'Triple Threat', 'Francine', 'Eliminators', 'Sabu', 'Sandman', 'Dreamer', 'Beulah', 'Kimona', 'Dawn Marie', 'Mike Awesome', 'Dusty Rhodes', 'Corino', 'RVD 420 says I just smoked your ass!']) assert.ok(t.includes(w), w);
+  for (const id of ['paul-e', 'women', 'matches', 'moments', 'titles', 'people']) assert.match(h, new RegExp(`id="${id}"`), id);
+  assert.equal(h.split('class="a-titles"').length - 1, 3, 'World, TV and Tag');
+  assert.doesNotMatch(h, /benoit/i);
+});
+test('every photo on an era page is free to use, credited on the page and on the credits page', () => {
+  const photos = JSON.parse(readFileSync('src/data/era-photos.json', 'utf8')), credits = main('/credits/');
+  let shown = 0;
+  for (const [c, h] of pages()) for (const [, src] of h.matchAll(/src="(\/eras\/photos\/[^"]+)"/g)) {
+    const p = Object.values(photos).find((x) => x.src === src);
+    assert.ok(p, src); shown++;
+    assert.match(p.license, /^(cc0|public domain|cc by(-sa)? \d)/i, src);
+    assert.ok(existsSync(`dist${src}`), src);
+    assert.ok(plain(h).includes(p.credit), `${c} credits ${p.credit}`);
+    assert.ok(credits.includes(p.source.replaceAll('&', '&#38;')) || credits.includes(p.source), p.source);
+  }
+  assert.ok(shown >= 8, String(shown));
 });

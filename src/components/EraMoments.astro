@@ -1,0 +1,9 @@
+---
+// A dated list on an era page: moments, matches or somebody's story.
+import EraPhoto from './EraPhoto.astro';
+import { linked, type Moment } from '../lib/eras';
+import { fmtFactDate } from '../lib/facts';
+interface Props { list: Moment[] }
+const { list } = Astro.props;
+---
+<ol class="a-moments">{list.map((m) => <li>{m.date && !m.when ? <time datetime={m.date}>{fmtFactDate(m.date)}</time> : <span class="a-day">{m.when}</span>}<div><h3>{m.title}</h3><p set:html={linked(m.text)} />{m.me && <blockquote>{m.me}</blockquote>}{m.pic && <EraPhoto {...m.pic} />}</div></li>)}</ol>
