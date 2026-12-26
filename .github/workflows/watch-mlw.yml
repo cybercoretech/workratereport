@@ -1,0 +1,36 @@
+name: MLW watcher
+
+# Once a day, compares mlw.com with our champions and opens an issue on a change.
+on:
+  schedule:
+    - cron: '20 14 * * *'
+  workflow_dispatch:
+  # Changes to the watcher itself: a test run that opens nothing.
+  pull_request:
+    paths: [scripts/watch-mlw.mjs, .github/workflows/watch-mlw.yml]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: watch
+        shell: bash
+        run: node scripts/watch-mlw.mjs | tee report.md
+      - name: Open an issue, unless one is already open
+        if: steps.watch.outputs.changed == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: MLW title change to check
+        run: |
+          printf '\nConfirm it with a second source, and that it has aired, before changing the site.\n' >> report.md
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number --jq length)
+          [ "$open" != 0 ] || gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file report.md

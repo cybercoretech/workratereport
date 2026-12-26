@@ -157,6 +157,10 @@
       "at": null,
       "text": "Independent, in MLW and Progress"
     },
+    "doc-gallows": {
+      "at": "mlw",
+      "text": "MLW"
+    },
     "drew-mcintyre": {
       "at": "wwe",
       "text": "WWE, on SmackDown"
@@ -293,6 +297,10 @@
       "at": "wwe",
       "text": "WWE, on Raw"
     },
+    "joe-coffey": {
+      "at": "mlw",
+      "text": "MLW"
+    },
     "john-cena": {
       "at": "wwe",
       "text": "Retired. WWE brand ambassador"
@@ -324,6 +332,10 @@
     "kane": {
       "at": null,
       "text": "Retired. WWE Hall of Famer"
+    },
+    "karl-anderson": {
+      "at": "mlw",
+      "text": "MLW"
     },
     "kazuchika-okada": {
       "at": "aew",
@@ -568,6 +580,10 @@
     "tatum-paxley": {
       "at": "wwe",
       "text": "WWE, on SmackDown"
+    },
+    "templario": {
+      "at": "cmll",
+      "text": "CMLL. Also MLW"
     },
     "tetsuya-naito": {
       "at": "noah",

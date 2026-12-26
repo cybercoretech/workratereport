@@ -28,6 +28,8 @@ UA = {'User-Agent': 'title-history-check/1.0'}
 VOID = {'br', 'img', 'hr', 'link', 'meta', 'input', 'wbr', 'col'}
 TODAY = datetime.now().strftime('%Y-%m-%d')
 RECENT = (datetime.now() - timedelta(days=45)).strftime('%Y-%m-%d')
+# MLW tapes months before it airs, and Wikipedia lists the change on the taping day.
+TAPES = {'mlw': (datetime.now() - timedelta(days=270)).strftime('%Y-%m-%d')}
 SKIP = {'style', 'script', 'sup'}
 # Dates Wikipedia has wrong, checked on the promotion's own site: (title, number) -> date.
 FIX = {('ajpw-gaora', 35): '2026-11-03'}  # all-japan.co.jp/champ/
@@ -161,6 +163,8 @@ def reigns(rows):
         days = re.match(r'[<+]?\s*([\d,]+)', tidy(get('days')[0]).replace('≈', ''))
         event = tidy(get('event')[0])
         row = {'no': int(no) if no.isdigit() else None, 'champion': 'Vacant' if gone else name, 'date': when}
+        if gone and out and out[-1]['champion'] == 'Vacant':
+            continue  # vacated, then retired: one gap, not two
         if not gone:
             n = re.match(r'\d+', tidy(get('reign')[0]))
             row |= {'reign': int(n[0]) if n else None, 'event': None if event in ('', '—', 'N/A', 'House show', 'Live event') else event,
@@ -210,9 +214,9 @@ def same(a, b):
     return a == b or bool({w for w in a.split() if len(w) > 3} & {w for w in b.split() if len(w) > 3}) or (len(b) > 2 and b in a.split())
 
 
-def held_back(rows, now):
+def held_back(rows, now, since=RECENT):
     """Drop recent changes our champions list does not confirm yet: they may be taped and not aired."""
-    while rows and rows[-1]['date'] >= RECENT and not any(same(rows[-1]['champion'], n) for n in now):
+    while rows and rows[-1]['date'] >= since and not any(same(rows[-1]['champion'], n) for n in now):
         rows = rows[:-1]
     if rows and rows[-1]['champion'] != 'Vacant':
         rows[-1]['days'] = None  # still counting
@@ -247,7 +251,7 @@ def main():
             found = found[:end + 1]
         if p.get('current'):
             champs = now[p['promotion'], p['current']]
-            kept = held_back(found, champs)
+            kept = held_back(found, champs, TAPES.get(p['promotion'], RECENT))
             if len(kept) < len(found):
                 print('⏸', p['id'], len(found) - len(kept), 'recent change(s) not confirmed by champions.json, left out')
             found = kept

@@ -460,5 +460,55 @@
   "owner": "the promotion or its successor",
   "file": "NWA Louisiana Heavyweight Championship.png",
   "source": "https://en.wikipedia.org/wiki/File:NWA_Louisiana_Heavyweight_Championship.png"
+ },
+ "uwf-heavy": {
+  "owner": "the promotion or its successor",
+  "file": "UWF Heavyweight Championship HQ.png",
+  "source": "https://prowrestling.fandom.com/wiki/File:UWF_Heavyweight_Championship_HQ.png"
+ },
+ "uwf-tag": {
+  "owner": "the promotion or its successor",
+  "file": "UWF Tag Team Championship HQ.png",
+  "source": "https://prowrestling.fandom.com/wiki/File:UWF_Tag_Team_Championship_HQ.png"
+ },
+ "uwf-tv": {
+  "owner": "the promotion or its successor",
+  "file": "UWF Television Championship HQ.png",
+  "source": "https://prowrestling.fandom.com/wiki/File:UWF_Television_Championship_HQ.png"
+ },
+ "czw-tag": {
+  "owner": "Combat Zone Wrestling",
+  "file": "CZW Tag Team Championship.PNG",
+  "source": "https://prowrestling.fandom.com/wiki/File:CZW_Tag_Team_Championship.PNG"
+ },
+ "czw-ultraviolent": {
+  "owner": "Combat Zone Wrestling",
+  "file": "czwultraviolenttitle.png",
+  "source": "https://www.accelerator3359.com/Wrestling/pictures/czwultraviolenttitle.png"
+ },
+ "mlw-womens": {
+  "owner": "Major League Wrestling",
+  "file": "MLW Feather Title.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:MLW_Feather_Title.jpg"
+ },
+ "mlw-openweight": {
+  "owner": "Major League Wrestling",
+  "file": "MLW National Openweight Championship belt.png",
+  "source": "https://en.wikipedia.org/wiki/File:MLW_National_Openweight_Championship_belt.png"
+ },
+ "mlw-tag": {
+  "owner": "Major League Wrestling",
+  "file": "MLWTagTeamTitle.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:MLWTagTeamTitle.jpg"
+ },
+ "mlw-middleweight": {
+  "owner": "Major League Wrestling",
+  "file": "MLWMiddleweightTitle.jpg",
+  "source": "https://en.wikipedia.org/wiki/File:MLWMiddleweightTitle.jpg"
+ },
+ "mlw-southern-crown": {
+  "owner": "Major League Wrestling",
+  "file": "Southern-Crown-Championship.png",
+  "source": "https://mlw.com/wp-content/uploads/2026/06/Southern-Crown-Championship.png"
  }
 }

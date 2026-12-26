@@ -131,6 +131,9 @@
   "dijak": {
     "file": "Chris Dijak Axxess 2018 crop.jpg"
   },
+  "doc-gallows": {
+    "file": "Gallows WWE Live, Liège, May 12, 2017.jpg"
+  },
   "drew-mcintyre": {
     "file": "Drew McIntyre RR25 (cropped).jpg"
   },
@@ -283,6 +286,9 @@
       0.6,
       1
     ]
+  },
+  "karl-anderson": {
+    "file": "Karl Anderson 2016.JPG"
   },
   "kazuchika-okada": {
     "file": "Kazuchika Okada as AEW Unified Champion (cropped).jpg",
@@ -508,6 +514,15 @@
   },
   "tama-tonga": {
     "file": "2023.11.04-tama (cropped).jpg"
+  },
+  "templario": {
+    "file": "Jueves de glamour Noviembre por CMLL en Ags 163.jpg",
+    "crop": [
+      0.0,
+      0.05,
+      1.0,
+      0.7
+    ]
   },
   "tetsuya-naito": {
     "file": "Tetsuya naito 2018.jpg",

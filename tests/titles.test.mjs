@@ -106,13 +106,13 @@ test('titles are linked from the menu, drawer, footer, promotions, champions and
 test('every title shows its real belt, credited on its page and on the credits page', () => {
   const belts = json('src/data/title-belts.json');
   const credits = main('/credits/');
-  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['ajpw-tag', 'uwf-heavy', 'czw-tag', 'czw-ultraviolent', 'uwf-tag', 'uwf-tv']);
+  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['mlw-junior', 'ajpw-tag']);
   for (const [id, b] of Object.entries(belts)) {
     const h = main(`/titles/${id}/`), fig = h.slice(h.indexOf('<figure class="belt-big"'), h.indexOf('</figure>'));
     assert.ok(fig.includes(`src="/titles/${id}.webp"`) && existsSync(`dist/titles/${id}.webp`), `${id}: belt`);
     assert.ok(statSync(`public/titles/${id}.webp`).size < 130 * 1024, `${id}: too heavy`);
     assert.ok(b.owner && fig.includes(`Belt design © ${b.owner}`), `${id}: owner`);
-    assert.match(b.source, /^https:\/\/(en|commons)\.wiki[mp]edia\.org\/wiki\/File:/, id);
+    assert.match(b.source, /^https:\/\/((en|commons)\.wiki[mp]edia\.org\/wiki\/File:|prowrestling\.fandom\.com\/wiki\/File:|www\.accelerator3359\.com\/|mlw\.com\/wp-content\/uploads\/)/, id);
     const src = b.source.replaceAll('&', '&#38;');
     for (const p of [fig, credits]) assert.ok(p.includes(b.source) || p.includes(src), `${id}: source`);
     // Only a real free license may be shown as one.
@@ -120,7 +120,7 @@ test('every title shows its real belt, credited on its page and on the credits p
     assert.equal(/background changed/.test(fig), !!b.license, id);
   }
   assert.match(credits, /id="belts"[\s\S]*fair use[\s\S]*take it down/);
-  assert.match(main('/titles/uwf-heavy/'), /belt-none/);
+  assert.match(main('/titles/ajpw-tag/'), /belt-none/);
 });
 
 test('belt pictures stay off share images', () => {
