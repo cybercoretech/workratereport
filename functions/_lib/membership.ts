@@ -14,8 +14,10 @@ const ALIVE = "('active', 'trialing', 'past_due')";
 const alive = (status: string) => ALIVE.includes(`'${status}'`);
 
 export const isLive = (env: Env) => /^[rs]k_live_/.test(env.STRIPE_KEY ?? '');
-/** Off until both secrets are in. With a test key only the owner gets in, because anyone can type a test card. */
-export const openTo = (env: Env, me: Member | null) => Boolean(env.STRIPE_KEY && env.STRIPE_WEBHOOK_SECRET) && (isLive(env) || me?.role === 'admin');
+/** A live key isn't enough to sell to everybody: the owner also has to set STRIPE_OPEN to "yes". */
+export const isPublic = (env: Env) => isLive(env) && env.STRIPE_OPEN === 'yes';
+/** Off until both secrets are in. Before it's public only the owner gets in. A test key is never public, because anyone can type a test card. */
+export const openTo = (env: Env, me: Member | null) => Boolean(env.STRIPE_KEY && env.STRIPE_WEBHOOK_SECRET) && (isPublic(env) || me?.role === 'admin');
 
 export async function stripe<T>(env: Env, path: string, form?: Record<string, string>): Promise<T> {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {

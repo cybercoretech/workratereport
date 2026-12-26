@@ -13,7 +13,7 @@ const sub = (id, who, extra = {}) => (stripe.subs[id] = { id, object: 'subscript
   items: { data: [{ current_period_end: now() + 30 * DAY, price: stripe.prices[1] }] }, ...extra });
 beforeEach(() => {
   stripe = { live: true, prices: PRICES(), subs: {}, sessions: {}, asked: [], down: false };
-  env.STRIPE_KEY = 'rk_live_x'; env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  env.STRIPE_KEY = 'rk_live_x'; env.STRIPE_WEBHOOK_SECRET = 'whsec_test'; env.STRIPE_OPEN = 'yes';
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(url), body = new URLSearchParams(init.body ?? ''), path = u.pathname.slice(4), method = init.method ?? 'GET';
     assert.equal(u.origin, 'https://api.stripe.com'); assert.equal(init.headers.authorization, `Bearer ${env.STRIPE_KEY}`); assert.ok(init.headers['stripe-version']);
@@ -54,6 +54,18 @@ test('with a test key only the owner can try it, because test cards are free', a
   assert.deepEqual([boss.open, boss.test], [true, true]);
   assert.equal((await join('ann')).status, 503);
   assert.equal((await join('boss')).status, 200);
+});
+test('a live key alone opens nothing: the owner has to say yes as well', async () => {
+  for (const say of [undefined, '', 'no', 'true']) {
+    env.STRIPE_OPEN = say;
+    assert.deepEqual([(await get('ann')).open, (await get()).open, (await join('ann')).status], [false, false, 503], String(say));
+  }
+  const boss = await get('boss');
+  assert.deepEqual([boss.open, boss.test, boss.early], [true, false, true]);
+  env.STRIPE_OPEN = 'yes';
+  assert.deepEqual([(await get('ann')).open, (await get('boss')).early], [true, false]);
+  // "yes" doesn't open a test key: test cards are free.
+  env.STRIPE_KEY = 'rk_test_x'; assert.equal((await get('ann')).open, false);
 });
 test('joining sends people to Stripe’s page with the right price and nothing private', async () => {
   const r = await join('ann', 'front', 'year');

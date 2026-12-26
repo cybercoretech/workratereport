@@ -3,7 +3,7 @@
 import { fail, json, type Env } from '../_lib/env';
 import { allow, currentMember, now } from '../_lib/members';
 import { writer } from '../_lib/forum';
-import { FOUNDERS, SEATS, holds, isLive, openTo, priceOf, refresh, seatOf, shownSeat, stripe } from '../_lib/membership';
+import { FOUNDERS, SEATS, holds, isLive, isPublic, openTo, priceOf, refresh, seatOf, shownSeat, stripe } from '../_lib/membership';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const me = await currentMember(env, request), open = openTo(env, me);
@@ -13,7 +13,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     try { await refresh(env, seat.subscription); seat = await seatOf(env, me); } catch (e) { console.error(String(e)); }
   }
   const used = (await env.DB.prepare('SELECT MAX(seat) AS n FROM memberships WHERE live = ?1').bind(Number(isLive(env))).first<{ n: number | null }>())?.n ?? 0;
-  return json({ ok: true, open, test: open && !isLive(env), signedIn: Boolean(me), name: me ? me.display_name || me.handle : null, member: shownSeat(seat), founders: Math.max(0, FOUNDERS - used) });
+  return json({ ok: true, open, test: open && !isLive(env), early: open && isLive(env) && !isPublic(env), signedIn: Boolean(me), name: me ? me.display_name || me.handle : null, member: shownSeat(seat), founders: Math.max(0, FOUNDERS - used) });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {

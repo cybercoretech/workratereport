@@ -21,6 +21,8 @@ export interface Env {
   /** Stripe, for memberships: a restricted key, and the secret that signs its messages. Off until both are set. */
   STRIPE_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
+  /** "yes" lets everybody join with a live key. Until then only the owner can. */
+  STRIPE_OPEN?: string;
   /** Test-only overrides for Google's endpoints (local mock). Never set in production. */
   GOOGLE_AUTH_URL?: string;
   GOOGLE_TOKEN_URL?: string;
