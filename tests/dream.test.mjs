@@ -25,12 +25,13 @@ test('the first 16 are the owner’s, and nothing opens until the owner says so'
   lock('boss');
   assert.deepEqual([(await get('boss')).owner, (await get('boss')).locked, (await open()).status], [false, true, 403]);
 });
-test('opening draws eight matches, with the two sides kept apart', async () => {
+const crossed = (m) => FIRST.modern.includes(m.a) && FIRST.classic.includes(m.b);
+test('opening draws eight matches, each one modern against classic', async () => {
   assert.equal((await open()).status, 200);
   const r = await get(), m = last(r);
   assert.equal(m.length, 8);
-  assert.deepEqual(m.slice(0, 4).flatMap((x) => [x.a, x.b]).sort(), [...FIRST.modern].sort());
-  assert.deepEqual(m.slice(4).flatMap((x) => [x.a, x.b]).sort(), [...FIRST.classic].sort());
+  assert.deepEqual(m.map((x) => x.a).sort(), [...FIRST.modern].sort());
+  assert.deepEqual(m.map((x) => x.b).sort(), [...FIRST.classic].sort());
   assert.equal((await open()).status, 409);
 });
 test('a round closes on a Sunday night in the Pacific time zone, three to ten days away', async () => {
@@ -70,18 +71,31 @@ test('a character can’t vote, and neither can the owner while only looking', a
   await call('boss', 'switch', 'POST', { body: { as: 'member' } });
   assert.equal((await vote('boss', m.id, m.a)).status, 409);
 });
-test('on Sunday the winners go into a new draw, each on their own side', async () => {
+/** Votes so that `n` modern wrestlers go through and the classics take the rest, then the round closes. */
+async function split(n) { for (const [i, m] of last(await get('ann')).entries()) await vote('ann', m.id, i < n ? m.a : m.b); sunday(); return get('ann'); }
+test('on Sunday the winners go into a new draw, modern against classic again', async () => {
   await open();
-  const before = last(await get()), r = await play();
+  const before = last(await get()), r = await split(4), won = before.map((m, i) => (i < 4 ? m.a : m.b));
   assert.deepEqual([r.bracket.round, last(r).length], [1, 4]);
-  const won = before.map((m) => m.a);
-  assert.deepEqual(last(r).slice(0, 2).flatMap((m) => [m.a, m.b]).sort(), won.slice(0, 4).sort());
-  assert.deepEqual(last(r).slice(2).flatMap((m) => [m.a, m.b]).sort(), won.slice(4).sort());
-  assert.deepEqual(r.bracket.rounds[0].map((m) => [m.winner, m.votes_a]), won.map((a) => [a, 1]));
+  assert.ok(last(r).every(crossed));
+  assert.deepEqual(last(r).flatMap((m) => [m.a, m.b]).sort(), [...won].sort());
+  assert.deepEqual(r.bracket.rounds[0].map((m) => m.winner), won);
   // Everybody sees a finished round's score, and the draw stays put.
   const again = await get();
   assert.equal(again.bracket.rounds[0][0].votes_a, 1);
   assert.deepEqual(last(again).map((m) => [m.a, m.b]), last(r).map((m) => [m.a, m.b]));
+});
+test('when one side has more left, only the extras face their own side', async () => {
+  await open();
+  const r = await split(5), m = last(r);
+  assert.equal(m.filter(crossed).length, 3);
+  assert.ok(FIRST.modern.includes(m[3].a) && FIRST.modern.includes(m[3].b));
+  assert.equal(new Set(m.flatMap((x) => [x.a, x.b])).size, 8);
+});
+test('a side that wins every match plays on among itself', async () => {
+  await open();
+  const m = last(await split(0));
+  assert.deepEqual(m.flatMap((x) => [x.a, x.b]).sort(), [...FIRST.classic].sort());
 });
 test('the draw really is random', async () => {
   const seen = new Set();
@@ -125,12 +139,12 @@ test('votes from suspended members don’t count', async () => {
   sunday();
   assert.equal((await get()).bracket.rounds[0][0].winner, all[0].a);
 });
-test('the final is Modern against Classic, and then a new 16 waits for the owner', async () => {
+test('the final crowns a winner, and then a new 16 waits for the owner', async () => {
   await open(); await play(); await play();
   let r = await play();
   assert.equal(r.bracket.round, 3);
   const [f] = last(r);
-  assert.ok(FIRST.modern.includes(f.a) && FIRST.classic.includes(f.b));
+  assert.ok(f.a !== f.b);
   r = await play();
   assert.deepEqual([r.bracket.state, r.bracket.rounds[3][0].winner, r.draft], ['done', f.a, undefined]);
   const { draft } = await get('boss');
@@ -195,7 +209,7 @@ test('The Ref announces the first draw in the Main Event room, once', async () =
   assert.deepEqual([t.thread.room, t.thread.match, t.thread.posts, t.posts.length], ['main-event', null, 1, 1]);
   assert.match(t.thread.title, /^Dream matches: Modern vs\. Classic, \w+ \d{4}$/);
   assert.deepEqual([t.thread.author.name, t.posts[0].author.name, t.posts[0].author.avatar, t.posts[0].author.bot, t.posts[0].author.handle], ['The Ref', 'The Ref', 'preset:the-ref', true, undefined]);
-  assert.equal(t.posts[0].body.match(/ vs\. /g).length, all.length);
+  assert.equal(t.posts[0].body.match(/ vs\. /g).length, all.length); assert.doesNotMatch(t.posts[0].body, /### /);
   assert.match(t.posts[0].body, /Sunday, \w+ \d+/); assert.match(t.posts[0].body, /\/dream\//);
   assert.equal((await call('ann', 'threads', 'GET', { query: '?view=latest' })).threads[0].last_by, 'The Ref');
 });

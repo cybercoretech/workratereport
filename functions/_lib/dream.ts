@@ -38,7 +38,12 @@ export function newSixteen(all: Entrant[], skip: string[]) {
 
 const add = (env: Env, bracket: number, round: number, pairs: string[][]) => pairs.map(([a, b], slot) =>
   env.DB.prepare('INSERT INTO dream_matches (bracket, round, slot, a, b) VALUES (?1, ?2, ?3, ?4, ?5)').bind(bracket, round, slot, a, b));
-const pairs = (list: string[]) => list.flatMap((a, i) => (i % 2 ? [] : [[a, list[i + 1]]]));
+/** A random draw that puts modern (a) against classic (b) for as long as both have someone left. Extras face their own side. */
+export function drawn(names: string[], modern: string[]) {
+  const m = shuffled(names.filter((x) => modern.includes(x))), c = shuffled(names.filter((x) => !modern.includes(x))), n = Math.min(m.length, c.length);
+  const extra = [...m.slice(n), ...c.slice(n)];
+  return [...m.slice(0, n).map((a, i) => [a, c[i]]), ...extra.flatMap((a, i) => (i % 2 ? [] : [[a, extra[i + 1]]]))];
+}
 const tell = 'INSERT INTO member_notices (member, kind, text, created) SELECT m.id, \'dream\', ?1, ?2 FROM members m WHERE m.role = \'admin\'';
 
 /* ---------- The Ref tells the forum ---------- */
@@ -48,9 +53,9 @@ const ROUNDS = ['round one', 'the quarterfinals', 'the semifinals', 'the final']
 const pacific = (t: number, o: Intl.DateTimeFormatOptions) => new Date(t * 1000).toLocaleDateString('en-US', { timeZone: 'Etc/GMT+8', ...o });
 const card = (list: string[][], name: (id: string) => string) => list.map(([a, b]) => `- ${name(a)} vs. ${name(b)}`).join('\n');
 function drawText(round: number, list: string[][], closes: number, name: (id: string) => string) {
-  const half = list.length / 2, vote = `Voting closes Sunday, ${pacific(closes, { month: 'long', day: 'numeric' })}, at 11:59 PM Pacific. [Cast your vote](${SITE}/dream/)`;
-  if (round === FINAL) return `**It’s down to two: Modern against Classic.**\n\n${card(list, name)}\n\n${vote}`;
-  return `**The draw for ${ROUNDS[round]}**\n\n### Modern\n${card(list.slice(0, half), name)}\n\n### Classic\n${card(list.slice(half), name)}\n\n${vote}`;
+  const vote = `Voting closes Sunday, ${pacific(closes, { month: 'long', day: 'numeric' })}, at 11:59 PM Pacific. [Cast your vote](${SITE}/dream/)`;
+  if (round === FINAL) return `**It’s down to two. This is the final.**\n\n${card(list, name)}\n\n${vote}`;
+  return `**The draw for ${ROUNDS[round]}**\n\n${card(list, name)}\n\n${vote}`;
 }
 function resultText(round: Match[], name: (id: string) => string) {
   return round.map((m) => {
@@ -79,7 +84,7 @@ async function announce(env: Env, request: Request, b: Bracket) {
 
 /** Opens a bracket: draws round one and starts the clock. */
 export const openBracket = (env: Env, b: Bracket) => env.DB.batch([
-  ...add(env, b.id, 0, [...pairs(shuffled(JSON.parse(b.modern))), ...pairs(shuffled(JSON.parse(b.classic)))]),
+  ...add(env, b.id, 0, drawn([...JSON.parse(b.modern), ...JSON.parse(b.classic)], JSON.parse(b.modern))),
   env.DB.prepare("UPDATE dream_brackets SET state = 'open', round = 0, closes = ?2 WHERE id = ?1").bind(b.id, closing()),
 ]);
 
@@ -104,7 +109,7 @@ export async function settle(env: Env, request: Request) {
   ]);
   const round = (await matches(env, b)).filter((m) => m.round === b.round);
   if (round.some((m) => !m.winner)) return;
-  const won = round.map((m) => m.winner!), half = won.length / 2;
+  const won = round.map((m) => m.winner!);
   const all = await entrants(env, request), name = namer(all), results = resultText(round, name);
   let jobs;
   if (b.round === FINAL) {
@@ -116,7 +121,7 @@ export async function settle(env: Env, request: Request) {
       ...say(env, b, `**That’s the bell. ${name(won[0])} wins the bracket!**\n\n${results}\n\nA new 16 is on the way.`, t),
     ];
   } else {
-    const draw = b.round === FINAL - 1 ? pairs(won) : [...pairs(shuffled(won.slice(0, half))), ...pairs(shuffled(won.slice(half)))], closes = closing();
+    const draw = drawn(won, JSON.parse(b.modern)), closes = closing();
     jobs = [...add(env, b.id, b.round + 1, draw), env.DB.prepare('UPDATE dream_brackets SET round = ?2, closes = ?3 WHERE id = ?1').bind(b.id, b.round + 1, closes),
       ...say(env, b, `**That’s the bell. Here are the winners from ${ROUNDS[b.round]}:**\n\n${results}\n\n${drawText(b.round + 1, draw, closes, name)}`, t)];
   }

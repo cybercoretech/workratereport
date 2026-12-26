@@ -3,7 +3,7 @@
   const box = document.querySelector('[data-dream]');
   if (!box) return;
   const M = window.WRMember, { json, esc } = M, ROUND = ['Round one', 'Quarterfinals', 'Semifinals', 'The final'];
-  const LEDE = ['Eight of today’s best on one side, eight legends on the other. You vote for who wins each match, and the two sides only meet in the final.', 'Eight left. Who wins?', 'One more win and they’re in the final.', 'The best of today against the best of all those years. One match for the whole thing.'];
+  const LEDE = ['Eight of today’s best against eight legends, and every match is modern against classic. You vote for who wins.', 'Eight left. Who wins?', 'One more win and they’re in the final.', 'Two left. One match for the whole thing.'];
   const credits = document.querySelector('[data-credits]'), lede = document.querySelector('[data-lede]');
   let people = {}, r;
   const who = (id) => people[id] ?? { name: id, src: '/avatars/belt.webp' };
@@ -30,12 +30,12 @@
   function tree(b) {
     const slot = (id, out, bare) => (id ? `<span class="dm-slot${out ? ' is-out' : ''}"><img src="${esc(who(id).src)}" alt="${bare ? esc(who(id).name) + (out ? ', out' : '') : ''}">${bare ? '' : `<b>${esc(who(id).name)}</b>`}</span>` : '<span class="dm-slot is-empty"></span>');
     const half = (s) => `<div class="dm-half${s ? ' is-right' : ''}">${[0, 1, 2].map((k) => {
-      const of = 8 >> k, list = (b.rounds[k] ?? []).slice((s * of) / 2, ((s + 1) * of) / 2);
-      const cells = list.length ? list.flatMap((m) => [m.a, m.b].map((id) => slot(id, m.winner && m.winner !== id, k > 0))) : Array.from({ length: of }, () => slot());
+      const of = 8 >> k, list = b.rounds[k] ?? [];
+      const cells = list.length ? list.map((m) => { const id = s ? m.b : m.a; return slot(id, m.winner && m.winner !== id, k > 0); }) : Array.from({ length: of }, () => slot());
       return `<div class="dm-r dm-r${k}">${cells.join('')}</div>`;
     }).join('')}</div>`;
     const f = b.rounds[3]?.[0];
-    return `<section aria-labelledby="road"><h2 id="road">The road to the final</h2><div class="dm-tree">${half(0)}<div class="dm-mid"><img src="/board/belts/wrw.webp" alt=""><b>Final</b><div>${f ? [f.a, f.b].map((id) => slot(id, f.winner && f.winner !== id, true)).join('') : slot() + slot()}</div></div>${half(1)}</div><p>Every round is a new random draw, so a winner can land anywhere on their side. Nobody knows who’s next until Sunday night.</p></section>`;
+    return `<section aria-labelledby="road"><h2 id="road">The road to the final</h2><div class="dm-tree">${half(0)}<div class="dm-mid"><img src="/board/belts/wrw.webp" alt=""><b>Final</b><div>${f ? [f.a, f.b].map((id) => slot(id, f.winner && f.winner !== id, true)).join('') : slot() + slot()}</div></div>${half(1)}</div><p>Every round is a new random draw, with modern against classic for as long as both have someone left. Nobody knows who’s next until Sunday night.</p></section>`;
   }
 
   function desk() {
@@ -59,8 +59,7 @@
       const done = now.filter((m) => m.mine).length;
       lede.textContent = LEDE[b.round];
       html += `<div class="dm-state"><h2>${ROUND[b.round]}</h2>${r.canVote && !b.waiting ? `<span>${done === now.length ? 'All your votes are in' : `You’ve voted in ${done} of ${now.length}`}</span>` : ''}<span>${b.waiting ? 'Voting is closed' : `Closes ${esc(day(b.closes, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}`}</span></div>`;
-      const half = now.length / 2;
-      html += now.length === 1 ? card(now[0], true) : `<div class="dm-cols"><section><h3>Modern</h3>${now.slice(0, half).map((m) => card(m)).join('')}</section><section><h3 class="is-classic">Classic</h3>${now.slice(half).map((m) => card(m)).join('')}</section></div>`;
+      html += now.length === 1 ? card(now[0], true) : `<div class="dm-cols">${now.map((m) => card(m)).join('')}</div>`;
     }
     if (b) html += tree(b);
     if (r.past?.length) html += `<section class="p-block" aria-labelledby="past"><h2 id="past">Past winners</h2><div><ul class="dm-past">${r.past.map((p) => `<li><b>${esc(who(p.winner).name)}</b> beat ${esc(who(p.beat).name)}, ${esc(day(p.finished, { month: 'long', year: 'numeric' }))}</li>`).join('')}</ul></div></section>`;
