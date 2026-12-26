@@ -1,33 +1,46 @@
 ---
+// The Classic Vault's front: the old promotions in the middle, feuds, shows and belts at the side.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import Block from '../../components/Block.astro';
+import MatchRows from '../../components/MatchRows.astro';
+import PromoRows from '../../components/PromoRows.astro';
+import { pictureFor } from '../../lib/facts';
 import { matches, pick, byRatingDesc } from '../../lib/site';
-const all = (await matches()).filter((m) => m.data.era === 'classic');
+import { editionsOf } from '../../lib/vault';
+import '../../styles/portal.css';
+const all = await matches(), classic = all.filter((m) => m.data.era === 'classic');
 const promos = (await getCollection('promotions')).sort((a, b) => a.data.order - b.data.order);
-const big = promos.filter((p) => p.data.group === 'vault');
-const territories = promos.filter((p) => p.data.group === 'territory');
-const count = (id: string) => all.filter((m) => m.data.promotion.id === id).length;
+const group = (g: string) => promos.filter((p) => p.data.group === g);
+const legends = (await getCollection('wrestlers')).filter((w) => w.data.eras.includes('classic')).map((w) => ({ w, photo: pictureFor(w.id), n: classic.filter((m) => m.data.wrestlers.some((x) => x.id === w.id)).length })).sort((a, b) => b.n - a.n);
+const faces = legends.flatMap(({ w, photo }) => (photo ? [{ w, photo }] : [])).slice(0, 8);
+const feuds = await getCollection('feuds');
+const events = (await getCollection('events')).map((e) => ({ e, n: editionsOf(e, all).length })).sort((a, b) => b.n - a.n || a.e.data.name.localeCompare(b.e.data.name)).slice(0, 8);
 ---
 <Base title="Classic Vault" section="/vault/" vault description="NWA/Crockett, WCW, the WWF and ECW: history, feuds and must-watch matches from 1980 on.">
   <Crumbs trail={[['Classic Vault']]} />
-  <section class="hero vault-hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">Classic Vault · 1980 on</p>
-    <h1>The <em>Vault</em></h1>
-    <p class="lede">Jim Crockett Promotions and the NWA, WCW, the WWF and ECW: Dusty and Flair, Sting, the Four Horsemen, Savage and Steamboat, Bret and Austin, Sabu and RVD. Plus the territories that fed them.</p>
-  </div></section>
-  <section class="section wrap">
-    <SectionHead eyebrow="Vault picks" title="Start here" href="/matches/classic/" />
-    <MatchGrid list={pick(all, 3, byRatingDesc)} />
-  </section>
-  <section class="section wrap">
-    <SectionHead eyebrow="The national promotions" title="Promotions" />
-    <div class="tiles">{big.map((p) => <a class="tile reveal" href={`/vault/${p.id}/`} style="--tile:var(--gold)"><span class="count">{count(p.id)}</span><b>{p.data.short}</b><span>{p.data.years}</span></a>)}</div>
-  </section>
-  <section class="section wrap">
-    <SectionHead eyebrow="Supporting history" title="The territories" href="/vault/territories/" />
-    <div class="tiles">{territories.map((p) => <a class="tile reveal" href={`/vault/${p.id}/`} style="--tile:var(--blue)"><b>{p.data.short}</b><span>{p.data.years}</span></a>)}</div>
-  </section>
+  <Board section="/vault/">
+    <header class="m-tape">
+      <div class="m-crowd">{faces.map(({ w, photo }) => <a href={`/wrestlers/${w.id}/`}><img src={photo.src} width={photo.width} height={photo.height} alt={w.data.name.replace(/"/g, '')} /></a>)}</div>
+      <h1>The Vault</h1>
+      <p>Crockett and the NWA, WCW, the WWF and ECW, plus the territories that fed them. From 1980 on.</p>
+    </header>
+    <div class="portal m-guide">
+      <div class="p-mid">
+        <MatchRows id="best" title="Start here" list={pick(classic, 6, byRatingDesc)} ratings />
+        <p class="p-more"><a href="/matches/classic/">All {classic.length} classic matches</a></p>
+        <PromoRows id="promotions" title="Promotions" groups={[{ name: 'The national companies', list: group('vault') }, { name: 'The territories', list: group('territory') }]} />
+      </div>
+      <div class="p-right">
+        <Block id="feuds" title="Great feuds"><ul class="p-counts">{feuds.map((f) => <li><a href={`/vault/feuds/${f.id}/`}>{f.data.name}</a></li>)}</ul></Block>
+        <Block id="events" title="The big shows"><ul class="p-counts">{events.map(({ e, n }) => <li><a href={`/vault/events/${e.id}/`}>{e.data.name} <b>{n}</b></a></li>)}<li><a href="/vault/events/">Every show</a></li></ul></Block>
+        <Block id="more" title="See also"><ul class="p-counts"><li><a href="/titles/#retired">Retired titles</a></li><li><a href="/wrestlers/legends/">Legends</a></li><li><a href="/wrestlers/factions/">Factions</a></li><li><a href="/dna/">Territory DNA</a></li></ul></Block>
+        <Block id="talk" title="Talk about it"><p>Remember watching it live? Tell us in <a href="/forum/r/vault/">The Vault room</a>.</p></Block>
+      </div>
+    </div>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>

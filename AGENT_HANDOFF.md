@@ -185,6 +185,10 @@ The owner chose **A: Portal** from three mockups. One PR per step:
 
 `/now/` plus the news and dates on the main page: `src/components/Happening.astro`, data in `src/data/happening.json`, tests in `tests/happening.test.mjs`. Rules are in the README. Next: the owner's Highlight and Spotlight posts for the forum, posted only after the owner approves the text.
 
+## The Vault in the forum's style (2026-12-25)
+
+The last section to move over: front, territories, each old promotion (`src/pages/vault/[promo].astro`: story, facts, matches, belts, roster), shows and feuds. `src/components/PromoRows.astro` draws the promotion lists; tests in `tests/vault.test.mjs`. Next, once the owner picks: the forum editor (markdown, pictures and links by rank), then search engine work (sitemap, page descriptions, structured data).
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

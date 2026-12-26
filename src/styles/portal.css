@@ -295,3 +295,8 @@ html[data-board=blue] .board .plogo-text { color: #ffd46b; }
 @media (max-width: 600px) { .n-news:not(.n-small) :is(tr, .b-last) { display: block; } .n-news:not(.n-small) tbody tr { display: grid; grid-template-columns: 84px minmax(0,1fr); } .n-news:not(.n-small) .b-last { grid-column: 2; width: auto; text-align: left; } .n-news:not(.n-small) thead tr { display: block; } .n-news:not(.n-small) thead th:first-child { display: block; } .board .n-news:not(.n-small) thead .b-last { display: none; } }
 .board .n-news .b-main h3 { margin: 0; } .n-news .b-last a { display: block; padding: 3px 0; } .n-news .b-main[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 .n-done > li:first-child, .n-soon > li:first-child { padding-top: 0; } .p-main .plogo { width: 220px; height: 130px; justify-content: center; } .n-done .btn { margin-top: 2px; }
+
+/* the Vault */
+.v-top .plogo { justify-content: center; width: 220px; height: 120px; margin: 0 auto; }
+.v-top .plogo:not(.on-dark, .is-badge) { background: #f2eee6; }
+.m-tape > p { max-width: 68ch; margin-inline: auto; }
