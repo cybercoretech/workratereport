@@ -20,4 +20,4 @@ The rest of the roster was just as good: Ted DiBiase, Steve Williams, Jim Duggan
 
 The next year Mid-South was the top-rated show on Ted Turner's TBS, but Jim Crockett got the Saturday slot. So in March 1986 Watts went national by himself, under a bigger name: the Universal Wrestling Federation. Terry Gordy won its new world title that May. Two rookies, the Blade Runners, passed through as a team. They became Sting and the Ultimate Warrior.
 
-Then oil prices fell, and so did the money in Oklahoma and Louisiana. Watts sold to Jim Crockett Promotions on April 9, 1987. Crockett kept the UWF name on television until December, when its titles were folded away.
+Then oil prices fell, and so did the money in Oklahoma and Louisiana. Watts sold to Jim Crockett Promotions on April 9, 1987. Crockett kept the UWF name on television until December, when its titles were folded away. Herb Abrams used the same name for [a different company](/promotions/uwf-abrams/) from 1990.

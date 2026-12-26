@@ -44,8 +44,8 @@ F={
 'revpro-women':["Undisputed British Women's Championship.jpeg"],'revpro-tag':['Progress SSS 16 2022 - Day 2 170.jpg'],'revpro-cruiser':['エル・ファンタズモ201911.jpg'],
 'pwg-world':['PWG World Championship 2014.jpg'],'pwg-tag':['Pentagon Jr. PWG Tag Team champion.jpg'],'mid-south-la':['NWA Louisiana Heavyweight Championship.png']}
 # Belts Wikipedia has no picture of: (picture, page to credit). The UWF here is Bill Watts' (1986-87), not Herb Abrams' (1990s).
-X='https://static.wikia.nocookie.net/prowrestling/images/%s/revision/latest?format=original'; Y='https://prowrestling.fandom.com/wiki/File:'; Z='https://www.accelerator3359.com/Wrestling/pictures/czwultraviolenttitle.png'; W='https://mlw.com/wp-content/uploads/2026/06/Southern-Crown-Championship.png'
-OTHER={'mlw-southern-crown':(W,W),'uwf-heavy':(X%'3/37/UWF_Heavyweight_Championship_HQ.png',Y+'UWF_Heavyweight_Championship_HQ.png'),'uwf-tag':(X%'9/98/UWF_Tag_Team_Championship_HQ.png',Y+'UWF_Tag_Team_Championship_HQ.png'),
+X='https://static.wikia.nocookie.net/prowrestling/images/%s/revision/latest?format=original'; Y='https://prowrestling.fandom.com/wiki/File:'; Z='https://www.accelerator3359.com/Wrestling/pictures/czwultraviolenttitle.png'
+OTHER={'uwf-heavy':(X%'3/37/UWF_Heavyweight_Championship_HQ.png',Y+'UWF_Heavyweight_Championship_HQ.png'),'uwf-tag':(X%'9/98/UWF_Tag_Team_Championship_HQ.png',Y+'UWF_Tag_Team_Championship_HQ.png'),
 'uwf-tv':(X%'a/ab/UWF_Television_Championship_HQ.png',Y+'UWF_Television_Championship_HQ.png'),'czw-tag':(X%'b/b3/CZW_Tag_Team_Championship.PNG',Y+'CZW_Tag_Team_Championship.PNG'),'czw-ultraviolent':(Z,Z)}
 raw=json.load(open(ROOT/'src/data/title-picks.json')); T=raw if isinstance(raw,list) else raw['titles']
 print('no pick:',[t['id'] for t in T if t['id'] not in F and t['id'] not in OTHER],'unknown:',[k for k in F if k not in {t['id'] for t in T}],flush=True)

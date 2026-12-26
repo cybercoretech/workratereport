@@ -613,5 +613,41 @@
     "website": "https://www.gaora.co.jp/dragongate/",
     "logo": null,
     "logo_rejected": null
+  },
+  "uwf-abrams": {
+    "qid": "Q1670446",
+    "label": "Universal Wrestling Federation",
+    "founded": "1990-08-26",
+    "dissolved": "1996-07-23",
+    "founders": [
+      "Herb Abrams"
+    ],
+    "owners": [],
+    "headquarters": "Marina del Rey",
+    "country": "United States",
+    "website": null,
+    "logo": {
+      "src": "/promotions/uwf-abrams.png",
+      "width": 235,
+      "height": 200,
+      "credit": "Universal Wrestling Federation",
+      "license": "PD",
+      "license_url": null,
+      "source": "https://en.wikipedia.org/wiki/File:Logo_of_the_defunct_Universal_Wrestling_Federation_owned_by_Herb_Abrams_from_1990-1996.jpg"
+    },
+    "logo_rejected": null
+  },
+  "iwa-ms": {
+    "qid": "Q2619824",
+    "label": "Independent Wrestling Association Mid-South",
+    "founded": "1996",
+    "dissolved": null,
+    "founders": [],
+    "owners": [],
+    "headquarters": "Louisville",
+    "country": "United States",
+    "website": null,
+    "logo": null,
+    "logo_rejected": null
   }
 }

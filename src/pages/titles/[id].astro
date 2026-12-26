@@ -78,7 +78,7 @@ const groups = split ? all.map((d) => ({ d, rows: reigns.filter((r) => decade(r.
           <td class="r-where">{!r.vacant && where(r)}</td>
         </tr>))}</tbody>)}
     </table>
-    <p class="t-note">{numbered && reigns.some((r) => !r.vacant && r.no == null) && 'A dash marks a reign the promotion does not count. '}Names are the ones used at the time. {t.promotion === 'mlw' && 'MLW tapes ahead, so a match can air weeks or months after the date shown. '}Checked {fmtFactDate(checked)}. Dates and places: <a href={wikiUrl(t)} rel="noopener" target="_blank">Wikipedia</a>. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
+    <p class="t-note">{numbered && reigns.some((r) => !r.vacant && r.no == null) && 'A dash marks a reign the promotion does not count. '}Names are the ones used at the time. {t.promotion === 'mlw' && 'MLW tapes ahead, so a match can air weeks or months after the date shown. '}{t.note && `${t.note} `}Checked {fmtFactDate(checked)}. Dates and places: <a href={wikiUrl(t)} rel="noopener" target="_blank">Wikipedia</a>. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
     {others.length > 0 && <TitleRows id="others" title={`More ${promo.short} titles`} groups={[{ id: 'others', list: others }]} />}
     <p class="p-more"><a href="/titles/">All {titles.length} titles</a></p>
   </Board>

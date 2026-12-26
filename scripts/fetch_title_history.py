@@ -9,6 +9,7 @@ Titles are listed in src/data/title-picks.json. Only facts are kept: champion, d
 event, place and length of reign. Wikipedia's written notes are never copied.
 Standard library only. One request at a time, slowly.
 """
+import html
 import json
 import re
 import sys
@@ -37,6 +38,41 @@ FIX = {('ajpw-gaora', 35): '2026-11-03'}  # all-japan.co.jp/champ/
 EXTRA = {'czw-tag': [  # czwrestling.com/roster/ (vacant) and Wikipedia's "2026 in professional wrestling"
     {'no': 74, 'champion': 'Post Game (Mike Walker and Vinny Tallota)', 'date': '2026-02-28', 'reign': 3, 'event': 'CZW Blacklight', 'place': None, 'days': 119},
     {'no': None, 'champion': 'Vacant', 'date': '2026-06-27'}]}
+
+# Rows Wikipedia has wrong or missing, checked against wrestling-titles.com, Cagematch and the page's own
+# day counts: title -> {(date, champion): new values, or None to add the row}.
+CHECKED = {
+    'iwams-heavy': {('2003-06-12', 'Chris Hero'): {'date': '2003-07-12'}, ('2007-12-17', 'Eddie Kingston'): {'date': '2007-12-07'},
+                    ('1997-04-03', 'Tower Of Doom'): {'champion': 'Tower of Doom', 'event': 'IWA Crowning of a Champion'}},
+    'iwams-tag': {('2022-05-20', 'GK Fam (Prima Donny and Piper)'): None},
+    'iwams-womens': {('2005-01-05', 'Ariel'): {'date': '2005-01-15'}},
+    'iwams-junior': {('2019-05-28', 'Project Monix'): {'date': '2019-05-16'}, ('2019-06-20', 'Aaron Williams'): {'date': '2019-05-23'}},
+    'iwams-light': {('1997-08-01', 'Tarek the Great'): {'date': '1997-08-14'}, ('2003-03-11', 'Nate Webb'): {'date': '2003-01-11'},
+                    ('1996-10-17', 'El Perro (Tarek The Great)'): {'champion': 'El Perro'}},
+    'iwams-deathmatch': {('2008-06-21', 'Jesse James vs CM Punk'): {'champion': 'Devon Moore'}},  # a prank edit
+}
+COUNT_DAYS = ('uwfa-', 'iwams-')  # lengths are counted from the dates, not copied
+
+
+def checked(id, rows):
+    for (date, who), new in CHECKED.get(id, {}).items():
+        if new is None:
+            row = {'no': 46, 'champion': who, 'date': date, 'reign': 2, 'event': None, 'place': 'Summit, Illinois', 'days': None}
+        else:
+            row = next(r for r in rows if (r['date'], r['champion']) == (date, who))
+            rows.remove(row)
+            row |= new
+        # Back in by date, before anything later. A year on its own ("1996") keeps its place.
+        at = next((i for i, r in enumerate(rows) if len(r['date']) == 10 and (r['date'], r['champion'] != 'Vacant') > (row['date'], True)), len(rows))
+        rows.insert(at, row)
+    if id.startswith(COUNT_DAYS):
+        for r in rows:
+            if 'days' in r:
+                r['days'] = None
+        # Won on the last show: "retired" the same day is not a reign of zero days.
+        if len(rows) > 1 and rows[-1]['champion'] == 'Vacant' and rows[-1]['date'] == rows[-2]['date']:
+            rows.pop()
+    return rows
 
 
 class Tables(HTMLParser):
@@ -142,7 +178,7 @@ def reigns(rows):
         for i, (t, _, span) in line.items():
             k = tidy(t).lower().rstrip(':')
             for key, words in (('no', ('no.', 'no', '#')), ('champion', ('champion', 'champions', 'wrestler', 'wrestlers', 'team')), ('date', ('date', 'date won')),
-                               ('event', ('event',)), ('place', ('location',)), ('reign', ('reign', 'times')), ('days', ('days', 'days held'))):
+                               ('event', ('event',)), ('place', ('location', 'place')), ('reign', ('reign', 'times')), ('days', ('days', 'days held'))):
                 if k in words:
                     head.setdefault(key, i)
     if not {'champion', 'date'} <= set(head):
@@ -159,7 +195,7 @@ def reigns(rows):
         name, no = names(who[0]), tidy(get('no')[0])
         if name.lower() in ('champion', 'champions') or not name:
             continue
-        gone = re.match(r'(?:title )?(vacated|deactivated|vacant|unified|retired|abandoned|inactive|held up)\b', name, re.I)
+        gone = re.match(r'(?:title )?(vacated|deactivated|vacant|unified|retired|abandoned|inactive|stripped|held up)\b', name, re.I)
         days = re.match(r'[<+]?\s*([\d,]+)', tidy(get('days')[0]).replace('≈', ''))
         event = tidy(get('event')[0])
         row = {'no': int(no) if no.isdigit() else None, 'champion': 'Vacant' if gone else name, 'date': when}
@@ -192,6 +228,14 @@ def page(title):
     f.write_text(json.dumps(d))
     time.sleep(.6)
     return d
+
+
+def section(text, name):
+    """The part of a page under one main heading, for pages that list several titles."""
+    if not name:
+        return text
+    parts = re.split(r'(?=<h2\b)', text)
+    return next(x for x in parts if x.startswith('<h2') and name in re.sub(r'<[^>]+>', '', html.unescape(x.split('</h2>')[0])))
 
 
 def save(done):
@@ -236,7 +280,7 @@ def main():
             print('✖', p['id'], d.get('error', {}).get('code'), flush=True)
             continue
         t = Tables()
-        t.feed(d['parse']['text'])
+        t.feed(section(d['parse']['text'], p.get('section')))
         found = max((reigns(r) for r in t.tables), key=len, default=[])
         if len(found) < 1:
             print('✖', p['id'], 'no table of reigns on', d['parse']['title'], flush=True)
@@ -249,6 +293,7 @@ def main():
             last = max((i for i, r in enumerate(found) if r['no']), default=len(found))
             end = next((i for i in range(last, len(found)) if found[i]['champion'] == 'Vacant'), len(found) - 1)
             found = found[:end + 1]
+        found = checked(p['id'], found)
         if p.get('current'):
             champs = now[p['promotion'], p['current']]
             kept = held_back(found, champs, TAPES.get(p['promotion'], RECENT))

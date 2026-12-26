@@ -106,13 +106,15 @@ test('titles are linked from the menu, drawer, footer, promotions, champions and
 test('every title shows its real belt, credited on its page and on the credits page', () => {
   const belts = json('src/data/title-belts.json');
   const credits = main('/credits/');
-  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['mlw-junior', 'ajpw-tag']);
+  assert.deepEqual(picks.map((t) => t.id).filter((id) => !belts[id]), ['mlw-junior', 'ajpw-tag', 'uwfa-world', 'uwfa-tag', 'uwfa-womens', 'uwfa-southern', 'uwfa-north-american', 'uwfa-israeli', 'uwfa-intercontinental', 'uwfa-americas', 'uwfa-mgm', 'uwfa-junior', 'uwfa-minis', 'iwams-heavy', 'iwams-womens', 'iwams-junior', 'iwams-hardcore', 'iwams-tv', 'iwams-deathmatch']);
+  // The owner picked this picture of the Southern Crown belt.
+  assert.match(belts['mlw-southern-crown'].source, /thesmackdownhotel\.com/);
   for (const [id, b] of Object.entries(belts)) {
     const h = main(`/titles/${id}/`), fig = h.slice(h.indexOf('<figure class="belt-big"'), h.indexOf('</figure>'));
     assert.ok(fig.includes(`src="/titles/${id}.webp"`) && existsSync(`dist/titles/${id}.webp`), `${id}: belt`);
     assert.ok(statSync(`public/titles/${id}.webp`).size < 130 * 1024, `${id}: too heavy`);
     assert.ok(b.owner && fig.includes(`Belt design © ${b.owner}`), `${id}: owner`);
-    assert.match(b.source, /^https:\/\/((en|commons)\.wiki[mp]edia\.org\/wiki\/File:|prowrestling\.fandom\.com\/wiki\/File:|www\.accelerator3359\.com\/|mlw\.com\/wp-content\/uploads\/)/, id);
+    assert.match(b.source, /^https:\/\/((en|commons)\.wiki[mp]edia\.org\/wiki\/File:|prowrestling\.fandom\.com\/wiki\/File:|www\.accelerator3359\.com\/|mlw\.com\/wp-content\/uploads\/|www\.thesmackdownhotel\.com\/title-history\/mlw-southern-crown-championship$)/, id);
     const src = b.source.replaceAll('&', '&#38;');
     for (const p of [fig, credits]) assert.ok(p.includes(b.source) || p.includes(src), `${id}: source`);
     // Only a real free license may be shown as one.
