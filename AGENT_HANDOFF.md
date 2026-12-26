@@ -225,7 +225,7 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 
 - The last old-style pages (About and the other text pages, Current, Promotions, Territory DNA, Watch, Lists, Columns, On this day, Me vs. Meltzer, Search, account, member profiles, the writing desk, 404) now use the board. Only `/tributes/` keeps its own quiet look, on purpose.
 - New pages start from `src/components/BoardPage.astro` (trail, heading, intro line, board, style switch). `LinkRows.astro` draws plain rows of links; `MatchRows` takes `notes` (a rank or a reason per match); `PromoRows` takes `base` (where the names link).
-- `.board` sets `--ui` and `--prose` to Verdana, so parts from `global.css` get the board's font by themselves. The extra rules are at the end of `src/styles/portal.css`.
+- `.board` sets `--ui` and `--prose` to Verdana, so parts from `global.css` get the board's font by themselves. The extra rules are in `src/styles/pages.css`, loaded by `BoardPage`.
 - `tests/everypage.test.mjs` fails if any page leaves the board, uses the old hero/card/panel parts, or repeats an id.
 - The board's banner and menus carry `data-pagefind-ignore`, so their words stay out of search results.
 

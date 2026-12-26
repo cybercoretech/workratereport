@@ -6,6 +6,7 @@ import Crumbs from './Crumbs.astro';
 import ForumScripts from './ForumScripts.astro';
 import type { ComponentProps } from 'astro/types';
 import '../styles/portal.css';
+import '../styles/pages.css';
 interface Props extends ComponentProps<typeof Base> {
   /** The heading, when it differs from the title. Set to false if the page draws its own. */
   h1?: string | false; lede?: string; trail?: [string, string?][]; section: string; scripts?: string[];
