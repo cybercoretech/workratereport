@@ -3,4 +3,4 @@ import { getCollection } from 'astro:content';
 import WrestlerList from '../../components/WrestlerList.astro';
 const list = await getCollection('wrestlers');
 ---
-<WrestlerList title="A–Z" lede="Everybody with a profile, by first name." list={list} trail={[['Wrestlers', '/wrestlers/'], ['A–Z']]} />
+<WrestlerList title="A–Z" seo="Wrestlers A to Z" description="Every wrestler profile on The Workrate Report from A to Z: photos, facts, titles won, factions and their best matches." lede="Everybody with a profile, by first name." list={list} trail={[['Wrestlers', '/wrestlers/'], ['A–Z']]} />

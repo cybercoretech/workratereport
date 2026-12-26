@@ -1,4 +1,4 @@
-// Small index for the client-side "On this day" blocks (home, ticker, /on-this-day/).
+// Small index for the client-side "On this day" blocks (home, /on-this-day/).
 import { getEntry } from 'astro:content';
 import { matches } from '../../lib/site';
 import { mmdd } from '../../lib/onthisday';

@@ -30,7 +30,7 @@ const territory = d.group === 'territory';
 const facts = ([['Years', d.years], ['Founded', d.founded], ['Founders', d.founders.join(', ')], ['Owner', d.owner], ['Based', d.based], ['Status', d.status]] as [string, string | undefined][]).filter(([, v]) => v);
 const events = (await getCollection('events')).filter((e) => e.data.promotions.some((x) => x.id === p.id));
 ---
-<Base title={d.name} section="/vault/" vault description={d.summary} search="Promotion">
+<Base title={d.name} seo={`${d.name} history: feuds, shows and stars`} section="/vault/" vault description={`From the Classic Vault: ${d.short}, ${d.years}. ${d.summary}`} search="Promotion">
   <Crumbs trail={[['Classic Vault', '/vault/'], ...(territory ? [['Territories', '/vault/territories/'] as [string, string]] : []), [d.short]]} />
   <Board section="/vault/">
     <header class="m-tape v-top">

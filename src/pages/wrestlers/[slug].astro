@@ -10,9 +10,10 @@ import { matches, byRatingDesc } from '../../lib/site';
 import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import ChampPlates from '../../components/ChampPlates.astro';
-import { nowFor } from '../../lib/champions';
+import { nowFor, titlesHeldBy } from '../../lib/champions';
 import BeltPic from '../../components/BeltPic.astro';
 import { titlesWonBy } from '../../lib/titles';
+import { opening, short } from '../../lib/describe';
 import '../../styles/titles.css';
 import '../../styles/portal.css';
 import { FEATURES } from '../../lib/tributes';
@@ -49,8 +50,13 @@ const factRows = ([
   ['Retired', f.retired_wp],
   ['Trained by', trainers.join(', ') || null],
 ] as [string, string | null | undefined][]).filter(([, v]) => v);
+const bio = opening(w.body), held = titlesHeldBy(w.id)[0];
+const where = (held && `${/^(WWE|AEW|NXT|MLW|NWA|TNA|AAA|IWGP)\b/.test(held.title) ? '' : `${promos.find((p) => p.id === held.promotion)?.data.short ?? ''} `}${held.title}`.trim()) || now?.text.split('.')[0] || promos.map((p) => p.data.short).join(', ');
+const description = short(`${plainName}${where ? ` (${where})` : ''}: ${bio || 'photo, facts, titles won and matches on The Workrate Report.'}`);
+const url = new URL(Astro.url.pathname, Astro.site).href, day = (d?: string | null) => (/^\d{4}-\d\d-\d\d$/.test(d ?? '') ? d : undefined);
+const person = { '@type': 'Person', name: plainName, url, jobTitle: 'Professional wrestler', ...(aka.length && { alternateName: aka }), birthDate: day(f.born), deathDate: day(f.died), ...(w.data.official && { sameAs: [w.data.official] }) };
 ---
-<Base title={w.data.name} section="/wrestlers/" vault={legend && !w.data.eras.includes('modern')} search="Wrestler">
+<Base title={w.data.name} seo={`${plainName}: profile, titles and matches`} description={description} data={{ '@type': 'ProfilePage', url, mainEntity: person }} section="/wrestlers/" vault={legend && !w.data.eras.includes('modern')} search="Wrestler">
   <Crumbs trail={[['Wrestlers', '/wrestlers/'], [legend ? 'Legends' : 'Modern roster', legend ? '/wrestlers/legends/' : '/wrestlers/modern/'], [w.data.name]]} />
   <Board section="/wrestlers/">
     <h1>{w.data.name}</h1>

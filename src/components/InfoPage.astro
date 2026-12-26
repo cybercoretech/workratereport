@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
-interface Props { title: string; eyebrow: string; description?: string }
+interface Props { title: string; eyebrow: string; description: string }
 const { title, eyebrow, description } = Astro.props;
 ---
 <Base title={title} description={description}>

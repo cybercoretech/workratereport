@@ -11,7 +11,7 @@ const all = await matches(); // newest first
 const promos = (await getCollection('promotions')).sort((a, b) => a.data.order - b.data.order).map((p) => ({ ...p, list: all.filter((m) => m.data.promotion.id === p.id) }));
 const groups = [['modern', 'Modern'], ['vault', 'Classic Vault'], ['territory', 'Territories']] as const;
 ---
-<Base title="Matches by promotion" section="/matches/">
+<Base title="Matches by promotion" section="/matches/" description="Pick a promotion and see its best matches: WWE, AEW, New Japan, MLW, WCW, ECW, the NWA and the territories.">
   <Crumbs trail={[['Match Guide', '/matches/'], ['By promotion']]} />
   <Board section="/matches/">
     <h1>By promotion</h1>

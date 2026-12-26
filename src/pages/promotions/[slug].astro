@@ -42,7 +42,7 @@ const rows = ([
 const website = d.website ?? (d.group === 'modern' ? f?.website : null);
 const isVault = d.group !== 'modern';
 ---
-<Base title={d.name} section="/promotions/" vault={isVault} description={d.summary} search="Promotion">
+<Base title={d.name} seo={`${d.name}: company profile`} section="/promotions/" vault={isVault} description={`${d.name} (${d.years}): ${d.summary}`} search="Promotion">
   <Crumbs trail={[['Promotions', '/promotions/'], [d.short]]} />
   <section class:list={['hero', isVault && 'vault-hero']}><div class="hero-glow" aria-hidden="true"></div><div class="wrap pprofile">
     <PromoLogo slug={p.id} short={d.short} size="lg" />

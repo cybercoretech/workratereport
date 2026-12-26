@@ -11,7 +11,7 @@ import '../../../styles/portal.css';
 const all = await matches();
 const feuds = await Promise.all((await getCollection('feuds')).map(async (f) => ({ f, sides: await getEntries(f.data.sides), n: feudMatches(f, all).length })));
 ---
-<Base title="Feuds" section="/vault/" vault>
+<Base title="Feuds" seo="Classic wrestling feuds" section="/vault/" vault description="The great wrestling rivalries of the 1980s and 1990s, with their matches in order and how each feud was settled.">
   <Crumbs trail={[['Classic Vault', '/vault/'], ['Feuds']]} />
   <Board section="/vault/">
     <h1>The great feuds</h1>

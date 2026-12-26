@@ -427,7 +427,6 @@ Every effect is a wrestling moment, built with the techniques from the NCV sites
 | **Card arrival** | Lists, hubs, filters | Staggered rise-in (12 ms steps, capped) whenever a grid fills or a filter changes |
 | **Camera flashes** | 5-star cards on hover; hero | Brief random white flash points, like flashbulbs in the crowd |
 | **Rope progress bar** | Top of every page | The reading-progress bar is a red-white-blue rope that fills as you scroll |
-| **Ticker** | Under the header | A "ON THIS DAY · NEW REVIEW · ME VS. MELTZER" scrolling strip with a pulsing "LIVE" dot (NCV issue strip) |
 | **Era filters** | Classic Vault pages only | A light VHS scanline, a tracking-wobble on hover and warm color on thumbnails; modern pages stay crisp HD |
 | **Count-up stats** | Hubs, About | Matches rated, 5-star count and years watching count up when shown |
 | **Bell** | Optional | "Ding ding" when a Match of the Week video starts. Off by default, with a sound toggle in the menu |

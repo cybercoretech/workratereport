@@ -3,7 +3,7 @@ import '../styles/global.css';
 import BrandMark from '../components/BrandMark.astro';
 import HeaderMenu from '../components/HeaderMenu.astro';
 import { SECTIONS, CONTACT, matches } from '../lib/site';
-import { text } from '../lib/ratings';
+import { short } from '../lib/describe';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -12,7 +12,12 @@ const v = (f: string) => createHash('sha256').update(readFileSync(`public/js/${f
 
 interface Props {
   title: string;
-  description?: string;
+  /** The name in browser tabs and search results, when `title` alone would be unclear or shared with another page */
+  seo?: string;
+  /** One or two sentences no other page uses */
+  description: string;
+  /** Structured data about the page (schema.org) */
+  data?: Record<string, unknown>;
   /** Section href for the active nav state, e.g. "/vault/" */
   section?: string;
   /** VHS flavour on Classic Vault pages */
@@ -22,19 +27,13 @@ interface Props {
   /** Include this page in site search (Pagefind), filed under this type */
   search?: 'Match' | 'Wrestler' | 'Promotion' | 'Territory DNA' | 'Column' | 'List' | 'Faction' | 'Event' | 'Feud' | 'Starter path' | 'Tribute' | 'Title';
 }
-const { title, description = 'A pro wrestling fan site: current champions, wrestler profiles, promotions, match reviews and the NWA, WCW, WWF and ECW vault, from a fan since 1980.', section, vault = false, noindex = false, search } = Astro.props;
-const pageTitle = title === 'Home' ? 'The Workrate Report: By a fan. For the fans. Since 1980.' : `${title} · The Workrate Report`;
+const { title, seo = title, data, section, vault = false, noindex = false, search } = Astro.props;
+const description = short(Astro.props.description);
+const pageTitle = title === 'Home' ? 'The Workrate Report: By a fan. For the fans. Since 1980.' : `${seo} · The Workrate Report`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/og-card.png?v=fans', Astro.site);
 
-// Ticker: newest reviews + anything with a Meltzer rating
-const all = await matches();
-const ticker = all.slice(0, 6).map((m) => ({
-  tag: m.data.era === 'classic' ? 'From the vault' : 'New',
-  text: m.data.title,
-  extra: m.data.meltzer_rating !== null ? `Meltzer ${text(m.data.meltzer_rating)}` : m.data.event,
-  href: `/matches/${m.id}/`,
-}));
+const latest = (await matches()).slice(0, 6);
 const isActive = (href: string) => (section ? section === href : Astro.url.pathname.startsWith(href));
 ---
 <!doctype html>
@@ -52,6 +51,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex, nofollow" />}
+  {data && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')} />}
   <meta name="theme-color" content="#111014" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Workrate Report" />
@@ -118,15 +118,6 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
       </div>
     </div>
   </header>
-
-  <div class="ticker" role="region" aria-label="Latest from The Workrate Report">
-    <span class="ticker-live"><i aria-hidden="true"></i>Live</span>
-    <div class="ticker-viewport">
-      <ul class="ticker-track">
-        {ticker.map((t) => <li><b>{t.tag}</b><a href={t.href}>{t.text}</a><span class="muted">{t.extra}</span></li>)}
-      </ul>
-    </div>
-  </div>
 
   <div class="drawer-scrim" hidden></div>
   <aside id="siteDrawer" class="drawer" data-open="false" aria-label="Site navigation">
@@ -202,6 +193,10 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
             <ul>{s.sub.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
           </div>
         ))}
+        <div>
+          <h4><a href="/matches/all/">Latest matches</a></h4>
+          <ul data-latest>{latest.map((m) => <li><a href={`/matches/${m.id}/`}>{m.data.title}</a></li>)}</ul>
+        </div>
         <div>
           <h4>The Report</h4>
           <ul>

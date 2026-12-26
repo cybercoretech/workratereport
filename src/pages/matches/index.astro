@@ -15,7 +15,7 @@ const years = [...new Set(all.map(year))].sort((a, b) => b - a);
 const best = pick(all, 6, byRatingDesc), newest = all.filter((m) => !best.includes(m)).slice(0, 6);
 const eras = (['modern', 'classic'] as const).map((e) => ({ href: `/matches/${e}/`, label: e === 'modern' ? 'Modern era' : 'Classic era', n: all.filter((m) => m.data.era === e).length }));
 ---
-<Base title="Match Guide" section="/matches/">
+<Base title="Match Guide" seo="Wrestling match guide" section="/matches/" description={`${all.length} wrestling matches worth your time, from 1980s NWA classics to this month’s WWE and AEW, with star ratings and official video.`}>
   <Crumbs trail={[['Match Guide']]} />
   <Board section="/matches/">
     <h1>The Match Guide</h1>

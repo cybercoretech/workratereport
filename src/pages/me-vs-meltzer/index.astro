@@ -20,7 +20,7 @@ const byPromo = Object.entries(both.reduce<Record<string, number[]>>((acc, m) =>
   .map(([id, g]) => ({ id, n: g.length, avg: g.reduce((a, b) => a + b, 0) / g.length })).sort((a, b) => b.n - a.n);
 const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n).toFixed(2)}`;
 ---
-<Base title="Me vs. Meltzer" section="/me-vs-meltzer/">
+<Base title="Me vs. Meltzer" seo="Me vs. Dave Meltzer: star ratings compared" section="/me-vs-meltzer/" description="Our star ratings next to Dave Meltzer’s, match by match. Our scale stops at five stars; see where we agree and where we don’t.">
   <Crumbs trail={[['Me vs. Meltzer']]} />
   <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
     <p class="eyebrow">Me vs. Meltzer</p>

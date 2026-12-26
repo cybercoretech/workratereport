@@ -3,4 +3,4 @@ import { getCollection } from 'astro:content';
 import WrestlerList from '../../components/WrestlerList.astro';
 const list = (await getCollection('wrestlers')).filter((w) => w.data.eras.includes('modern'));
 ---
-<WrestlerList title="Modern roster" lede="Active and recent stars across WWE, AEW, New Japan and beyond." list={list} trail={[['Wrestlers', '/wrestlers/'], ['Modern roster']]} />
+<WrestlerList title="Modern roster" seo="Modern wrestlers" description="Today’s wrestlers from WWE, AEW, New Japan, MLW and beyond: profiles with facts, titles won and their best matches." lede="Active and recent stars across WWE, AEW, New Japan and beyond." list={list} trail={[['Wrestlers', '/wrestlers/'], ['Modern roster']]} />

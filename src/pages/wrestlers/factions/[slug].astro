@@ -18,7 +18,7 @@ const all = await matches();
 const list = all.filter((m) => m.data.wrestlers.some((w) => members.some((x) => x.id === w.id)));
 const faces = members.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 8);
 ---
-<Base title={f.data.name} section="/wrestlers/" vault search="Faction">
+<Base title={f.data.name} seo={`${f.data.name} (${f.data.years})`} description={`${f.data.name}, ${f.data.years}. ${f.data.summary}`} section="/wrestlers/" vault search="Faction">
   <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['Factions', '/wrestlers/factions/'], [f.data.name]]} />
   <Board section="/wrestlers/">
     <header class="m-tape">

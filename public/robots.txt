@@ -1,3 +1,7 @@
 User-agent: *
 Disallow: /desk/
 Disallow: /api/
+Allow: /api/forum
+Allow: /api/me$
+
+Sitemap: https://workratereport.com/sitemap.xml

@@ -241,21 +241,6 @@ p { margin: 0 0 1em; }
 .pyro-toggle [data-pyro-state] { color: var(--gold); }
 .drawer-contact { margin-top: 24px; font-size: 14px; color: var(--muted); }
 
-/* ---------- ticker ---------- */
-.ticker { border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--panel), var(--ink) 40%); overflow: hidden; display: flex; height: 38px; align-items: center; font: 700 12px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; }
-.ticker-live { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 100%; background: var(--red); color: #fff; position: relative; z-index: 1; }
-.ticker-live i { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-.pyro .ticker-live i { animation: live-pulse 1.4s ease-in-out infinite; }
-@keyframes live-pulse { 50% { opacity: .35; } }
-.ticker-viewport { display: flex; overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.ticker-track { display: flex; gap: 42px; padding-right: 42px; white-space: nowrap; flex: none; list-style: none; margin: 0; }
-.ticker-track li { display: flex; gap: 10px; align-items: center; color: var(--soft); }
-.ticker-track b { color: var(--gold); font-weight: 700; }
-.ticker-track a { color: inherit; text-decoration: none; }
-.ticker-track a:hover { color: var(--canvas); }
-.pyro .ticker-track { animation: ticker 48s linear infinite; }
-.pyro .ticker:hover .ticker-track { animation-play-state: paused; }
-@keyframes ticker { to { transform: translateX(-100%); } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 7vw, 90px); border-bottom: 1px solid var(--line); --spot-x: 50%; --spot-y: 30%; }
