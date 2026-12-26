@@ -15,13 +15,16 @@
     return { status: res.status, ...body };
   };
   const here = () => location.pathname + location.search;
-  let me = null;
+  let me = null, sw = null;
 
   /* ---------- header button ---------- */
   async function header() {
     const slot = $('[data-account]');
     const r = await json('/api/me');
     me = r.member || null;
+    // Only the owner's own session gets this from the server.
+    const at = r.switch && document.querySelector('[data-switch-src]')?.dataset.switchSrc;
+    if (at) { sw = r.switch; ready.then(() => document.head.append(Object.assign(document.createElement('script'), { src: at }))); }
     if (!slot) return;
     if (me) {
       slot.innerHTML = `<a class="account-btn" href="/account/" aria-label="Your account: ${esc(me.display_name)}"><img src="${avatar(me.avatar)}" alt="" width="30" height="30" /><span>${esc(me.display_name)}</span></a>`;
@@ -87,7 +90,7 @@
     el.innerHTML = `
       <div class="member-head">
         <img class="member-avatar" src="${avatar(m.avatar)}" alt="" width="128" height="128" />
-        <div><p class="muted">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>
+        <div><p class="muted">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>${m.player ? `<p class="f-player">WRW character, played by ${esc(m.player)}</p>` : ''}
         ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : me ? '<button type="button" class="linkish" data-report-member>Report this member</button>' : ''}${!r.self && me?.unlocked ? ' <button type="button" class="linkish" data-member-tools>Member tools</button>' : ''}</div>
       </div>
       ${m.hidden ? '<p class="placeholder">This profile is private.</p>' : `
@@ -110,5 +113,5 @@
     document.dispatchEvent(new CustomEvent('wr:member', { detail: me }));
     return me;
   });
-  window.WRMember = { json, avatar, esc, ready, get me() { return me; } };
+  window.WRMember = { json, avatar, esc, ready, get me() { return me; }, get switch() { return sw; } };
 })();

@@ -22,6 +22,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const w = await writer(env, request);
   if (w instanceof Response) return w;
+  if (w.me.played_by) return fail(403, 'Characters can’t try out');
   const { me, body } = w, t = await tryoutOf(env, me.id);
   const show = async () => json({ ok: true, signedIn: true, ...view(await tryoutOf(env, me.id)) });
 

@@ -7,8 +7,8 @@ import { idOf, isMod, mayPost, text, writer } from '../../../_lib/forum';
 import { keepPictures, readyPictures } from '../../../_lib/pictures';
 import { closed, enforce, heldText, hidByRef, judge, withPictures } from '../../../_lib/ref';
 
-interface Row { id: number; thread: number; author: string | null; role: string | null; body: string; state: string; moderated: number; first: number; posts: number; locked: number; hidden: number }
-const load = (env: Env, id: number) => env.DB.prepare(`SELECT p.id, p.thread, p.author, p.body, p.state, p.moderated, m.role, t.posts, t.locked, t.hidden,
+interface Row { id: number; thread: number; author: string | null; player: string | null; role: string | null; body: string; state: string; moderated: number; first: number; posts: number; locked: number; hidden: number }
+const load = (env: Env, id: number) => env.DB.prepare(`SELECT p.id, p.thread, m.played_by AS player, p.author, p.body, p.state, p.moderated, m.role, t.posts, t.locked, t.hidden,
   (t.match_id IS NULL AND p.id = (SELECT MIN(id) FROM forum_posts WHERE thread = p.thread)) AS first
   FROM forum_posts p JOIN forum_threads t ON t.id = p.thread LEFT JOIN members m ON m.id = p.author WHERE p.id = ?1`).bind(id).first<Row>();
 
@@ -75,6 +75,8 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env, params })
   if (w instanceof Response) return w;
   const p = await load(env, idOf(params.id));
   if (!p || p.state !== 'ok' || p.hidden) return fail(404, 'No such post');
+  if (w.me.played_by) return fail(403, 'Characters can’t vote. Switch back to yourself first.');
+  if (p.player === w.me.id) return fail(422, 'That’s your own character');
   if ('stars' in w.body) {
     const { stars } = w.body, t = now();
     if (p.author === w.me.id) return fail(422, 'You can’t rate your own post');

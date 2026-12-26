@@ -93,7 +93,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <script is:inline src={`/js/menu.js?v=${v('menu.js')}`} defer></script>
   <script is:inline src={`/js/pyro.js?v=${v('pyro.js')}`} defer></script>
   <script is:inline src={`/js/onthisday.js?v=${v('onthisday.js')}`} defer></script>
-  <script is:inline src={`/js/member.js?v=${v('member.js')}`} defer></script>
+  <script is:inline src={`/js/member.js?v=${v('member.js')}`} data-switch-src={`/js/switch.js?v=${v('switch.js')}`} defer></script>
 </head>
 <body class:list={[vault && 'vault-scope']}>
   <a class="skip-link" href="#main">Skip to content</a>

@@ -276,6 +276,14 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Tributes, and the profiles of the people in `tributes.json`, always keep the plain WRW card. Tested.
 - Our title belt picture is called `champions`, because a test keeps anything named `titles` (real belts) out of shared links.
 
+## The owner's switch and WRW characters (2026-12-26)
+- Branch `feat/owner-switch`. **Migration 0009 must be on the live database before this is merged** (sign-in reads the new columns). It also adds TheLegendKiller.
+- `signedIn()` is who the session really belongs to; `currentMember()` is who the request counts as. Use `currentMember()` everywhere except the switch itself.
+- Post as: a character is a member with `played_by` set and a `google_sub` nobody can sign in with. It has no staff powers and can't rate, thank or try out. Every post and its profile say "WRW character, played by Darkstar". It isn't counted as a member or as online.
+- View as: visitor, member or moderator. Read only: any change is refused until the owner switches back.
+- Switching needs the staff tools unlocked and is in the action log. Going back to Darkstar always works. Only the owner's own `/api/me` mentions the switch, and `switch.js` loads only then.
+- TheLegendKiller holds the Global belt. When a real SuperMod joins, take it off the character first (one holder per belt).
+
 ## About page (2026-12-26)
 
 - The owner's story, from their own notes; dates checked against Wikipedia. Never add memories or opinions they didn't give.

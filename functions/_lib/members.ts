@@ -23,16 +23,37 @@ export interface Member {
   muted_until: number; banned_until: number; ban_reason: string; media_ok: number; media_off_until: number;
   /** From the session: its key, when it signed in, and until when the staff tools are unlocked. */
   session: string; signed_in: number; staff_until: number;
+  /** On characters: the id of whoever plays them, and that person's name. */
+  played_by: string | null; player?: string;
+  /** From the session, the owner's only: '' | view:<role> | a character's id. */
+  acting: string;
 }
+/** Who the owner can see the site as. */
+export const VIEWS = ['visitor', 'member', 'moderator'];
 
-export async function currentMember(env: Env, request: Request): Promise<Member | null> {
+/** Who this session really belongs to, whatever the owner's switch says. */
+export async function signedIn(env: Env, request: Request): Promise<Member | null> {
   const token = cookie(request, MEMBER_COOKIE);
   if (!token || token.length > 100) return null;
   const row = await env.DB.prepare(
-    `SELECT m.*, s.token_hash AS session, s.created AS signed_in, s.staff_until FROM member_sessions s JOIN members m ON m.id = s.member WHERE s.token_hash = ?1 AND s.expires > ?2`,
+    `SELECT m.*, s.token_hash AS session, s.created AS signed_in, s.staff_until, s.acting FROM member_sessions s JOIN members m ON m.id = s.member WHERE s.token_hash = ?1 AND s.expires > ?2`,
   ).bind(await sha256(token), now()).first<Member>();
   if (!row || row.banned) return null;
   return row;
+}
+
+/** Who this request counts as. Only the owner can count as somebody else, and never with more power than their own.
+ * A character has no staff powers. While the owner looks at the site as somebody else, nothing can be changed. */
+export async function currentMember(env: Env, request: Request): Promise<Member | null> {
+  const real = await signedIn(env, request);
+  if (!real?.acting || real.role !== 'admin') return real;
+  if (real.acting.startsWith('view:')) {
+    const role = real.acting.slice(5);
+    if (role === 'visitor' || !VIEWS.includes(role) || request.method !== 'GET') return null;
+    return { ...real, role, title: '', staff_until: role === 'moderator' ? real.staff_until : 0 };
+  }
+  const c = await env.DB.prepare('SELECT * FROM members WHERE id = ?1 AND played_by = ?2 AND banned = 0').bind(real.acting, real.id).first<Member>();
+  return c ? { ...c, role: 'member', player: real.display_name || real.handle, session: real.session, signed_in: 0, staff_until: 0, acting: real.acting } : real;
 }
 
 export async function createMemberSession(env: Env, memberId: string) {
@@ -68,6 +89,7 @@ export const publicMember = (m: Member) => ({
   handle: m.handle, display_name: m.display_name || m.handle, bio: m.bio, avatar: m.avatar,
   favorite_era: m.favorite_era, favorite_promotion: m.favorite_promotion, favorite_wrestler: m.favorite_wrestler,
   watching_since: m.watching_since, signature: m.signature, role: m.role, joined: m.created,
+  ...(m.player && { player: m.player }),
 });
 
 // The bot's own face, the-ref, isn't here: nobody else may wear it.

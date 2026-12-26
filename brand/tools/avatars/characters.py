@@ -198,5 +198,34 @@ def the_manager():
     blob([((1.06,-.22,-1.12),(.24,.24,.46),(0,.12,0))],pl,.03); ball((1.01,-.36,-.80),(.20,.18,.075),(.2,.1,0),wh)
 
 
+def the_legend_killer():
+    """The WRW Global Champion: a hooded villain in a black and gold ring robe. Members can't pick this one."""
+    set_(97,.0,-.10); sk=clay((.52,.30,.215)); head(sk,jaw=.52,chin=.06,cheek=.03,neck=.40,wide=.98)
+    rb=clay((.010,.009,.013),.42,.35,.0); rb.b.inputs['Sheen Weight'].default_value=.5; g=gold()
+    blob([((0,.20,-1.50),(1.08,.52,.68))]+[((s*.88,.17,-1.30),(.48,.44,.48)) for s in(-1,1)]+[((s*.48,.18,-.95),(.50,.36,.25),(0,s*.38,0)) for s in(-1,1)],rb,.03)
+    ball((0,-.18,-1.24),(.27,.22,.56),mat=sk)
+    for s in(-1,1): roll([(s*.50,-.18,-.74),(s*.37,-.40,-1.00),(s*.20,-.48,-1.38),(s*.07,-.49,-1.8)],.135,rb,(.8,1.2,1.05,.7)); roll([(s*.42,-.26,-.74),(s*.27,-.47,-1.00),(s*.11,-.54,-1.38),(s*.0,-.55,-1.8)],.030,g)
+    # the hood: a shell from jaw to jaw, closing behind the head
+    na,nt=48,18; cx=lambda a,t:(.90*math.sqrt(max(0,1-t*t*.99))*math.sin(a),-.40+1.20*t+.10*math.cos(a)*(1-t)*-1,Z-.04+1.02*math.sqrt(max(0,1-t*t*.99))*math.cos(a)*(1.04 if math.cos(a)>0 else .98))
+    A=np.linspace(-2.52,2.52,na); v=[cx(a,t) for t in np.linspace(0,1,nt) for a in A]
+    f=[(j*na+i,j*na+i+1,(j+1)*na+i+1,(j+1)*na+i) for j in range(nt-1) for i in range(na-1)]
+    o=mesh(v,f,rb); mod(o,'SOLIDIFY',thickness=.07); tube([cx(a,0) for a in A[::3]],.046,g)
+    # black war paint, then the eyes glaring out of it
+    pt=clay((.012,.010,.012),.55,.4,.0)
+    for s in(-1,1):
+        ball((s*.235,-.475,Z+.09),(.215,.115,.165),(0,s*-.2,0),pt); ball((s*.27,-.485,Z-.13),(.055,.085,.20),(0,s*.12,0),pt)
+        eye(s,.225,-.50,Z+.085,.150,(.55,.30,.02),(.0,-.02),-.40,-.42,pt,-.50)
+    bk=clay((.014,.010,.009),.5,.6)
+    for s in(-1,1): roll([(s*.07,-.655,Z+.225),(s*.23,-.65,Z+.345),(s*.42,-.52,Z+.415)],.062,bk,(1.1,1.2,.5))
+    blob([((0,-.62,Z-.10),(.125,.18,.115)),((.02,-.59,Z+.05),(.075,.10,.17))],sk,.02)
+    # goatee and a sneer with one gold tooth
+    for s in(-1,1): roll([(s*.03,-.64,Z-.255),(s*.17,-.62,Z-.275),(s*.29,-.53,Z-.37),(s*.28,-.50,Z-.56)],.052,bk,(.9,1,.9,.8))
+    blob([((0,-.50,Z-.68),(.21,.13,.12)),((0,-.52,Z-.82),(.12,.10,.12))],bk,.022)
+    dk=Mat((.05,.004,.006),0,.5); roll([(-.19,-.555,Z-.45),(0,-.600,Z-.44),(.15,-.575,Z-.395),(.24,-.52,Z-.335)],.050,dk,(.3,1,1.1,.4)); tm=Mat((.84,.79,.68),0,.2,.5)
+    for i in range(5): b=box(.060,.05,.060,g if i==3 else tm,.012); b.location=(-.10+i*.064,-.612+.014*abs(i-1.5),Z-.440+.011*i)
+    # an old scar over one eye
+    sc=clay((.60,.22,.17),.4,.1); roll([(-.38,-.50,Z+.48),(-.33,-.56,Z+.30)],.018,sc,(.4,1)); roll([(-.36,-.53,Z-.10),(-.40,-.47,Z-.30)],.018,sc,(1,.3))
+
+
 if __name__ == '__main__':
     render(globals())

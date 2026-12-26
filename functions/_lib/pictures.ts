@@ -18,7 +18,7 @@ export interface Limits { links: number | null; pictures: number; note: string }
 const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 /** What a member may put in one post. `links: null` means no limit. */
 export async function limitsOf(env: Env, me: Member): Promise<Limits> {
-  if (level(me.role)) return { links: null, pictures: 4, note: '' };
+  if (level(me.role) || me.played_by) return { links: null, pictures: 4, note: '' };
   const t = now(), top = BOARD.ranks[BOARD.ranks.length - 1];
   if (me.media_off_until > t) return { links: 0, pictures: 0, note: `The staff turned off links and pictures for you until ${new Date(me.media_off_until * 1000).toUTCString().slice(5, 16)}.` };
   if (me.media_ok) return { links: top.links, pictures: top.pictures, note: '' };

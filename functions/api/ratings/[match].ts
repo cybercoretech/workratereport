@@ -25,6 +25,7 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env, params })
   if (request.headers.get('origin') !== new URL(request.url).origin) return fail(403, 'Bad origin');
   const m = await currentMember(env, request);
   if (!m) return fail(401, 'Sign in to rate matches');
+  if (m.played_by) return fail(403, 'Characters can’t vote. Switch back to yourself first.');
   const id = String(params.match);
   if (!(await knownMatch(env, request, id))) return fail(404, 'Unknown match');
   if (!(await allow(env, `rate:${m.id}`, 60, 3600))) return fail(429, 'Too many ratings in an hour. Try again later.');
