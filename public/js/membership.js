@@ -7,6 +7,7 @@
   const OPTIONS = [['front', 'month', 5, 'Front Row, $5 a month'], ['front', 'year', 45, 'Front Row, $45 a year. Three months free'], ['ringside', 'month', 3, 'Ringside, $3 a month']];
   const NAME = { front: 'Front Row', ringside: 'Ringside' }, OOPS = 'No connection. Try again.';
   const day = (d) => d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }), at = (t) => day(new Date(t * 1000));
+  const dayOf = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), usd = (c) => (c % 100 ? (c / 100).toFixed(2) : c / 100);
   const send = (body) => json('/api/membership', { method: 'POST', body: JSON.stringify(body) }).catch(() => ({ error: OOPS }));
   const put = (k, text) => { $(`[data-s="${k}"]`).textContent = text; }, state = (html) => { const e = $('[data-state]'); e.innerHTML = html; e.hidden = !html; };
   const signIn = (back) => `<a href="/api/auth/google?return=${encodeURIComponent(back)}">Sign in with Google</a> first, so your seat goes to the right person.`;
@@ -26,6 +27,10 @@
     for (const e of all('[data-buy]')) e.hidden = !r.open || Boolean(r.member?.active);
     for (const e of all('[data-soon]')) { e.hidden = r.open && !r.member?.active; if (r.member?.active) e.textContent = e.closest('li').querySelector('h3').textContent === r.member.name ? 'This is your seat' : 'Switch under Your membership'; }
     $('[data-mine]').hidden = !r.member;
+    if (r.sale) {
+      $('[data-sale]').hidden = false; $('[data-until]').textContent = dayOf(r.sale.until);
+      for (const [plan, was, more] of [['ringside', 3, ''], ['front', 5, '. Or $45 for the whole year']]) $(`[data-price="${plan}"]`).innerHTML = `<s><span class="visually-hidden">Regular price </span>$${was}</s> <b>$${usd(r.sale.prices[plan])}</b> a month for your first ${r.sale.months} months, then $${was}${more}`;
+    }
     if (r.open && !r.founders) $('[data-founding]').hidden = true;
   }
 
@@ -36,13 +41,14 @@
     if (r.member?.active) return state('You already have a seat. <a href="/membership/yours/">Go to your membership</a>.');
     const form = $('[data-form]'), msg = $('[data-msg]');
     let [plan, per, price] = OPTIONS.find((o) => o[0] === want) ?? OPTIONS[0];
-    $('[data-options]').innerHTML = OPTIONS.map(([p, t, , text]) => `<label class="mb-opt"><input type="radio" name="seat" value="${p}-${t}"${p === plan && t === per ? ' checked' : ''}> ${text}</label>`).join('');
+    const low = (p = plan, t = per) => (t === 'month' && r.sale ? usd(r.sale.prices[p]) : 0);
+    $('[data-options]').innerHTML = OPTIONS.map(([p, t, full, name]) => [p, t, low(p, t) ? `${NAME[p]}, $${low(p, t)} a month for ${r.sale.months} months, then $${full}` : name]).map(([p, t, text]) => `<label class="mb-opt"><input type="radio" name="seat" value="${p}-${t}"${p === plan && t === per ? ' checked' : ''}> ${text}</label>`).join('');
     const draw = () => {
-      const next = new Date(), d = next.getDate();
-      next.setMonth(next.getMonth() + (per === 'year' ? 12 : 1));
+      const next = new Date(), d = next.getDate(), cut = low();
+      next.setMonth(next.getMonth() + (per === 'year' ? 12 : cut ? r.sale.months : 1));
       if (next.getDate() !== d) next.setDate(0); // January 31 renews on the last day of February
-      put('seat', NAME[plan]); put('now', `$${price}.00`); put('then', `$${price}.00 every ${per}, starting ${day(next)}, until you cancel`);
-      put('agree', `I’m 18 or older, and I understand this renews at $${price} every ${per} until I cancel.`);
+      put('seat', NAME[plan]); put('now', `$${cut || price}.00`); put('then', `${cut ? `$${cut}.00 a month until ${day(next)}. From that day, ` : ''}$${price}.00 every ${per}${cut ? '' : `, starting ${day(next)}`}, until you cancel`);
+      put('agree', `I’m 18 or older, and I understand this renews at ${cut ? `$${cut} a month for the first ${r.sale.months} months, then ` : ''}$${price} every ${per} until I cancel.`);
       stub({ plan, name: r.name, founder: r.founders > 0, since: r.member?.since ?? Date.now() / 1000, seat: r.member?.seat });
     };
     form.addEventListener('change', (ev) => { if (ev.target.name !== 'seat') return; [plan, per, price] = OPTIONS.find((o) => `${o[0]}-${o[1]}` === ev.target.value); form.elements.agree.checked = false; draw(); });
@@ -50,7 +56,7 @@
       ev.preventDefault();
       const b = form.querySelector('button');
       b.disabled = true; msg.textContent = '';
-      const x = await send({ action: 'join', plan, per, agree: form.elements.agree.checked });
+      const x = await send({ action: 'join', plan, per, agree: form.elements.agree.checked, sale: low() > 0 });
       if (x.ok && leave(x.url)) return;
       b.disabled = false; msg.textContent = x.error || 'That didn’t work. Try again.';
     });
@@ -74,7 +80,7 @@
       stub({ ...m, name: r.name });
       put('seat', `${m.name}, $${m.amount / 100} a ${m.per}`);
       put('status', !m.active ? 'Ended' : m.late ? 'Your last payment didn’t go through. Check your card under Manage membership' : m.ending ? `Canceled. Your seat is yours until ${at(m.until)}` : 'Active');
-      put('next', !m.active || m.ending ? 'None' : m.late ? 'Stripe will try your card again' : `$${(m.amount / 100).toFixed(2)} on ${at(m.until)}`);
+      put('next', !m.active || m.ending ? 'None' : m.late ? 'Stripe will try your card again' : `${m.next == null ? '' : `$${(m.next / 100).toFixed(2)} on `}${at(m.until)}`);
       $('[data-shown]').checked = m.shown; $('[data-showbox]').hidden = !m.active; $('[data-again]').hidden = m.active;
     };
     state(esc(words) || (r.member.active ? '' : 'Your seat has ended. Your stub number is still yours if you come back.'));
@@ -102,7 +108,7 @@
     });
     return;
   }
-  json('/api/membership').catch(() => ({})).then((r) => {
+  json(`/api/membership${view === 'yours' ? '?next' : ''}`).catch(() => ({})).then((r) => {
     if (!r.ok) { if (view !== 'seats') state('This didn’t load. Refresh the page to try again.'); return; }
     $('[data-test]').hidden = !r.test && !r.early;
     if (r.early) $('[data-test]').textContent = 'Not open yet: only you can see this. The Stripe key is live, so a real card is really charged.';

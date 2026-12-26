@@ -12,18 +12,19 @@ import '../../styles/membership.css';
   <p class="mb-test" data-test hidden>Test mode. Only you can see the buttons, and no real money moves.</p>
   <header class="mb-top"><div><h1>Get a seat closer to the ring</h1><p>The Workrate Report is free, and it stays free. A membership helps pay for it, and gets you a few extras with your name on them.</p><p class="mb-go"><a class="btn" href="#seats">See the seats</a><a class="btn ghost" href="/membership/yours/" data-mine hidden>Your membership</a></p></div><Stub /></header>
   <section aria-labelledby="seats"><h2 id="seats">Pick your seat</h2>
+    <div class="mb-sale" data-sale hidden><img src="/brand/sale-tag.webp" alt="" width="288" height="420" /><div><h3>Opening sale</h3><p>Join by <b data-until></b> and your first three months cost less. After that you pay the regular price. For new members who pay by the month.</p></div></div>
     <ol class="mb-tiers">
-      <li><img src="/avatars/chair.webp" alt="" loading="lazy" /><h3>Ringside</h3><p class="mb-price"><b>$3</b> a month</p>
+      <li><img src="/avatars/chair.webp" alt="" loading="lazy" /><h3>Ringside</h3><p class="mb-price" data-price="ringside"><b>$3</b> a month</p>
         <ul class="mb-perks"><li>Your WRW ticket stub</li><li>Supporter badge next to your posts</li><li>Your name on the <a href="/supporters/">Supporters page</a>, if you want it there</li></ul>
         <div><a class="btn ghost" href="/membership/join/?seat=ringside" data-buy hidden>Choose Ringside</a><p class="mb-soon" data-soon>Opens soon</p></div></li>
-      <li class="is-main"><img src="/avatars/ropes.webp" alt="" loading="lazy" /><h3>Front Row</h3><p class="mb-price"><b>$5</b> a month, or $45 a year</p>
+      <li class="is-main"><img src="/avatars/ropes.webp" alt="" loading="lazy" /><h3>Front Row</h3><p class="mb-price" data-price="front"><b>$5</b> a month, or $45 a year</p>
         <ul class="mb-perks"><li>Everything in Ringside</li><li>Six <a href="#six">extra WRW avatars</a></li><li>New era pages a week before everyone else</li><li>Run a private fantasy league with friends, once the league opens</li></ul>
         <div><a class="btn" href="/membership/join/?seat=front" data-buy hidden>Choose Front Row</a><p class="mb-soon" data-soon>Opens soon</p></div></li>
       <li class="is-soon"><img src="/avatars/mic.webp" alt="" loading="lazy" /><h3>Backstage Pass</h3><p class="mb-price"><b>$10</b> a month</p>
         <ul class="mb-perks"><li>Everything in Front Row</li><li>Help pick each fantasy season’s era and rules</li><li>Your booker name on a WRW event poster</li><li>A WRW sticker in the mail every year</li></ul>
         <div><p class="mb-soon">Coming later, with the fantasy league</p></div></li>
     </ol>
-    <p class="mb-found" data-founding><b>Founding members.</b> The first 50 people to join get “Founding member” on their stub, and keep their price for as long as they stay.</p>
+    <p class="mb-found" data-founding><b>Founding members.</b> The first 50 people to join get “Founding member” on their stub, and keep their regular price for as long as they stay.</p>
   </section>
   <section aria-labelledby="six"><h2 id="six">The Front Row six</h2><p>Our own characters, made for this site. Wear one next to your posts for as long as you have a Front Row seat.</p>
     <ul class="mb-six">{[['rocker', 'The Rocker'], ['cowboy', 'The Cowboy'], ['ghoul', 'The Ghoul'], ['queen', 'The Queen'], ['punk', 'The Punk'], ['beast', 'The Beast']].map(([a, name]) => <li><img src={`/avatars/${a}.webp`} alt="" width="320" height="320" loading="lazy" />{name}</li>)}</ul></section>
