@@ -203,6 +203,8 @@ One editor for new topics, replies and edits, in `public/js/forum.js`: `format()
 - A YouTube link alone on its line becomes a click-to-load player.
 - **Domain:** workratereport.com is live on the Pages project and in the Google sign-in settings (2026-12-25). Left: www, a redirect from the old address, Cloudflare's CSAM scanning tool, then search work.
 
+Picture credit: the House rules, the note after adding a picture and the formatting help all ask who took it. Our own posts use Wikimedia Commons photos with a credit line under the picture.
+
 ## Search engines (2026-12-25)
 
 - `Base.astro`: `description` is required and no other page may use the same one; `seo` is the browser-tab name when `title` alone is unclear or shared; `data` is schema.org data. `src/lib/describe.ts` shortens descriptions. `tests/search.test.mjs` fails on repeats.

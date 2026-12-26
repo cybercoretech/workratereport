@@ -62,6 +62,7 @@ test('forum text is turned into plain words without giving spoilers away', () =>
   assert.equal(plain('***1/2 for me, ****1/4 for the main'), '***1/2 for me, ****1/4 for the main');
   assert.equal(plain('> Bret wrote:\n> old\n\nI agree, see [this](https://a.test/x) ||Cody loses||'), 'I agree, see this (spoiler)');
   assert.equal(plain('Look ![Bret at ringside](pic:aaaaaaaaaaaaaaaaaaaaaaaa) wow'), 'Look wow');
+  assert.equal(plain('via [Commons](https://a.test/Kyle_(cropped).jpg), thanks'), 'via Commons, thanks');
   assert.equal(plain('- one\n1. two\n```\ncode\n```'), 'one two code');
 });
 

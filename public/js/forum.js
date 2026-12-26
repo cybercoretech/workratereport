@@ -176,7 +176,7 @@
     <div class="f-show f-body" aria-label="Preview" role="region" tabindex="-1" hidden></div>
     ${PICKER}
     <p class="f-under"><span data-left></span><span data-draft hidden>We kept your unfinished words. <button type="button" class="linkish" data-fresh>Start over</button></span></p>
-    <details class="f-help"><summary>Formatting help</summary><ul>${HELP.map(([x, y]) => `<li><code>${esc(x)}</code>${y ? ` ${inline(y)}` : ''}</li>`).join('')}</ul><p>Put <code>\\</code> in front of a symbol to show it as it is. Star ratings like ***1/2 are safe.</p></details></div>`;
+    <details class="f-help"><summary>Formatting help</summary><ul>${HELP.map(([x, y]) => `<li><code>${esc(x)}</code>${y ? ` ${inline(y)}` : ''}</li>`).join('')}</ul><p>Put <code>\\</code> in front of a symbol to show it as it is. Star ratings like ***1/2 are safe.</p><p>Pictures: add ones you took or are allowed to share, and say who took them. Pictures from a web search usually belong to someone.</p></details></div>`;
   const composer = (label, button, rows) => `<form class="f-write" novalidate>${editor(label, rows)}
     <div class="f-send"><button class="btn" type="submit">${button}</button><p class="desk-msg" role="status" aria-live="polite"></p></div></form>`;
   const drafts = {
@@ -242,7 +242,7 @@
     if (a.value.length + words.length > a.maxLength) return say(form, 'There’s no room left in this post for a picture');
     form.querySelector('[data-view=write]').click();
     type(a, words, at, at); a.setSelectionRange(at + lead.length + 2, at + lead.length + 2 + ALT.length);
-    say(form, r.held ? 'Added. The staff will check it before others can see it.' : 'Added. Now describe it for people who can’t see it.', false);
+    say(form, r.held ? 'Added. The staff will check it before others can see it.' : 'Added. Describe it for people who can’t see it, and say below it who took it.', false);
   }
   function apply(a, what) {
     if (what === 'picture') { picture(a.form); return; }

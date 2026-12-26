@@ -12,7 +12,7 @@ export const plain = (body: string) => body
   .replace(/\|\|[\s\S]+?\|\|/g, '(spoiler)')
   .replace(/^>.*$/gm, '').replace(/^```.*$/gm, '')
   .replace(/!\[[^[\]\n]*\]\(pic:[\w-]+\)/g, '')
-  .replace(/\[([^[\]\n]+)\]\(https?:\/\/[^\s)]+\)/g, '$1')
+  .replace(/\[([^[\]\n]+)\]\(https?:\/\/(?:\([^\s()]*\)|[^\s()])+\)/g, '$1')
   .replace(/^\s{0,3}(?:#{1,3}|[-*+]|\d{1,3}[.)])\s+/gm, '')
   .replace(/(^|[^*\w])(\*{1,3})(?=[^\s*])([^*\n]*[^\s*])\2(?![*\w])/g, '$1$3')
   .replace(/~~([^~\n]+)~~/g, '$1').replace(/`([^`\n]+)`/g, '$1')
