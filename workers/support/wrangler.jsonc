@@ -1,0 +1,11 @@
+// The Worker behind support@workratereport.com. Separate from the site: a Pages site can't receive email.
+// Keep this file .jsonc: wrangler looks for that first, in parent folders too, and could pick up another project's.
+{
+  "name": "workrate-support",
+  "main": "index.ts",
+  "compatibility_date": "2026-10-01",
+  // It only receives email, so it needs no web address.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

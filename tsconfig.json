@@ -6,7 +6,8 @@
   ],
   "exclude": [
     "dist",
-    "functions"
+    "functions",
+    "workers"
   ],
   "compilerOptions": {
     "types": [

@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "check": "astro check && tsc -p functions",
+    "check": "astro check && tsc -p functions && tsc -p workers/support",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
