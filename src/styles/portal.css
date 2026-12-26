@@ -301,3 +301,8 @@ html[data-board=blue] .board .plogo-text { color: #ffd46b; }
 .v-top .plogo { justify-content: center; width: 220px; height: 120px; margin: 0 auto; }
 .v-top .plogo:not(.on-dark, .is-badge) { background: #f2eee6; }
 .m-tape > p { max-width: 68ch; margin-inline: auto; }
+/* one news story */
+.n-story > div { display: flow-root; padding: 18px 20px 22px; } .n-story p { max-width: 68ch; margin: 0 0 16px; font-size: 16px; line-height: 1.7; }
+.n-story figure { float: right; width: min(230px, 42%); margin: 4px 0 14px 20px; } .n-story figure img { width: 100%; height: auto; border: 1px solid var(--line); } .n-story figcaption { font-size: 12px; line-height: 1.4; color: var(--muted); }
+.n-story .p-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; } .n-links li + li { border-top: 1px solid var(--line); } .n-links a { display: flex; align-items: center; min-height: 40px; }
+@media (max-width: 480px) { .n-story figure { float: none; width: 100%; margin: 0 0 14px; } }

@@ -8,11 +8,11 @@ import { getCollection } from 'astro:content';
 import { fmtFactDate, pictureFor } from '../lib/facts';
 import '../styles/portal.css';
 interface Source { name: string; url: string }
-interface News { id: string; date: string; promotion: string; who?: string; headline: string; teaser?: string; text: string; sources: Source[] }
+interface News { id: string; date: string; promotion: string; who?: string; headline: string; teaser?: string; text: string; story: string[]; links: string[][]; sources: Source[] }
 interface Show { id: string; date: string; promotion: string; name: string; place: string; main?: string; watch?: string; big?: boolean; faces?: string[]; intro?: string; source: string }
 interface Result { id: string; date: string; promotion: string; name: string; place: string; lines: string[]; source: string }
-interface Props { part: 'next' | 'news' | 'headlines' | 'soon' | 'done' }
-const { part } = Astro.props;
+interface Props { part: 'next' | 'news' | 'headlines' | 'soon' | 'done'; skip?: string }
+const { part, skip } = Astro.props; // skip: the story you're already reading
 const { news, shows, results } = data as { news: News[]; shows: Show[]; results: Result[] };
 const shorts = new Map((await getCollection('promotions')).map((p) => [p.id, p.data.short]));
 const short = (id: string) => shorts.get(id) ?? id.toUpperCase();
@@ -29,10 +29,10 @@ const long = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US
   </Block></div>))}
 {part === 'news' && <><table class="b-table n-news"><thead><tr><th scope="col" colspan="2"><h2 id="news">News</h2></th><th scope="col" class="b-last">Source</th></tr></thead><tbody>{news.map((n) => { const p = pic(n.who); return (<tr>
   <td class="b-icon">{p ? <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" /> : <PromoLogo slug={n.promotion} short={short(n.promotion)} size="xs" />}</td>
-  <td class="b-main" id={n.id}><h3>{n.headline}</h3><p>{n.text}</p><p class="n-meta"><time datetime={n.date}>{fmtFactDate(n.date)}</time>, {short(n.promotion)}</p></td>
+  <td class="b-main" id={n.id}><h3><a href={`/now/${n.id}/`}>{n.headline}</a></h3><p>{n.text} <a href={`/now/${n.id}/`} aria-label={`Read more: ${n.headline}`}>Read more</a></p><p class="n-meta"><time datetime={n.date}>{fmtFactDate(n.date)}</time>, {short(n.promotion)}</p></td>
   <td class="b-last">{n.sources.map((s) => <a href={s.url} rel="noopener" target="_blank">{s.name}</a>)}<a href="/forum/r/modern/">Talk about it</a></td></tr>); })}</tbody></table><Fragment set:html="<!--/block-->" /></>}
-{part === 'headlines' && <><table class="b-table n-news n-small"><thead><tr><th scope="col" colspan="2"><h2 id="headlines">Latest news</h2></th></tr></thead><tbody>{news.slice(0, 3).map((n) => { const p = pic(n.who); return (<tr>
+{part === 'headlines' && <><table class="b-table n-news n-small"><thead><tr><th scope="col" colspan="2"><h2 id="headlines">Latest news</h2></th></tr></thead><tbody>{news.filter((n) => n.id !== skip).slice(0, 3).map((n) => { const p = pic(n.who); return (<tr>
   <td class="b-icon">{p ? <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" /> : <PromoLogo slug={n.promotion} short={short(n.promotion)} size="xs" />}</td>
-  <td class="b-main"><h3><a href={`/now/#${n.id}`}>{n.teaser ?? n.headline}</a></h3><p class="n-meta"><time datetime={n.date}>{fmtFactDate(n.date)}</time>, {short(n.promotion)}</p></td></tr>); })}</tbody></table><Fragment set:html="<!--/block-->" /><p class="p-more"><a href="/now/">Everything that’s happening</a></p></>}
+  <td class="b-main"><h3><a href={`/now/${n.id}/`}>{n.teaser ?? n.headline}</a></h3><p class="n-meta"><time datetime={n.date}>{fmtFactDate(n.date)}</time>, {short(n.promotion)}</p></td></tr>); })}</tbody></table><Fragment set:html="<!--/block-->" /><p class="p-more"><a href="/now/">Everything that’s happening</a></p></>}
 {part === 'soon' && <Block id="soon" title="Coming up"><ul class="n-soon">{shows.map((s) => <li data-until={s.date}><time class="n-date" datetime={s.date}><b>{Number(s.date.slice(8))}</b>{month(s.date)}</time><div><a href={s.source} rel="noopener" target="_blank">{s.name}</a><small>{short(s.promotion)}, {s.place}</small><small>{s.main ?? 'Card not announced yet'}</small>{s.watch && <small>Watch: {s.watch}</small>}</div></li>)}</ul><p data-soon-empty hidden>New dates are on the way.</p></Block>}
 {part === 'done' && <Block id="done" title="Just happened"><ul class="n-done">{results.map((r) => <li><b>{r.name}</b><small>{short(r.promotion)}, {fmtFactDate(r.date)}</small><small>{r.place}</small><details><summary>Results (spoilers)</summary><ul>{r.lines.map((l) => <li>{l}</li>)}</ul><a href={r.source} rel="noopener" target="_blank">Full results</a></details><a class="btn ghost" href="/forum/r/live/">Rate and discuss</a></li>)}</ul></Block>}
