@@ -3,7 +3,7 @@
 import { fail, type Env } from './env';
 import { champions } from './belts';
 import { rankOf } from './board';
-import { allow, currentMember, now, type Member } from './members';
+import { allow, currentMember, now, type Member, signedIn } from './members';
 import { overLimit } from './pictures';
 import { isMod, outranks } from './staff';
 import ROOMS from './rooms.json';
@@ -33,7 +33,7 @@ export async function writer(env: Env, request: Request): Promise<{ me: Member; 
   if (request.headers.get('origin') !== new URL(request.url).origin) return fail(403, 'Bad origin');
   if (!(request.headers.get('content-type') ?? '').startsWith('application/json')) return fail(415, 'Send JSON');
   const me = await currentMember(env, request);
-  if (!me) return fail(401, 'Sign in first');
+  if (!me) return (await signedIn(env, request))?.acting ? fail(409, 'You’re only looking. Switch back to yourself first.') : fail(401, 'Sign in first');
   try {
     const body = await request.json();
     return { me, body: body && typeof body === 'object' ? (body as Record<string, unknown>) : {} };
@@ -58,7 +58,7 @@ export const THREAD_SQL = `SELECT t.id, t.room, t.match_id, t.title, t.spoiler, 
     (SELECT COALESCE(NULLIF(l.display_name, ''), l.handle) FROM forum_posts p JOIN members l ON l.id = p.author WHERE p.thread = t.id AND p.state = 'ok' ORDER BY p.id DESC LIMIT 1) AS last_by
   FROM forum_threads t LEFT JOIN members m ON m.id = t.author`;
 interface ThreadRow { id: number; room: string; match_id: string | null; title: string; spoiler: number; pinned: number; locked: number; hidden: number; posts: number; views: number; created: number; last_post: number; handle: string | null; display_name: string | null; avatar: string | null; last_by: string | null; seen?: number | null }
-const person = (r: { handle: string | null; display_name: string | null; avatar: string | null }) => (r.handle ? { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar } : null);
+const person = (r: { handle: string | null; display_name: string | null; avatar: string | null; player?: string | null }) => (r.handle ? { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar, ...(r.player && { player: r.player }) } : null);
 export const threadOut = (t: ThreadRow) => ({
   id: t.id, room: t.room, match: t.match_id, title: t.title, spoiler: !!t.spoiler, pinned: !!t.pinned, locked: !!t.locked, hidden: !!t.hidden,
   posts: t.posts, views: t.views, created: t.created, last_post: t.last_post, last_by: t.last_by, author: person(t),
@@ -69,12 +69,13 @@ export async function threads(env: Env, where: string, args: unknown[], limit: n
   return results.map(threadOut);
 }
 
-interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; moderated: number; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; signature: string | null; title: string | null; total: number; thanks: number; mine: number; rating: number | null; ratings: number; my_stars: number; team: number }
+interface PostRow { id: number; body: string; state: string; created: number; edited: number | null; moderated: number; author: string | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; player: string | null; signature: string | null; title: string | null; total: number; thanks: number; mine: number; rating: number | null; ratings: number; my_stars: number; team: number }
 /** One page of a thread. Deleted and hidden posts keep their place but lose their text. */
 export async function postsOf(env: Env, thread: number, page: number, me: Member | null) {
   const [{ results }, held] = await Promise.all([env.DB.prepare(`WITH page AS (SELECT * FROM forum_posts WHERE thread = ?1 ORDER BY id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}),
       n AS (SELECT author, COUNT(*) AS total FROM forum_posts WHERE state = 'ok' AND author IN (SELECT author FROM page) GROUP BY author)
     SELECT p.id, p.body, p.state, p.created, p.edited, p.moderated, p.author, m.handle, m.display_name, m.avatar, m.role, m.signature, m.title, COALESCE(n.total, 0) AS total,
+      (SELECT COALESCE(NULLIF(o.display_name, ''), o.handle) FROM members o WHERE o.id = m.played_by) AS player,
       (SELECT COUNT(*) FROM forum_thanks x WHERE x.post = p.id) AS thanks,
       EXISTS(SELECT 1 FROM forum_thanks x WHERE x.post = p.id AND x.member = ?2) AS mine,
       (SELECT AVG(x.stars) FROM forum_ratings x WHERE x.post = p.id) AS rating, (SELECT COUNT(*) FROM forum_ratings x WHERE x.post = p.id) AS ratings,

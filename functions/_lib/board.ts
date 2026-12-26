@@ -31,9 +31,9 @@ export async function here(env: Env, me: Member | null) {
 export async function stats(env: Env) {
   const [totals, newest, online] = await Promise.all([
     env.DB.prepare(`SELECT (SELECT COUNT(*) FROM forum_posts WHERE state = 'ok') AS posts, (SELECT COUNT(*) FROM forum_threads WHERE hidden = 0) AS topics,
-      (SELECT COUNT(*) FROM members WHERE banned = 0) AS members`).first<{ posts: number; topics: number; members: number }>(),
-    env.DB.prepare(`SELECT handle, COALESCE(NULLIF(display_name, ''), handle) AS name FROM members WHERE banned = 0 AND visibility = 'public' ORDER BY created DESC LIMIT 1`).first<{ handle: string; name: string }>(),
-    env.DB.prepare(`SELECT handle, COALESCE(NULLIF(display_name, ''), handle) AS name, role, visibility FROM members WHERE banned = 0 AND last_seen > ?1 ORDER BY last_seen DESC LIMIT 200`)
+      (SELECT COUNT(*) FROM members WHERE banned = 0 AND played_by IS NULL) AS members`).first<{ posts: number; topics: number; members: number }>(),
+    env.DB.prepare(`SELECT handle, COALESCE(NULLIF(display_name, ''), handle) AS name FROM members WHERE banned = 0 AND played_by IS NULL AND visibility = 'public' ORDER BY created DESC LIMIT 1`).first<{ handle: string; name: string }>(),
+    env.DB.prepare(`SELECT handle, COALESCE(NULLIF(display_name, ''), handle) AS name, role, visibility FROM members WHERE banned = 0 AND played_by IS NULL AND last_seen > ?1 ORDER BY last_seen DESC LIMIT 200`)
       .bind(now() - ONLINE).all<{ handle: string; name: string; role: string; visibility: string }>(),
   ]);
   return {

@@ -3,18 +3,27 @@ import { fail, json, type Env } from '../_lib/env';
 import { line } from '../_lib/forum';
 import { impersonates } from '../_lib/names';
 import { hasRole, isMod } from '../_lib/staff';
-import { AVATARS, allow, currentMember, now, publicMember } from '../_lib/members';
+import { AVATARS, allow, currentMember, now, publicMember, signedIn } from '../_lib/members';
 import { limitsOf } from '../_lib/pictures';
 import { enforceProfile, judge } from '../_lib/ref';
 
 const RESERVED = new Set(['admin', 'administrator', 'mod', 'moderator', 'staff', 'workrate', 'workratereport', 'desk', 'support', 'official', 'meltzer']);
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : undefined);
 
+/** The owner's switch: who they are now and who they can be. Nobody else is told it exists. */
+async function switchOf(env: Env, request: Request) {
+  const real = await signedIn(env, request);
+  if (real?.role !== 'admin') return {};
+  const { results } = await env.DB.prepare("SELECT id, handle, COALESCE(NULLIF(display_name, ''), handle) AS name, avatar FROM members WHERE played_by = ?1 AND banned = 0 ORDER BY created").bind(real.id).all<{ id: string; handle: string; name: string; avatar: string }>();
+  const at = real.acting.startsWith('view:') ? real.acting.slice(5) : results.find((c) => c.id === real.acting)?.handle ?? 'self';
+  return { switch: { now: at, self: { name: real.display_name || real.handle, avatar: real.avatar }, characters: results.map(({ id, ...c }) => c), unlocked: isMod(real) } };
+}
+
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
-  const m = await currentMember(env, request);
-  if (!m) return json({ ok: true, member: null, google: Boolean(env.GOOGLE_CLIENT_ID) });
+  const m = await currentMember(env, request), sw = await switchOf(env, request);
+  if (!m) return json({ ok: true, member: null, google: Boolean(env.GOOGLE_CLIENT_ID), ...sw });
   const { results: notices } = await env.DB.prepare('SELECT id, kind, text, created FROM member_notices WHERE member = ?1 AND seen IS NULL ORDER BY id LIMIT 10').bind(m.id).all();
-  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility, notices, media: await limitsOf(env, m), muted_until: m.muted_until > now() ? m.muted_until : 0, ...(hasRole(m) && { unlocked: isMod(m) }) } });
+  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility, notices, media: await limitsOf(env, m), muted_until: m.muted_until > now() ? m.muted_until : 0, ...(hasRole(m) && { unlocked: isMod(m) }) }, ...sw });
 };
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {

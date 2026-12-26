@@ -13,7 +13,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[2] / 'public/avatars'
 ALL = 'bell belt boots chair emblem ladder mask mic ref ropes stars turnbuckle'.split()
-CHARACTERS = 'luchador announcer manager fan the-ref the-manager'.split()
+CHARACTERS = 'luchador announcer manager fan the-ref the-manager the-legend-killer'.split()
 BIG = {'the-manager': 640, 'the-ref': 640}  # shown large on the help and join pages
 
 

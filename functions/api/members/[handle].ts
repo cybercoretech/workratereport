@@ -7,6 +7,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
   const handle = String(params.handle).toLowerCase();
   const m = await env.DB.prepare('SELECT * FROM members WHERE handle = ?1 AND (banned = 0 OR (banned_until > 0 AND banned_until <= ?2))').bind(handle, now()).first<Member>();
   if (!m) return fail(404, 'No member with that handle');
+  if (m.played_by) m.player = (await env.DB.prepare("SELECT COALESCE(NULLIF(display_name, ''), handle) AS name FROM members WHERE id = ?1").bind(m.played_by).first<{ name: string }>())?.name;
   const viewer = await currentMember(env, request);
   const self = viewer?.id === m.id;
   if (!self && (m.visibility === 'private' || (m.visibility === 'members' && !viewer))) {
