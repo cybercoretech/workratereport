@@ -1,25 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
+import BoardPage from '../../components/BoardPage.astro';
+import LinkRows from '../../components/LinkRows.astro';
 const paths = await getCollection('paths');
 const pairs = await getCollection('dna');
 ---
-<Base title="Watch" seo="Where to watch wrestling" section="/watch/" description="Where to watch wrestling legally: official channels, licensed services, starter lists for newcomers and classic-to-modern pairings.">
-  <Crumbs trail={[['Watch']]} />
-  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">Watch</p><h1>Watch it <em>legally</em></h1>
-    <p class="lede">Where the matches live (official channels and licensed services only), guided starter paths for newcomers, and classic-to-modern pairings to watch back to back.</p>
-    <div class="btn-row"><a class="btn" href="/watch/starter-paths/">Starter paths</a><a class="btn ghost" href="/watch/then-and-now/">Then &amp; Now</a><a class="btn ghost" href="/watch/services/">Services</a></div>
-  </div></section>
-  <section class="section wrap">
-    <SectionHead eyebrow="Start here" title="Starter paths" href="/watch/starter-paths/" />
-    {paths.length ? <div class="grid wide">{paths.slice(0, 3).map((p) => <a class="card reveal" href={`/watch/starter-paths/${p.id}/`}><div class="card-meta"><span class="promo">{p.data.steps.length} matches</span></div><h3>{p.data.title}</h3><p class="summary">{p.data.summary}</p></a>)}</div>
-      : <p class="placeholder">Guided watch lists, like "10 matches to understand the Four Horsemen", are being put together.</p>}
-  </section>
-  <section class="section wrap">
-    <SectionHead eyebrow="Back to back" title="Then &amp; Now" href="/watch/then-and-now/" />
-    <p class="lede">{pairs.length} Territory DNA {pairs.length === 1 ? 'pairing' : 'pairings'} with a classic match and a modern match to watch together.</p>
-  </section>
-</Base>
+<BoardPage title="Watch" h1="Watch it legally" seo="Where to watch wrestling" section="/watch/" trail={[['Watch']]} description="Where to watch wrestling legally: official channels, licensed services, starter lists for newcomers and classic-to-modern pairings." lede="Where the matches live, on official channels and licensed services only, plus where to begin and what to watch back to back.">
+  <LinkRows id="start" title="Where to go" list={[
+    { href: '/watch/services/', name: 'Where to watch', text: 'The streaming services and official channels, and what each one carries.' },
+    { href: '/watch/then-and-now/', name: 'Then & Now', text: `${pairs.length} Territory DNA ${pairs.length === 1 ? 'pairing' : 'pairings'}, each with a classic match and a modern match to watch together.` },
+    { href: '/watch/starter-paths/', name: 'Starter paths', text: 'Short, ordered watch lists for newcomers.' },
+    { href: '/matches/all/', name: 'Every match on the site', text: 'Many come with the official video.' },
+  ]} />
+  {paths.length > 0 && <LinkRows id="paths" title="Starter paths" note="Matches" list={paths.slice(0, 3).map((p) => ({ href: `/watch/starter-paths/${p.id}/`, name: p.data.title, text: p.data.summary, note: String(p.data.steps.length) }))} />}
+</BoardPage>

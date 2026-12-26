@@ -2,7 +2,8 @@
 // Every photo used on the site, with its author and license, as the
 // Creative Commons licenses require.
 import { getCollection } from 'astro:content';
-import InfoPage from '../../components/InfoPage.astro';
+import Block from '../../components/Block.astro';
+import BoardPage from '../../components/BoardPage.astro';
 import { allPhotos, allOfficial } from '../../lib/facts';
 import { allTributePhotos } from '../../lib/tributes';
 import { allLogos } from '../../lib/promos';
@@ -13,9 +14,10 @@ const names = Object.fromEntries((await getCollection('wrestlers')).map((w) => [
 const photos = allPhotos().filter((p) => names[p.slug]).sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
 const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
 ---
-<InfoPage title="Photo credits" eyebrow="Credits" description="Authors and licenses for every photo on The Workrate Report.">
+<BoardPage title="Photo credits" description="Authors and licenses for every photo on The Workrate Report." section="/about/" trail={[["About", "/about/"], ["Photo credits"]]}>
+  <Block id="photos" title="Wrestler photos">
   <p>Most wrestler photos come from <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> and are used under the free licenses shown. Birth and career facts come from <a href="https://www.wikidata.org/" rel="noopener" target="_blank">Wikidata</a> (CC0). The photos here are resized copies, and each one stays under its original license. If you took one of these photos and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a>.</p>
-  <div class="credits-grid" style="font-family:var(--ui);margin-top:28px">
+  <div class="credits-grid">
     {photos.map(({ slug, photo }) => (
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
@@ -23,9 +25,10 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
       </div>
     ))}
   </div>
-  <h2 style="margin-top:48px" id="official">Official photos</h2>
+  </Block>
+  <Block id="official" title="Official photos">
   <p>Nobody has shared a free photo of these wrestlers yet, so we show one small picture of each from their promotion. <b>These belong to the promotions named and are not free to reuse.</b> They are cropped, some have the background changed, and they appear only to identify the wrestler, which we believe is fair use. We will switch to a free photo when there is one. If you own one and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a> and we will take it down.</p>
-  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+  <div class="credits-grid">
     {officials.map(({ slug, photo }) => (
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
@@ -33,9 +36,10 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
       </div>
     ))}
   </div>
-  <h2 style="margin-top:48px">Tribute photos</h2>
+  </Block>
+  <Block id="tribute-photos" title="Tribute photos">
   <p>Used on the <a href="/tributes/">In memory</a> pages, resized. The same terms apply.</p>
-  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+  <div class="credits-grid">
     {allTributePhotos().map(({ photo }) => (
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
@@ -43,9 +47,10 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
       </div>
     ))}
   </div>
-  <h2 style="margin-top:48px">Title history</h2>
+  </Block>
+  <Block id="title-photos" title="Title history">
   <p>Dates and places on the <a href="/titles/">Title history</a> pages come from Wikipedia's title lists, linked on each page. These photos of champions are resized copies under the same terms.</p>
-  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+  <div class="credits-grid">
     {titlePhotos.map((photo) => (
       <div class="credit-item">
         <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
@@ -53,9 +58,10 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
       </div>
     ))}
   </div>
-  <h2 style="margin-top:48px" id="belts">Title belts</h2>
+  </Block>
+  <Block id="belts" title="Title belts">
   <p>The belt designs, and most of these pictures, belong to the promotions named. <b>Unless a license is shown they are not free to reuse.</b> We show one small picture of each belt, with the background changed, to identify the title its page is about, which we believe is fair use. We are not affiliated with any promotion. If you own one and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a> and we will take it down. The WRW belt is our own artwork.</p>
-  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+  <div class="credits-grid">
     {allBelts.map(({ t, belt }) => (
       <div class="credit-item">
         <img src={`/titles/${t.id}.webp`} alt="" loading="lazy" width="64" height="34" style="object-fit:contain;height:34px" />
@@ -63,9 +69,10 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
       </div>
     ))}
   </div>
-  <h2 style="margin-top:48px">Promotion logos</h2>
+  </Block>
+  <Block id="logos" title="Promotion logos">
   <p>Shown only where Wikimedia Commons or Wikipedia lists the file as free to use (usually logos too simple for copyright). Logos are trademarks of their owners and appear only to identify the promotions.</p>
-  <div class="credits-grid" style="font-family:var(--ui);margin-top:20px">
+  <div class="credits-grid">
     {logos.map(({ slug, logo }) => (
       <div class="credit-item">
         <img src={logo.src} alt="" loading="lazy" width="64" height="40" style="object-fit:contain;height:40px;background:#fff1" />
@@ -73,4 +80,5 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
       </div>
     ))}
   </div>
-</InfoPage>
+  </Block>
+</BoardPage>

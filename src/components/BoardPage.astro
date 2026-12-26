@@ -1,0 +1,24 @@
+---
+// A whole page on the board: trail, heading, a line about it, then the page's own boxes.
+import Base from '../layouts/Base.astro';
+import Board from './Board.astro';
+import Crumbs from './Crumbs.astro';
+import ForumScripts from './ForumScripts.astro';
+import type { ComponentProps } from 'astro/types';
+import '../styles/portal.css';
+interface Props extends ComponentProps<typeof Base> {
+  /** The heading, when it differs from the title. Set to false if the page draws its own. */
+  h1?: string | false; lede?: string; trail?: [string, string?][]; section: string; scripts?: string[];
+}
+const { h1 = Astro.props.title, lede, trail, scripts = [], ...base } = Astro.props;
+---
+<Base {...base}>
+  {trail && <Crumbs trail={trail} />}
+  <Board section={base.section}>
+    {h1 && <h1>{h1}</h1>}
+    {lede && <p class="b-lede">{lede}</p>}
+    <slot />
+  </Board>
+  <ForumScripts slot="scripts" also={scripts} />
+  <slot name="scripts" slot="scripts" />
+</Base>

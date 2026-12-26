@@ -1,7 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
+import BoardPage from '../../components/BoardPage.astro';
+import MatchRows from '../../components/MatchRows.astro';
 import { byDay, allDays, dayLabel } from '../../lib/onthisday';
 export async function getStaticPaths() {
   const days = await byDay();
@@ -13,11 +12,7 @@ const all = allDays();
 const i = all.indexOf(day!);
 const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
 ---
-<Base title={`On this day: ${dayLabel(day!)}`} noindex={list.length === 0} section="/on-this-day/" description={`What happened in wrestling on ${dayLabel(day!)}${list.length ? `: ${list.map((m) => `${m.data.title} (${m.data.date.getUTCFullYear()})`).join(', ')}` : ''}.`}>
-  <Crumbs trail={[['On this day', '/on-this-day/'], [dayLabel(day!)]]} />
-  <section class="section wrap">
-    <p class="eyebrow">On this day</p><h1>{dayLabel(day!)}</h1>
-    <div class="btn-row" style="margin:0 0 28px"><a class="btn ghost" href={`/on-this-day/${prev}/`}>← {dayLabel(prev)}</a><a class="btn ghost" href={`/on-this-day/${next}/`}>{dayLabel(next)} →</a></div>
-    <MatchGrid list={list} empty={`No matches from ${dayLabel(day!)} on the site yet.`} />
-  </section>
-</Base>
+<BoardPage title={`On this day: ${dayLabel(day!)}`} h1={dayLabel(day!)} noindex={list.length === 0} section="/on-this-day/" trail={[['On this day', '/on-this-day/'], [dayLabel(day!)]]} description={`What happened in wrestling on ${dayLabel(day!)}${list.length ? `: ${list.map((m) => `${m.data.title} (${m.data.date.getUTCFullYear()})`).join(', ')}` : ''}.`}>
+  <MatchRows id="matches" title="On this day" list={list} full empty={`No matches from ${dayLabel(day!)} on the site yet.`} />
+  <nav class="f-pager" aria-label="Other days"><a class="btn ghost" href={`/on-this-day/${prev}/`}>{dayLabel(prev)}</a><a href="/on-this-day/">Calendar</a><a class="btn ghost" href={`/on-this-day/${next}/`}>{dayLabel(next)}</a></nav>
+</BoardPage>

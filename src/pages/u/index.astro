@@ -1,11 +1,8 @@
 ---
 // Public member profile shell. /u/<handle>/ is served this page by
 // functions/u/[[path]].ts; member.js fills it from /api/members/<handle>.
-import '../../styles/forum.css';
-import ForumScripts from '../../components/ForumScripts.astro';
-import Base from '../../layouts/Base.astro';
+import BoardPage from '../../components/BoardPage.astro';
 ---
-<Base title="Member" noindex description="A member of The Workrate Report.">
-  <section class="section wrap" data-profile><p class="placeholder">Loading profile…</p></section>
-  <ForumScripts slot="scripts" />
-</Base>
+<BoardPage title="Member" h1={false} noindex section="/u/" description="A member of The Workrate Report.">
+  <div data-profile><p class="placeholder">Loading profile…</p></div>
+</BoardPage>

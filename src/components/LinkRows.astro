@@ -1,0 +1,10 @@
+---
+// Plain board rows: a name (linked if there's a page for it), a line about it and a short note.
+import '../styles/portal.css';
+interface Row { name: string; text: string; href?: string; note?: string }
+interface Props { id: string; title: string; list: Row[]; note?: string; empty?: string }
+const { id, title, list, note, empty } = Astro.props;
+---
+{list.length ? <table class="b-table p-links"><thead><tr><th scope="col" colspan={note ? undefined : 1}><h2 id={id}>{title}</h2></th>{note && <th scope="col" class="b-last">{note}</th>}</tr></thead>
+  <tbody>{list.map((r) => <tr><td class="b-main"><h3>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</h3><p>{r.text}{note && r.note && <span class="p-small">{r.note}</span>}</p></td>{note && <td class="b-last">{r.note}</td>}</tr>)}</tbody>
+</table> : <section class="p-block" aria-labelledby={id}><h2 id={id}>{title}</h2><div><p>{empty}</p></div></section>}<Fragment set:html="<!--/block-->" />

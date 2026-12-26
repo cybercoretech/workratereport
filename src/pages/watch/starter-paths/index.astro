@@ -1,15 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../../layouts/Base.astro';
-import Crumbs from '../../../components/Crumbs.astro';
+import BoardPage from '../../../components/BoardPage.astro';
+import LinkRows from '../../../components/LinkRows.astro';
 const paths = await getCollection('paths');
 ---
-<Base title="Starter paths" seo="Wrestling for beginners: starter paths" section="/watch/" description="New to wrestling? Short, ordered watch lists for getting into an era, a promotion or one wrestler.">
-  <Crumbs trail={[['Watch', '/watch/'], ['Starter paths']]} />
-  <section class="section wrap">
-    <p class="eyebrow">Watch</p><h1>Starter paths</h1>
-    <p class="lede">Short, ordered watch lists for getting into an era, a promotion or a wrestler.</p>
-    {paths.length ? <div class="grid wide">{paths.map((p) => <a class:list={['card reveal', p.data.featured && 'featured']} href={`/watch/starter-paths/${p.id}/`}><div class="card-meta"><span class="promo">{p.data.steps.length} matches</span></div><h3>{p.data.title}</h3><p class="summary">{p.data.summary}</p></a>)}</div>
-      : <p class="placeholder">Starter paths are on the way.</p>}
-  </section>
-</Base>
+<BoardPage title="Starter paths" seo="Wrestling for beginners: starter paths" section="/watch/" trail={[['Watch', '/watch/'], ['Starter paths']]} description="New to wrestling? Short, ordered watch lists for getting into an era, a promotion or one wrestler." lede="Short, ordered watch lists for getting into an era, a promotion or a wrestler.">
+  <LinkRows id="paths" title="Pick a path" note="Matches" empty="Starter paths are on the way." list={paths.map((p) => ({ href: `/watch/starter-paths/${p.id}/`, name: p.data.title, text: p.data.summary, note: String(p.data.steps.length) }))} />
+</BoardPage>

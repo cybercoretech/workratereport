@@ -4,8 +4,8 @@ import type { CollectionEntry } from 'astro:content';
 import PromoLogo from './PromoLogo.astro';
 import { matches } from '../lib/site';
 import '../styles/portal.css';
-interface Props { id: string; title: string; groups: { name?: string; list: CollectionEntry<'promotions'>[] }[] }
-const { id, title, groups } = Astro.props;
+interface Props { id: string; title: string; /** Where the names link to */ base?: string; groups: { name?: string; list: CollectionEntry<'promotions'>[] }[] }
+const { id, title, groups, base = '/vault/' } = Astro.props;
 const all = await matches();
 const count = (p: string) => all.filter((m) => m.data.promotion.id === p).length;
 ---
@@ -17,7 +17,7 @@ const count = (p: string) => all.filter((m) => m.data.promotion.id === p).length
       {g.list.map((p) => { const n = count(p.id); return (
         <tr data-promo={p.id}>
           <td class="p-logo"><PromoLogo slug={p.id} short={p.data.short} size="xs" /></td>
-          <td class="b-main"><h3><a href={`/vault/${p.id}/`}>{p.data.name}</a></h3><p>{p.data.summary}<span class="p-small">{p.data.years}, {n} {n === 1 ? 'match' : 'matches'}</span></p></td>
+          <td class="b-main"><h3><a href={`${base}${p.id}/`}>{p.data.name}</a></h3><p>{p.data.summary}<span class="p-small">{p.data.years}, {n} {n === 1 ? 'match' : 'matches'}</span></p></td>
           <td class="b-num">{n}</td>
           <td class="b-last">{p.data.years}</td>
         </tr>

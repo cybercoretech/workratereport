@@ -87,15 +87,15 @@
     el.innerHTML = `
       <div class="member-head">
         <img class="member-avatar" src="${avatar(m.avatar)}" alt="" width="128" height="128" />
-        <div><p class="eyebrow">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>
+        <div><p class="muted">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>
         ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : me ? '<button type="button" class="linkish" data-report-member>Report this member</button>' : ''}${!r.self && me?.unlocked ? ' <button type="button" class="linkish" data-member-tools>Member tools</button>' : ''}</div>
       </div>
       ${m.hidden ? '<p class="placeholder">This profile is private.</p>' : `
-        ${m.bio ? `<div class="prose member-bio">${esc(m.bio).replace(/\n/g, '<br />')}</div>` : ''}
-        ${facts.length ? `<table class="facts" style="max-width:520px;margin-top:20px"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>` : ''}
-        ${(r.reigns || []).length ? `<h2 style="margin-top:40px">Forum titles</h2><ul class="member-belts">${r.reigns.slice().reverse().map((x) => `<li><a href="/forum/titles/"><img src="/board/belts/${esc(x.belt)}-small.webp" alt="${esc(x.belt.replace(/-/g, ' '))} belt" width="380" height="178" loading="lazy" /></a><span>${x.lost ? '' : '<b>Champion now</b><br>'}${new Date(x.won * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}, ${x.days.toLocaleString()} ${x.days === 1 ? 'day' : 'days'}</span></li>`).join('')}</ul>` : ''}
-        <h2 style="margin-top:40px">Recent ratings</h2>
-        ${(r.ratings || []).length ? `<ul class="member-ratings">${r.ratings.map((x) => `<li><a href="/matches/${esc(x.match_id)}/">${esc(titles[x.match_id] || x.match_id)}</a> <span class="fan-avg">${Number(x.rating).toFixed(2)}★</span></li>`).join('')}</ul>` : '<p class="muted">No ratings yet.</p>'}`}`;
+        ${m.bio ? `<section class="p-block i-text"><h2>About</h2><div class="prose member-bio">${esc(m.bio).replace(/\n/g, '<br />')}</div></section>` : ''}
+        ${facts.length ? `<section class="p-block"><h2>At a glance</h2><div><table class="facts"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+        ${(r.reigns || []).length ? `<section class="p-block"><h2>Forum titles</h2><div><ul class="member-belts">${r.reigns.slice().reverse().map((x) => `<li><a href="/forum/titles/"><img src="/board/belts/${esc(x.belt)}-small.webp" alt="${esc(x.belt.replace(/-/g, ' '))} belt" width="380" height="178" loading="lazy" /></a><span>${x.lost ? '' : '<b>Champion now</b><br>'}${new Date(x.won * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}, ${x.days.toLocaleString()} ${x.days === 1 ? 'day' : 'days'}</span></li>`).join('')}</ul></div></section>` : ''}
+        <section class="p-block"><h2>Recent ratings</h2><div>
+        ${(r.ratings || []).length ? `<ul class="member-ratings">${r.ratings.map((x) => `<li><a href="/matches/${esc(x.match_id)}/">${esc(titles[x.match_id] || x.match_id)}</a> <span class="fan-avg">${Number(x.rating).toFixed(2)}★</span></li>`).join('')}</ul>` : '<p class="muted">No ratings yet.</p>'}</div></section>`}`;
   }
 
   document.addEventListener('click', (ev) => {

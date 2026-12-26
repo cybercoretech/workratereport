@@ -1,14 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
-import WrestlerCard from '../../components/WrestlerCard.astro';
+import Block from '../../components/Block.astro';
+import BoardPage from '../../components/BoardPage.astro';
+import MatchRows from '../../components/MatchRows.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
+import RosterRows from '../../components/RosterRows.astro';
 import TitleList from '../../components/TitleList.astro';
-import TitleCard from '../../components/TitleCard.astro';
-import '../../styles/titles.css';
+import TitleRows from '../../components/TitleRows.astro';
 import { matches, byRatingDesc } from '../../lib/site';
 import { promoFacts, prettyUrl, logoHost } from '../../lib/promos';
 import { fmtFactDate } from '../../lib/facts';
@@ -28,7 +26,7 @@ const champs = titlesOf(p.id);
 // Who works here now, and who used to.
 const here = d.group === 'modern' ? (await getCollection('wrestlers')).filter((w) => nowFor(w.id)?.at === p.id || titlesHeldBy(w.id).some((t) => t.promotion === p.id)).sort((a, b) => a.data.name.localeCompare(b.data.name)) : [];
 const past = roster.filter((w) => !here.some((h) => h.id === w.id));
-const count = (id: string) => all.filter((m) => m.data.wrestlers.some((x) => x.id === id)).length;
+const belts = titlesIn(p.id);
 const byName = new Map((await getCollection('wrestlers')).map((w) => [w.data.name.replace(/"/g, '').toLowerCase(), w.id]));
 const linkFor = (n: string) => byName.get(n.replace(/"/g, '').toLowerCase());
 const status = d.status ? d.status : f?.dissolved ? `Closed ${fmtFactDate(f.dissolved)?.replace(/^\w+ \d+, /, '') ?? f.dissolved.slice(0, 4)}` : d.group === 'modern' ? 'Active' : 'Closed';
@@ -42,53 +40,43 @@ const rows = ([
 const website = d.website ?? (d.group === 'modern' ? f?.website : null);
 const isVault = d.group !== 'modern';
 ---
-<Base title={d.name} seo={`${d.name}: company profile`} section="/promotions/" vault={isVault} description={`${d.name} (${d.years}): ${d.summary}`} search="Promotion">
-  <Crumbs trail={[['Promotions', '/promotions/'], [d.short]]} />
-  <section class:list={['hero', isVault && 'vault-hero']}><div class="hero-glow" aria-hidden="true"></div><div class="wrap pprofile">
+<BoardPage title={d.name} h1={false} seo={`${d.name}: company profile`} section="/promotions/" vault={isVault} description={`${d.name} (${d.years}): ${d.summary}`} search="Promotion" trail={[['Promotions', '/promotions/'], [d.short]]}>
+  <header class="m-tape v-top">
     <PromoLogo slug={p.id} short={d.short} size="lg" />
+    <h1>{d.name}</h1><p>{d.summary}</p>
+    <p class="p-btns">
+      {website && <a class="btn" href={website} rel="noopener" target="_blank">Official site</a>}
+      {isVault && <a class="btn ghost" href={`/vault/${p.id}/`}>In the Vault</a>}
+      {list.length > 0 && <a class="btn ghost" href={`/matches/promotion/${p.id}/`}>{list.length === 1 ? '1 match' : `All ${list.length} matches`}</a>}
+    </p>
+  </header>
+  <div class="w-cols">
+    <aside aria-label="Facts and more">
+      <Block id="facts" title="At a glance">
+        <table class="facts"><tbody><tr><th scope="row">Years</th><td>{d.years}</td></tr>{rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+          {website && <tr><th scope="row">Website</th><td><a href={website} rel="noopener" target="_blank">{prettyUrl(website)}</a></td></tr>}
+        </tbody></table>
+        {f?.logo && <p class="photo-credit">Logo: {f.logo.credit} · {f.logo.license_url ? <a href={f.logo.license_url} rel="license noopener" target="_blank">{f.logo.license}</a> : f.logo.license} · <a href={f.logo.source} rel="noopener" target="_blank">{logoHost(f.logo)}</a></p>}
+        {f?.qid && <p class="photo-credit">Facts checked against <a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a>.</p>}
+      </Block>
+      {d.standouts.length > 0 && <Block id="stars" title="Who made it"><ul class="m-list">{d.standouts.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : n}</li>; })}</ul></Block>}
+    </aside>
     <div>
-      <p class="eyebrow">{isVault ? (d.group === 'territory' ? 'Territory' : 'Classic Vault') : d.tier === 'major' ? 'Major promotion' : 'Independent'} · {d.years}</p>
-      <h1>{d.name}</h1>
-      <p class="lede">{d.summary}</p>
-      <div class="btn-row">
-        {website && <a class="btn" href={website} rel="noopener" target="_blank">Official site · {prettyUrl(website)}</a>}
-        {isVault && <a class="btn ghost" href={`/vault/${p.id}/`}>In the Vault</a>}
-        {list.length > 0 && <a class="btn ghost" href={`/matches/promotion/${p.id}/`}>{list.length === 1 ? '1 match' : `All ${list.length} matches`}</a>}
-      </div>
-    </div>
-  </div></section>
-  <section class="section wrap match-layout">
-    <article>
-      <SectionHead eyebrow="The company" title="History" />
-      <div class="prose"><Content /></div>
-      {d.standouts.length > 0 && (<div style="margin-top:44px">
-        <SectionHead eyebrow="Standout stars" title="Who made it" />
-        <ul class="chips">{d.standouts.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
-      </div>)}
-      {d.roster.length > 0 && (<div style="margin-top:44px">
-        <SectionHead eyebrow="Right now" title="The roster" />
+      <Block id="story" title="History" class="w-career"><div class="prose"><Content /></div></Block>
+      {champs.length > 0 && <Block id="champions" title="Current champions"><TitleList promotion={p.id} /><p class="photo-credit">Checked {fmtFactDate(checked)}.</p></Block>}
+      {d.roster.length > 0 && <Block id="now" title="The roster right now">
         <ul class="chips" data-roster>{d.roster.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
         {d.roster_source && <p class="photo-credit">{d.roster_note ? <><a href={d.roster_source} rel="noopener" target="_blank">{d.roster_note}</a>.</> : <>From the <a href={d.roster_source} rel="noopener" target="_blank">official roster</a>, December 2026.</>} Guests come and go.</p>}
-      </div>)}
-    </article>
-    <aside class="panel">
-      <p class="eyebrow">At a glance</p>
-      <table class="facts"><tbody>{rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
-        {website && <tr><th scope="row">Website</th><td><a href={website} rel="noopener" target="_blank">{prettyUrl(website)}</a></td></tr>}
-      </tbody></table>
-      {f?.logo && <p class="photo-credit">Logo: {f.logo.credit} · {f.logo.license_url ? <a href={f.logo.license_url} rel="license noopener" target="_blank">{f.logo.license}</a> : f.logo.license} · <a href={f.logo.source} rel="noopener" target="_blank">{logoHost(f.logo)}</a></p>}
-      {f?.qid && <p class="muted" style="font-size:12px;margin-top:14px">Facts checked against <a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a>.</p>}
-    </aside>
-  </section>
-  {champs.length > 0 && <section class="section wrap"><SectionHead eyebrow={`Checked ${fmtFactDate(checked)}`} title="Current champions" />
-    <TitleList promotion={p.id} /></section>}
-  {titlesIn(p.id).length > 0 && <section class="section wrap"><SectionHead eyebrow="Every champion" title="Title history" href="/titles/" cta="All titles" /><div class="belt-grid">{titlesIn(p.id).map((t) => <TitleCard t={t} />)}</div></section>}
-  {d.tournaments.map((t) => <section class="section wrap" data-tournament={t.name}><SectionHead eyebrow="Every winner" title={t.name} />
-    <p class="muted">{t.note}</p>
-    <table class="facts winners"><tbody>{t.winners.map(([year, n]) => <tr><th scope="row">{year}</th><td>{linkFor(n) ? <a href={`/wrestlers/${linkFor(n)}/`}>{n}</a> : n}</td></tr>)}</tbody></table>
-    <p class="photo-credit">Checked against {t.sources.map((s, i) => <>{i > 0 && ', '}<a href={s} rel="noopener" target="_blank">{prettyUrl(s).split('/')[0]}</a></>)}.</p>
-  </section>)}
-  {here.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={`With ${d.short} now`} /><div class="grid">{here.map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
-  {past.length > 0 && <section class="section wrap"><SectionHead eyebrow="On the site" title={here.length > 0 ? `Worked in ${d.short} before` : `${d.short} wrestlers`} /><div class="grid">{past.slice(0, 12).map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>}
-  {list.length > 0 && <section class="section wrap"><SectionHead eyebrow="Reviewed" title="Matches, best first" href={`/matches/promotion/${p.id}/`} /><MatchGrid list={list.slice(0, 6)} /></section>}
-</Base>
+      </Block>}
+      {belts.length > 0 && <TitleRows id="titles" title="Title history" groups={[{ id: 'belts', list: belts }]} />}
+      {d.tournaments.map((t, i) => <section class="p-block" data-tournament={t.name} aria-labelledby={`winners-${i}`}><h2 id={`winners-${i}`}>{t.name}</h2><div>
+        <p>{t.note}</p>
+        <table class="facts winners"><tbody>{t.winners.map(([year, n]) => <tr><th scope="row">{year}</th><td>{linkFor(n) ? <a href={`/wrestlers/${linkFor(n)}/`}>{n}</a> : n}</td></tr>)}</tbody></table>
+        <p class="photo-credit">Checked against {t.sources.map((s, n) => <>{n > 0 && ', '}<a href={s} rel="noopener" target="_blank">{prettyUrl(s).split('/')[0]}</a></>)}.</p>
+      </div></section>)}
+      {list.length > 0 && <MatchRows id="matches" title="Matches, best first" list={list.slice(0, 6)} ratings />}
+      {here.length > 0 && <RosterRows id="here" title={`With ${d.short} now`} list={here} />}
+      {past.length > 0 && <RosterRows id="past" title={here.length > 0 ? `Worked in ${d.short} before` : `${d.short} wrestlers`} list={past.slice(0, 12)} />}
+    </div>
+  </div>
+</BoardPage>

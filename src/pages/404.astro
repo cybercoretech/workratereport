@@ -1,11 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
 ---
-<Base title="Not found" noindex description="That page isn’t on the card. Here’s where to go instead.">
-  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">404 · Card subject to change</p>
-    <h1>This match <em>fell through.</em></h1>
-    <p class="lede">The page you wanted isn't on the card. Here's what is.</p>
-    <div class="btn-row"><a class="btn" href="/">Home</a><a class="btn ghost" href="/matches/">Match Guide</a></div>
-  </div></section>
-</Base>
+<BoardPage title="Not found" h1="This match fell through" noindex section="/404/" description="That page isn’t on the card. Here’s where to go instead." lede="The page you wanted isn’t on the card. Here’s what is.">
+  <Block id="instead" title="Try one of these" class="i-text"><p class="p-btns"><a class="btn" href="/">Home</a><a class="btn ghost" href="/matches/">Match Guide</a><a class="btn ghost" href="/forum/">Forum</a><a class="btn ghost" href="/search/">Search</a></p></Block>
+</BoardPage>
