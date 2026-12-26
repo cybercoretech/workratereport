@@ -8,6 +8,8 @@ export { ROOMS };
 export type Match = CollectionEntry<'matches'>;
 
 export const CONTACT = 'info@cybercoretech.net';
+/** The same page as the Cybercore footer (data/contact.json on the org site). */
+export const SUPPORT = 'https://buymeacoffee.com/cybercoretech';
 
 /** The promotions under CURRENT, in menu order (slugs in src/content/promotions). */
 export const CURRENT = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'mlw', 'hog', 'nwa'] as const;
@@ -48,7 +50,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
   { id: 'more', label: 'More', items: [
     ['/dna/', 'Territory DNA', 'Then meets now'], ['/on-this-day/', 'On this day', 'Matches from today’s date'],
     ['/promotions/', 'All promotions', 'Past and present'], ['/lists/', 'Lists', 'Ranked and themed'], ['/columns/', 'Columns', 'Longer reads'],
-    ['/about/', 'About', 'Who writes this'] ] },
+    ['/about/', 'About', 'Who writes this'], ['/support/', 'Support the site', 'Help keep it running'] ] },
 ];
 
 /** Every section: drives the drawer, the jump list and the footer (BLUEPRINT §2). */

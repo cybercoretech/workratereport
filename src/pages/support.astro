@@ -1,0 +1,17 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import Block from '../components/Block.astro';
+import { SUPPORT } from '../lib/site';
+---
+<InfoPage title="Support the site" box="Buy the site a coffee" description="How to help The Workrate Report: chip in through Buy Me a Coffee, or help for free by rating matches, posting and spotting mistakes.">
+  <p>The Workrate Report is a fan site, run by a fan. It's free to read and free to join. If you've enjoyed it and want to help with the bills, you can chip in here.</p>
+  <p class="p-btns"><a class="btn" href={SUPPORT} target="_blank" rel="noopener">Buy Me a Coffee</a></p>
+  <p>It opens in a new tab, on the page of Cybercore Tech, who build this site. Buy Me a Coffee handles the payment, so we never see your card details.</p>
+  <p>Money goes toward running and building the site. It's a tip, not a purchase, and it doesn't change a rating, a ranking or how the forum rules apply to anyone.</p>
+  <Block slot="more" id="free" title="Ways to help for free"><ul class="m-list">
+    <li><a href="/matches/">Rate a match</a> you've seen.</li>
+    <li>Start an argument, a friendly one, in <a href="/forum/">the forum</a>.</li>
+    <li>Spotted a wrong date, title or name? <a href="/contact/">Tell us</a>.</li>
+    <li>Send a page you liked to someone who'd enjoy it.</li>
+  </ul></Block>
+</InfoPage>
