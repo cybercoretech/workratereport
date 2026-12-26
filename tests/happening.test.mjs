@@ -60,3 +60,16 @@ test('links and pictures on the page exist, and it is in the menus', () => {
   assert.ok(all.slice(menu, all.indexOf('<!--/menu-->', menu)).includes('href="/now/"'), 'menu');
   assert.ok(all.slice(all.indexOf('id="siteDrawer"')).split('</aside>')[0].includes('href="/now/"'), 'drawer');
 });
+
+test('every headline opens its own story with sources and links', () => {
+  const home = block(page('/'), 'headlines'), list = block(page('/now/'), 'news');
+  for (const n of data.news) {
+    const url = `/now/${n.id}/`, h = page(url), words = n.story.join(' ').split(/\s+/).length;
+    assert.ok(words >= 80, `${n.id}: only ${words} words`);
+    for (const p of n.story) assert.ok(plain(h).includes(p), `${n.id}: ${p.slice(0, 40)}`);
+    for (const s of n.sources) assert.ok(h.includes(s.url), s.url);
+    for (const [, l] of h.matchAll(/href="(\/[^"#?]*)/g)) assert.ok(existsSync(`dist${l}${l.endsWith('/') ? 'index.html' : ''}`), l);
+    assert.ok(list.includes(`href="${url}"`), `${n.id}: list`);
+  }
+  for (const n of data.news.slice(0, 3)) assert.ok(home.includes(`href="/now/${n.id}/"`), `${n.id}: main page`);
+});

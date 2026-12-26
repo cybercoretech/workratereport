@@ -1,0 +1,35 @@
+---
+// One news story, from src/data/happening.json: our own words, with every source linked.
+import Base from '../../layouts/Base.astro';
+import Block from '../../components/Block.astro';
+import Board from '../../components/Board.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import Happening from '../../components/Happening.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import data from '../../data/happening.json';
+import { fmtFactDate, pictureFor } from '../../lib/facts';
+export const getStaticPaths = () => data.news.map((n) => ({ params: { id: n.id }, props: { n } }));
+const { n } = Astro.props;
+const who = 'who' in n ? n.who : undefined, pic = who ? pictureFor(who) : undefined;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Base title={n.headline} section="/current/" description={n.text} data={{ '@type': 'NewsArticle', headline: n.headline, datePublished: n.date, dateModified: data.checked, url, mainEntityOfPage: url, author: { '@type': 'Organization', name: 'The Workrate Report', url: Astro.site!.href }, citation: n.sources.map((s) => s.url) }}>
+  <Crumbs trail={[['Current', '/current/'], ["What's happening", '/now/'], [n.headline]]} />
+  <Board section="/current/">
+    <h1>{n.headline}</h1>
+    <p class="b-lede"><time datetime={n.date}>{fmtFactDate(n.date)}</time></p>
+    <div class="n-two">
+      <div>
+        <Block id="story" title="The story" class="n-story">{pic && <figure><img src={pic.src} width={pic.width} height={pic.height} alt={n.links.find(([h]) => h === `/wrestlers/${who}/`)?.[1] ?? ''} /><figcaption><PhotoCredit slug={who!} /></figcaption></figure>}{n.story.map((p) => <p>{p}</p>)}<p class="p-btns"><a class="btn" href="/forum/r/modern/">Talk about it</a><a class="btn ghost" href="/now/">More news</a></p></Block>
+        <Happening part="headlines" skip={n.id} />
+      </div>
+      <div>
+        <Block id="sources" title="Sources"><ul class="n-links">{n.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}</ul></Block>
+        <Block id="related" title="On this site"><ul class="n-links">{n.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></Block>
+        <Happening part="soon" />
+      </div>
+    </div>
+  </Board>
+  <ForumScripts slot="scripts" also={['happening.js']} />
+</Base>
