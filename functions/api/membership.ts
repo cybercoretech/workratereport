@@ -1,9 +1,9 @@
-// Memberships. GET: whether they're open, and your own seat.
-// POST { action }: join { plan, per, agree }, paid { session }, manage, shown { on }. Paying happens on Stripe's own page.
+// Memberships. GET: whether they're open, any sale, and your own seat (?next: and what its next payment comes to).
+// POST { action }: join { plan, per, agree, sale }, paid { session }, manage, shown { on }. Paying happens on Stripe's own page.
 import { fail, json, type Env } from '../_lib/env';
 import { allow, currentMember, now } from '../_lib/members';
 import { writer } from '../_lib/forum';
-import { FOUNDERS, SEATS, holds, isLive, isPublic, openTo, priceOf, refresh, seatOf, shownSeat, stripe } from '../_lib/membership';
+import { FOUNDERS, SEATS, couponOf, holds, isLive, isPublic, nextPayment, openTo, priceOf, refresh, saleFor, seatOf, shownSeat, stripe } from '../_lib/membership';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const me = await currentMember(env, request), open = openTo(env, me);
@@ -13,7 +13,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     try { await refresh(env, seat.subscription); seat = await seatOf(env, me); } catch (e) { console.error(String(e)); }
   }
   const used = (await env.DB.prepare('SELECT MAX(seat) AS n FROM memberships WHERE live = ?1').bind(Number(isLive(env))).first<{ n: number | null }>())?.n ?? 0;
-  return json({ ok: true, open, test: open && !isLive(env), early: open && isLive(env) && !isPublic(env), signedIn: Boolean(me), name: me ? me.display_name || me.handle : null, member: shownSeat(seat), founders: Math.max(0, FOUNDERS - used) });
+  const member = shownSeat(seat), next = seat && member?.active && !seat.ending && new URL(request.url).searchParams.has('next') ? await nextPayment(env, seat) : null;
+  return json({ ok: true, open, sale: open ? saleFor(env, seat) : null, test: open && !isLive(env), early: open && isLive(env) && !isPublic(env), signedIn: Boolean(me), name: me ? me.display_name || me.handle : null, member: member && { ...member, next }, founders: Math.max(0, FOUNDERS - used) });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -30,8 +31,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       if (!Object.hasOwn(SEATS, plan) || !Object.hasOwn(SEATS[plan].prices, per)) return fail(422, 'Pick a seat first');
       if (body.agree !== true) return fail(422, 'Tick the box first, so it’s clear that it renews');
       if (holds(seat)) return fail(409, 'You already have a seat. Use Manage membership to change it.');
+      // The page says which price it showed. If the sale began or ended since, they need to see the new one first.
+      const onSale = per === 'month' && Boolean(saleFor(env, seat));
+      if (onSale !== (body.sale === true)) return fail(409, 'The price just changed. Refresh the page to see it before you pay.');
       const { url } = await stripe<{ url: string }>(env, 'checkout/sessions', {
-        mode: 'subscription', 'line_items[0][price]': await priceOf(env, plan, per), 'line_items[0][quantity]': '1',
+        mode: 'subscription', 'line_items[0][price]': await priceOf(env, plan, per), 'line_items[0][quantity]': '1', ...(onSale && { 'discounts[0][coupon]': await couponOf(env, plan) }),
         client_reference_id: me.id, 'subscription_data[metadata][member]': me.id, 'subscription_data[metadata][agreed]': new Date().toISOString(),
         success_url: `${site}/membership/yours/?paid={CHECKOUT_SESSION_ID}`, cancel_url: `${site}/membership/join/?seat=${plan}`,
         expires_at: String(now() + 3600), ...(seat && { customer: seat.customer }),

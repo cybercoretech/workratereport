@@ -23,6 +23,7 @@ beforeEach(() => {
     if (path === 'prices') return send({ data: stripe.prices.filter((p) => p.lookup_key === u.searchParams.get('lookup_keys[]')) });
     if (path === 'checkout/sessions' && method === 'POST') return send({ id: 'cs_live_1', url: 'https://checkout.stripe.com/c/pay/1' });
     if (path === 'billing_portal/sessions') return send({ url: 'https://billing.stripe.com/p/1' });
+    if (path.startsWith('coupons/')) { const c = stripe.coupons?.[path.slice(8)]; return c ? send(c) : send({ error: {} }, 404); }
     const [kind, id] = path.split('/').slice(-2), x = kind === 'subscriptions' ? stripe.subs[id] : stripe.sessions[id];
     return x ? send(x) : send({ error: {} }, 404);
   };
@@ -280,4 +281,47 @@ test('the pages show the avatars, the first look and the refund', () => {
     assert.ok(page.includes(`/avatars/${a}.webp`), a); assert.match(account, new RegExp(`<input[^>]*value="${a}"[^>]*disabled`), a);
   }
   assert.match(page, /a week before everyone else/); assert.match(page, /14 days/);
+});
+
+/* The opening sale: the first three months for less */
+const inDays = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const coupon = (plan, off, extra = {}) => ({ id: `wrw_opening_${plan}`, amount_off: off, percent_off: null, currency: 'usd', duration: 'repeating', duration_in_months: 3, valid: true, ...extra });
+const sale = (extra) => { env.STRIPE_SALE = inDays(30); stripe.coupons = { wrw_opening_front: coupon('front', 200, extra), wrw_opening_ringside: coupon('ringside', 100, extra) }; };
+const lastJoin = () => stripe.asked.findLast((a) => a.path === 'checkout/sessions').body;
+test('the sale takes the right amount off the monthly seats, and nothing off the year', async () => {
+  sale();
+  assert.deepEqual((await get()).sale, { until: inDays(30), months: 3, prices: { ringside: 200, front: 300 } });
+  assert.equal((await join('ann', 'front', 'month', { sale: true })).status, 200); assert.equal(lastJoin()['discounts[0][coupon]'], 'wrw_opening_front');
+  assert.equal((await join('ann', 'ringside', 'month', { sale: true })).status, 200); assert.equal(lastJoin()['discounts[0][coupon]'], 'wrw_opening_ringside');
+  assert.equal((await join('ann', 'front', 'year')).status, 200); assert.equal(lastJoin()['discounts[0][coupon]'], undefined);
+});
+test('no sale before it is set, after its last day, with a bad date, or for someone who had a seat before', async () => {
+  sale();
+  for (const day of [undefined, '', 'soon', '2027-13-45', inDays(-2)]) { env.STRIPE_SALE = day; assert.equal((await get()).sale, null, String(day)); }
+  env.STRIPE_SALE = inDays(0); assert.ok((await get()).sale, 'its last day counts');
+  await hook(sub('sub_1', 'ann', { status: 'canceled' }));
+  assert.equal((await get('ann')).sale, null);
+  assert.equal((await join('ann')).status, 200); assert.equal(lastJoin()['discounts[0][coupon]'], undefined);
+});
+test('nobody is charged a price they weren’t shown', async () => {
+  sale();
+  assert.equal((await join('ann')).status, 409, 'the page showed the regular price');
+  env.STRIPE_SALE = inDays(-2);
+  assert.equal((await join('ann', 'front', 'month', { sale: true })).status, 409, 'the page showed the sale price');
+  for (const wrong of [{ amount_off: 100000 }, { currency: 'eur' }, { duration: 'forever' }, { duration_in_months: 12 }, { valid: false }]) { sale(wrong); assert.equal((await join('ann', 'front', 'month', { sale: true })).status, 502, JSON.stringify(wrong)); }
+  assert.ok(!stripe.asked.some((a) => a.path === 'checkout/sessions'));
+});
+test('your membership says what the next payment really is', async () => {
+  const next = async () => (await call('ann', 'membership', 'GET', { query: '?next' })).member.next, end = (d) => now() + d * DAY;
+  const on = (discounts) => hook(sub('sub_1', 'ann', { discounts }));
+  await on([{ id: 'di_1', end: end(60), source: { coupon: 'wrw_opening_front' } }]); assert.equal(await next(), 300);
+  await on([{ id: 'di_1', end: end(30) - 5, source: { coupon: 'wrw_opening_front' } }]); assert.equal(await next(), 500, 'the sale is over by then');
+  await on([{ id: 'di_1', end: end(60), source: { coupon: 'wrw_opening_ringside' } }]); assert.equal(await next(), 500, 'that one was for the other seat');
+  await on([]); assert.equal(await next(), 500);
+  await on([{ id: 'di_1', end: end(60), source: { coupon: 'something_else' } }]); assert.equal(await next(), null, 'unknown, so no amount');
+  stripe.down = true; assert.equal(await next(), null);
+});
+test('the sale has its tag, and the page only shows it when there is a sale', () => {
+  const page = readFileSync('dist/membership/index.html', 'utf8');
+  assert.match(page, /<div[^>]*data-sale[^>]*hidden/); assert.ok(readFileSync('dist/brand/sale-tag.webp').length < 60e3); assert.match(page, /sale-tag\.webp/);
 });

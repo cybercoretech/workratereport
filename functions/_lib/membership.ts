@@ -19,6 +19,15 @@ export const isPublic = (env: Env) => isLive(env) && env.STRIPE_OPEN === 'yes';
 /** Off until both secrets are in. Before it's public only the owner gets in. A test key is never public, because anyone can type a test card. */
 export const openTo = (env: Env, me: Member | null) => Boolean(env.STRIPE_KEY && env.STRIPE_WEBHOOK_SECRET) && (isPublic(env) || me?.role === 'admin');
 
+/** The opening sale: cents off each monthly seat for a new member's first months. Stripe takes it off through the coupons wrw_opening_<seat>. */
+export const SALE = { months: 3, off: { ringside: 100, front: 200 } as Record<string, number> };
+/** What to show, or null when there's no sale for this person. Only a first seat gets it. */
+export function saleFor(env: Env, seat: Seat | null) {
+  const day = env.STRIPE_SALE ?? '', end = /^\d{4}-\d\d-\d\d$/.test(day) ? Date.parse(`${day}T23:59:59-08:00`) : NaN;
+  if (seat || !(end > Date.now())) return null;
+  return { until: day, months: SALE.months, prices: Object.fromEntries(Object.entries(SALE.off).map(([plan, off]) => [plan, SEATS[plan].prices.month - off])) };
+}
+
 export async function stripe<T>(env: Env, path: string, form?: Record<string, string>): Promise<T> {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: form ? 'POST' : 'GET',
@@ -49,6 +58,29 @@ export async function priceOf(env: Env, plan: string, per: string) {
   const p = (await stripe<{ data: Price[] }>(env, `prices?active=true&lookup_keys[]=wrw_${plan}_${per}`)).data[0];
   if (p?.unit_amount !== SEATS[plan].prices[per] || p.currency !== 'usd' || p.recurring?.interval !== per || p.recurring.interval_count !== 1) throw new Error(`The Stripe price wrw_${plan}_${per} is missing or doesn't match the site`);
   return p.id;
+}
+
+/** The coupon for a sale seat. Like the price, it has to match what the page says. */
+export async function couponOf(env: Env, plan: string) {
+  const id = `wrw_opening_${plan}`, c = await stripe<{ amount_off: number | null; percent_off: number | null; currency: string | null; duration: string; duration_in_months: number | null; valid: boolean }>(env, `coupons/${id}`);
+  if (!c.valid || c.amount_off !== SALE.off[plan] || c.percent_off || c.currency !== 'usd' || c.duration !== 'repeating' || c.duration_in_months !== SALE.months) throw new Error(`The Stripe coupon ${id} doesn't match the site`);
+  return id;
+}
+
+interface Discount { end: number | null; source?: { coupon: string | { id: string } | null } }
+/** What the next payment comes to, in cents. Null if Stripe can't say, or knows of a discount we don't. */
+export async function nextPayment(env: Env, s: Seat) {
+  try {
+    const { discounts } = await stripe<{ discounts?: Discount[] }>(env, `subscriptions/${s.subscription}?expand[]=discounts`);
+    let amount = s.amount;
+    for (const d of discounts ?? []) {
+      if (d.end !== null && d.end <= s.until) continue;
+      const c = d.source?.coupon, id = typeof c === 'string' ? c : c?.id, plan = /^wrw_opening_(ringside|front)$/.exec(id ?? '')?.[1];
+      if (!plan) return null;
+      if (plan === s.plan) amount -= SALE.off[plan]; // The coupon only works on its own seat.
+    }
+    return amount;
+  } catch (e) { console.error(String(e)); return null; }
 }
 
 /** Asks Stripe about a subscription and saves the answer. */
