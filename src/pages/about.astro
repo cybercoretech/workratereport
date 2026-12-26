@@ -1,5 +1,5 @@
 ---
-// The owner's own story. The facts are theirs or checked; keep home towns and age off the page unless they say otherwise.
+// The owner's own story. The facts are theirs or checked; keep home towns and age off the page unless they say otherwise (Tucson is there for the arena).
 import { getCollection } from 'astro:content';
 import Block from '../components/Block.astro';
 import InfoPage from '../components/InfoPage.astro';
@@ -12,7 +12,8 @@ const linked = (t: string) => t
   .replace(/\[\[([a-z-]+)(?:\|([^\]]+))?\]\]/g, (_, id, as) => `<a href="/wrestlers/${id}/">${as ?? nameOf(id)}</a>`)
   .replace(/\{\{([a-z-]+)\|([^}]+)\}\}/g, '<a href="/promotions/$1/">$2</a>');
 
-const STORY: [string, string, string[]][] = [
+const TICKET = { src: '/about/raw-ticket-1999.webp', alt: 'Ticket stub: Western Union presents “Raw Is War”, TCC Arena, Tuesday, January 26, 1999, 7:30 pm, section 218, row P, seat 2, $19', note: 'My ticket. Nineteen dollars.' };
+const STORY: [string, string, string[], (typeof TICKET)?][] = [
   ['Early 1980s', 'An antenna in Washington State', [
     'No cable, just an antenna. That meant Don Owen’s Portland show, All-Star Wrestling out of Vancouver, Stampede from Calgary and the {{wwf|WWF}} on weekends, with the [[junkyard-dog|Junkyard Dog]]. In 1985, Saturday Night’s Main Event came along on NBC.']],
   ['The 1980s', 'Verne Gagne’s AWA', [
@@ -28,7 +29,11 @@ const STORY: [string, string, string[]][] = [
     'Nitro went live from the Mall of America on September 4, and [[lex-luger]] walked out on the first show. From then on, Monday had two channels.']],
   ['1996', 'The nWo, back in Arizona', [
     '[[scott-hall|Hall]] came through the crowd in May, [[kevin-nash|Nash]] followed, and Hogan joined them in July. Over on Raw it was Austin 3:16. And WCW had the cruiserweights.']],
-  ['The 2000s', 'Ian Rotten’s IWA Mid-South', ['A lot of {{iwa-ms|IWA Mid-South}}.']],
+  ['1997 to 2002', 'The Attitude Era', [
+    'I was in Arizona from the nWo through 2008, so this is where I watched the Attitude Era. In 1997 In Your House gave us Canadian Stampede, with [[bret-hart|Bret Hart]] and the Hart Foundation in Calgary, and Badd Blood, with the first Hell in a Cell and the debut of [[kane|Kane]].',
+    'Then came [[steve-austin|Steve Austin]] against Mr. McMahon, [[the-rock|The Rock]], [[mick-foley|Mick Foley]], [[undertaker|The Undertaker]] and [[triple-h|Triple H]] with D-Generation X. [[matt-hardy|Matt]] and [[jeff-hardy|Jeff Hardy]], the Dudley Boyz, and [[edge|Edge]] and [[christian|Christian]] had the tables, ladders and chairs.',
+    'On January 26, 1999, I was there. Raw came to the Tucson Convention Center, I had a seat in section 218, and Triple H beat Kane in a steel cage. It aired the next Monday, February 1.'], TICKET],
+  ['The 2000s', 'Ian Rotten’s IWA Mid-South', ['Still in Arizona, and a lot of {{iwa-ms|IWA Mid-South}}.']],
   ['2008 to today', 'Oregon, and everything at once', [
     'I went from cable to fiber, and from {{tna|TNA}} on Spike to {{aew|AEW}}. I’ve watched {{njpw|New Japan}} since Bullet Club started in 2013.']],
 ];
@@ -41,7 +46,8 @@ const TEAMS = ['The Road Warriors: [[road-warrior-hawk|Hawk]] and [[road-warrior
 <InfoPage title="About" box="Ringside since 1980" description="Who writes The Workrate Report: one fan who has watched wrestling since 1980, from the AWA and the territories to AEW and New Japan.">
   <p>I started watching wrestling in 1980, when I was about six, and I never stopped. I watched it on whatever I could get: an antenna, then cable, then a dial-up modem, and now fiber. The Workrate Report is where I put all of it.</p>
   <ol class="a-story">
-    {STORY.map(([when, head, text]) => <li><p class="a-when">{when}</p><h3>{head}</h3>{text.map((t) => <p set:html={linked(t)} />)}</li>)}
+    {STORY.map(([when, head, text, pic]) => <li><p class="a-when">{when}</p><h3>{head}</h3>{text.map((t) => <p set:html={linked(t)} />)}
+      {pic && <figure class="a-ticket"><img src={pic.src} width="1200" height="668" alt={pic.alt} loading="lazy" decoding="async" /><figcaption>{pic.note}</figcaption></figure>}</li>)}
   </ol>
   <Fragment slot="more">
     <Block id="online" title="Online the whole time" class="i-text"><div class="prose">

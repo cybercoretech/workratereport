@@ -279,8 +279,8 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 ## About page (2026-12-26)
 
 - The owner's story, from their own notes; dates checked against Wikipedia. Never add memories or opinions they didn't give.
-- States only: `tests/about.test.mjs` keeps home towns off the page until the owner says otherwise.
-- Wanted from the owner: where they lived 1997 to 2008, live shows they went to, IWA Mid-South memories.
+- States only, except the Tucson Convention Center (the owner's Raw ticket, `public/about/`, location data removed): `tests/about.test.mjs` keeps the other home towns off the page until the owner says otherwise.
+- Wanted from the owner: live shows they went to, IWA Mid-South memories.
 
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
