@@ -66,3 +66,10 @@ test('toolbar buttons wrap words and turn off again', () => {
   assert.equal(mark('quote', 'one', 1, 1).text, '> one');
   assert.equal(mark('heading', 'Title', 0, 0).text, '## Title');
 });
+
+test('people are asked to credit pictures, in the rules and as they add one', () => {
+  const rules = readFileSync('dist/forum/rules/index.html', 'utf8'), js = readFileSync('public/js/forum.js', 'utf8');
+  assert.match(rules, /Say who took it/); assert.match(rules, /If the owner asks, we take it down/);
+  assert.match(js, /Added\. Describe it for people who can’t see it, and say below it who took it\./);
+  assert.match(js, /Pictures from a web search usually belong to someone/);
+});
