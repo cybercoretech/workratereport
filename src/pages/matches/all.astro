@@ -11,7 +11,7 @@ const promos = (await getCollection('promotions')).filter((p) => all.some((m) =>
 const years = [...new Set(all.map(year))].sort((a, b) => b - a);
 const types = [...new Set(all.map((m) => m.data.type))].sort();
 ---
-<Base title="All matches" section="/matches/">
+<Base title="All matches" seo="All wrestling matches" section="/matches/" description="Every wrestling match on The Workrate Report, newest first. Filter by era, promotion or rating to find something to watch.">
   <Crumbs trail={[['Match Guide', '/matches/'], ['All matches']]} />
   <Board section="/matches/">
     <h1>All matches</h1>

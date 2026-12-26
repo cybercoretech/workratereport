@@ -6,10 +6,10 @@ import Board from './Board.astro';
 import Crumbs from './Crumbs.astro';
 import ForumScripts from './ForumScripts.astro';
 import MatchRows from './MatchRows.astro';
-interface Props { title: string; lede?: string; list: CollectionEntry<'matches'>[]; trail: [string, string?][]; section?: string; vault?: boolean; empty?: string }
-const { title, lede, list, trail, section = '/matches/', vault = false, empty } = Astro.props;
+interface Props { title: string; seo?: string; lede: string; description?: string; list: CollectionEntry<'matches'>[]; trail: [string, string?][]; section?: string; vault?: boolean; empty?: string }
+const { title, seo, lede, description = lede, list, trail, section = '/matches/', vault = false, empty } = Astro.props;
 ---
-<Base title={title} section={section} vault={vault} description={lede}>
+<Base title={title} seo={seo} section={section} vault={vault} description={description} noindex={list.length === 0}>
   <Crumbs trail={trail} />
   <Board section={section}>
     <h1>{title}</h1>

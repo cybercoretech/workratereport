@@ -33,7 +33,7 @@ const all = [...new Set(reigns.map((r) => decade(r.date)))];
 const split = all.length > 2 && reigns.length > 30;
 const groups = split ? all.map((d) => ({ d, rows: reigns.filter((r) => decade(r.date) === d) })) : [{ d: '', rows: reigns }];
 ---
-<Base title={`${t.name} history`} section="/titles/" vault={!!t.retired} search="Title" description={`Every ${t.name} reign from ${span}: champions, dates, places and records.`}>
+<Base title={`${t.name} history`} seo={`${t.name} history${titles.some((x) => x.id !== t.id && x.name === t.name) ? ` (${promo.short})` : ''}`} section="/titles/" vault={!!t.retired} search="Title" description={`Every ${t.name} reign from ${span}: champions, dates, places and records.`}>
   <Crumbs trail={[['Title history', '/titles/'], [t.name]]} />
   <Board section="/titles/">
     <div class="t-head"><h1>{t.name}</h1><a href={`/promotions/${t.promotion}/`}><PromoLogo slug={t.promotion} short={promo.short} size="xs" /><span>{promo.name}, {span}</span></a></div>

@@ -1,11 +1,10 @@
 /* On this day: picks today's matches in the visitor's own time zone from
- * /data/on-this-day.json. Fills [data-otd] blocks and adds a ticker item.
+ * /data/on-this-day.json. Fills [data-otd] blocks; data-otd="small" is a short list of links.
  * With nothing on today's date, it shows the next date that has matches.
  */
 (() => {
   const blocks = document.querySelectorAll('[data-otd]');
-  const ticker = document.querySelector('.ticker-track');
-  if (!blocks.length && !ticker) return;
+  if (!blocks.length) return;
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const key = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const label = (k) => { const [m, d] = k.split('-').map(Number); return `${MONTHS[m - 1]} ${d}`; };
@@ -23,16 +22,9 @@
     const html = list.length
       ? `<p class="eyebrow">${exact ? 'Today' : 'Coming up'} · ${label(k)}</p><div class="grid">${list.map(card).join('')}</div><p style="margin-top:18px"><a class="see-all" href="/on-this-day/${k}/">All of ${label(k)}</a></p>`
       : '<p class="placeholder">No dated matches on the site yet.</p>';
-    blocks.forEach((b) => { b.innerHTML = html; });
+    const small = list.length ? `<p>${exact ? 'Today' : 'Next up'}, ${label(k)}:</p><ul class="m-list">${list.slice(0, 4).map((m) => `<li><a href="/matches/${esc(m.id)}/">${esc(m.title)}</a> (${m.year})</li>`).join('')}</ul><p><a href="/on-this-day/">More days</a></p>` : html;
+    blocks.forEach((b) => { b.innerHTML = b.dataset.otd === 'small' ? small : html; });
     const h = document.querySelector('[data-otd-heading]');
     if (h) h.innerHTML = `${exact ? 'Today' : 'Next up'}: <em>${label(k)}</em>`;
-    if (ticker && list.length) {
-      const m = list[0];
-      document.querySelectorAll('.ticker-track').forEach((t) => {
-        const li = document.createElement('li');
-        li.innerHTML = `<b>On this day</b><a href="/matches/${esc(m.id)}/">${esc(m.title)}</a><span class="muted">${m.year}</span>`;
-        t.prepend(li);
-      });
-    }
   }).catch(() => blocks.forEach((b) => { b.innerHTML = '<p class="placeholder">Couldn\'t load today\'s matches.</p>'; }));
 })();

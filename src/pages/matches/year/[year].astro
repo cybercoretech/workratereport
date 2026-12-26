@@ -8,5 +8,5 @@ export async function getStaticPaths() {
 const { year: y } = Astro.params;
 const { list } = Astro.props;
 ---
-<ListPage title={`${y}`} lede={`Every match from ${y} we've logged, best first.`}
+<ListPage title={`${y}`} seo={`Best wrestling matches of ${y}`} description={`The best wrestling matches of ${y}: ${list.length} on file, led by ${list[0].data.title} (${list[0].data.event}).`} lede={`Every match from ${y} we've logged, best first.`}
   list={list} trail={[['Match Guide', '/matches/'], ['By year', '/matches/year/'], [String(y)]]} />

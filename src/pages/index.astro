@@ -40,12 +40,14 @@ const numbers = [[all.length, 'matches'], [wrestlers.length, 'wrestlers'], [(awa
 const MENU = [['/matches/', 'Match Guide'], ['/matches/top-rated/', 'Top rated'], ['/matches/year/', 'By year'], ['/wrestlers/all/', 'Wrestlers A to Z'], ['/titles/', 'Title history'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/dna/', 'Territory DNA'], ['/on-this-day/', 'On this day'], ['/watch/', 'Watch']];
 const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].includes(r.id));
 ---
-<Base title="Home">
+<Base title="Home" description="A pro wrestling fan site: current champions, wrestler profiles, match reviews, a fan forum, and the NWA, WCW, WWF and ECW vault. By a fan, since 1980."
+  data={{ '@type': 'WebSite', name: 'The Workrate Report', alternateName: ['WRW', 'Workrate Report Wrestling'], url: new URL('/', Astro.site).href }}>
   <Board home>
     <div class="portal">
       <div class="p-left">
         <Block id="menu" title="Main menu"><ul class="p-menu">{MENU.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></Block>
         <Block id="promotions" title="Current promotions"><ul class="p-promos">{promos.map((p) => <li><a href={`/promotions/${p.id}/`}>{p.id !== 'nwa' && <PromoLogo slug={p.id} short={p.data.short} size="xs" />}<span>{p.data.short}</span></a></li>)}</ul></Block>
+        <Block id="otd" title="On this day"><div data-otd="small"><p><a href="/on-this-day/">Matches from today’s date</a></p></div></Block>
         <Block id="memory" title="In memory" class="p-memory">
           <a href="/tributes/bray-wyatt/"><img src={wyatt.src} alt="" width={wyatt.width} height={wyatt.height} loading="lazy" /><b>Bray Wyatt</b><small>1987–2023</small></a>
           <a href="/tributes/bronson-reed/"><img src={tributePhoto('reed-2022').src} alt="" width="697" height="992" loading="lazy" /><b>Bronson Reed</b><small>1988–2026</small></a>

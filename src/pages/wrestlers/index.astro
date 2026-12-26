@@ -19,7 +19,7 @@ const busy = ws.filter((w) => !featured.includes(w)).map((w) => ({ w, n: count(w
 const faces = featured.flatMap((w) => { const photo = pictureFor(w.id); return photo ? [{ w, photo }] : []; }).slice(0, 8);
 const groups = [['/wrestlers/all/', 'Everybody', ws.length], ...([['modern', 'modern', 'Modern roster'], ['legends', 'classic', 'Legends']] as const).map(([p, era, label]) => [`/wrestlers/${p}/`, label, ws.filter((w) => w.data.eras.includes(era)).length])] as [string, string, number][];
 ---
-<Base title="Wrestlers" section="/wrestlers/">
+<Base title="Wrestlers" seo="Wrestler profiles" section="/wrestlers/" description="Wrestler profiles from Ric Flair to Will Ospreay: who they are, the titles they’ve won, their signature match and where to start watching.">
   <Crumbs trail={[['Wrestlers']]} />
   <Board section="/wrestlers/">
     <header class="m-tape">

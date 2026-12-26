@@ -12,7 +12,7 @@ const rows = [...new Set(all.map(year))].sort((a, b) => b - a).map((y) => {
   return { y, n: list.length, best: list[0], pics: list[0].data.wrestlers.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2) };
 });
 ---
-<Base title="Matches by year" section="/matches/">
+<Base title="Matches by year" section="/matches/" description="The best wrestling matches of every year since the 1980s. Pick a year and start at the top.">
   <Crumbs trail={[['Match Guide', '/matches/'], ['By year']]} />
   <Board section="/matches/">
     <h1>By year</h1>

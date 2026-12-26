@@ -9,7 +9,7 @@ import '../../../styles/portal.css';
 const ws = await getCollection('wrestlers');
 const factions = (await getCollection('factions')).map((f) => { const members = ws.filter((w) => w.data.factions.some((x) => x.id === f.id)); return { f, members, pics: members.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2) }; });
 ---
-<Base title="Factions" section="/wrestlers/">
+<Base title="Factions" seo="Wrestling factions" section="/wrestlers/" description="The great wrestling factions, from the Four Horsemen to the nWo: who was in them, when they ran and their best matches.">
   <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['Factions']]} />
   <Board section="/wrestlers/">
     <h1>Factions</h1>

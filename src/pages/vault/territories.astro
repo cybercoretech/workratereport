@@ -7,7 +7,7 @@ import ForumScripts from '../../components/ForumScripts.astro';
 import PromoRows from '../../components/PromoRows.astro';
 const list = (await getCollection('promotions')).filter((p) => p.data.group === 'territory').sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="The territories" section="/vault/" vault>
+<Base title="The territories" seo="The wrestling territories" section="/vault/" vault description="Memphis, Mid-South, World Class, the AWA and more: the regional wrestling promotions the national companies grew out of.">
   <Crumbs trail={[['Classic Vault', '/vault/'], ['Territories']]} />
   <Board section="/vault/">
     <h1>The territories</h1>

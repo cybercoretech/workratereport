@@ -15,7 +15,7 @@ const events = await Promise.all((await getCollection('events')).map(async (e) =
 }));
 events.sort((a, b) => b.n - a.n || a.e.data.name.localeCompare(b.e.data.name));
 ---
-<Base title="Events" section="/vault/" vault>
+<Base title="Events" seo="Classic wrestling events" section="/vault/" vault description="Starrcade, WrestleMania, Clash of the Champions, November to Remember and more: the classic shows and the matches that made them.">
   <Crumbs trail={[['Classic Vault', '/vault/'], ['Events']]} />
   <Board section="/vault/">
     <h1>The big shows</h1>

@@ -35,7 +35,7 @@ const jump = [
   ['matches', 'The matches'], ['verdict', 'The verdict'],
 ].filter(Boolean) as [string, string][];
 ---
-<Base title={d.data.title} section="/dna/" search="Territory DNA">
+<Base title={d.data.title} description={d.data.summary} section="/dna/" search="Territory DNA">
   <Crumbs trail={[['Territory DNA', '/dna/'], [d.data.title]]} />
   <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
     <p class="eyebrow">Territory DNA {d.data.draft && '· Draft'}</p>

@@ -12,7 +12,7 @@ A pro wrestling fan site: current champions, wrestler profiles, promotions, hist
 - **Phase 1 · Skeleton:** built. Astro static site with 83 pages, the ring-rope hamburger drawer, the Cybercore theme picker (90 themes), Pyro effects and 12 launch matches.
 - **Live:** 🌐 **https://workratereport.com/** (Cloudflare Pages, auto-deploys from `main`).
 - **Phase 2A · Author's Desk:** a private `/desk/` page to write and publish reviews and columns from the browser.
-- **Phase 3:** On This Day (homepage block, ticker item, calendar, 366 day pages), the Me vs. Meltzer scoreboard (agreement, average gap, by promotion), and an optional ring-bell sound on video play.
+- **Phase 3:** On This Day (homepage block, calendar, 366 day pages), the Me vs. Meltzer scoreboard (agreement, average gap, by promotion), and an optional ring-bell sound on video play.
 - **CURRENT menu:** drop-down header menus, a `/current/` page for the seven promotions running today (WWE, NXT, Evolve, AEW, MLW, HOG, NWA), and a Ctrl K jump list for every wrestler, promotion, match and page.
 - **Promotions page:** 28 companies (majors, independents, Vault, territories) with bios, founders, owners, standout stars, official sites and free-license logos.
 - **Phase 2B · Depth:** search, 188 wrestler profiles with photos and bios, Lists, Columns, Starter Paths, Then & Now, Vault events and feuds, ECW and ROH, and a contrast guard on all 90 themes.
@@ -218,7 +218,7 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 | `src/content/` | Matches, wrestlers, promotions, factions, Territory DNA, lists, columns, starter paths, events, feuds (Markdown + frontmatter) |
 | `src/content.config.ts` | The content schema, including the 5-star cap |
 | `src/pages/` | Every route: hubs plus sub-pages (BLUEPRINT §2) |
-| `src/layouts/Base.astro` | Header, hamburger drawer, theme pickers, ticker, footer, Ctrl K dialog |
+| `src/layouts/Base.astro` | Header, hamburger drawer, theme pickers, footer, Ctrl K dialog |
 | `src/lib/site.ts` | Menu content: `CURRENT`, `MENUS` (header) and `SECTIONS` (drawer, footer) |
 | `src/components/` | Stars, cards, grids, video facade, breadcrumbs; `brand/` = theme-following SVGs |
 | `src/styles/global.css` | Tokens, layout and all effect styles |

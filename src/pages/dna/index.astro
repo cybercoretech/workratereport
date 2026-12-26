@@ -5,7 +5,7 @@ import Crumbs from '../../components/Crumbs.astro';
 const pairs = (await getCollection('dna')).sort((a, b) => Number(b.data.flagship) - Number(a.data.flagship));
 const rows = await Promise.all(pairs.map(async (d) => ({ d, modern: await getEntry(d.data.modern), classic: await getEntry(d.data.classic) })));
 ---
-<Base title="Territory DNA" section="/dna/">
+<Base title="Territory DNA" seo="Territory DNA: modern wrestlers and their old-school roots" section="/dna/" description="Modern wrestlers side by side with the greats they take after, with sources and matches to watch back to back.">
   <Crumbs trail={[['Territory DNA']]} />
   <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
     <p class="eyebrow">Territory DNA</p>

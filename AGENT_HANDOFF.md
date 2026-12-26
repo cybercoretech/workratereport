@@ -203,6 +203,14 @@ One editor for new topics, replies and edits, in `public/js/forum.js`: `format()
 - A YouTube link alone on its line becomes a click-to-load player.
 - **Domain:** workratereport.com is live on the Pages project and in the Google sign-in settings (2026-12-25). Left: www, a redirect from the old address, Cloudflare's CSAM scanning tool, then search work.
 
+## Search engines (2026-12-25)
+
+- `Base.astro`: `description` is required and no other page may use the same one; `seo` is the browser-tab name when `title` alone is unclear or shared; `data` is schema.org data. `src/lib/describe.ts` shortens descriptions. `tests/search.test.mjs` fails on repeats.
+- `astro.config.mjs` writes `sitemap.xml` and `sitemap-pages.xml` after the build. `functions/sitemap-forum.xml.ts` lists open topics. Pages with `noindex` (empty lists, empty dates, private pages) are left out.
+- Topics: `functions/forum/t/[[path]].ts` puts the first 25 posts, a description and `DiscussionForumPosting` data in the page. Text inside `||spoilers||` and topics marked as spoilers never reach it (`functions/_lib/topic.ts`).
+- `robots.txt` allows `/api/forum` so search engines can draw forum pages; the rest of `/api/` stays closed.
+- The scrolling strip under the header is gone (owner found it annoying). Latest matches are in the footer; On this day is a box on the main page.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

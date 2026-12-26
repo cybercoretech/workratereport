@@ -218,11 +218,4 @@
     });
   });
   document.addEventListener('click', (e) => { if (e.target.closest('.video[data-yt] button')) ringBell(); });
-
-  /* Ticker: duplicate the track so the marquee loops seamlessly */
-  document.querySelectorAll('.ticker-track').forEach((t) => {
-    const copy = t.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    t.after(copy);
-  });
 })();

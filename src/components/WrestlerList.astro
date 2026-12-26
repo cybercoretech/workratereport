@@ -6,10 +6,10 @@ import Board from './Board.astro';
 import Crumbs from './Crumbs.astro';
 import ForumScripts from './ForumScripts.astro';
 import RosterRows from './RosterRows.astro';
-interface Props { title: string; lede?: string; list: CollectionEntry<'wrestlers'>[]; trail: [string, string?][] }
-const { title, lede, list, trail } = Astro.props;
+interface Props { title: string; seo: string; description: string; lede?: string; list: CollectionEntry<'wrestlers'>[]; trail: [string, string?][] }
+const { title, seo, description, lede, list, trail } = Astro.props;
 ---
-<Base title={title} section="/wrestlers/">
+<Base title={title} seo={seo} section="/wrestlers/" description={description}>
   <Crumbs trail={trail} />
   <Board section="/wrestlers/">
     <h1>{title}</h1>

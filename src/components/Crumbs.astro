@@ -1,6 +1,9 @@
 ---
 interface Props { trail: [string, string?][] }
 const { trail } = Astro.props;
+// The same trail for search engines, which can show it instead of the address.
+const data = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'] as [string, string?], ...trail].map(([name, href], i, all) => ({
+  '@type': 'ListItem', position: i + 1, name, ...(href && i < all.length - 1 && { item: new URL(href, Astro.site).href }) })) }).replace(/</g, '\\u003c');
 ---
 <nav class="crumbs wrap" aria-label="Breadcrumb">
   <ol>
@@ -10,3 +13,4 @@ const { trail } = Astro.props;
     ))}
   </ol>
 </nav>
+<script is:inline type="application/ld+json" set:html={data} />

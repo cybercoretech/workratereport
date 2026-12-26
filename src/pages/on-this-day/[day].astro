@@ -13,7 +13,7 @@ const all = allDays();
 const i = all.indexOf(day!);
 const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
 ---
-<Base title={`On this day: ${dayLabel(day!)}`} section="/on-this-day/" description={`Wrestling history from ${dayLabel(day!)}.`}>
+<Base title={`On this day: ${dayLabel(day!)}`} noindex={list.length === 0} section="/on-this-day/" description={`What happened in wrestling on ${dayLabel(day!)}${list.length ? `: ${list.map((m) => `${m.data.title} (${m.data.date.getUTCFullYear()})`).join(', ')}` : ''}.`}>
   <Crumbs trail={[['On this day', '/on-this-day/'], [dayLabel(day!)]]} />
   <section class="section wrap">
     <p class="eyebrow">On this day</p><h1>{dayLabel(day!)}</h1>
