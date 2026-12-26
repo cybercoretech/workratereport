@@ -26,8 +26,15 @@ P={
 'iwgp-heavy':[[(0,60),(4,27),(10,26),(20,28),(32,28),(34,10),(42,10),(49,4),(56,9),(64,8),(67,16),(66,30),(75,27),(83,26),(92,24),(100,28),(100,70),(90,70),(76,72),(62,73),(58,86),(49,96),(42,88),(38,73),(25,70),(10,68),(0,67)]],
 'aew-womens-tag':[[(0,58),(10,56),(20,50),(32,49),(45,51),(52,55),(62,59),(72,61),(82,66),(82,78),(80,88),(74,92),(60,91),(50,87),(40,84),(28,88),(16,86),(8,82),(0,78)],[(30,45),(36,27),(41,18),(50,14),(60,7),(70,5),(78,9),(84,12),(92,12),(100,14),(100,41),(90,41),(76,42),(65,43),(50,42),(40,41),(30,42)]]}
 # Belts photographed on a champion: only this part of the photo is used (left, top, right, bottom in %).
-CROP={'czw-world':(56,28,88,56),'gcw-ultraviolent':(40,8,84,38),'revpro-heavy':(28,56,88,84),'revpro-tag':(57,27,77,51),'revpro-cruiser':(38,38,72,70),'pwg-tag':(62,46,92,86)}
-FADE={'aew-trios','ajpw-all-asia','gcw-world','revpro-women','pwg-world',*CROP}; FRAME={'nwa-womens'}
+CROP={'czw-tag':(21.98,17.65,75.98,83.65),'czw-world':(56,28,88,56),'gcw-ultraviolent':(40,8,84,38),'revpro-heavy':(28,56,88,84),'revpro-tag':(57,27,77,51),'revpro-cruiser':(38,38,72,70),'pwg-tag':(62,46,92,86)}
+# A black strap on a black background: the outline is traced by hand (% of the crop).
+TRACE={'czw-tag':[(7.1,35.0),(21.4,33.3),(27.5,29.4),(31.4,22.4),(35.7,17.8),(42.1,17.3),(46.4,13.6),(50.7,11.6),(54.6,14.2),(58.9,17.3),(67.1,17.8),(71.4,24.8),(75.0,31.0),(79.3,33.4),(93.6,35.9),(93.6,71.5),(79.3,72.0),(71.4,75.4),(67.9,79.7),(65.4,86.7),(59.3,87.5),(55.0,89.0),(50.4,90.4),(46.4,87.9),(42.1,87.0),(36.1,86.4),(32.5,77.4),(27.5,72.4),(17.9,70.4),(7.1,68.9)],
+'mlw-middleweight':[(0,29.5),(6,27.5),(12,23.5),(16,17.5),(21,13),(27,11.5),(33,11.5),(40,8.5),(46,6),(50.5,4.3),(55,6),(61,9.5),(68,13),(75,14.5),(80,17),(84,22),(88,28),(93,32),(100,35),(100,79.5),(93,81),(88,86),(83,91),(76,92.5),(69,93),(61,96.5),(53,99.5),(46,97.5),(39,94),(31,92),(23,91.5),(16,89),(11,83),(6,79.5),(0,79)],
+'mlw-tag':[(0,30),(11,29.5),(17,25),(22,18),(28,11.5),(35,8.2),(44,7.2),(54,8),(61,11),(67,17),(72,24.5),(77,29),(85,30),(100,31.5),(100,61.5),(92,62),(84,64.5),(80,70),(77,79),(71,87.5),(62,91),(52,94),(42,95),(34,93),(27,88.5),(20,82),(13,80),(4,80),(0,80)],
+'mlw-womens':[(6,41),(11,33),(20,26.5),(30,17),(38,12),(46,10.3),(54,11.2),(61,14),(68,20),(76,26.5),(84,31),(89,37),(91,47),(90.5,60),(87.5,69),(78,71.5),(70,76.5),(62,86),(55,93),(50,95.5),(43,93),(36,86.5),(28,79),(18,73.5),(10,69.5),(6,60)]}
+# Photographed under a purple stage light: the purple is taken out, the red of the logo stays.
+LIGHT={'mlw-womens'}
+FADE={'mlw-southern-crown','aew-trios','ajpw-all-asia','gcw-world','revpro-women','pwg-world',*CROP}; FRAME={'nwa-womens'}
 def poly(a,p):
     h,w=a.shape[:2]; q=np.int32([[x*w/100,y*h/100] for x,y in p]); m=np.zeros((h,w),np.uint8); cv2.fillPoly(m,[q],255)
     k=max(3,int(w*.022))|1; el=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); pad=cv2.copyMakeBorder(m,k,k,k,k,cv2.BORDER_REPLICATE)
@@ -41,9 +48,14 @@ def one(k):
     if k in CROP: im=im.crop([round(v*d/100) for v,d in zip(CROP[k],im.size*2)]); im.thumbnail((1200,1200))
     a0=np.array(im)[:,:,3]; clear=(a0<20).mean()>.05
     z=1 if clear else 3 if im.width<700 else 2; im=im.resize((im.width*z,im.height*z),Image.LANCZOS); a=np.array(im); parts=[]
+    if k in LIGHT:
+        c=a[:,:,:3].astype(np.float32); y=c@np.float32([.45,.45,.1]); red=cv2.GaussianBlur(np.clip((c[:,:,0]-c[:,:,2]*.95-8)/30,0,1),(0,0),2)[...,None]
+        y=np.clip((y/255-.03)/.8,0,1)**.8*255; a[:,:,:3]=np.clip(c*np.float32([1.15,.6,.3])*red+y[...,None]*np.float32([1.0,.985,.95])*(1-red),0,255).astype(np.uint8)
     if clear:
         # drop soft baked-in floor shadows, keep the belt's own edge
         A=np.clip((a[:,:,3].astype(np.float32)-150)*255/90,0,255); n,l,s,_=cv2.connectedComponentsWithStats((A>40).astype(np.uint8)); A[(l!=1+s[1:,4].argmax())]=0; parts=[A]; how='alpha'
+    elif k in TRACE:
+        h,w=a.shape[:2]; m=np.zeros((h,w),np.uint8); cv2.fillPoly(m,[np.int32([[x*w/100,y*h/100] for x,y in TRACE[k]])],255); parts=[cv2.GaussianBlur(np.where(cv2.GaussianBlur(m.astype(np.float32),(0,0),w*.006)>127,255,0).astype(np.float32),(0,0),1.6)]; how='traced'
     elif k in P: parts=[poly(a,p) for p in P[k]]; how='cut'
     elif k in FADE:
         h,w=a.shape[:2]; y,x=np.mgrid[0:h,0:w]; d=np.minimum.reduce([x,w-1-x,y,h-1-y])/(h*.13); t=np.clip(d,0,1); parts=[255*t*t*(3-2*t)]; how='fade'

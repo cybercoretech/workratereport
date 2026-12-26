@@ -1790,6 +1790,25 @@
     "retired_wp": null,
     "legal_name_wp": "Christopher James Dijak"
   },
+  "doc-gallows": {
+    "qid": "Q946637",
+    "wikidata_label": "Drew Hankinson",
+    "birth_name": null,
+    "born": "1983-12-22",
+    "died": null,
+    "birthplace": "Cumberland",
+    "height_cm": 203,
+    "debut": "2005",
+    "photo": {
+      "src": "/wrestlers/doc-gallows.jpg",
+      "width": 400,
+      "height": 562,
+      "credit": "Miguel Discart from Bruxelles, Belgique",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gallows_WWE_Live,_Li%C3%A8ge,_May_12,_2017.jpg"
+    }
+  },
   "drew-mcintyre": {
     "qid": "Q311944",
     "wikidata_label": "Drew McIntyre",
@@ -3253,6 +3272,39 @@
     "retired_wp": null,
     "legal_name_wp": "Jonathan Solofa Fatu"
   },
+  "joe-coffey": {
+    "qid": "Q21693136",
+    "wikidata_label": "Joe Coffey",
+    "birth_name": null,
+    "born": "1988-05-22",
+    "died": null,
+    "birthplace": "Glasgow",
+    "height_cm": 180,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/joe-coffey.jpg",
+      "width": 400,
+      "height": 654,
+      "credit": "John Manard",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Joe_Coffey_April_2019.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Joe_Coffey_(wrestler)",
+    "wikipedia_title": "Joe Coffey (wrestler)",
+    "birth_name_wp": "Joseph Coffey",
+    "ring_names": [
+      "Joe Coffey"
+    ],
+    "trained_by": [
+      "Killian Dain",
+      "Finn Bálor",
+      "Johnny Moss"
+    ],
+    "debut_wp": "2009",
+    "retired_wp": null,
+    "legal_name_wp": "Joseph Coffey"
+  },
   "john-cena": {
     "qid": "Q44437",
     "wikidata_label": "John Cena",
@@ -3583,6 +3635,25 @@
     "debut_wp": "1992",
     "retired_wp": null,
     "legal_name_wp": "Glenn Thomas Jacobs"
+  },
+  "karl-anderson": {
+    "qid": "Q3662244",
+    "wikidata_label": "Karl Anderson",
+    "birth_name": null,
+    "born": "1980-01-20",
+    "died": null,
+    "birthplace": "Asheville",
+    "height_cm": 183,
+    "debut": "2002",
+    "photo": {
+      "src": "/wrestlers/karl-anderson.jpg",
+      "width": 400,
+      "height": 600,
+      "credit": "ゾーヒョー",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Karl_Anderson_2016.JPG"
+    }
   },
   "kazuchika-okada": {
     "qid": "Q1057868",
@@ -7120,6 +7191,35 @@
     "debut_wp": "1974",
     "retired_wp": "1993",
     "legal_name_wp": "Theodore Marvin DiBiase Sr."
+  },
+  "templario": {
+    "qid": "Q95567171",
+    "wikidata_label": "Templario",
+    "birth_name": null,
+    "born": "1992-02-27",
+    "died": null,
+    "birthplace": "Calpulalpan",
+    "height_cm": null,
+    "debut": null,
+    "photo": {
+      "src": "/wrestlers/templario.jpg",
+      "width": 400,
+      "height": 439,
+      "credit": "Ferfive",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jueves_de_glamour_Noviembre_por_CMLL_en_Ags_163.jpg"
+    },
+    "wikipedia": "https://en.wikipedia.org/wiki/Templario",
+    "wikipedia_title": "Templario",
+    "birth_name_wp": null,
+    "ring_names": [],
+    "trained_by": [
+      "Último Guerrero"
+    ],
+    "debut_wp": "2009",
+    "retired_wp": null,
+    "legal_name_wp": "Templario"
   },
   "terry-funk": {
     "qid": "Q470019",
