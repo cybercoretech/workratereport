@@ -10,7 +10,7 @@ A pro wrestling fan site: current champions, wrestler profiles, promotions, hist
 
 - **Phase 0 · Brand:** done (PR #1).
 - **Phase 1 · Skeleton:** built. Astro static site with 83 pages, the ring-rope hamburger drawer, the Cybercore theme picker (90 themes), Pyro effects and 12 launch matches.
-- **Live:** 🌐 **https://workrate-report.pages.dev/** (Cloudflare Pages, auto-deploys from `main`).
+- **Live:** 🌐 **https://workratereport.com/** (Cloudflare Pages, auto-deploys from `main`).
 - **Phase 2A · Author's Desk:** a private `/desk/` page to write and publish reviews and columns from the browser.
 - **Phase 3:** On This Day (homepage block, ticker item, calendar, 366 day pages), the Me vs. Meltzer scoreboard (agreement, average gap, by promotion), and an optional ring-bell sound on video play.
 - **CURRENT menu:** drop-down header menus, a `/current/` page for the seven promotions running today (WWE, NXT, Evolve, AEW, MLW, HOG, NWA), and a Ctrl K jump list for every wrestler, promotion, match and page.
@@ -43,7 +43,7 @@ npm run preview   # serve dist/
 
 ## 🖋️ The Author's Desk (owner only)
 
-**https://workrate-report.pages.dev/desk/**: sign in with the desk password, pick a match (or **New match**), set your rating (the slider, the exact box, or the ±0.01 nudges for things like 4.89), write the review, and hit **Publish**. It's live in about a minute. Drafts are saved in your browser as you type.
+**https://workratereport.com/desk/**: sign in with the desk password, pick a match (or **New match**), set your rating (the slider, the exact box, or the ±0.01 nudges for things like 4.89), write the review, and hit **Publish**. It's live in about a minute. Drafts are saved in your browser as you type.
 
 Under the hood, Publish commits the Markdown file to `main` through the GitHub API, and Cloudflare rebuilds. Every publish is a commit you can revert. See BLUEPRINT §13.1.
 
@@ -170,7 +170,7 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 
 ### One-time Google setup
 
-1. In [Google Cloud](https://console.cloud.google.com/auth/overview), create a project, set up the consent screen (External, app name The Workrate Report), and create an **OAuth client → Web application** with the redirect URI `https://workrate-report.pages.dev/api/auth/callback`.
+1. In [Google Cloud](https://console.cloud.google.com/auth/overview), create a project, set up the consent screen (External, app name The Workrate Report), and create an **OAuth client → Web application** with the redirect URI `https://workratereport.com/api/auth/callback`.
 2. Download its JSON and run `node scripts/configure-google.mjs <file>`. Then delete the file.
 3. Optional: make the owner admin — `echo -n '<their google sub>' | npx wrangler pages secret put ADMIN_GOOGLE_SUB --project-name workrate-report`. **It has to be a secret**: plain-text vars that `wrangler.toml`'s `[vars]` doesn't declare are dropped after the next deploy (see AGENT_HANDOFF). The role applies on the owner's next sign-in (promotion runs in the callback).
 4. Redeploy.
