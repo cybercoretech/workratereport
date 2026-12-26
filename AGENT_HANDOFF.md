@@ -232,6 +232,12 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - `tests/everypage.test.mjs` fails if any page leaves the board, uses the old hero/card/panel parts, or repeats an id.
 - The board's banner and menus carry `data-pagefind-ignore`, so their words stay out of search results.
 
+## Support page (2026-12-25)
+
+- `/support/` links to Buy Me a Coffee (`SUPPORT` in `src/lib/site.ts`, the same page as the Cybercore footer). A plain link on purpose: no widget, so nothing loads from their site.
+- Before any ads or shop links: update the privacy page, deal with the fair-use pictures, and keep ads off title pages, the forum and the tributes.
+- `CONTACT` in `src/lib/site.ts` moves to an @workratereport.com address once the owner's email forwarding is tested.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

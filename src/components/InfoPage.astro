@@ -4,7 +4,7 @@ import Block from './Block.astro';
 import BoardPage from './BoardPage.astro';
 interface Props { title: string; box: string; description: string }
 const { title, box, description } = Astro.props;
-const LINKS = [['/about/', 'About'], ['/ratings/', 'How we rate'], ['/forum/rules/', 'House rules'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy'], ['/copyright/', 'Copyright'], ['/credits/', 'Photo credits']];
+const LINKS = [['/about/', 'About'], ['/ratings/', 'How we rate'], ['/forum/rules/', 'House rules'], ['/contact/', 'Contact'], ['/support/', 'Support the site'], ['/privacy/', 'Privacy'], ['/copyright/', 'Copyright'], ['/credits/', 'Photo credits']];
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <BoardPage title={title} description={description} section="/about/" trail={[[title]]}>
