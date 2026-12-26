@@ -189,6 +189,10 @@ The owner chose **A: Portal** from three mockups. One PR per step:
 
 The last section to move over: front, territories, each old promotion (`src/pages/vault/[promo].astro`: story, facts, matches, belts, roster), shows and feuds. `src/components/PromoRows.astro` draws the promotion lists; tests in `tests/vault.test.mjs`. Next, once the owner picks: the forum editor (markdown, pictures and links by rank), then search engine work (sitemap, page descriptions, structured data).
 
+## The post editor (2026-12-25)
+
+One editor for new topics, replies and edits, in `public/js/forum.js`: `format()` turns markdown into safe HTML (everything escaped; finished pieces are set aside as tokens), `mark()` is what the buttons do, `wire()` adds the preview and a draft kept in the browser. Star ratings such as `***1/2` are never read as bold. Tests in `tests/editor.test.mjs`. Next: pictures and video, with who may post them set by rank (the owner agreed to the idea; the exact table is not confirmed). The owner is choosing a domain; connect it before search engine work and staff login, because passkeys are tied to the address.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
