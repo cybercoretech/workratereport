@@ -276,6 +276,12 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Tributes, and the profiles of the people in `tributes.json`, always keep the plain WRW card. Tested.
 - Our title belt picture is called `champions`, because a test keeps anything named `titles` (real belts) out of shared links.
 
+## About page (2026-12-26)
+
+- The owner's story, from their own notes; dates checked against Wikipedia. Never add memories or opinions they didn't give.
+- States only: `tests/about.test.mjs` keeps home towns off the page until the owner says otherwise.
+- Wanted from the owner: where they lived 1997 to 2008, live shows they went to, IWA Mid-South memories.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
