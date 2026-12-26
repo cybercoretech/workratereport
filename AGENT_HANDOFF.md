@@ -280,7 +280,8 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 
 - The owner's story, from their own notes; dates checked against Wikipedia. Never add memories or opinions they didn't give.
 - States only, except the Tucson Convention Center (the owner's Raw ticket, `public/about/`, location data removed): `tests/about.test.mjs` keeps the other home towns off the page until the owner says otherwise.
-- Wanted from the owner: live shows they went to, IWA Mid-South memories.
+- IWA Mid-South, ROH ("I watched all of it") and Bullet Club through the Firing Squad were asked for by the owner; title facts come from `title-history.json`, the rest from Wikipedia. El Generico stays unlinked (masked).
+- Wanted from the owner: more live shows, favorite moments in their own words.
 
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 

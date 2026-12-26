@@ -6,7 +6,7 @@ const html = readFileSync('dist/about/index.html', 'utf8').split('<main')[1].spl
 const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 test('the story runs in order, from 1980 to today', () => {
-  const at = ['started watching wrestling in 1980', 'Hulk Hogan', 'Bill Watts', 'Prime Time', 'lucha libre', 'Nitro', 'The Attitude Era', 'through 2008', 'IWA Mid-South', 'Bullet Club', '14.4k'].map((w) => text.indexOf(w));
+  const at = ['started watching wrestling in 1980', 'Hulk Hogan', 'Bill Watts', 'Prime Time', 'lucha libre', 'Nitro', 'The Attitude Era', 'through 2008', 'IWA Mid-South', 'over ninety minutes', 'Ring of Honor', 'Amazing Red', 'Samoa Joe', 'Nigel McGuinness', 'Bullet Club', 'Haku', 'Firing Squad', '14.4k'].map((w) => text.indexOf(w));
   assert.ok(at.every((n, i) => n > (at[i - 1] ?? -1)), at.join());
   assert.doesNotMatch(text, /on the way/);
 });
