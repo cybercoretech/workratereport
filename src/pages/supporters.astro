@@ -1,0 +1,9 @@
+---
+// Members who turned their name on. membership.js fills the list from /api/supporters.
+import BoardPage from '../components/BoardPage.astro';
+import '../styles/membership.css';
+---
+<BoardPage title="Supporters" section="/membership/" trail={[['Membership', '/membership/'], ['Supporters']]} scripts={['membership.js']} lede="These members help pay for the site, and chose to have their name here. Thank you."
+  description="The members who help pay for The Workrate Report and chose to be named.">
+  <div data-membership="supporters"><p data-state role="status">Loading<noscript>: this page needs JavaScript</noscript></p><ul class="mb-fans"></ul><p class="mb-go"><a class="btn ghost" href="/membership/">See the seats</a></p></div>
+</BoardPage>

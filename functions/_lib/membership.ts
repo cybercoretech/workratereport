@@ -1,0 +1,84 @@
+// Memberships. Stripe holds the cards, the payments and the receipts. The site keeps a copy of each
+// subscription's state, and always asks Stripe for it: nothing in a browser or a message is taken at its word.
+import type { Env } from './env';
+import { now, type Member } from './members';
+
+export const SEATS: Record<string, { name: string; prices: Record<string, number> }> = {
+  ringside: { name: 'Ringside', prices: { month: 300 } },
+  front: { name: 'Front Row', prices: { month: 500, year: 5000 } },
+};
+export const FOUNDERS = 50;
+/** How long a seat outlives its paid time while Stripe retries a card. */
+const GRACE = 7 * 86400;
+const ALIVE = "('active', 'trialing', 'past_due')";
+const alive = (status: string) => ALIVE.includes(`'${status}'`);
+
+export const isLive = (env: Env) => /^[rs]k_live_/.test(env.STRIPE_KEY ?? '');
+/** Off until both secrets are in. With a test key only the owner gets in, because anyone can type a test card. */
+export const openTo = (env: Env, me: Member | null) => Boolean(env.STRIPE_KEY && env.STRIPE_WEBHOOK_SECRET) && (isLive(env) || me?.role === 'admin');
+
+export async function stripe<T>(env: Env, path: string, form?: Record<string, string>): Promise<T> {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: form ? 'POST' : 'GET',
+    headers: { authorization: `Bearer ${env.STRIPE_KEY}`, 'stripe-version': '2026-12-16.endive', ...(form && { 'content-type': 'application/x-www-form-urlencoded' }) },
+    ...(form && { body: new URLSearchParams(form).toString() }),
+  });
+  if (!res.ok) throw new Error(`Stripe said ${res.status} to ${path.split(/[/?]/)[0]}`);
+  return res.json();
+}
+
+/** Stripe's signature: HMAC-SHA256 of "<time>.<body>", no more than five minutes old. */
+export async function signedByStripe(secret: string, header: string, body: string) {
+  const parts = header.split(',').map((p) => p.split('=')), t = Number(parts.find(([k]) => k === 't')?.[1]);
+  if (!Number.isInteger(t) || Math.abs(now() - t) > 300) return false;
+  const text = new TextEncoder(), key = await crypto.subtle.importKey('raw', text.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  for (const [k, v] of parts) {
+    if (k !== 'v1' || !/^[0-9a-f]{64}$/.test(v ?? '')) continue;
+    if (await crypto.subtle.verify('HMAC', key, Uint8Array.from(v.match(/../g)!, (h) => parseInt(h, 16)), text.encode(`${t}.${body}`))) return true;
+  }
+  return false;
+}
+
+interface Price { id: string; lookup_key: string | null; unit_amount: number; currency: string; recurring: { interval: string; interval_count: number } | null }
+interface Subscription { id: string; livemode: boolean; customer: string; status: string; cancel_at_period_end: boolean; cancel_at: number | null; metadata: { member?: string }; items: { data: { current_period_end: number; price: Price }[] } }
+
+/** The price to charge. It has to match what the page says, or nothing is sold. */
+export async function priceOf(env: Env, plan: string, per: string) {
+  const p = (await stripe<{ data: Price[] }>(env, `prices?active=true&lookup_keys[]=wrw_${plan}_${per}`)).data[0];
+  if (p?.unit_amount !== SEATS[plan].prices[per] || p.currency !== 'usd' || p.recurring?.interval !== per || p.recurring.interval_count !== 1) throw new Error(`The Stripe price wrw_${plan}_${per} is missing or doesn't match the site`);
+  return p.id;
+}
+
+/** Asks Stripe about a subscription and saves the answer. */
+export async function refresh(env: Env, id: string) {
+  const asked = Date.now(), s = await stripe<Subscription>(env, `subscriptions/${id}`), live = Number(isLive(env)), member = s.metadata.member;
+  if (!member || s.livemode !== isLive(env)) return;
+  const had = await env.DB.prepare('SELECT plan, subscription, status, live FROM memberships WHERE member = ?1').bind(member).first<{ plan: string; subscription: string; status: string; live: number }>();
+  const item = s.items.data[0], [, plan] = /^wrw_(ringside|front)_/.exec(item.price.lookup_key ?? '') ?? [undefined, had?.subscription === id ? had.plan : undefined];
+  if (!plan) throw new Error('A subscription has a price without a wrw_ lookup key');
+  if (had && had.live === live && had.subscription !== id && alive(had.status) && alive(s.status)) {
+    await env.DB.prepare(`INSERT INTO member_notices (member, kind, text, created) SELECT o.id, 'membership', t.words, ?2 FROM members o,
+        (SELECT '@' || handle || ' has two memberships at Stripe. Cancel and refund the extra one there: ' || ?3 AS words FROM members WHERE id = ?1) t
+      WHERE o.role = 'admin' AND NOT EXISTS (SELECT 1 FROM member_notices n WHERE n.member = o.id AND n.text = t.words)`).bind(member, now(), id).run();
+    return;
+  }
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO memberships (member, live, customer, subscription, plan, per, amount, status, until, ending, checked) SELECT id, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11 FROM members WHERE id = ?1
+      ON CONFLICT(member) DO UPDATE SET customer = excluded.customer, subscription = excluded.subscription, plan = excluded.plan, per = excluded.per, amount = excluded.amount, status = excluded.status,
+        until = excluded.until, ending = excluded.ending, checked = excluded.checked, live = excluded.live,
+        seat = CASE WHEN live = excluded.live THEN seat END, since = CASE WHEN live = excluded.live THEN since END
+      WHERE live < excluded.live OR (live = excluded.live AND checked <= excluded.checked AND (subscription = excluded.subscription OR excluded.status IN ${ALIVE}))`)
+      .bind(member, live, s.customer, id, plan, item.price.recurring?.interval ?? 'month', item.price.unit_amount, s.status, item.current_period_end, s.cancel_at_period_end || s.cancel_at ? 1 : 0, asked),
+    env.DB.prepare(`UPDATE memberships SET since = ?2, seat = (SELECT COALESCE(MAX(x.seat), 0) + 1 FROM memberships x WHERE x.live = memberships.live) WHERE member = ?1 AND seat IS NULL AND status IN ${ALIVE}`).bind(member, now()),
+  ]);
+}
+
+export interface Seat { customer: string; subscription: string; plan: string; per: string; amount: number; status: string; until: number; ending: number; seat: number | null; since: number | null; shown: number }
+export const seatOf = (env: Env, me: Member) => env.DB.prepare('SELECT * FROM memberships WHERE member = ?1 AND live = ?2').bind(me.id, Number(isLive(env))).first<Seat>();
+export const holds = (s: Seat | null) => Boolean(s && alive(s.status) && s.until > now() - GRACE);
+/** The same test in SQL, for a memberships row called x. */
+export const paidUp = (env: Env) => `x.live = ${Number(isLive(env))} AND x.status IN ${ALIVE} AND x.until > ${now() - GRACE}`;
+export const shownSeat = (s: Seat | null) => s && {
+  plan: s.plan, name: SEATS[s.plan].name, per: s.per, amount: s.amount, active: holds(s), late: s.status === 'past_due', until: s.until, ending: Boolean(s.ending),
+  seat: s.seat, founder: s.seat !== null && s.seat <= FOUNDERS, since: s.since, shown: Boolean(s.shown),
+};

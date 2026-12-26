@@ -1,7 +1,7 @@
 ---
 // "This site": the menu beside the pages about the site itself.
 import Block from './Block.astro';
-const LINKS = [['/about/', 'About'], ['/team/', 'The team'], ['/join/', 'Join the team'], ['/ratings/', 'How we rate'], ['/forum/rules/', 'House rules'], ['/help/', 'Help'], ['/contact/', 'Contact'], ['/support/', 'Support the site'], ['/privacy/', 'Privacy'], ['/copyright/', 'Copyright'], ['/credits/', 'Photo credits']];
+const LINKS = [['/about/', 'About'], ['/team/', 'The team'], ['/join/', 'Join the team'], ['/ratings/', 'How we rate'], ['/forum/rules/', 'House rules'], ['/help/', 'Help'], ['/contact/', 'Contact'], ['/membership/', 'Membership'], ['/supporters/', 'Supporters'], ['/support/', 'Support the site'], ['/privacy/', 'Privacy'], ['/copyright/', 'Copyright'], ['/credits/', 'Photo credits']];
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <aside aria-label="About this site"><Block id="site-pages" title="This site"><ul class="p-menu">{LINKS.map(([href, label]) => <li><a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a></li>)}</ul></Block></aside>

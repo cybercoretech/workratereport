@@ -1,0 +1,12 @@
+---
+// A WRW ticket stub: what a member's seat looks like. membership.js fills in the data-stub parts for a real member.
+interface Props { plan?: 'ringside' | 'front'; name?: string; since?: string; seat?: string; founder?: boolean }
+const { plan = 'front', name = 'Your name here', since = 'January 2027', seat = 'No. 7', founder = true } = Astro.props;
+const art = { ringside: '/avatars/chair.webp', front: '/sections/champions.webp' };
+---
+<div class:list={['mb-stub', { ring: plan === 'ringside' }]} data-stub>
+  <img class="mb-s-art" src={art[plan]} alt="" data-art={JSON.stringify(art)} />
+  <div class="mb-s-main"><img class="mb-s-logo" src="/brand/wrw-logo.webp" alt="WRW" width="92" height="60" />
+    <p class="mb-s-lvl" data-lvl>{plan === 'front' ? 'Front Row' : 'Ringside'}</p><p class="mb-s-name" data-name>{name}</p><p class="mb-s-line">The Workrate Report membership. Admit one fan.</p><p class="mb-s-found" data-founder hidden={!founder}>Founding member</p></div>
+  <dl class="mb-s-side"><div><dt>Member since</dt><dd data-since>{since}</dd></div><div data-seatbox><dt>Seat</dt><dd data-seat>{seat}</dd></div></dl>
+</div>

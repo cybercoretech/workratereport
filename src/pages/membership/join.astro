@@ -1,0 +1,20 @@
+---
+// The last look before Stripe: the seat, the price, and that it renews.
+import BoardPage from '../../components/BoardPage.astro';
+import Stub from '../../components/Stub.astro';
+import '../../styles/membership.css';
+---
+<BoardPage title="Check your seat" h1={false} noindex section="/membership/" trail={[['Membership', '/membership/'], ['Check your seat']]} scripts={['membership.js']} description="Check your seat and its price before you pay on Stripe’s page.">
+  <div data-membership="join">
+    <p class="mb-test" data-test hidden>Test mode. Pay with card number 4242 4242 4242 4242, any future date and any code. No real money moves.</p>
+    <div class="mb-pay"><div><h1>Check your seat</h1><p data-state role="status">Loading<noscript>: this page needs JavaScript</noscript></p>
+      <form class="mb-join" data-form hidden>
+        <fieldset><legend>Which seat?</legend><div data-options></div></fieldset>
+        <dl class="mb-sum"><div><dt>Seat</dt><dd data-s="seat"></dd></div><div><dt>Today</dt><dd data-s="now"></dd></div><div><dt>Then</dt><dd data-s="then"></dd></div></dl>
+        <label class="mb-ok"><input type="checkbox" name="agree" required /> <span data-s="agree"></span></label>
+        <p class="mb-go"><button class="btn" type="submit">Continue to Stripe</button><a href="/membership/">Back</a></p>
+        <p class="mb-small">Next is Stripe’s own page, where you type your card. Nothing is charged until you confirm there.</p>
+        <p class="mb-msg warn" role="alert" data-msg></p>
+      </form></div><Stub /></div>
+  </div>
+</BoardPage>

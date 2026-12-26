@@ -352,6 +352,7 @@ html[data-board=blue] .board :is(.is-super, .is-super a) { color: #00614a !impor
   .b-ranks thead th { padding-inline: 5px; font-size: 13px; letter-spacing: .02em; }
 }
 /* The team badge under a name, and tryouts on the staff desk. */
+.board .f-seat { padding: 2px 8px; background: #d9a92f; font-size: 12px; font-weight: 700; text-decoration: none; color: #1c0f05; }
 .board .f-team { padding: 2px 8px; border: 1px solid var(--hot); font-size: 12px; font-weight: 700; text-decoration: none; color: var(--text); }
 .s-app { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 14px; margin: 14px 0; line-height: 1.55; } .s-app dt { color: var(--soft); } .s-app dd { margin: 0; overflow-wrap: anywhere; } .s-words { white-space: pre-line; }
 @media (max-width: 640px) { .s-app { grid-template-columns: minmax(0, 1fr); gap: 2px; } .s-app dd { margin-bottom: 8px; } }

@@ -18,6 +18,9 @@ export interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   /** The owner's Google subject id: that member becomes admin. */
   ADMIN_GOOGLE_SUB?: string;
+  /** Stripe, for memberships: a restricted key, and the secret that signs its messages. Off until both are set. */
+  STRIPE_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
   /** Test-only overrides for Google's endpoints (local mock). Never set in production. */
   GOOGLE_AUTH_URL?: string;
   GOOGLE_TOKEN_URL?: string;

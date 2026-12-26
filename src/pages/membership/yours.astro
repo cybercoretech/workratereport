@@ -1,0 +1,20 @@
+---
+// A member's own seat: the stub, the next payment, and the way to Stripe's page.
+import BoardPage from '../../components/BoardPage.astro';
+import Block from '../../components/Block.astro';
+import Stub from '../../components/Stub.astro';
+import '../../styles/membership.css';
+---
+<BoardPage title="Your membership" h1={false} noindex section="/membership/" trail={[['Membership', '/membership/'], ['Your membership']]} scripts={['membership.js']} description="Your seat at The Workrate Report.">
+  <div data-membership="yours">
+    <p class="mb-test" data-test hidden>Test mode. No real money moves.</p>
+    <h1>Your membership</h1><p class="mb-lede" data-state role="status">Loading<noscript>: this page needs JavaScript</noscript></p>
+    <p class="mb-go" data-none hidden><a class="btn" href="/membership/">See the seats</a></p>
+    <div class="mb-acct" data-seatview hidden><Stub />
+      <Block id="details" title="Details" class="i-text"><dl class="mb-sum"><div><dt>Seat</dt><dd data-s="seat"></dd></div><div><dt>Status</dt><dd data-s="status"></dd></div><div><dt>Next payment</dt><dd data-s="next"></dd></div></dl>
+        <p class="mb-go"><button class="btn" type="button" data-manage>Manage membership</button><a href="/membership/" data-again hidden>Pick a seat again</a></p><p class="mb-small">Opens Stripe’s page, where you can change your card, get receipts, switch seats or cancel.</p>
+        <label class="mb-ok" data-showbox><input type="checkbox" data-shown /> <span>Show my name on the <a href="/supporters/">Supporters page</a></span></label>
+        <p class="mb-msg warn" role="alert" data-msg></p></Block>
+    </div>
+  </div>
+</BoardPage>
