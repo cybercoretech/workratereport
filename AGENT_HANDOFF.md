@@ -281,6 +281,8 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - The owner's story, from their own notes; dates checked against Wikipedia. Never add memories or opinions they didn't give.
 - States only, except the Tucson Convention Center (the owner's Raw ticket, `public/about/`, location data removed): `tests/about.test.mjs` keeps the other home towns off the page until the owner says otherwise.
 - IWA Mid-South, ROH ("I watched all of it") and Bullet Club through the Firing Squad were asked for by the owner; title facts come from `title-history.json`, the rest from Wikipedia. El Generico stays unlinked (masked).
+- **Eras** (`feat/eras`): the story is now nine picture cards on `/about/`, each opening `/eras/<id>/`. Everything is in `src/lib/eras.ts`: story, `there` (a keepsake), `moments`, `titles` (dates looked up in `title-history.json`, the build fails if one is wrong) and `people`. Only the Attitude Era has all of them; the owner sends memories for the rest. `me` lines are the owner's exact words. They lead, we check dates. Booker T belongs to WCW and the Monday night war, not the Attitude Era.
+- Era pictures: `brand/tools/avatars/make_eras.py` (4 threads, so it doesn't load the owner's computer). No free photos of these eras turned up on Commons.
 - Wanted from the owner: more live shows, favorite moments in their own words.
 
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
