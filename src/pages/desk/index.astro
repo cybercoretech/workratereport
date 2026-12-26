@@ -2,16 +2,16 @@
 // The Author's Desk: the owner's private page for writing and publishing
 // reviews. Everything here is driven by /js/desk.js and /api/desk/*; the
 // page itself holds no data and isn't linked from the public site.
-import Base from '../../layouts/Base.astro';
+import BoardPage from '../../components/BoardPage.astro';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const v = createHash('sha256').update(readFileSync('public/js/desk.js')).digest('hex').slice(0, 10);
 const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', 'two-out-of-three-falls', 'cage', 'wargames', 'iron-man', 'ladder', 'submission', 'i-quit', 'street-fight', 'texas-death', 'hardcore', 'battle-royal', 'other'];
 ---
-<Base title="Author's Desk" noindex description="Private.">
-  <section class="section wrap desk">
-    <div id="deskLogin" class="desk-login panel" hidden>
-      <p class="eyebrow">Author's Desk</p>
+<BoardPage title="Author's Desk" h1={false} noindex section="/desk/" description="Private.">
+  <div class="desk">
+    <div id="deskLogin" class="desk-login p-block p-form" hidden>
+      <h2>Author's Desk</h2>
       <h1>Sign in</h1>
       <form id="loginForm">
         <label class="field">Password<input type="password" name="password" autocomplete="current-password" required /></label>
@@ -22,7 +22,7 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
 
     <div id="deskApp" hidden>
       <div class="desk-top">
-        <div><p class="eyebrow">Author's Desk</p><h1 id="deskTitle">Write a review</h1></div>
+        <div><h1 id="deskTitle">Write a review</h1></div>
         <div class="seg desk-tabs" role="tablist" aria-label="What to write">
           <button type="button" role="tab" aria-selected="true" data-tab="matches">Match reviews</button>
           <button type="button" role="tab" aria-selected="false" data-tab="columns">Columns</button>
@@ -36,15 +36,15 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
       <p class="desk-msg warn" id="configMsg" hidden></p>
 
       <div class="desk-grid" id="matchPane">
-        <aside class="panel desk-list">
+        <aside class="p-block p-form desk-list">
           <label class="field">Find a match<input type="search" id="matchSearch" placeholder="Wrestler, event, year…" autocomplete="off" /></label>
           <ul id="matchList" aria-label="Matches"></ul>
           <details class="desk-log"><summary>Recent publishes</summary><ul id="publishLog"></ul></details>
         </aside>
 
         <form id="matchForm" class="desk-form" novalidate>
-          <div class="panel">
-            <p class="eyebrow" id="formMode">New match</p>
+          <div class="p-block p-form">
+            <h2 id="formMode">New match</h2>
             <div class="fields">
               <label class="field wide">Title<input name="title" required placeholder="Ric Flair vs. Ricky Steamboat" /></label>
               <label class="field">Date<input name="date" type="date" required /></label>
@@ -59,8 +59,8 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
             </div>
           </div>
 
-          <div class="panel">
-            <p class="eyebrow">Wrestlers</p>
+          <div class="p-block p-form">
+            <h2>Wrestlers</h2>
             <div class="chips-input">
               <ul id="wrestlerChips" class="chips"></ul>
               <input id="wrestlerInput" list="wrestlerOptions" placeholder="Type names, comma-separated (e.g. Ric Flair, Ricky Steamboat)" autocomplete="off" aria-label="Add wrestler" />
@@ -69,9 +69,9 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
             <p class="desk-hint">Names are added when you press Enter, pick a suggestion, or publish. Not on the site yet? Type the full name and press Enter, and you'll be asked to add them.</p>
           </div>
 
-          <div class="panel desk-ratings">
+          <div class="p-block p-form desk-ratings">
             <div>
-              <p class="eyebrow">My rating</p>
+              <h3>My rating</h3>
               <div class="rating-pick">
                 <input type="range" min="0" max="5" step="0.01" value="0" id="myRange" aria-label="My rating in stars (slider)" />
                 <input type="number" min="0" max="5" step="0.01" value="0" id="myExact" class="rating-exact" inputmode="decimal" aria-label="My rating, exact" />
@@ -92,14 +92,14 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
               <div class="star-preview" id="myPreview" aria-hidden="true"></div>
             </div>
             <div>
-              <p class="eyebrow">Meltzer's rating</p>
+              <h3>Meltzer's rating</h3>
               <label class="field">Stars (blank = never rated, "dud" allowed)<input name="meltzer_rating" placeholder="e.g. 5.75" inputmode="decimal" /></label>
               <p class="desk-hint">Can go past 5, exactly as he gave it.</p>
             </div>
           </div>
 
-          <div class="panel">
-            <p class="eyebrow">Video &amp; watching</p>
+          <div class="p-block p-form">
+            <h2>Video &amp; watching</h2>
             <div class="fields">
               <label class="field wide">Official YouTube link or ID<input name="youtube" placeholder="https://www.youtube.com/watch?v=…" /></label>
               <div class="yt-preview wide" id="ytPreview" hidden></div>
@@ -108,8 +108,8 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
             <p class="desk-hint">Only official uploads from promotions' own channels.</p>
           </div>
 
-          <div class="panel">
-            <p class="eyebrow">The review</p>
+          <div class="p-block p-form">
+            <h2>The review</h2>
             <label class="field wide">One-line summary (cards and social previews)<input name="summary" maxlength="300" /></label>
             <div class="review-panes">
               <label class="field">Review<textarea name="body" id="reviewBody" rows="16" placeholder="Context going in, the match, why the rating. Blank line = new paragraph. **bold**, *italic*."></textarea></label>
@@ -118,8 +118,8 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
             <p class="desk-hint" id="wordCount"></p>
           </div>
 
-          <div class="panel">
-            <p class="eyebrow">Extras</p>
+          <div class="p-block p-form">
+            <h2>Extras</h2>
             <div class="fields">
               <fieldset class="field wide"><legend>Territory DNA</legend><div id="dnaBoxes" class="checks"></div></fieldset>
               <label class="field wide">Tags (comma separated)<input name="tags" placeholder="feud-flair-steamboat, trilogy" /></label>
@@ -138,12 +138,12 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
     </div>
 
       <div class="desk-grid" id="columnPane" hidden>
-        <aside class="panel desk-list">
+        <aside class="p-block p-form desk-list">
           <ul id="columnList" aria-label="Columns"></ul>
         </aside>
         <form id="columnForm" class="desk-form" novalidate>
-          <div class="panel">
-            <p class="eyebrow" id="columnMode">New column</p>
+          <div class="p-block p-form">
+            <h2 id="columnMode">New column</h2>
             <div class="fields">
               <label class="field wide">Title<input name="title" required placeholder="The night I saw Flair and Steamboat in Greensboro" /></label>
               <label class="field">Date<input name="date" type="date" required /></label>
@@ -154,8 +154,8 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
               <label class="check"><input type="checkbox" name="featured" /> Feature this column</label>
             </div>
           </div>
-          <div class="panel">
-            <p class="eyebrow">The column</p>
+          <div class="p-block p-form">
+            <h2>The column</h2>
             <div class="review-panes">
               <label class="field">Text<textarea name="body" id="columnBody" rows="20" placeholder="Blank line = new paragraph. **bold**, *italic*."></textarea></label>
               <div><span class="field-label">Preview</span><div class="prose review-preview" id="columnPreview"></div></div>
@@ -179,6 +179,6 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
         <div class="btn-row"><button class="btn" value="add" type="submit">Add wrestler</button><button class="btn ghost" value="cancel" formnovalidate type="submit">Cancel</button></div>
       </form>
     </dialog>
-  </section>
+  </div>
   <script is:inline slot="scripts" src={`/js/desk.js?v=${v}`} defer></script>
-</Base>
+</BoardPage>

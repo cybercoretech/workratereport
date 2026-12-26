@@ -1,17 +1,13 @@
 ---
 // Site search, powered by Pagefind (static index built after `astro build`).
-import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
+import Block from '../../components/Block.astro';
+import BoardPage from '../../components/BoardPage.astro';
 ---
-<Base title="Search" noindex description="Search every match, wrestler, promotion and column on The Workrate Report.">
-  <Crumbs trail={[['Search']]} />
-  <section class="section wrap">
-    <p class="eyebrow">Search</p>
-    <h1>Find a <em style="font-style:normal;color:var(--gold)">match</em></h1>
-    <p class="lede">Search matches, wrestlers, promotions, Territory DNA and columns. Filter by type on the left.</p>
+<BoardPage title="Search" h1="Find a match" noindex section="/search/" trail={[['Search']]} description="Search every match, wrestler, promotion and column on The Workrate Report." lede="Search matches, wrestlers, promotions, Territory DNA and columns, then narrow it down by type.">
+  <Block id="find" title="Search the site">
     <div id="search" class="search-box"></div>
     <noscript><p class="placeholder">Search needs JavaScript. You can still browse the <a href="/matches/all/">Match Guide</a>.</p></noscript>
-  </section>
+  </Block>
   <link slot="scripts" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
   <script slot="scripts" is:inline src="/pagefind/pagefind-ui.js"></script>
   <script slot="scripts" is:inline>
@@ -23,4 +19,4 @@ import Crumbs from '../../components/Crumbs.astro';
       if (q) ui.triggerSearch(q);
     });
   </script>
-</Base>
+</BoardPage>

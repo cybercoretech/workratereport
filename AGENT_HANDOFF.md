@@ -224,6 +224,14 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - **Known, older:** the closed navbar menu (`.mega`) sticks out 3px for a moment while a window is resized to 1280px. It was there before this work.
 - **Next:** 2) the old-format pages (About, Contact, Privacy, Current, Promotions, DNA, Watch, Lists, Columns, Search, profiles) into the board, tributes stay quiet; 3) hero cards, icons and link pictures per section.
 
+## Every page is on the board (2026-12-25)
+
+- The last old-style pages (About and the other text pages, Current, Promotions, Territory DNA, Watch, Lists, Columns, On this day, Me vs. Meltzer, Search, account, member profiles, the writing desk, 404) now use the board. Only `/tributes/` keeps its own quiet look, on purpose.
+- New pages start from `src/components/BoardPage.astro` (trail, heading, intro line, board, style switch). `LinkRows.astro` draws plain rows of links; `MatchRows` takes `notes` (a rank or a reason per match); `PromoRows` takes `base` (where the names link).
+- `.board` sets `--ui` and `--prose` to Verdana, so parts from `global.css` get the board's font by themselves. The extra rules are in `src/styles/pages.css`, loaded by `BoardPage`.
+- `tests/everypage.test.mjs` fails if any page leaves the board, uses the old hero/card/panel parts, or repeats an id.
+- The board's banner and menus carry `data-pagefind-ignore`, so their words stay out of search results.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

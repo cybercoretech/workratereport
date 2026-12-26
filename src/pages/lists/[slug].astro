@@ -1,8 +1,8 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import MatchCard from '../../components/MatchCard.astro';
+import Block from '../../components/Block.astro';
+import BoardPage from '../../components/BoardPage.astro';
+import MatchRows from '../../components/MatchRows.astro';
 import { autoLists } from '../../lib/lists';
 export async function getStaticPaths() {
   const mine = await getCollection('lists');
@@ -24,15 +24,7 @@ if (kind === 'mine') {
   ({ title, summary, items } = l);
 }
 ---
-<Base title={title} section="/lists/" description={summary} search="List">
-  <Crumbs trail={[['Lists', '/lists/'], [title]]} />
-  <section class="section wrap">
-    <p class="eyebrow">{kind === 'auto' ? 'Automatic list' : 'List'}</p>
-    <h1>{title}</h1>
-    <p class="lede">{summary}</p>
-    {Content && <div class="prose" style="margin-top:20px"><Content /></div>}
-    {items.length ? (
-      <ol class="ranked">{items.map((i, n) => <li class="reveal"><span class="rank" aria-hidden="true">{n + 1}</span>{i.note && <p class="eyebrow" style="margin:0 0 8px">{i.note}</p>}<MatchCard match={i.match} reveal={false} /></li>)}</ol>
-    ) : <p class="placeholder">This list fills in as ratings are published.</p>}
-  </section>
-</Base>
+<BoardPage title={title} section="/lists/" description={summary} search="List" trail={[['Lists', '/lists/'], [title]]} lede={summary}>
+  {Content && <Block id="about" title="About this list" class="i-text"><div class="prose"><Content /></div></Block>}
+  <MatchRows id="list" title={kind === 'auto' ? 'Built from the ratings' : 'The ranking'} list={items.map((i) => i.match)} notes={items.map((i, n) => (kind === 'auto' && i.note) || `${n + 1}${i.note ? `. ${i.note}` : ''}`)} full empty="This list fills in as ratings are published." />
+</BoardPage>

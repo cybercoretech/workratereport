@@ -1,9 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
-import SectionHead from '../../components/SectionHead.astro';
+import Block from '../../components/Block.astro';
+import BoardPage from '../../components/BoardPage.astro';
+import MatchRows from '../../components/MatchRows.astro';
 import { matches } from '../../lib/site';
 import { value } from '../../lib/ratings';
 const all = await matches();
@@ -20,31 +19,15 @@ const byPromo = Object.entries(both.reduce<Record<string, number[]>>((acc, m) =>
   .map(([id, g]) => ({ id, n: g.length, avg: g.reduce((a, b) => a + b, 0) / g.length })).sort((a, b) => b.n - a.n);
 const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n).toFixed(2)}`;
 ---
-<Base title="Me vs. Meltzer" seo="Me vs. Dave Meltzer: star ratings compared" section="/me-vs-meltzer/" description="Our star ratings next to Dave Meltzer’s, match by match. Our scale stops at five stars; see where we agree and where we don’t.">
-  <Crumbs trail={[['Me vs. Meltzer']]} />
-  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">Me vs. Meltzer</p>
-    <h1>Was it <em>really</em> five stars?</h1>
-    <p class="lede">Every match where both of us gave a rating. Our scale stops at five; his doesn't. A gap of a quarter star or less counts as agreeing.</p>
-    <div class="stat-row">
-      <div class="stat"><b data-count={both.length}>{both.length}</b><span>Matches compared</span></div>
-      <div class="stat"><b data-count={agree.length}>{agree.length}</b><span>We agree</span></div>
-      <div class="stat"><b data-count={higher.length}>{higher.length}</b><span>I rated higher</span></div>
-      <div class="stat"><b data-count={lower.length}>{lower.length}</b><span>Meltzer rated higher</span></div>
-      <div class="stat"><b>{both.length ? fmt(avg) : '—'}</b><span>Average gap (stars)</span></div>
-    </div>
-  </div></section>
-  {both.length === 0 && <section class="section wrap"><p class="placeholder">Once matches have both ratings, the scoreboard fills in here. {waiting.length > 0 && `${waiting.length} ${waiting.length === 1 ? 'match is' : 'matches are'} waiting on your rating.`}</p></section>}
-  {both.length > 0 && <section class="section wrap"><SectionHead eyebrow="Biggest gaps" title="Disagreements" /><MatchGrid list={both.filter((m) => Math.abs(gap(m)) > 0.25).slice(0, 12)} empty="No real disagreements yet." /></section>}
-  {byPromo.length > 0 && (
-    <section class="section wrap">
-      <SectionHead eyebrow="By promotion" title="Where we split" />
-      <div class="panel table-scroll"><table class="traits"><thead><tr><th scope="col">Promotion</th><th scope="col">Matches</th><th scope="col">Average gap</th><th scope="col">Lean</th></tr></thead>
-        <tbody>{byPromo.map((r) => <tr><th scope="row"><a href={`/promotions/${r.id}/`}>{promos[r.id] ?? r.id}</a></th><td>{r.n}</td><td>{fmt(r.avg)}</td><td>{Math.abs(r.avg) <= 0.25 ? 'We agree' : r.avg > 0 ? 'I like it more' : 'Meltzer likes it more'}</td></tr>)}</tbody></table></div>
-    </section>
-  )}
-  {higher.length > 0 && <section class="section wrap"><SectionHead eyebrow="I rated it higher" title="Underrated by the Observer" /><MatchGrid list={higher} /></section>}
-  {lower.length > 0 && <section class="section wrap"><SectionHead eyebrow="Meltzer rated it higher" title="Overrated?" /><MatchGrid list={lower} /></section>}
-  {agree.length > 0 && <section class="section wrap"><SectionHead eyebrow="Within a quarter star" title="We agree" /><MatchGrid list={agree} /></section>}
-  {waiting.length > 0 && <section class="section wrap"><SectionHead eyebrow="Waiting on my rating" title="Meltzer has spoken" /><MatchGrid list={waiting} /></section>}
-</Base>
+<BoardPage title="Me vs. Meltzer" h1="Was it really five stars?" seo="Me vs. Dave Meltzer: star ratings compared" section="/me-vs-meltzer/" trail={[['Me vs. Meltzer']]} description="Our star ratings next to Dave Meltzer’s, match by match. Our scale stops at five stars; see where we agree and where we don’t." lede="Every match where both of us gave a rating. Our scale stops at five; his doesn't. A gap of a quarter star or less counts as agreeing.">
+  <Block id="score" title="The scoreboard"><dl class="i-score">
+    {([['Matches compared', both.length], ['We agree', agree.length], ['I rated higher', higher.length], ['Meltzer rated higher', lower.length], ['Average gap (stars)', both.length ? fmt(avg) : '—']] as [string, string | number][]).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>{both.length === 0 && <p>Once matches have both ratings, the scoreboard fills in here. {waiting.length > 0 && `${waiting.length} ${waiting.length === 1 ? 'match is' : 'matches are'} waiting on my rating.`}</p>}</Block>
+  {both.length > 0 && <MatchRows id="gaps" title="Biggest disagreements" list={both.filter((m) => Math.abs(gap(m)) > 0.25).slice(0, 12)} full empty="No real disagreements yet." />}
+  {byPromo.length > 0 && <table class="b-table i-split"><thead><tr><th scope="col"><h2 id="split">Where we split</h2></th><th scope="col">Matches</th><th scope="col">Average gap</th><th scope="col">Lean</th></tr></thead>
+    <tbody>{byPromo.map((r) => <tr><th scope="row"><a href={`/promotions/${r.id}/`}>{promos[r.id] ?? r.id}</a></th><td>{r.n}</td><td>{fmt(r.avg)}</td><td>{Math.abs(r.avg) <= 0.25 ? 'We agree' : r.avg > 0 ? 'I like it more' : 'Meltzer likes it more'}</td></tr>)}</tbody></table>}
+  {higher.length > 0 && <MatchRows id="higher" title="I rated it higher" list={higher} full />}
+  {lower.length > 0 && <MatchRows id="lower" title="Meltzer rated it higher" list={lower} full />}
+  {agree.length > 0 && <MatchRows id="agree" title="We agree" list={agree} full />}
+  {waiting.length > 0 && <MatchRows id="waiting" title="Waiting on my rating" list={waiting} full />}
+</BoardPage>

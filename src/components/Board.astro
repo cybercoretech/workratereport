@@ -13,16 +13,16 @@ const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Cha
 ---
 <script is:inline>try { if (localStorage.getItem('wr-board') === 'blue') document.documentElement.dataset.board = 'blue'; } catch {}</script>
 <div class:list={['board', 'wrap', index && 'is-index']}>
-  <div class="b-banner">
+  <div class="b-banner" data-pagefind-ignore>
     <a href={site ? '/' : '/forum/'}><img src="/brand/wrw-logo.webp" alt={site ? 'WRW home' : 'WRW forum index'} width="190" height="130" /></a>
     <div>{index ? <h1>{name}</h1> : <p class="b-name">{name}</p>}<p>By a fan. For the fans. Since 1980.</p></div>
     <img class="b-belt" src="/board/belts/wrw.webp" alt="" width="760" height="352" />
   </div>
-  <div class="b-bar">
+  <div class="b-bar" data-pagefind-ignore>
     <nav aria-label={site ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : section === href ? 'true' : undefined}>{label}</a>)}{!site && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>
     <div class="b-style" role="group" aria-label="Style"><span>Style</span><button type="button" data-board-style="night" aria-pressed="true">WRW night</button><button type="button" data-board-style="blue" aria-pressed="false">2003 blue</button></div>
   </div>
-  {menu && menu.sub.length > 0 && <nav class="b-sub" aria-label={`${menu.label} menu`}>{menu.sub.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : here.startsWith(href) ? 'true' : undefined}>{label}</a>)}</nav>}
+  {menu && menu.sub.length > 0 && <nav class="b-sub" data-pagefind-ignore aria-label={`${menu.label} menu`}>{menu.sub.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : here.startsWith(href) ? 'true' : undefined}>{label}</a>)}</nav>}
   <div class="b-page"><slot /></div>
   {!site && <p class="b-foot"><a href="/forum/mod/" data-staff-link>Staff login</a></p>}
 </div>

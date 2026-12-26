@@ -1,9 +1,8 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
+import Block from '../../components/Block.astro';
+import BoardPage from '../../components/BoardPage.astro';
+import MatchRows from '../../components/MatchRows.astro';
 import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import BeltPic from '../../components/BeltPic.astro';
@@ -35,23 +34,21 @@ const jump = [
   ['matches', 'The matches'], ['verdict', 'The verdict'],
 ].filter(Boolean) as [string, string][];
 ---
-<Base title={d.data.title} description={d.data.summary} section="/dna/" search="Territory DNA">
-  <Crumbs trail={[['Territory DNA', '/dna/'], [d.data.title]]} />
-  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">Territory DNA {d.data.draft && '· Draft'}</p>
-    <h1 class="visually-hidden">{d.data.title}</h1>
+<BoardPage title={d.data.title} h1={false} description={d.data.summary} section="/dna/" search="Territory DNA" trail={[['Territory DNA', '/dna/'], [d.data.title]]}>
+  <header class="m-tape d-top">
+    <h1>{d.data.title}</h1>
+    {d.data.draft && <p>Draft: this comparison is still being written.</p>}
     <div class="dna-pair">
-      <div class="dna-side modern">{full && <><WrestlerPhoto slug={modern!.id} name={names.modern} size="hero" eager /><PhotoCredit slug={modern!.id} /></>}<span class="era">Modern</span><h2><a href={`/wrestlers/${modern?.id}/`} style="color:inherit;text-decoration:none">{modern?.data.name}</a></h2></div>
+      <div class="dna-side modern">{full && <><WrestlerPhoto slug={modern!.id} name={names.modern} size="hero" eager /><PhotoCredit slug={modern!.id} /></>}<span class="era">Modern</span><p class="d-name"><a href={`/wrestlers/${modern?.id}/`}>{modern?.data.name}</a></p></div>
       <div class="dna-link" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M15 6c30 12-30 36 0 48M45 6c-30 12 30 36 0 48" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/><path d="M20 18h20M18 30h24M20 42h20" stroke="var(--gold)" stroke-width="2"/></svg></div>
-      <div class="dna-side classic">{full && <><WrestlerPhoto slug={classic!.id} name={names.classic} size="hero" eager /><PhotoCredit slug={classic!.id} /></>}<span class="era">Classic</span><h2><a href={`/wrestlers/${classic?.id}/`} style="color:inherit;text-decoration:none">{classic?.data.name}</a></h2></div>
+      <div class="dna-side classic">{full && <><WrestlerPhoto slug={classic!.id} name={names.classic} size="hero" eager /><PhotoCredit slug={classic!.id} /></>}<span class="era">Classic</span><p class="d-name"><a href={`/wrestlers/${classic?.id}/`}>{classic?.data.name}</a></p></div>
     </div>
-    <p class="lede" style="margin:24px auto 0;text-align:center">{d.data.summary}</p>
-  </div></section>
-  {full && <nav class="wrap dna-jump" aria-label="On this page"><ul class="chips">{jump.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul></nav>}
+    <p>{d.data.summary}</p>
+  </header>
+  {full && <nav aria-label="On this page"><ul class="p-jump">{jump.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul></nav>}
   {tape.length > 0 && (
-    <section class="section wrap" id="tape">
-      <SectionHead title="Tale of the tape" />
-      <dl class="dna-tape panel">
+    <Block id="tape" title="Tale of the tape" class="d-block">
+      <dl class="dna-tape">
         {tape.map((t) => (
           <div data-doc="fact" class="dna-tape-row">
             <dt>{t.label}</dt>
@@ -60,11 +57,10 @@ const jump = [
           </div>
         ))}
       </dl>
-    </section>
+    </Block>
   )}
   {gold && (
-    <section class="section wrap" id="gold">
-      <SectionHead title="The gold" href="/titles/" cta="All titles" />
+    <Block id="gold" title="The gold" class="d-block">
       <div class="rap-pair">
         {sides.map((side) => (
           <div class={`rap-side ${side}`}>
@@ -73,18 +69,16 @@ const jump = [
           </div>
         ))}
       </div>
-    </section>
+    </Block>
   )}
   {groups.filter((g) => g.id === 'road').map((g) => (
-    <section class="section wrap" id={g.id}>
-      <SectionHead title={g.title} />
+    <Block id={g.id} title={g.title} class="d-block">
       <p class="rap-note">{g.about}</p>
       <DnaCards g={g} names={names} />
-    </section>
+    </Block>
   ))}
   {full && (
-    <section class="section wrap" id="rap-sheet">
-      <SectionHead title="The rap sheet" />
+    <Block id="rap-sheet" title="The rap sheet" class="d-block">
       <p class="rap-note">Every entry comes from a match report or a results archive, linked underneath. Injuries here are as told on the show, unless we say otherwise.</p>
       {charges.map((c) => (
         <div class="rap">
@@ -110,47 +104,37 @@ const jump = [
           </div>
         </div>
       ))}
-    </section>
+    </Block>
   )}
   {groups.filter((g) => g.id !== 'road').map((g) => (
-    <section class="section wrap" id={g.id}>
-      <SectionHead title={g.title} />
+    <Block id={g.id} title={g.title} class="d-block">
       <p class="rap-note">{g.about}</p>
       <DnaCards g={g} names={names} />
-    </section>
+    </Block>
   ))}
   {traits.length > 0 && (
-    <section class="section wrap" id="traits">
-      <SectionHead eyebrow="Side by side" title="The traits" />
-      <div class="panel table-scroll">
+    <Block id="traits" title="The traits" class="d-block">
+      <div class="table-scroll">
         <table class="traits">
           <thead><tr><th scope="col">Trait</th><th scope="col">{modern?.data.name}</th><th scope="col">{classic?.data.name}</th></tr></thead>
           <tbody>{traits.map((t) => <tr data-doc="trait"><th scope="row">{t.trait}{t.sources.length > 0 && <Cites list={t.sources} />}</th><td data-who={names.modern} class:list={[pending(t.modern) && 'muted']}>{pending(t.modern) ? 'Coming soon' : t.modern}</td><td data-who={names.classic} class:list={[pending(t.classic) && 'muted']}>{pending(t.classic) ? 'Coming soon' : t.classic}</td></tr>)}</tbody>
         </table>
       </div>
-    </section>
+    </Block>
   )}
   {threads.length > 0 && (
-    <section class="section wrap" id="threads">
-      <SectionHead title="Where the two careers touch" />
-      <div class="threads">{threads.map((t) => <article data-doc="thread" class="panel"><h3>{t.title}</h3><p>{t.text}</p><Cites list={t.sources} /></article>)}</div>
-    </section>
+    <Block id="threads" title="Where the two careers touch" class="d-block">
+      <div class="threads">{threads.map((t) => <article data-doc="thread"><h3>{t.title}</h3><p>{t.text}</p><Cites list={t.sources} /></article>)}</div>
+    </Block>
   )}
   {quotes.length > 0 && (
-    <section class="section wrap" id="quotes">
-      <SectionHead title="In their own words" />
+    <Block id="quotes" title="In their own words" class="d-block">
       <div class="said">{quotes.map((q) => <figure data-doc="said"><blockquote>“{q.text}”</blockquote><figcaption><b>{q.who}</b>, {q.when} <Cites list={[q.source]} /></figcaption></figure>)}</div>
-    </section>
+    </Block>
   )}
-  <section class="section wrap" id="matches">
-    <SectionHead eyebrow="Watch back to back" title="Paired matches" />
-    <div class="grid wide">
-      <div><p class="eyebrow">{modern?.data.name}</p><MatchGrid list={of(modern!.id)} /></div>
-      <div><p class="eyebrow">{classic?.data.name}</p><MatchGrid list={of(classic!.id)} /></div>
-    </div>
-  </section>
-  <section class="section wrap" id="verdict">
-    <SectionHead eyebrow="The verdict" title="Is the DNA real?" />
+  <MatchRows id="matches" title={`Watch back to back: ${names.modern}`} list={of(modern!.id)} ratings />
+  <MatchRows id="matches-classic" title={`And ${names.classic}`} list={of(classic!.id)} ratings />
+  <Block id="verdict" title="Is the DNA real?" class="d-block">
     {hasVerdict ? <div class="prose"><Content /></div> : <p class="placeholder">The verdict is being written.</p>}
-  </section>
-</Base>
+  </Block>
+</BoardPage>
