@@ -508,7 +508,31 @@
  },
  "mlw-southern-crown": {
   "owner": "Major League Wrestling",
-  "file": "Southern-Crown-Championship.png",
-  "source": "https://mlw.com/wp-content/uploads/2026/06/Southern-Crown-Championship.png"
+  "file": "mlw-southern-crown-championship-r.png",
+  "source": "https://www.thesmackdownhotel.com/title-history/mlw-southern-crown-championship"
+ },
+ "uwfa-tv": {
+  "owner": "Universal Wrestling Federation (Herb Abrams)",
+  "file": "Herb Abrams holding the UWF SportsChannel Television Championship at New York Penta in May 1991.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Herb_Abrams_holding_the_UWF_SportsChannel_Television_Championship_at_New_York_Penta_in_May_1991.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "TheNewMinistry"
+ },
+ "iwams-light": {
+  "owner": "IWA Mid-South",
+  "file": "IWAMS Light Heavyweight.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:IWAMS_Light_Heavyweight.jpg",
+  "license": "CC BY-SA 1.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/1.0",
+  "credit": "Randy K. Youmans"
+ },
+ "iwams-tag": {
+  "owner": "IWA Mid-South",
+  "file": "IWA-MS Tag Title.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:IWA-MS_Tag_Title.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Randy K. Youmans"
  }
 }

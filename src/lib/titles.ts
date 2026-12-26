@@ -9,7 +9,7 @@ import photos from '../data/title-photos.json';
 import { checked } from './champions';
 import { pictureFor, type Photo } from './facts';
 
-export interface TitlePick { id: string; promotion: string; name: string; page: string; kind: string; plate: string; current?: string; retired?: boolean }
+export interface TitlePick { id: string; promotion: string; name: string; page: string; kind: string; plate: string; current?: string; retired?: boolean; note?: string }
 export interface Reign { no: number | null; champion: string; date: string; reign?: number | null; event?: string | null; place?: string | null; days?: number | null }
 export interface Piece { text: string; id?: string }
 

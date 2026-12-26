@@ -34,7 +34,9 @@ TRACE={'czw-tag':[(7.1,35.0),(21.4,33.3),(27.5,29.4),(31.4,22.4),(35.7,17.8),(42
 'mlw-womens':[(6,41),(11,33),(20,26.5),(30,17),(38,12),(46,10.3),(54,11.2),(61,14),(68,20),(76,26.5),(84,31),(89,37),(91,47),(90.5,60),(87.5,69),(78,71.5),(70,76.5),(62,86),(55,93),(50,95.5),(43,93),(36,86.5),(28,79),(18,73.5),(10,69.5),(6,60)]}
 # Photographed under a purple stage light: the purple is taken out, the red of the logo stays.
 LIGHT={'mlw-womens'}
-FADE={'mlw-southern-crown','aew-trios','ajpw-all-asia','gcw-world','revpro-women','pwg-world',*CROP}; FRAME={'nwa-womens'}
+FADE={'aew-trios','ajpw-all-asia','gcw-world','revpro-women','pwg-world',*CROP}; FRAME={'nwa-womens'}
+# Cut, straightened or resized by hand; their files in public/titles are the originals. Never recut.
+BY_HAND={'mlw-southern-crown','uwfa-tv','iwams-light','iwams-tag'}
 def poly(a,p):
     h,w=a.shape[:2]; q=np.int32([[x*w/100,y*h/100] for x,y in p]); m=np.zeros((h,w),np.uint8); cv2.fillPoly(m,[q],255)
     k=max(3,int(w*.022))|1; el=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); pad=cv2.copyMakeBorder(m,k,k,k,k,cv2.BORDER_REPLICATE)
@@ -83,6 +85,6 @@ def one(k):
         i=out[0]; s=min((680 if how=='fade' else 600)/i.width,(376 if how=='fade' else 318)/i.height); i=i.resize((round(i.width*s),round(i.height*s)),Image.LANCZOS); c.alpha_composite(i,((720-i.width)//2,(380-i.height)//2))
     c.save(ROOT/f'public/titles/{k}.webp',quality=90,method=6); return k,how
 if __name__=='__main__':
-    ids=[k for k in meta if '~' not in k and (len(sys.argv)<2 or k in sys.argv[1:])]
+    ids=[k for k in meta if '~' not in k and k not in BY_HAND and (len(sys.argv)<2 or k in sys.argv[1:])]
     with ProcessPoolExecutor(5) as e: R=list(e.map(one,ids))
     print(R)

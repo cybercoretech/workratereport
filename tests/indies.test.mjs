@@ -7,7 +7,7 @@ const page = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const picks = json('src/data/title-picks.json');
-const TITLES = { czw: 3, gcw: 3, revpro: 4, pwg: 2, 'mid-south': 5 };
+const TITLES = { czw: 3, gcw: 3, revpro: 4, pwg: 2, 'mid-south': 5, 'uwf-abrams': 12, 'iwa-ms': 8 };
 
 test('each page has a real history and every title', () => {
   for (const [id, n] of Object.entries(TITLES)) {
@@ -29,7 +29,7 @@ test('rosters say where the names come from', () => {
 });
 
 test('tournament winners are listed by year with a source, and link to profiles', () => {
-  for (const [id, name, years] of [['pwg', 'Battle of Los Angeles', 17], ['czw', 'Tournament of Death', 28], ['czw', 'Best of the Best', 20], ['gcw', 'Tournament of Survival', 11], ['revpro', 'British J-Cup', 9]]) {
+  for (const [id, name, years] of [['pwg', 'Battle of Los Angeles', 17], ['czw', 'Tournament of Death', 28], ['czw', 'Best of the Best', 20], ['gcw', 'Tournament of Survival', 11], ['revpro', 'British J-Cup', 9], ['iwa-ms', 'King of the Deathmatch', 20], ['iwa-ms', 'Ted Petty Invitational', 16]]) {
     const box = page(`/promotions/${id}/`).split(`data-tournament="${name}"`)[1]?.split('</section>')[0];
     assert.ok(box, `${id}: ${name}`);
     assert.equal((box.match(/<tr>/g) ?? []).length, years, name);
@@ -48,4 +48,31 @@ test('the CZW tag titles are vacant and nobody is shown as champion', () => {
   const last = json('src/data/title-history.json')['czw-tag'].reigns.slice(-2);
   assert.deepEqual(last.map((r) => [r.champion, r.date]), [['Post Game (Mike Walker and Vinny Tallota)', '2026-02-28'], ['Vacant', '2026-06-27']]);
   assert.doesNotMatch(text(page('/titles/czw-tag/')).slice(0, 4000), /Held by/);
+});
+
+test('the two UWFs are separate promotions and each page points to the other', () => {
+  const abrams = page('/promotions/uwf-abrams/'), watts = page('/promotions/mid-south/');
+  assert.match(text(abrams), /Herb Abrams[\s\S]*Marina del Rey/);
+  assert.ok(abrams.includes('href="/promotions/mid-south/"') && watts.includes('href="/promotions/uwf-abrams/"'));
+  assert.deepEqual(json('src/data/title-history.json')['uwfa-tv'].reigns.map((r) => [r.champion, r.date]), [['Steve Williams', '1991-06-09'], ['Vacant', '1992-06-19']]);
+});
+
+test('IWA Mid-South is closed, and its histories use the checked names and dates', () => {
+  assert.match(text(page('/promotions/iwa-ms/')), /Status Closed in June 2022/);
+  const h = json('src/data/title-history.json'), row = (id, d) => h[id].reigns.filter((r) => r.date === d).map((r) => r.champion);
+  // Wikipedia's last Deathmatch entry is a prank edit.
+  assert.deepEqual(h['iwams-deathmatch'].reigns.filter((r) => /Punk/.test(r.champion)), []);
+  assert.deepEqual(row('iwams-deathmatch', '2008-06-21'), ['Devon Moore']);
+  assert.deepEqual(row('iwams-tag', '2022-05-20'), ['GK Fam (Prima Donny and Piper)']);
+  assert.deepEqual(row('iwams-heavy', '2007-12-07'), ['Eddie Kingston']);
+  assert.deepEqual(row('iwams-junior', '2019-05-23'), ['Aaron Williams']);
+});
+
+test('new title histories run in date order and never end with a same-day vacancy', () => {
+  const h = json('src/data/title-history.json');
+  for (const t of picks.filter((x) => ['uwf-abrams', 'iwa-ms'].includes(x.promotion))) {
+    const r = h[t.id].reigns, d = r.map((x) => x.date).filter((x) => x.length === 10);
+    assert.deepEqual(d, [...d].sort(), t.id);
+    assert.ok(r.at(-1).champion !== 'Vacant' || r.at(-1).date > (r.at(-2)?.date ?? ''), `${t.id}: retired the same day`);
+  }
 });
