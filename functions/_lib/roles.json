@@ -1,0 +1,8 @@
+[
+  { "id": "fact-checker", "name": "Fact checker", "note": "Dates, results and title histories" },
+  { "id": "writer", "name": "Writer", "note": "Match reviews and columns, credited to you" },
+  { "id": "historian", "name": "Historian", "note": "Territories and old promotions" },
+  { "id": "artist", "name": "Artist", "note": "Belts, characters and banners" },
+  { "id": "developer", "name": "Developer", "note": "Code and bug fixes on GitHub" },
+  { "id": "video-scout", "name": "Video scout", "note": "Official matches on YouTube" }
+]

@@ -300,4 +300,4 @@ An independent fan site, not affiliated with any wrestling promotion.
 
 ## 📬 Contact
 
-**[Help](https://workratereport.com/help/)**: ask The Manager, our help desk bot, or read the answers yourself. **contact@workratereport.com**: questions and corrections. **copyright@workratereport.com**: takedown requests. **support@workratereport.com**: account help.
+**[Join the team](https://workratereport.com/join/)**: get past The Ref’s ten questions, tell us what you’d like to do, and sign a contract if Darkstar offers one. Volunteers, 18 or older. **[Help](https://workratereport.com/help/)**: ask The Manager, our help desk bot, or read the answers yourself. **contact@workratereport.com**: questions and corrections. **copyright@workratereport.com**: takedown requests. **support@workratereport.com**: account help.

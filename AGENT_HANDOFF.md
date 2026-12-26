@@ -254,6 +254,15 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - His face is `the-manager` (`brand/tools/avatars/make.py the-manager`). Like `the-ref`, members can't wear it.
 - Full AI chat is the owner's "later".
 
+## The Tryout and the team (2026-12-25)
+
+- `/join/` = `src/pages/join.astro`, `public/js/tryout.js`, `src/styles/tryout.css`. `/team/` lists the owner and everyone who signed. The API is `functions/api/tryout.ts` (the member), `functions/api/staff/tryouts.ts` (owner only, staff tools unlocked) and `functions/api/team.ts` (public); shared code in `functions/_lib/tryouts.ts`.
+- Steps: ten questions one at a time, 7 of 10 passes, four questions about them, the owner offers a contract or declines on the staff desk, the member signs. A miss means a week's wait, a no means 30 days. Joining gives nobody staff powers.
+- **This project is public, so never write a quiz question or answer in it.** They live only in `tryout_questions` in the live database: `question`, `answer`, `wrong` (JSON, three choices), `active`. The tests use made-up ones. Ten active questions open the tryout; more than ten and each person gets a random ten. Check every new fact against at least two sources, and get the owner's OK.
+- Privacy: only the owner reads applications. Declining deletes what they wrote; withdrawing or leaving deletes the row.
+- Needs migration `0008_tryouts.sql` BEFORE the merge, because the forum reads `tryouts` for the team badge.
+- Ideas the owner liked for later: a monthly WRW Tag Team belt for the best contributor (no belt art yet), and the Open Challenge.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
