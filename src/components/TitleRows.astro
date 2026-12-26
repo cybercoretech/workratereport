@@ -1,0 +1,36 @@
+---
+// Titles as board rows: belt, name, who holds it (or held it last), reigns and dates.
+// `groups` puts a header row above each promotion's titles.
+import BeltPic from './BeltPic.astro';
+import Champion from './Champion.astro';
+import { holderOf, recordsOf, reignsOf, type TitlePick } from '../lib/titles';
+import { fmtFactDate } from '../lib/facts';
+import '../styles/titles.css';
+import '../styles/portal.css';
+interface Group { id: string; href?: string; name?: string; list: TitlePick[] }
+interface Props { id: string; title: string; groups: Group[] }
+const { id, title, groups } = Astro.props;
+const list = groups.flatMap((g) => g.list), dates = list.every((t) => t.retired) ? 'Years' : list.some((t) => t.retired) ? 'Dates' : 'Held since';
+const row = (t: TitlePick) => {
+  const all = reignsOf(t.id), last = all.at(-1)!, holder = holderOf(t), final = all.findLast((r) => !r.vacant)!;
+  const years = `${all[0].date.slice(0, 4)}–${last.date.slice(0, 4)}`;
+  return { t, holder, final, n: recordsOf(t.id).total, when: t.retired ? years : `${holder ? 'Since' : 'Vacant since'} ${fmtFactDate(last.date)}`, days: holder?.days };
+};
+---
+<table class="b-table p-matches p-titles">
+  <thead><tr><th scope="col" colspan="2"><h2 id={id}>{title}</h2></th><th scope="col" class="b-num">Reigns</th><th scope="col" class="b-last">{dates}</th></tr></thead>
+  {groups.map((g) => (
+    <tbody>
+      {g.name && <tr class="b-group" id={g.id}><th scope="rowgroup" colspan="4"><a href={g.href}>{g.name}</a></th></tr>}
+      {g.list.map(row).map(({ t, holder, final, n, when, days }) => (
+        <tr data-title={t.id}>
+          <td class="b-icon"><BeltPic t={t} /></td>
+          <td class="b-main"><h3><a href={`/titles/${t.id}/`}>{t.name}</a></h3>
+            <p>{holder ? <Champion name={holder.champion} date={holder.date} /> : t.retired ? <>Last champion: <Champion name={final.champion} date={final.date} /></> : 'Vacant'}<span class="p-small">{when.replace('Vacant since', 'Since')}, {n} {n === 1 ? 'reign' : 'reigns'}</span></p></td>
+          <td class="b-num">{n}</td>
+          <td class="b-last">{when.replace(/^Since /, '')}{days != null && <><br />{days.toLocaleString('en-US')} {days === 1 ? 'day' : 'days'}</>}</td>
+        </tr>
+      ))}
+    </tbody>
+  ))}
+</table><Fragment set:html="<!--/block-->" />

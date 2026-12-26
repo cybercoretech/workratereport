@@ -1,16 +1,20 @@
 ---
 // One title: belt, champion, records and every reign.
 import { getEntry } from 'astro:content';
-import '../../styles/titles.css';
 import Base from '../../layouts/Base.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import PromoLogo from '../../components/PromoLogo.astro';
+import Block from '../../components/Block.astro';
+import Board from '../../components/Board.astro';
 import Champion from '../../components/Champion.astro';
-import TitleCard from '../../components/TitleCard.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Faces from '../../components/Faces.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import PromoLogo from '../../components/PromoLogo.astro';
+import TitleRows from '../../components/TitleRows.astro';
 import { titles, titlesIn, beltOf, beltSrc, reignsOf, recordsOf, holderOf, photosOf, wikiUrl } from '../../lib/titles';
 import { checked } from '../../lib/champions';
 import { fmtFactDate } from '../../lib/facts';
+import '../../styles/titles.css';
+import '../../styles/portal.css';
 export const getStaticPaths = () => titles.map((t) => ({ params: { id: t.id }, props: { t } }));
 const { t } = Astro.props;
 const promo = (await getEntry('promotions', t.promotion))!.data;
@@ -21,52 +25,62 @@ const others = titlesIn(t.promotion).filter((x) => x.id !== t.id);
 const num = (n: number) => n.toLocaleString('en-US');
 const numbered = reigns.some((r) => r.no != null);
 const span = `${reigns[0].date.slice(0, 4)}–${t.retired ? reigns.at(-1)!.date.slice(0, 4) : 'today'}`;
-// Long lists get jump links by decade.
+const champ = holder ?? final;
+const where = (r: typeof final) => [r.event, r.place].filter((x) => x && x !== 'N/A').join(', ');
+// Long lists are split by decade, with links to jump to each one.
 const decade = (d: string) => `${d.slice(0, 3)}0`;
-const decades = [...new Set(reigns.map((r) => decade(r.date)))];
-const firstOf = new Map(decades.map((d) => [reigns.find((r) => decade(r.date) === d), d]));
+const all = [...new Set(reigns.map((r) => decade(r.date)))];
+const split = all.length > 2 && reigns.length > 30;
+const groups = split ? all.map((d) => ({ d, rows: reigns.filter((r) => decade(r.date) === d) })) : [{ d: '', rows: reigns }];
 ---
 <Base title={`${t.name} history`} section="/titles/" vault={!!t.retired} search="Title" description={`Every ${t.name} reign from ${span}: champions, dates, places and records.`}>
   <Crumbs trail={[['Title history', '/titles/'], [t.name]]} />
-  <section class:list={['hero', t.retired && 'vault-hero']}><div class="hero-glow" aria-hidden="true"></div><div class="wrap belt-hero">
-    <div>
-      <p class="eyebrow">{promo.short} · {span}</p>
-      <h1>{t.name}</h1>
-      <p class="lede">{holder ? <>Held by <b><Champion name={holder.champion} date={holder.date} /></b> since {fmtFactDate(holder.date)}.</> : t.retired ? <>Retired. The last champion was <b><Champion name={final.champion} date={final.date} /></b>.</> : `Vacant since ${fmtFactDate(reigns.at(-1)!.date)}.`}</p>
-      <a class="belt-promo" href={`/promotions/${t.promotion}/`}><PromoLogo slug={t.promotion} short={promo.short} size="xs" /> <span>{promo.name}</span></a>
+  <Board section="/titles/">
+    <div class="t-head"><h1>{t.name}</h1><a href={`/promotions/${t.promotion}/`}><PromoLogo slug={t.promotion} short={promo.short} size="xs" /><span>{promo.name}, {span}</span></a></div>
+    <div class="t-cols">
+      <Block id="belt" title="The belt" class="t-belt">
+        {belt ? <figure class="belt-big"><img src={beltSrc(t.id)!} alt={`The ${t.name} belt`} width="720" height="380" />
+          <figcaption>Belt design © {belt.owner}, shown to identify the title. {belt.license ? <>Photo: {belt.credit}, {belt.license_url ? <a href={belt.license_url} rel="license noopener" target="_blank">{belt.license}</a> : belt.license}, background changed.</> : belt.image && `Image: ${belt.image}.`} <a href={belt.source} rel="noopener" target="_blank">Source</a></figcaption></figure>
+        : <p class="belt-big belt-none">{t.plate}<small>We have no picture of this belt yet. <a href="/contact/">Got one?</a></small></p>}
+      </Block>
+      <div>
+        <Block id="champion" title={t.retired ? 'Last champion' : holder ? 'Champion today' : 'Vacant'} class="t-champ">
+          <div class="t-now"><Faces name={champ.champion} date={champ.date} /></div>
+          <p><b><Champion name={champ.champion} date={champ.date} /></b></p>
+          <p>{holder ? <>Won it {fmtFactDate(holder.date)}{holder.days != null && <>, {num(holder.days)} {holder.days === 1 ? 'day' : 'days'} so far</>}</> : t.retired ? <>Won it {fmtFactDate(final.date)}. The title is retired.</> : <>Last to hold it. Vacant since {fmtFactDate(reigns.at(-1)!.date)}.</>}</p>
+          {where(champ) && <p class="t-where">{where(champ)}</p>}
+        </Block>
+        <Block id="records" title="Record book">
+          <table class="facts"><tbody>
+            <tr><th scope="row">First champion</th><td><Champion name={rec.first.champion} date={rec.first.date} /> <small>{fmtFactDate(rec.first.date)}</small></td></tr>
+            {rec.longest && <tr><th scope="row">Longest reign</th><td><Champion name={rec.longest.champion} date={rec.longest.date} /> <small>{num(rec.longest.days!)} days{rec.longest.now && ' so far'}</small></td></tr>}
+            {rec.top > 1 && <tr><th scope="row">Most reigns</th><td>{rec.most.slice(0, 3).map((m) => <span><Champion name={m.champion} date={rec.first.date} /></span>)}{rec.most.length > 3 && <span>and {rec.most.length - 3} more</span>} <small>{rec.top}{rec.most.length > 1 && ' each'}</small></td></tr>}
+            <tr><th scope="row">In the books</th><td>{num(rec.total)} reigns <small>{num(rec.champions)} {t.kind === 'tag' ? 'teams' : 'champions'}</small></td></tr>
+          </tbody></table>
+        </Block>
+      </div>
     </div>
-    {belt ? <figure class="belt-big"><img src={beltSrc(t.id)!} alt={`The ${t.name} belt`} width="720" height="380" />
-      <figcaption>Belt design © {belt.owner}, shown to identify the title. {belt.license ? <>Photo: {belt.credit}, {belt.license_url ? <a href={belt.license_url} rel="license noopener" target="_blank">{belt.license}</a> : belt.license}, background changed.</> : belt.image && `Image: ${belt.image}.`} <a href={belt.source} rel="noopener" target="_blank">Source</a></figcaption></figure>
-    : <p class="belt-big belt-none">{t.plate}<small>We have no picture of this belt yet. <a href="/contact/">Got one?</a></small></p>}
-  </div></section>
-  <section class:list={['section wrap belt-facts', photos.length > 0 && 'has-photo']}>
-    <dl class="belt-records">
-      <div><dt>First champion</dt><dd><Champion name={rec.first.champion} date={rec.first.date} /><small>{fmtFactDate(rec.first.date)}</small></dd></div>
-      {rec.longest && <div><dt>Longest reign</dt><dd><Champion name={rec.longest.champion} date={rec.longest.date} /><small>{num(rec.longest.days!)} days{rec.longest.now && ' so far'}</small></dd></div>}
-      {rec.top > 1 && <div><dt>Most reigns</dt><dd>{rec.most.slice(0, 3).map((m) => <span><Champion name={m.champion} date={rec.first.date} /></span>)}{rec.most.length > 3 && <span>and {rec.most.length - 3} more</span>}<small>{rec.top}{rec.most.length > 1 && ' each'}</small></dd></div>}
-      <div><dt>In the books</dt><dd>{num(rec.total)} reigns<small>{num(rec.champions)} {t.kind === 'tag' ? 'teams' : 'champions'}</small></dd></div>
-    </dl>
-    {photos.map((p) => <figure class="belt-photo">
-    <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
-    <figcaption><span>{p.alt}</span><small>Photo: {p.credit} · {p.license_url ? <a href={p.license_url} rel="license noopener" target="_blank">{p.license}</a> : p.license} · <a href={p.source} rel="noopener" target="_blank">Wikimedia Commons</a></small></figcaption>
-  </figure>)}
-  </section>
-  <section class="section wrap" id="reigns">
-    <SectionHead eyebrow={`As of ${fmtFactDate(checked)}`} title="Every reign" />
-    {decades.length > 2 && reigns.length > 30 && <nav aria-label="Jump to a decade"><ul class="chips">{decades.map((d) => <li><a href={`#d${d}`}>{d}s</a></li>)}</ul></nav>}
-    <table class="reigns" data-pagefind-ignore>
-      <caption class="visually-hidden">{t.name}: every reign in order</caption>
-      <thead><tr><th scope="col">No.</th><th scope="col">Champion</th><th scope="col">Won</th><th scope="col">Days</th><th scope="col">Where</th></tr></thead>
-      <tbody>{reigns.map((r) => (
-        <tr data-reign class:list={[r.vacant && 'is-vacant', r.now && 'is-now']} id={firstOf.has(r) ? `d${firstOf.get(r)}` : undefined}>
+    {photos.length > 0 && <Block id="photos" title={photos.length > 1 ? 'Photos' : 'Photo'} class="t-photos">{photos.map((p) => <figure>
+      <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
+      <figcaption>{p.alt}<small>Photo: {p.credit}, {p.license_url ? <a href={p.license_url} rel="license noopener" target="_blank">{p.license}</a> : p.license}, <a href={p.source} rel="noopener" target="_blank">Wikimedia Commons</a></small></figcaption>
+    </figure>)}</Block>}
+    {split && <ul class="p-jump" aria-label="Jump to a decade">{groups.map((g) => <li><a href={`#d${g.d}`}>{g.d}s</a></li>)}</ul>}
+    <table class="b-table reigns" aria-labelledby="reigns" data-pagefind-ignore>
+      <thead><tr><th scope="col">No.</th><th scope="col"><h2 id="reigns">Every reign</h2></th><th scope="col">Won</th><th scope="col">Days</th><th scope="col">Where</th></tr></thead>
+      {groups.map((g) => <tbody>
+        {split && <tr class="b-group" id={`d${g.d}`}><th scope="rowgroup" colspan="5">{g.d}s</th></tr>}
+        {g.rows.map((r) => (
+        <tr data-reign class:list={[r.vacant && 'is-vacant', r.now && 'is-now']}>
           <td class="r-no">{r.no ?? (r.vacant || !numbered ? '' : '–')}</td>
-          <th scope="row">{r.vacant ? 'Vacant' : <><Champion name={r.champion} date={r.date} />{r.reign && r.reign > 1 ? <small> ({r.reign})</small> : null}</>}</th>
+          <th scope="row">{r.vacant ? 'Vacant' : <div><span><Champion name={r.champion} date={r.date} />{r.reign && r.reign > 1 ? <small> ({r.reign})</small> : null}</span><span class="t-faces"><Faces name={r.champion} date={r.date} max={2} /></span></div>}</th>
           <td class="r-date">{fmtFactDate(r.date)}</td>
           <td class="r-days">{r.vacant ? '' : r.now ? <b>Champion</b> : r.days != null ? <>{num(r.days)}<span> {r.days === 1 ? 'day' : 'days'}</span></> : <span class="visually-hidden">Not known</span>}</td>
-          <td class="r-where">{!r.vacant && [r.event, r.place].filter((x) => x && x !== 'N/A').join(' · ')}</td>
-        </tr>))}</tbody>
+          <td class="r-where">{!r.vacant && where(r)}</td>
+        </tr>))}</tbody>)}
     </table>
-    <p class="belt-note">{numbered && reigns.some((r) => !r.vacant && r.no == null) && 'A dash marks a reign the promotion does not count. '}Names are the ones used at the time. Dates and places: <a href={wikiUrl(t)} rel="noopener" target="_blank">Wikipedia</a>. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
-  </section>
-  {others.length > 0 && <section class="section wrap"><SectionHead eyebrow={promo.short} title="More titles" href="/titles/" cta="All titles" /><div class="belt-grid">{others.map((x) => <TitleCard t={x} />)}</div></section>}
+    <p class="t-note">{numbered && reigns.some((r) => !r.vacant && r.no == null) && 'A dash marks a reign the promotion does not count. '}Names are the ones used at the time. Checked {fmtFactDate(checked)}. Dates and places: <a href={wikiUrl(t)} rel="noopener" target="_blank">Wikipedia</a>. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
+    {others.length > 0 && <TitleRows id="others" title={`More ${promo.short} titles`} groups={[{ id: 'others', list: others }]} />}
+    <p class="p-more"><a href="/titles/">All {titles.length} titles</a></p>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>
