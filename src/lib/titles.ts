@@ -7,7 +7,7 @@ import history from '../data/title-history.json';
 import belts from '../data/title-belts.json';
 import photos from '../data/title-photos.json';
 import { checked } from './champions';
-import type { Photo } from './facts';
+import { pictureFor, type Photo } from './facts';
 
 export interface TitlePick { id: string; promotion: string; name: string; page: string; kind: string; plate: string; current?: string; retired?: boolean }
 export interface Reign { no: number | null; champion: string; date: string; reign?: number | null; event?: string | null; place?: string | null; days?: number | null }
@@ -97,6 +97,9 @@ export function pieces(champion: string, date: string): Piece[] {
     return (m ? [m[1], m[2]] : [s]).map((text) => ({ text, id: profile(text, date) }));
   });
 }
+
+/** Photos of the people in a champion's name, for those with a profile. */
+export const facesOf = (champion: string, date: string) => pieces(champion, date).flatMap((p) => (p.id && pictureFor(p.id)) || []);
 
 /** Every title a wrestler has held here, most reigns first. */
 export function titlesWonBy(id: string) {

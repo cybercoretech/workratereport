@@ -1,0 +1,7 @@
+---
+// Small photos of a champion, or of each partner in a team, where we have them.
+import { facesOf } from '../lib/titles';
+interface Props { name: string; date: string; max?: number }
+const { name, date, max = 3 } = Astro.props;
+---
+{facesOf(name, date).slice(0, max).map((p) => <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" decoding="async" />)}

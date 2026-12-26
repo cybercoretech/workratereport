@@ -1,32 +1,51 @@
 ---
 // Title histories: every championship we track, by promotion, current ones first.
 import { getCollection } from 'astro:content';
-import '../../styles/titles.css';
 import Base from '../../layouts/Base.astro';
+import Block from '../../components/Block.astro';
+import Board from '../../components/Board.astro';
+import Champion from '../../components/Champion.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import TitleCard from '../../components/TitleCard.astro';
-import { titles, reignsOf } from '../../lib/titles';
+import Faces from '../../components/Faces.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import TitleRows from '../../components/TitleRows.astro';
+import { checked } from '../../lib/champions';
+import { fmtFactDate } from '../../lib/facts';
+import { titles, holderOf, reignsOf } from '../../lib/titles';
+import '../../styles/portal.css';
 const promos = new Map((await getCollection('promotions')).map((p) => [p.id, p.data]));
-const groups = (list: typeof titles) => [...new Set(list.map((t) => t.promotion))].map((id) => ({ id, name: promos.get(id)!.name, short: promos.get(id)!.short, list: list.filter((t) => t.promotion === id) }));
-const active = groups(titles.filter((t) => !t.retired)), retired = groups(titles.filter((t) => t.retired));
+const groups = (list: typeof titles, at: string) => [...new Set(list.map((t) => t.promotion))].map((p) => ({ id: `${at}-${p}`, p, href: `/promotions/${p}/`, name: promos.get(p)!.name, short: promos.get(p)!.short, list: list.filter((t) => t.promotion === p) }));
+const current = titles.filter((t) => !t.retired), old = titles.filter((t) => t.retired);
+const active = groups(current, 'now'), retired = groups(old, 'then');
+const jumps = [...active, ...retired.filter((g) => !active.some((a) => a.p === g.p))];
 const reigns = titles.reduce((n, t) => n + reignsOf(t.id).filter((r) => !r.vacant).length, 0);
+const held = current.flatMap((t) => { const r = holderOf(t); return r?.days != null ? [{ t, r }] : []; }).sort((a, b) => a.r.date.localeCompare(b.r.date));
+const sides = [{ id: 'newest', title: 'Newest champions', list: held.slice(-5).reverse() }, { id: 'longest', title: 'Longest current reigns', list: held.slice(0, 5) }];
 ---
 <Base title="Title history" section="/titles/" search="Title" description="Every champion of the major wrestling titles, past and present: WWE, AEW, TNA, New Japan, WCW, ECW, the AWA and more.">
   <Crumbs trail={[['Title history']]} />
-  <section class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap belt-hero"><div>
-    <p class="eyebrow">The gold</p>
-    <h1>Title history</h1>
-    <p class="lede">Who held it, for how long, and where it changed hands. {titles.length} titles and {reigns.toLocaleString('en-US')} reigns, from the territories to last week.</p>
-    <nav class="belt-jump" aria-label="Jump to a promotion"><ul class="chips">{[...active, ...retired.filter((g) => !active.some((a) => a.id === g.id))].map((g) => <li><a href={`#${active.includes(g) ? 'now' : 'then'}-${g.id}`}>{g.short}</a></li>)}</ul></nav>
-  </div><img class="belt-hub" src="/brand/belt-large.webp" alt="The Workrate Report Wrestling championship belt" width="1400" height="649" /></div></section>
-  <section class="section wrap" id="active">
-    <SectionHead eyebrow="Still defended" title="Current titles" />
-    {active.map((g) => <div class="belt-group" id={`now-${g.id}`}><h3><a href={`/promotions/${g.id}/`}>{g.name}</a></h3><div class="belt-grid">{g.list.map((t) => <TitleCard t={t} />)}</div></div>)}
-  </section>
-  <section class="section wrap" id="retired">
-    <SectionHead eyebrow="In the vault" title="Retired titles" />
-    {retired.map((g) => <div class="belt-group" id={`then-${g.id}`}><h3><a href={`/promotions/${g.id}/`}>{g.name}</a></h3><div class="belt-grid">{g.list.map((t) => <TitleCard t={t} />)}</div></div>)}
-    <p class="belt-note">Belt designs belong to their promotions and are shown to identify each title; <a href="/credits/#belts">see the credits</a>. The WRW belt at the top is our own. Dates and places come from each title's Wikipedia list; the link is on every page. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
-  </section>
+  <Board section="/titles/">
+    <header class="m-tape t-top">
+      <img src="/brand/belt-large.webp" alt="The Workrate Report Wrestling championship belt" width="1400" height="649" />
+      <h1>Title history</h1>
+      <p>Who held it, for how long, and where it changed hands. {titles.length} titles and {reigns.toLocaleString('en-US')} reigns, from the territories to today.</p>
+    </header>
+    <ul class="p-jump" aria-label="Jump to a promotion">{jumps.map((g) => <li><a href={`#${g.id}`}>{g.short}</a></li>)}</ul>
+    <div class="portal m-guide">
+      <div class="p-mid">
+        <TitleRows id="active" title="Current titles" groups={active} />
+        <TitleRows id="retired" title="Retired titles" groups={retired} />
+        <p class="t-note">Belt designs belong to their promotions and are shown to identify each title; <a href="/credits/#belts">see the credits</a>. The WRW belt at the top is our own. Dates and places come from each title's Wikipedia list; the link is on every page. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
+      </div>
+      <div class="p-right">
+        {sides.map((s) => <Block id={s.id} title={s.title}><ul class="t-side">{s.list.map(({ t, r }) => <li>
+          <span class="t-faces"><Faces name={r.champion} date={r.date} max={1} /></span>
+          <div><b><Champion name={r.champion} date={r.date} /></b><a href={`/titles/${t.id}/`}>{t.name}</a><small>{s.id === 'newest' ? fmtFactDate(r.date) : `${r.days!.toLocaleString('en-US')} days`}</small></div>
+        </li>)}</ul></Block>)}
+        <Block id="count" title="In the books"><ul class="p-counts"><li><a href="#active">Current titles <b>{current.length}</b></a></li><li><a href="#retired">Retired titles <b>{old.length}</b></a></li></ul><p class="w-note">Champions checked {fmtFactDate(checked)}.</p></Block>
+        <Block id="more" title="See also"><ul class="p-counts"><li><a href="/current/">Current champions</a></li><li><a href="/promotions/">Promotions</a></li><li><a href="/wrestlers/">The roster</a></li><li><a href="/forum/titles/">Forum belts</a></li></ul></Block>
+      </div>
+    </div>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>
