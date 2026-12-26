@@ -321,7 +321,7 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 ## Memberships (`feat/membership`, migration 0011)
 
 - Pages: `/membership/`, `/membership/join/`, `/membership/yours/`, `/supporters/`, all drawn by `public/js/membership.js`. Server: `functions/_lib/membership.ts`, `functions/api/{membership,stripe,supporters}.ts`. Tests: `tests/membership.test.mjs` (a stand-in Stripe, no network).
-- **Off until two Cloudflare secrets exist:** `STRIPE_KEY` and `STRIPE_WEBHOOK_SECRET`. With a test key (`rk_test_`) only the owner can join, because test cards are free. A live key opens it to everybody. Test seats stop counting by themselves once a live key is in.
+- **Off until two Cloudflare secrets exist:** `STRIPE_KEY` and `STRIPE_WEBHOOK_SECRET`. With a test key (`rk_test_`) only the owner can join, because test cards are free. A live key alone also lets only the owner in (added after a live key went in by mistake on 2026-12-26): set `STRIPE_OPEN` to `yes` in Cloudflare to open it to everybody. Every change to these needs a new deployment. Test seats stop counting by themselves once a live key is in.
 - Prices are found by lookup key: `wrw_ringside_month` ($3), `wrw_front_month` ($5), `wrw_front_year` ($50). If Stripe's amount, currency or period differs from `SEATS`, nothing is sold.
 - The webhook (`/api/stripe`) only says which subscription to look at; the state always comes from asking Stripe. Needs `checkout.session.completed` and `customer.subscription.created/updated/deleted`.
 - Seat numbers are handed out once, in order; 1 to 50 are founding members. A failed payment keeps the seat for 7 days.

@@ -104,7 +104,8 @@
   }
   json('/api/membership').catch(() => ({})).then((r) => {
     if (!r.ok) { if (view !== 'seats') state('This didn’t load. Refresh the page to try again.'); return; }
-    $('[data-test]').hidden = !r.test;
+    $('[data-test]').hidden = !r.test && !r.early;
+    if (r.early) $('[data-test]').textContent = 'Not open yet: only you can see this. The Stripe key is live, so a real card is really charged.';
     ({ seats, join, yours })[view](r);
   });
 })();
