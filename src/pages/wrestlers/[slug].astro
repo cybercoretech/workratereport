@@ -2,8 +2,10 @@
 import { getCollection, getEntries, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
+import Block from '../../components/Block.astro';
+import Board from '../../components/Board.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import MatchRows from '../../components/MatchRows.astro';
 import { matches, byRatingDesc } from '../../lib/site';
 import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
@@ -12,6 +14,7 @@ import { nowFor } from '../../lib/champions';
 import BeltPic from '../../components/BeltPic.astro';
 import { titlesWonBy } from '../../lib/titles';
 import '../../styles/titles.css';
+import '../../styles/portal.css';
 import { FEATURES } from '../../lib/tributes';
 import { factsFor, fmtFactDate, fmtHeight, ageAt, realName } from '../../lib/facts';
 export async function getStaticPaths() {
@@ -37,7 +40,7 @@ const won = titlesWonBy(w.id);
 const trainers = (f.trained_by ?? []).filter((n) => !/^((professional|greco-roman|amateur|freestyle|sambo) ?(wrestling)?|MMA|mixed martial arts)$/i.test(n));
 const factRows = ([
   ['Now', now?.text],
-  ['Career', promos.map((p) => p.data.short).join(' · ')],
+  ['Career', promos.map((p) => p.data.short).join(', ')],
   ['Real name', real && real.toLowerCase() !== plainName.toLowerCase() ? real : null],
   ['Born', f.born && `${fmtFactDate(f.born)}${f.birthplace ? `, ${f.birthplace}` : ''}${!f.died && age !== null ? ` (age ${age})` : ''}`],
   ['Died', f.died && `${fmtFactDate(f.died)}${age !== null ? ` (aged ${age})` : ''}`],
@@ -49,47 +52,43 @@ const factRows = ([
 ---
 <Base title={w.data.name} section="/wrestlers/" vault={legend && !w.data.eras.includes('modern')} search="Wrestler">
   <Crumbs trail={[['Wrestlers', '/wrestlers/'], [legend ? 'Legends' : 'Modern roster', legend ? '/wrestlers/legends/' : '/wrestlers/modern/'], [w.data.name]]} />
-  <section class:list={['hero', legend && 'vault-hero']}><div class="hero-glow" aria-hidden="true"></div><div class="wrap wprofile">
-    <div class="wprofile-photo">
-      <WrestlerPhoto slug={w.id} name={w.data.name} size="hero" eager />
-      <PhotoCredit slug={w.id} />
-    </div>
-    <div>
-      <p class="eyebrow">{legend ? 'Legend' : 'Modern'}</p>
-      <h1>{w.data.name}</h1>
-      <div class="champ-row"><ChampPlates slug={w.id} links /></div>
-      <div class="badges">
-        {factions.map((fa) => <a class="badge classic" href={`/wrestlers/factions/${fa.id}/`}>{fa.data.name}</a>)}
-        {dna.map((d) => <a class="badge dna" href={`/dna/${d.id}/`}>DNA: {d.data.title}</a>)}
+  <Board section="/wrestlers/">
+    <h1>{w.data.name}</h1>
+    <div class="w-cols">
+      <aside aria-label="Photo and more">
+        <Block id="photo" title={f.died ? 'In memory' : legend ? 'Legend' : 'Modern roster'} class="w-photo">
+          <WrestlerPhoto slug={w.id} name={w.data.name} size="hero" eager />
+          <PhotoCredit slug={w.id} />
+          {FEATURES[w.id] && <p><a class="btn" href={FEATURES[w.id]}>In memory: our tribute</a></p>}
+        </Block>
+        {aka.length > 0 && <Block id="aka" title="Also known as"><ul class="m-list">{aka.map((n) => <li>{n}</li>)}</ul>{w.data.gimmicks && <p class="w-note">{w.data.gimmicks}</p>}</Block>}
+        {(factions.length > 0 || dna.length > 0) && <Block id="links" title="Connections"><ul class="m-list">{factions.map((fa) => <li><a href={`/wrestlers/factions/${fa.id}/`}>{fa.data.name}</a></li>)}{dna.map((d) => <li>Territory DNA: <a href={`/dna/${d.id}/`}>{d.data.title}</a></li>)}</ul></Block>}
+      </aside>
+      <div>
+        <div class="champ-row"><ChampPlates slug={w.id} links /></div>
+        <Block id="about" title={`All about ${plainName}`}>
+          {factRows.length > 0 ? <table class="facts"><tbody>{factRows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table> : <p>The facts are still being checked.</p>}
+        </Block>
+        {(w.data.breakout || w.data.signature_match) && (
+          <div class="w-pair">
+            {w.data.breakout && <Block id="breakout" title="The breakout"><p>{w.data.breakout}</p></Block>}
+            {w.data.signature_match && <Block id="signature" title="Signature match"><p>{w.data.signature_match}</p></Block>}
+          </div>
+        )}
+        <Block id="career" title="Career" class="w-career">
+          {hasBio ? <div class="prose"><Content /></div> : <p class="placeholder">A full profile is being written.</p>}
+          {w.data.official && <p><a class="btn ghost" href={w.data.official} rel="noopener" target="_blank">Official bio on {new URL(w.data.official).hostname.replace('www.', '')}<span class="visually-hidden"> (opens in a new tab)</span></a></p>}
+          <p class="w-note">
+            Written for The Workrate Report.{f.wikipedia && <> Sources: <a href={f.wikipedia} rel="noopener" target="_blank">Wikipedia</a></>}{f.qid && <>{f.wikipedia ? ', ' : ' Sources: '}<a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a></>}.
+          </p>
+        </Block>
       </div>
-      {factRows.length > 0 && (
-        <table class="facts wfacts">
-          <tbody>{factRows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
-        </table>
-      )}
-      {FEATURES[w.id] && <p><a class="btn" href={FEATURES[w.id]}>In memory: read our tribute</a></p>}
-      <p class="stat-row" style="margin-top:20px"><span class="stat"><b>{list.length}</b><span>{list.length === 1 ? 'Match' : 'Matches'} logged</span></span></p>
     </div>
-  </div></section>
-  {(w.data.breakout || w.data.signature_match || aka.length > 0) && (
-    <section class="section wrap">
-      <div class="wkeys">
-        {w.data.breakout && <div class="panel reveal"><p class="eyebrow">The breakout</p><p>{w.data.breakout}</p></div>}
-        {w.data.signature_match && <div class="panel reveal"><p class="eyebrow">Signature match</p><p>{w.data.signature_match}</p></div>}
-        {aka.length > 0 && <div class="panel reveal"><p class="eyebrow">Also known as</p><ul class="chips">{aka.map((n) => <li><span class="chip-plain">{n}</span></li>)}</ul>{w.data.gimmicks && <p class="desk-hint">{w.data.gimmicks}</p>}</div>}
-      </div>
-    </section>
-  )}
-  <section class="section wrap">
-    <p class="eyebrow">Career</p>
-    {hasBio ? <div class="prose"><Content /></div> : <p class="placeholder">A full profile is being written.</p>}
-    {w.data.official && <p><a class="btn" href={w.data.official} rel="noopener" target="_blank">Official bio on {new URL(w.data.official).hostname.replace('www.', '')} ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>}
-    <p class="muted" style="font-size:13px;margin-top:18px">
-      Written for The Workrate Report.{f.wikipedia && <> Sources: <a href={f.wikipedia} rel="noopener" target="_blank">Wikipedia</a></>}{f.qid && <>{f.wikipedia ? ', ' : ' Sources: '}<a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a></>}.
-    </p>
-  </section>
-  {won.length > 0 && <section class="section wrap"><SectionHead eyebrow="The gold" title="Titles held" href="/titles/" cta="All titles" />
-    <ul class="held">{won.map((x) => <li><a href={`/titles/${x.t.id}/`}><BeltPic t={x.t} /><span><b>{x.t.name}</b><small>{x.n === 1 ? '1 reign' : `${x.n} reigns`} · {x.now ? `${x.first === x.last ? 'since ' + x.first : `${x.first} to today`}` : x.first === x.last ? x.first : `${x.first}–${x.last}`}</small></span></a></li>)}</ul>
-    <p class="belt-note">Only the titles in our <a href="/titles/">title history</a>, counted as the record books list them.</p></section>}
-  <section class="section wrap"><SectionHead eyebrow="Signature matches" title="Best first" /><MatchGrid list={list} /></section>
+    {won.length > 0 && <Block id="titles" title="Titles held">
+      <ul class="held">{won.map((x) => <li><a href={`/titles/${x.t.id}/`}><BeltPic t={x.t} /><span><b>{x.t.name}</b><small>{x.n === 1 ? '1 reign' : `${x.n} reigns`}, {x.now ? `${x.first === x.last ? 'since ' + x.first : `${x.first} to today`}` : x.first === x.last ? x.first : `${x.first}–${x.last}`}</small></span></a></li>)}</ul>
+      <p class="w-note">Only the titles in our <a href="/titles/">title history</a>, counted as the record books list them.</p>
+    </Block>}
+    <MatchRows id="matches" title={list.length ? `${list.length} ${list.length === 1 ? 'match' : 'matches'} on file, best first` : 'Matches on file'} list={list} full />
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>

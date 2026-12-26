@@ -2,9 +2,11 @@
 import { getCollection, getEntries } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/Crumbs.astro';
-import WrestlerCard from '../../../components/WrestlerCard.astro';
-import SectionHead from '../../../components/SectionHead.astro';
-import MatchGrid from '../../../components/MatchGrid.astro';
+import Board from '../../../components/Board.astro';
+import ForumScripts from '../../../components/ForumScripts.astro';
+import MatchRows from '../../../components/MatchRows.astro';
+import RosterRows from '../../../components/RosterRows.astro';
+import { pictureFor } from '../../../lib/facts';
 import { matches } from '../../../lib/site';
 export async function getStaticPaths() {
   return (await getCollection('factions')).map((f) => ({ params: { slug: f.id }, props: { f } }));
@@ -14,14 +16,18 @@ const members = (await getCollection('wrestlers')).filter((w) => w.data.factions
 const promos = await getEntries(f.data.promotions);
 const all = await matches();
 const list = all.filter((m) => m.data.wrestlers.some((w) => members.some((x) => x.id === w.id)));
-const count = (id: string) => all.filter((m) => m.data.wrestlers.some((w) => w.id === id)).length;
+const faces = members.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 8);
 ---
 <Base title={f.data.name} section="/wrestlers/" vault search="Faction">
   <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['Factions', '/wrestlers/factions/'], [f.data.name]]} />
-  <section class="hero vault-hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">{promos.map((p) => p.data.short).join(' · ')} · {f.data.years}</p>
-    <h1>{f.data.name}</h1><p class="lede">{f.data.summary}</p>
-  </div></section>
-  <section class="section wrap"><SectionHead eyebrow="Members" title="On the site" /><div class="grid">{members.map((w) => <WrestlerCard w={w} count={count(w.id)} />)}</div></section>
-  <section class="section wrap"><SectionHead eyebrow="Matches" title="Featuring members" /><MatchGrid list={list} /></section>
+  <Board section="/wrestlers/">
+    <header class="m-tape">
+      <p class="m-kind">{promos.map((p) => p.data.short).join(', ')}</p>
+      <div class="m-crowd">{faces.map((p) => <img src={p.src} width={p.width} height={p.height} alt="" />)}</div>
+      <h1>{f.data.name}</h1><p>{f.data.years}</p><p>{f.data.summary}</p>
+    </header>
+    <RosterRows id="members" title="Members on the site" list={members} />
+    <MatchRows id="matches" title="Matches with members" list={list} full />
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>

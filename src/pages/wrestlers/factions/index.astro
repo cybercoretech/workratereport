@@ -1,13 +1,28 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Board from '../../../components/Board.astro';
 import Crumbs from '../../../components/Crumbs.astro';
-const factions = await getCollection('factions');
+import ForumScripts from '../../../components/ForumScripts.astro';
+import { pictureFor } from '../../../lib/facts';
+import '../../../styles/portal.css';
+const ws = await getCollection('wrestlers');
+const factions = (await getCollection('factions')).map((f) => { const members = ws.filter((w) => w.data.factions.some((x) => x.id === f.id)); return { f, members, pics: members.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2) }; });
 ---
 <Base title="Factions" section="/wrestlers/">
   <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['Factions']]} />
-  <section class="section wrap">
-    <p class="eyebrow">Wrestlers</p><h1>Factions</h1>
-    <div class="grid">{factions.map((f) => <a class="card featured reveal" href={`/wrestlers/factions/${f.id}/`}><div class="card-meta"><span class="promo">{f.data.years}</span></div><h3>{f.data.name}</h3><p class="summary">{f.data.summary}</p></a>)}</div>
-  </section>
+  <Board section="/wrestlers/">
+    <h1>Factions</h1>
+    <table class="b-table p-matches">
+      <thead><tr><th scope="col" colspan="2">Faction</th><th scope="col" class="b-num">Members</th><th scope="col" class="b-last">Years</th></tr></thead>
+      <tbody>{factions.map(({ f, members, pics }) => (
+        <tr>
+          <td class="b-icon"><span class="p-faces">{pics.map((p) => <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />)}</span></td>
+          <td class="b-main"><h2><a href={`/wrestlers/factions/${f.id}/`}>{f.data.name}</a></h2><p>{f.data.summary}</p></td>
+          <td class="b-num">{members.length}</td><td class="b-last">{f.data.years}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>
