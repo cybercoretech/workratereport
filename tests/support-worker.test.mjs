@@ -28,9 +28,11 @@ test('a message reaches the inbox first, then gets one automatic reply', async (
   assert.equal(reply.from.email, 'support@workratereport.com');
   assert.equal(reply.subject, 'Re: Help');
   assert.equal(reply.headers['Auto-Submitted'], 'auto-replied');
-  assert.match(reply.text, /A real person will read this/);
+  assert.match(reply.text, /^Hey, thanks for writing in!/);
+  assert.match(reply.text, /https:\/\/workratereport\.com\/forum\//);
   assert.match(reply.text, /copyright@workratereport\.com/);
-  assert.match(reply.text, /This is an automatic reply\./);
+  // Friendly, with no robot talk, and no claim that somebody has read it yet.
+  assert.doesNotMatch(reply.text, /automatic|robot|human|real person|have read|I read/i);
 });
 test('robots, lists and bounces are forwarded but never answered', async () => {
   for (const c of [

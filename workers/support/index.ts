@@ -6,13 +6,24 @@ interface Env {
   SUPPORT_INBOX?: string;
 }
 
-const REPLY = `Thanks for writing to The Workrate Report. A real person will read this, and we'll reply as soon as we can.
+const REPLY = `Hey, thanks for writing in!
 
-- Can't sign in? Sign-in uses Google, so check that you're using the same Google account as before.
-- Want your account deleted? Write from the address you sign in with. If you just did, you're all set.
-- Want a photo or video taken down? Please write to copyright@workratereport.com.
+Your message made it to The Workrate Report, and we'll get back to you as soon as we can. In the meantime, one of these might sort it out:
 
-This is an automatic reply.
+Trouble signing in?
+Use the same Google account you joined with.
+
+Deleting your account?
+Send the request from the email you sign in with. If that's this one, you're all set.
+
+Own a photo or video on the site?
+Write to copyright@workratereport.com and we'll take care of it.
+
+While you wait, come argue about star ratings in the forum: https://workratereport.com/forum/
+
+Thanks for being a fan,
+The Workrate Report
+By a fan. For the fans. Since 1980.
 `;
 
 /** Senders that are programs, and our own addresses. */
