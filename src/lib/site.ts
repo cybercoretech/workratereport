@@ -51,7 +51,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
   { id: 'more', label: 'More', items: [
     ['/dna/', 'Territory DNA', 'Then meets now'], ['/on-this-day/', 'On this day', 'Matches from today’s date'],
     ['/promotions/', 'All promotions', 'Past and present'], ['/lists/', 'Lists', 'Ranked and themed'], ['/columns/', 'Columns', 'Longer reads'],
-    ['/about/', 'About', 'Who writes this'], ['/join/', 'Join the team', 'Try out with The Ref'], ['/help/', 'Help', 'Ask The Manager'], ['/support/', 'Support the site', 'Help keep it running'] ] },
+    ['/about/', 'About', 'Who writes this'], ['/join/', 'Join the team', 'Try out with The Ref'], ['/help/', 'Help', 'Ask The Manager'], ['/membership/', 'Membership', 'A seat closer to the ring'], ['/support/', 'Support the site', 'Help keep it running'] ] },
 ];
 
 /** Every section: drives the drawer, the jump list and the footer (BLUEPRINT §2). */

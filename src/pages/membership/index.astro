@@ -1,0 +1,40 @@
+---
+// What a membership is and what it costs. membership.js turns the "Opens soon" lines into buttons once Stripe is connected.
+import BoardPage from '../../components/BoardPage.astro';
+import Block from '../../components/Block.astro';
+import Stub from '../../components/Stub.astro';
+import { MAIL } from '../../lib/site';
+import '../../styles/membership.css';
+---
+<BoardPage title="Membership" seo="Membership: get a seat closer to the ring" h1={false} section="/membership/" trail={[['Membership']]} scripts={['membership.js']}
+  description="Help pay for The Workrate Report from $3 a month. Your own WRW ticket stub, a supporter badge and more. The site and the forum stay free.">
+  <div data-membership="seats">
+  <p class="mb-test" data-test hidden>Test mode. Only you can see the buttons, and no real money moves.</p>
+  <header class="mb-top"><div><h1>Get a seat closer to the ring</h1><p>The Workrate Report is free, and it stays free. A membership helps pay for it, and gets you a few extras with your name on them.</p><p class="mb-go"><a class="btn" href="#seats">See the seats</a><a class="btn ghost" href="/membership/yours/" data-mine hidden>Your membership</a></p></div><Stub /></header>
+  <section aria-labelledby="seats"><h2 id="seats">Pick your seat</h2>
+    <ol class="mb-tiers">
+      <li><img src="/avatars/chair.webp" alt="" loading="lazy" /><h3>Ringside</h3><p class="mb-price"><b>$3</b> a month</p>
+        <ul class="mb-perks"><li>Your WRW ticket stub</li><li>Supporter badge next to your posts</li><li>Your name on the <a href="/supporters/">Supporters page</a>, if you want it there</li></ul>
+        <div><a class="btn ghost" href="/membership/join/?seat=ringside" data-buy hidden>Choose Ringside</a><p class="mb-soon" data-soon>Opens soon</p></div></li>
+      <li class="is-main"><img src="/avatars/ropes.webp" alt="" loading="lazy" /><h3>Front Row</h3><p class="mb-price"><b>$5</b> a month, or $50 a year</p>
+        <ul class="mb-perks"><li>Everything in Ringside</li><li>Extra WRW avatars</li><li>First look at new era pages</li><li>Run a private fantasy league with friends, once the league opens</li></ul>
+        <div><a class="btn" href="/membership/join/?seat=front" data-buy hidden>Choose Front Row</a><p class="mb-soon" data-soon>Opens soon</p></div></li>
+      <li class="is-soon"><img src="/avatars/mic.webp" alt="" loading="lazy" /><h3>Backstage Pass</h3><p class="mb-price"><b>$10</b> a month</p>
+        <ul class="mb-perks"><li>Everything in Front Row</li><li>Help pick each fantasy season’s era and rules</li><li>Your booker name on a WRW event poster</li><li>A WRW sticker in the mail every year</li></ul>
+        <div><p class="mb-soon">Coming later, with the fantasy league</p></div></li>
+    </ol>
+    <p class="mb-found" data-founding><b>Founding members.</b> The first 50 people to join get “Founding member” on their stub, and keep their price for as long as they stay.</p>
+  </section>
+  <div class="mb-two">
+    <Block id="free" title="Free for everyone, always" class="i-text"><ul class="mb-perks"><li>Every page, match, title history and era</li><li>The forum, and rating matches and posts</li><li>The forum belts. Those are earned, never sold</li><li>The dream match bracket, and the fantasy league once it opens</li></ul></Block>
+    <Block id="money" title="Your money, plainly" class="i-text"><ul class="mb-perks"><li>You pay on Stripe’s own secure page. We never see or store your card number</li><li>It renews every month or year until you cancel. You see the price and the date before you pay</li><li>Cancel yourself, any time, in a couple of clicks. You keep your seat until the time you paid for runs out</li><li>A membership never changes a rating, a ranking or how the rules apply to you</li></ul></Block>
+  </div>
+  <section class="mb-faq" aria-labelledby="questions"><h2 id="questions">Questions</h2>
+    <details><summary>Can I change seats later?</summary><p>Yes. Go to <a href="/membership/yours/">your membership</a> and choose Manage membership.</p></details>
+    <details><summary>What happens if my card is turned down?</summary><p>You keep your seat for a week while Stripe tries it again. You can put in a new card under Manage membership.</p></details>
+    <details><summary>Can I stay off the Supporters page?</summary><p>Yes. Your name only goes up if you turn it on.</p></details>
+    <details><summary>Can I join if I’m under 18?</summary><p>No, memberships are for adults. The rest of the site is open to members from 13 up.</p></details>
+    <details><summary>Something went wrong with a payment, or I can’t sign in to cancel. Who do I ask?</summary><p>Write to <a href={`mailto:${MAIL.support}`}>{MAIL.support}</a>. A person reads it and will sort it out with you.</p></details>
+  </section>
+  </div>
+</BoardPage>
