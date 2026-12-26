@@ -1,66 +1,22 @@
 ---
-// The owner's own story. The facts are theirs or checked; keep home towns and age off the page unless they say otherwise (Tucson is there for the arena).
-import { getCollection } from 'astro:content';
+// The owner's own story; the eras are in lib/eras.ts. The facts are theirs or checked; keep home towns and age off the page unless they say otherwise (Tucson is there for the arena).
 import Block from '../components/Block.astro';
-import InfoPage from '../components/InfoPage.astro';
+import BoardPage from '../components/BoardPage.astro';
+import EraCard from '../components/EraCard.astro';
+import SiteMenu from '../components/SiteMenu.astro';
 import WrestlerPhoto from '../components/WrestlerPhoto.astro';
-
-const names = new Map((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
-const nameOf = (id: string) => { const n = names.get(id); if (!n) throw new Error(`About: no wrestler page for "${id}"`); return n; };
-/** [[ric-flair]] or [[ric-flair|Flair]] = a wrestler's page; {{awa|the AWA}} = a promotion's page. */
-const linked = (t: string) => t
-  .replace(/\[\[([a-z-]+)(?:\|([^\]]+))?\]\]/g, (_, id, as) => `<a href="/wrestlers/${id}/">${as ?? nameOf(id)}</a>`)
-  .replace(/\{\{([a-z-]+)\|([^}]+)\}\}/g, '<a href="/promotions/$1/">$2</a>');
-
-const TICKET = { src: '/about/raw-ticket-1999.webp', alt: 'Ticket stub: Western Union presents “Raw Is War”, TCC Arena, Tuesday, January 26, 1999, 7:30 pm, section 218, row P, seat 2, $19', note: 'My ticket. Nineteen dollars.' };
-const STORY: [string, string, string[], (typeof TICKET)?][] = [
-  ['Early 1980s', 'An antenna in Washington State', [
-    'No cable, just an antenna. That meant Don Owen’s Portland show, All-Star Wrestling out of Vancouver, Stampede from Calgary and the {{wwf|WWF}} on weekends, with the [[junkyard-dog|Junkyard Dog]]. In 1985, Saturday Night’s Main Event came along on NBC.']],
-  ['The 1980s', 'Verne Gagne’s AWA', [
-    'The {{awa|AWA}} is where I first saw [[hulk-hogan]]. Verne Gagne and [[nick-bockwinkel]] were the champions, and the High Flyers, Greg Gagne and Jim Brunzell, were up against teams like Jesse “The Body” Ventura and Adrian Adonis, or Jerry Blackwell and Ken Patera.',
-    'I stayed with it through the decade: [[rick-martel]], [[stan-hansen]], Larry Zbyszko, The Crusher, Baron Von Raschke and the Road Warriors. Then [[curt-hennig|Curt Hennig]], [[scott-hall]] and [[jerry-lawler]], the Midnight Rockers with a young [[shawn-michaels]] and Marty Jannetty, the original Midnight Express of Dennis Condrey and Randy Rose, and Badd Company, Paul Diamond and Pat Tanaka.']],
-  ['1986', 'The UWF in Massachusetts', [
-    'Bill Watts turned {{mid-south|Mid-South into the UWF}} and I watched it over the air: [[terry-gordy]] and the Freebirds, [[steve-williams]], [[ted-dibiase|Ted DiBiase]] and [[sting|Sting]] just starting out, with Jim Ross on the call.']],
-  ['1987', 'Cable, finally, in Vermont', [
-    'Now there was wrestling almost every night. The {{jcp-nwa|NWA}} and the Four Horsemen on TBS, Gorilla Monsoon and Bobby Heenan hosting Prime Time Wrestling on USA, and the AWA and {{world-class|World Class}} on ESPN.']],
-  ['1994', 'Raw and lucha libre in Arizona', [
-    'Raw was in its second year, [[hulk-hogan|Hogan]] signed with {{wcw|WCW}} and beat [[ric-flair|Flair]] that July, and Spanish-language TV brought me {{aaa|AAA}} and lucha libre.']],
-  ['1995', 'The Monday night war, from California', [
-    'Nitro went live from the Mall of America on September 4, and [[lex-luger]] walked out on the first show. From then on, Monday had two channels.']],
-  ['1996', 'The nWo, back in Arizona', [
-    '[[scott-hall|Hall]] came through the crowd in May, [[kevin-nash|Nash]] followed, and Hogan joined them in July. Over on Raw it was Austin 3:16. And WCW had the cruiserweights.']],
-  ['1997 to 2002', 'The Attitude Era', [
-    'I was in Arizona from the nWo through 2008, so this is where I watched the Attitude Era. In 1997 In Your House gave us Canadian Stampede, with [[bret-hart|Bret Hart]] and the Hart Foundation in Calgary, and Badd Blood, with the first Hell in a Cell and the debut of [[kane|Kane]].',
-    'Then came [[steve-austin|Steve Austin]] against Mr. McMahon, [[the-rock|The Rock]], [[mick-foley|Mick Foley]], [[undertaker|The Undertaker]] and [[triple-h|Triple H]] with D-Generation X. [[matt-hardy|Matt]] and [[jeff-hardy|Jeff Hardy]], the Dudley Boyz, and [[edge|Edge]] and [[christian|Christian]] had the tables, ladders and chairs.',
-    'On January 26, 1999, I was there. Raw came to the Tucson Convention Center, I had a seat in section 218, and Triple H beat Kane in a steel cage. It aired the next Monday, February 1.'], TICKET],
-  ['The 2000s', 'Ian Rotten’s IWA Mid-South', [
-    'Still in Arizona, and a lot of {{iwa-ms|IWA Mid-South}}. This is where I saw the future stars. [[cm-punk|CM Punk]] won the heavyweight title there in 2001, lost it to [[eddie-guerrero|Eddie Guerrero]] for one night in 2002, and traded it with Colt Cabana and Chris Hero. In February 2003 Hero pinned Punk in a match that went over ninety minutes.',
-    '[[aj-styles|AJ Styles]] held that title too, and so did Jerry Lynn, Petey Williams, Jimmy Jacobs and [[eddie-kingston|Eddie Kingston]]. Matt Sydal was light heavyweight champion, and in 2005 so was a kid named Tyler Black. You know him as [[seth-rollins|Seth Rollins]].']],
-  ['2002 on', 'Ring of Honor, all of it', [
-    'I watched all of {{roh|Ring of Honor}}. The first show was in Philadelphia on February 23, 2002, and Low Ki beat [[bryan-danielson|Bryan Danielson]] and Christopher Daniels in the main event. Amazing Red and [[aj-styles|AJ Styles]] won the tag titles in 2003.',
-    '[[samoa-joe|Samoa Joe]] was champion for 645 days, still the record, and went sixty minutes with [[cm-punk|CM Punk]] twice in 2004. [[austin-aries|Austin Aries]] ended the reign. Then came the Summer of Punk in 2005, when Punk won the title and threatened to take it to WWE. That October, Joe faced Kenta Kobashi in New York.',
-    'In 2006 there was the war with {{czw|CZW}}, the Dragon Gate six-man tag in Chicago Ridge that got five stars from Dave Meltzer, and [[nigel-mcguinness|Nigel McGuinness]] against Danielson in Liverpool, with the World and Pure titles both on the line. Nigel won the World title in 2007 and held it for 545 days.',
-    'And the names kept coming: Homicide, [[jay-briscoe|Jay]] and [[mark-briscoe|Mark Briscoe]], [[claudio-castagnoli|Claudio Castagnoli]], El Generico, Kevin Steen (now [[kevin-owens|Kevin Owens]]), Tyler Black and [[adam-cole|Adam Cole]].']],
-  ['2013 to 2018', 'New Japan and Bullet Club, from day one', [
-    'I’ve watched {{njpw|New Japan}} since Bullet Club started on May 3, 2013: Prince Devitt (now [[finn-balor|Finn Bálor]]), [[karl-anderson|Karl Anderson]], Bad Luck Fale and [[tama-tonga|Tama Tonga]]. The Young Bucks, [[matt-jackson|Matt]] and [[nick-jackson|Nick Jackson]], and [[doc-gallows|Doc Gallows]] joined before the year was out.',
-    'In April 2014 [[aj-styles|AJ Styles]] walked in, and a month later he beat [[kazuchika-okada|Kazuchika Okada]] for the IWGP Heavyweight title. [[kenny-omega|Kenny Omega]] took over in January 2016 and won the G1 Climax that year. He lost to Okada at Wrestle Kingdom in 2017, then beat him for the title in June 2018.',
-    'On July 7, 2018, at the Cow Palace, Omega beat [[cody-rhodes|Cody]] to keep it. Then Tama Tonga, Tanga Loa and their father, Haku, turned on Omega and the Young Bucks. That was the Firing Squad.']],
-  ['2008 to today', 'Oregon, and everything at once', [
-    'I went from cable to fiber, and from {{tna|TNA}} on Spike to {{aew|AEW}}.']],
-];
+import { ERAS, linked, nameOf } from '../lib/eras';
 
 const NOW = ['will-ospreay', 'kyle-fletcher', 'penta', 'darby-allin', 'konosuke-takeshita'];
 const NWA = ['nikita-koloff', 'magnum-ta', 'tully-blanchard', 'dusty-rhodes', 'ric-flair', 'barry-windham', 'ricky-steamboat', 'harley-race', 'sting', 'terry-funk', 'lex-luger'];
 const FACES: [string, string[]][] = [['Favorite of all time', ['ric-flair']], ['Favorite right now', ['mjf']], ['My current top five', NOW], ['My NWA favorites of the 1980s', NWA]];
 const TEAMS = ['The Road Warriors: [[road-warrior-hawk|Hawk]] and [[road-warrior-animal|Animal]]', 'The Midnight Express: [[bobby-eaton]] with Dennis Condrey, then Stan Lane', 'The Rock ’n’ Roll Express: [[ricky-morton]] and [[robert-gibson]]', '[[arn-anderson]] and [[tully-blanchard]]'];
 ---
-<InfoPage title="About" box="Ringside since 1980" description="Who writes The Workrate Report: one fan who has watched wrestling since 1980, from the AWA and the territories to AEW and New Japan.">
-  <p>I started watching wrestling in 1980, when I was about six, and I never stopped. I watched it on whatever I could get: an antenna, then cable, then a dial-up modem, and now fiber. The Workrate Report is where I put all of it.</p>
-  <ol class="a-story">
-    {STORY.map(([when, head, text, pic]) => <li><p class="a-when">{when}</p><h3>{head}</h3>{text.map((t) => <p set:html={linked(t)} />)}
-      {pic && <figure class="a-ticket"><img src={pic.src} width="1200" height="668" alt={pic.alt} loading="lazy" decoding="async" /><figcaption>{pic.note}</figcaption></figure>}</li>)}
-  </ol>
-  <Fragment slot="more">
+<BoardPage title="About" h1={false} description="Who writes The Workrate Report: one fan who has watched wrestling since 1980, from the AWA and the territories to AEW and New Japan." section="/about/" trail={[['About']]}>
+  <header class="e-top"><h1>A student of the game</h1><p>I started watching wrestling in 1980, when I was about six, and I never stopped. I’m a fan, same as you, and not a know-it-all. I’m a student of the game, just like Triple H, and I learn something new every day. These are the eras I lived through, the way I remember them.</p></header>
+  <ol class="e-grid" id="eras">{ERAS.map((era) => <EraCard era={era} />)}</ol>
+  <div class="i-cols">
+    <div>
     <Block id="online" title="Online the whole time" class="i-text"><div class="prose">
       <p>I got on in the early days of the World Wide Web with AOL, CompuServe and any other free disc that would connect me, on a 14.4k modem. Then came 56k, DSL, cable and fiber. I was always on: reading, posting, hunting for news and buying tickets.</p>
     </div></Block>
@@ -74,5 +30,7 @@ const TEAMS = ['The Road Warriors: [[road-warrior-hawk|Hawk]] and [[road-warrior
     <Block id="why" title="Why this site" class="i-text"><div class="prose">
       <p>Cagematch tells you what the crowd thought. This site tells you why: one voice, one scale, and the context of having watched it the first time around. Want to argue about it? <a href="/forum/">The forum is open</a>.</p>
     </div></Block>
-  </Fragment>
-</InfoPage>
+    </div>
+    <SiteMenu />
+  </div>
+</BoardPage>
