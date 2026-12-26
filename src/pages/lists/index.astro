@@ -7,7 +7,7 @@ const auto = await autoLists();
 const mine = (await getCollection('lists')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const n = (x: number) => `${x} ${x === 1 ? 'match' : 'matches'}`;
 ---
-<BoardPage title="Lists" h1="Ranked and rated" section="/lists/" trail={[['Lists']]} description="Ranked lists: every five-star match, the best of each year, Vault and modern top tens, and hand-picked rankings." lede="Hand-picked rankings, plus lists that build themselves from the ratings as new reviews go up.">
+<BoardPage title="Lists" h1="Ranked and rated" section="/lists/" pic="lists" trail={[['Lists']]} description="Ranked lists: every five-star match, the best of each year, Vault and modern top tens, and hand-picked rankings." lede="Hand-picked rankings, plus lists that build themselves from the ratings as new reviews go up.">
   <LinkRows id="auto" title="Built from the ratings" note="Matches" list={auto.map((l) => ({ href: `/lists/${l.id}/`, name: l.title, text: l.summary, note: n(l.items.length) }))} />
   <LinkRows id="mine" title="Hand-picked" note="Matches" empty="Hand-picked lists are on the way." list={mine.map((l) => ({ href: `/lists/${l.id}/`, name: l.data.title, text: l.data.summary, note: n(l.data.items.length) }))} />
 </BoardPage>

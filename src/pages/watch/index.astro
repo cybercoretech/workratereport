@@ -5,7 +5,7 @@ import LinkRows from '../../components/LinkRows.astro';
 const paths = await getCollection('paths');
 const pairs = await getCollection('dna');
 ---
-<BoardPage title="Watch" h1="Watch it legally" seo="Where to watch wrestling" section="/watch/" trail={[['Watch']]} description="Where to watch wrestling legally: official channels, licensed services, starter lists for newcomers and classic-to-modern pairings." lede="Where the matches live, on official channels and licensed services only, plus where to begin and what to watch back to back.">
+<BoardPage title="Watch" h1="Watch it legally" seo="Where to watch wrestling" section="/watch/" pic="watch" trail={[['Watch']]} description="Where to watch wrestling legally: official channels, licensed services, starter lists for newcomers and classic-to-modern pairings." lede="Where the matches live, on official channels and licensed services only, plus where to begin and what to watch back to back.">
   <LinkRows id="start" title="Where to go" list={[
     { href: '/watch/services/', name: 'Where to watch', text: 'The streaming services and official channels, and what each one carries.' },
     { href: '/watch/then-and-now/', name: 'Then & Now', text: `${pairs.length} Territory DNA ${pairs.length === 1 ? 'pairing' : 'pairings'}, each with a classic match and a modern match to watch together.` },

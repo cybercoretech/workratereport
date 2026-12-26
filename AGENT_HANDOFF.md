@@ -269,6 +269,13 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Never store a raw network address. `auth/google.ts` and `help.ts` hash it first.
 - Open owner jobs: register a copyright agent with the US Copyright Office (needed for the legal shelter for members' pictures), and add a DMARC record for the domain.
 
+## Section pictures (2026-12-26)
+
+- `src/data/sections.json` names them ("|" = line break on the shared-link picture). `brand/tools/avatars/scenes.py` holds the 3D scenes, `make_sections.py [name]` renders them into `public/sections/` and `public/sections/share/` (about 8 seconds a picture).
+- `SectionHero.astro` (or `pic=` on `BoardPage`) puts one at the top of a page. `src/lib/share.ts` picks the picture for shared links from the page address.
+- Tributes, and the profiles of the people in `tributes.json`, always keep the plain WRW card. Tested.
+- Our title belt picture is called `champions`, because a test keeps anything named `titles` (real belts) out of shared links.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

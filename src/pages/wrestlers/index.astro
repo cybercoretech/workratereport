@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Block from '../../components/Block.astro';
+import SectionHero from '../../components/SectionHero.astro';
 import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
@@ -22,11 +23,8 @@ const groups = [['/wrestlers/all/', 'Everybody', ws.length], ...([['modern', 'mo
 <Base title="Wrestlers" seo="Wrestler profiles" section="/wrestlers/" description="Wrestler profiles from Ric Flair to Will Ospreay: who they are, the titles they’ve won, their signature match and where to start watching.">
   <Crumbs trail={[['Wrestlers']]} />
   <Board section="/wrestlers/">
-    <header class="m-tape">
-      <div class="m-crowd">{faces.map(({ w, photo }) => <a href={`/wrestlers/${w.id}/`}><img src={photo.src} width={photo.width} height={photo.height} alt={w.data.name.replace(/"/g, '')} /></a>)}</div>
-      <h1>The roster</h1>
-      <p>From the Nature Boy to the Aerial Assassin: profiles, signature matches and where to start with each wrestler.</p>
-    </header>
+    <SectionHero pic="wrestlers" title="The roster" text="From the Nature Boy to the Aerial Assassin: profiles, signature matches and where to start with each wrestler." />
+    <div class="m-crowd s-faces">{faces.map(({ w, photo }) => <a href={`/wrestlers/${w.id}/`}><img src={photo.src} width={photo.width} height={photo.height} alt={w.data.name.replace(/"/g, '')} /></a>)}</div>
     <div class="portal m-guide">
       <div class="p-mid">
         <RosterRows id="featured" title="Featured" list={featured} />

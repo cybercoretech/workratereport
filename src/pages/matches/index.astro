@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Block from '../../components/Block.astro';
+import SectionHero from '../../components/SectionHero.astro';
 import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
@@ -18,8 +19,7 @@ const eras = (['modern', 'classic'] as const).map((e) => ({ href: `/matches/${e}
 <Base title="Match Guide" seo="Wrestling match guide" section="/matches/" description={`${all.length} wrestling matches worth your time, from 1980s NWA classics to this month’s WWE and AEW, with star ratings and official video.`}>
   <Crumbs trail={[['Match Guide']]} />
   <Board section="/matches/">
-    <h1>The Match Guide</h1>
-    <p class="b-lede">Every match in one place, {all.length} so far. Browse by era, promotion or year, or go straight to the best.</p>
+    <SectionHero pic="matches" title="The Match Guide" text={`Every match in one place, ${all.length} so far. Browse by era, promotion or year, or go straight to the best.`} />
     <div class="portal m-guide">
       <div class="p-mid">
         <MatchRows id="best" title="Must-see matches" list={best} ratings />
