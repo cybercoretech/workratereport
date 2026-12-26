@@ -2,6 +2,7 @@
 // The Classic Vault's front: the old promotions in the middle, feuds, shows and belts at the side.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import SectionHero from '../../components/SectionHero.astro';
 import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
@@ -23,11 +24,8 @@ const events = (await getCollection('events')).map((e) => ({ e, n: editionsOf(e,
 <Base title="Classic Vault" section="/vault/" vault description="NWA/Crockett, WCW, the WWF and ECW: history, feuds and must-watch matches from 1980 on.">
   <Crumbs trail={[['Classic Vault']]} />
   <Board section="/vault/">
-    <header class="m-tape">
-      <div class="m-crowd">{faces.map(({ w, photo }) => <a href={`/wrestlers/${w.id}/`}><img src={photo.src} width={photo.width} height={photo.height} alt={w.data.name.replace(/"/g, '')} /></a>)}</div>
-      <h1>The Vault</h1>
-      <p>Crockett and the NWA, WCW, the WWF and ECW, plus the territories that fed them. From 1980 on.</p>
-    </header>
+    <SectionHero pic="vault" title="The Vault" text="Crockett and the NWA, WCW, the WWF and ECW, plus the territories that fed them. From 1980 on." />
+    <div class="m-crowd s-faces">{faces.map(({ w, photo }) => <a href={`/wrestlers/${w.id}/`}><img src={photo.src} width={photo.width} height={photo.height} alt={w.data.name.replace(/"/g, '')} /></a>)}</div>
     <div class="portal m-guide">
       <div class="p-mid">
         <MatchRows id="best" title="Start here" list={pick(classic, 6, byRatingDesc)} ratings />

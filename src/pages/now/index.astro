@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import SectionHero from '../../components/SectionHero.astro';
 import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
@@ -10,7 +11,7 @@ import { fmtFactDate } from '../../lib/facts';
 <Base title="What's happening" section="/current/" description="Wrestling news, the next big shows and the latest results, each checked against the promotion's own site.">
   <Crumbs trail={[['Current', '/current/'], ["What's happening"]]} />
   <Board section="/current/">
-    <h1>What’s happening</h1>
+    <SectionHero pic="now" title="What’s happening" text="The news, the next big shows and the latest results." />
     <div class="n-two">
       <div><Happening part="next" /><Happening part="news" /></div>
       <div><Happening part="soon" /><Happening part="done" /></div>

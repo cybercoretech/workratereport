@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Block from '../../components/Block.astro';
+import SectionHero from '../../components/SectionHero.astro';
 import Board from '../../components/Board.astro';
 import Champion from '../../components/Champion.astro';
 import Crumbs from '../../components/Crumbs.astro';
@@ -25,11 +26,7 @@ const sides = [{ id: 'newest', title: 'Newest champions', list: held.slice(-5).r
 <Base title="Title history" section="/titles/" search="Title" description="Every champion of the major wrestling titles, past and present: WWE, AEW, TNA, New Japan, WCW, ECW, the AWA and more.">
   <Crumbs trail={[['Title history']]} />
   <Board section="/titles/">
-    <header class="m-tape t-top">
-      <img src="/brand/belt-large.webp" alt="The Workrate Report Wrestling championship belt" width="1400" height="649" />
-      <h1>Title history</h1>
-      <p>Who held it, for how long, and where it changed hands. {titles.length} titles and {reigns.toLocaleString('en-US')} reigns, from the territories to today.</p>
-    </header>
+    <SectionHero pic="champions" title="Title history" text={`Who held it, for how long, and where it changed hands. ${titles.length} titles and ${reigns.toLocaleString('en-US')} reigns, from the territories to today.`} />
     <ul class="p-jump" aria-label="Jump to a promotion">{jumps.map((g) => <li><a href={`#${g.id}`}>{g.short}</a></li>)}</ul>
     <div class="portal m-guide">
       <div class="p-mid">

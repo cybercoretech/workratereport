@@ -4,6 +4,6 @@ import BoardPage from '../../components/BoardPage.astro';
 import ColumnList from './_ColumnList.astro';
 const all = (await getCollection('columns')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<BoardPage title="Columns" h1="From ringside" section="/columns/" trail={[['Columns']]} description="Opinion, analysis and memories from a wrestling fan since 1980." lede="Booking, eras and what worked and what didn't, plus I Was There: memories of watching it live from 1980 on.">
+<BoardPage title="Columns" h1="From ringside" section="/columns/" pic="columns" trail={[['Columns']]} description="Opinion, analysis and memories from a wrestling fan since 1980." lede="Booking, eras and what worked and what didn't, plus I Was There: memories of watching it live from 1980 on.">
   <ColumnList title="New columns" list={all.slice(0, 6)} />
 </BoardPage>

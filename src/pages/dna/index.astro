@@ -5,7 +5,7 @@ import WrestlerPhoto from '../../components/WrestlerPhoto.astro';
 const pairs = (await getCollection('dna')).sort((a, b) => Number(b.data.flagship) - Number(a.data.flagship));
 const rows = await Promise.all(pairs.map(async (d) => ({ d, modern: (await getEntry(d.data.modern))!, classic: (await getEntry(d.data.classic))! })));
 ---
-<BoardPage title="Territory DNA" h1="Old school, new blood" seo="Territory DNA: modern wrestlers and their old-school roots" section="/dna/" trail={[['Territory DNA']]} description="Modern wrestlers side by side with the greats they take after, with sources and matches to watch back to back." lede="Modern wrestlers who wrestle, talk and carry themselves like the territory-era greats: side-by-side comparisons with matches to watch back to back.">
+<BoardPage title="Territory DNA" h1="Old school, new blood" seo="Territory DNA: modern wrestlers and their old-school roots" section="/dna/" pic="dna" trail={[['Territory DNA']]} description="Modern wrestlers side by side with the greats they take after, with sources and matches to watch back to back." lede="Modern wrestlers who wrestle, talk and carry themselves like the territory-era greats: side-by-side comparisons with matches to watch back to back.">
   <table class="b-table d-pairs"><thead><tr><th scope="col" colspan="2"><h2 id="pairs">The pairings</h2></th></tr></thead><tbody>
     {rows.map(({ d, modern, classic }) => <tr>
       <td class="d-faces"><span><WrestlerPhoto slug={modern.id} name={modern.data.name} /><WrestlerPhoto slug={classic.id} name={classic.data.name} /></span></td>

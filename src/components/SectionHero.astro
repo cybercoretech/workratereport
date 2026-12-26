@@ -1,0 +1,9 @@
+---
+// The top of a section: its own 3D picture with the heading over it (brand/tools/avatars/make_sections.py).
+interface Props { pic: string; title: string; text?: string }
+const { pic, title, text } = Astro.props;
+---
+<header class="s-hero">
+  <div><img src={`/sections/${pic}.webp`} width="1600" height="560" alt="" fetchpriority="high" /><h1>{title}</h1></div>
+  {text && <p>{text}</p>}
+</header>

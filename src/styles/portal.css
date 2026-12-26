@@ -209,8 +209,6 @@ html[data-board=blue] .board .plogo-text { color: #ffd46b; }
 }
 
 /* title history */
-.t-top > img { display: block; width: min(420px, 82%); height: auto; margin-inline: auto; }
-.t-top p { max-width: 62ch; margin-inline: auto; }
 .t-note { margin: 0 0 18px; max-width: 80ch; font-size: 13px; line-height: 1.6; color: var(--soft); }
 .b-table.p-titles td.b-icon { width: 132px; }
 .p-titles .belt-pic { display: grid; width: 118px; height: auto; border-radius: 0; }
@@ -306,3 +304,19 @@ html[data-board=blue] .board .plogo-text { color: #ffd46b; }
 .n-story figure { float: right; width: min(230px, 42%); margin: 4px 0 14px 20px; } .n-story figure img { width: 100%; height: auto; border: 1px solid var(--line); } .n-story figcaption { font-size: 12px; line-height: 1.4; color: var(--muted); }
 .n-story .p-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; } .n-links li + li { border-top: 1px solid var(--line); } .n-links a { display: flex; align-items: center; min-height: 40px; }
 @media (max-width: 480px) { .n-story figure { float: none; width: 100%; margin: 0 0 14px; } }
+
+/* The top of a section: its picture, with the words on the dark side. Phones get the line of text underneath. */
+.s-hero { position: relative; margin: 0 0 18px; border: 1px solid var(--line); border-top: 3px solid var(--red); background: #0b0910; color: #f6f1e6; }
+.s-hero > div { position: relative; display: grid; align-items: center; min-height: 150px; overflow: hidden; }
+.s-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.s-hero > div::after, .s-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #08060be0, #08060ba6 40%, #08060b00 66%); pointer-events: none; }
+.s-hero::after { display: none; }
+.board .s-hero h1 { position: relative; z-index: 1; margin: 0; padding-left: 18px; max-width: 44%; color: #f6f1e6; font-size: clamp(28px, 5.4vw, 64px); line-height: 1.05; }
+.s-hero p { margin: 0; padding: 12px 18px 14px; color: #dcd8d0; }
+.s-faces { margin: 0 0 18px; }
+@media (min-width: 860px) {
+  .s-hero { display: grid; grid-template-rows: 1.1fr 1fr; gap: 12px; aspect-ratio: 20 / 7; }
+  .s-hero > div { display: contents; } .s-hero > div::after { display: none; } .s-hero::after { display: block; }
+  .board .s-hero h1 { align-self: end; padding-left: 36px; max-width: 56%; }
+  .s-hero p { position: relative; z-index: 1; padding: 0 0 0 36px; max-width: 46%; }
+}

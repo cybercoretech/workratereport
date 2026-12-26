@@ -244,7 +244,7 @@ All original: every shape is drawn in code, and nothing is traced from a real pr
 | `brand/wrw/` | Full-size masters: logo, logo for light backgrounds, mark without the name, icon, title belt |
 | `brand/svg/`, `brand/png/` | Rating stars, DUD/MINUS stamps, rope divider |
 | `brand/fonts/` | Squada One, Saira Extra Condensed and Anton (SIL Open Font License, texts alongside) |
-| `brand/tools/` | `make_wrw.py` (the WRW set: logo, icons, share card, belt), `avatars/make.py` (the avatars and characters, modelled and rendered in Blender), `make_brand.py` + `textpath.py` generators, `themeable.py` (theme-following copies for the site) |
+| `brand/tools/` | `make_wrw.py` (the WRW set: logo, icons, share card, belt), `avatars/make.py` (the avatars and characters, modelled and rendered in Blender), `avatars/make_sections.py` (the 3D section pictures), `make_brand.py` + `textpath.py` generators, `themeable.py` (theme-following copies for the site) |
 
 ### 🔁 Regenerate the graphics
 
@@ -252,6 +252,7 @@ All original: every shape is drawn in code, and nothing is traced from a real pr
 # WRW set (needs numpy, opencv-python, Pillow). Add names to redraw only some: logo icons og belt mask ...
 python3 brand/tools/make_wrw.py
 python3 brand/tools/avatars/make.py
+python3 brand/tools/avatars/make_sections.py
 
 # Stars, stamps and ropes
 cd brand

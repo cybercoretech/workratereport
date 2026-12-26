@@ -4,6 +4,7 @@ import BrandMark from '../components/BrandMark.astro';
 import HeaderMenu from '../components/HeaderMenu.astro';
 import { SECTIONS, MAIL, matches } from '../lib/site';
 import { short } from '../lib/describe';
+import { sharePicture } from '../lib/share';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -31,7 +32,8 @@ const { title, seo = title, data, section, vault = false, noindex = false, searc
 const description = short(Astro.props.description);
 const pageTitle = title === 'Home' ? 'The Workrate Report: By a fan. For the fans. Since 1980.' : `${seo} · The Workrate Report`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = new URL('/brand/og-card.png?v=fans', Astro.site);
+const share = sharePicture(Astro.url.pathname);
+const og = new URL(share?.src ?? '/brand/og-card.png?v=fans', Astro.site);
 
 const latest = (await matches()).slice(0, 6);
 const isActive = (href: string) => (section ? section === href : Astro.url.pathname.startsWith(href));
@@ -61,7 +63,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <meta property="og:image" content={og} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="WRW: Workrate Report Wrestling" />
+  <meta property="og:image:alt" content={share?.alt ?? 'WRW: Workrate Report Wrestling'} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
