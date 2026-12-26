@@ -245,6 +245,15 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - It gets mail only once the routing rule for `support@` says "Send to a Worker". To switch it off, point that rule back at the inbox.
 - Cloudflare refuses the automatic reply when the sender's mail fails DMARC; the message is still forwarded.
 
+## Help page and The Manager (2026-12-25)
+
+- `/help/` = `src/pages/help.astro`, `src/styles/help.css`, `public/js/help.js`. The answers live in `functions/_lib/help.json`; the owner approved them, so ask before changing one.
+- The Manager is a bot that only picks from those answers. `functions/api/help.ts` turns the question into numbers with Workers AI and compares them with the saved ones in `functions/_lib/help-vectors.json`. Sure: he answers. Unsure: he offers a choice. Neither: he points to search and support@.
+- After changing a question or its `ask` list, run `node scripts/help-vectors.mjs` (a test fails until you do). `--try "a question"` shows the scores.
+- Limits: 30 questions an hour per visitor, 3,000 a day in all, so The Ref keeps the free allowance. If the model is down, the page matches words by itself. Questions are never stored.
+- His face is `the-manager` (`brand/tools/avatars/make.py the-manager`). Like `the-ref`, members can't wear it.
+- Full AI chat is the owner's "later".
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
