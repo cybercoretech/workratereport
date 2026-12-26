@@ -23,6 +23,8 @@ export interface Env {
   STRIPE_WEBHOOK_SECRET?: string;
   /** "yes" lets everybody join with a live key. Until then only the owner can. */
   STRIPE_OPEN?: string;
+  /** Test-only stand-in for src/data/early.json. */
+  EARLY?: Record<string, string>;
   /** Test-only overrides for Google's endpoints (local mock). Never set in production. */
   GOOGLE_AUTH_URL?: string;
   GOOGLE_TOKEN_URL?: string;

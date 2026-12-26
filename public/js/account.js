@@ -28,6 +28,7 @@
       $('#viewProfile').href = `/u/${encodeURIComponent(m.handle)}/`;
     };
     fill(me);
+    if (me.front) { for (const i of document.querySelectorAll('#frontPick input')) i.disabled = false; $('#frontNote').textContent = 'From your Front Row seat:'; }
     const headerFace = (m) => {
       const slot = document.querySelector('[data-account] .account-btn');
       if (slot) slot.innerHTML = `<img src="${WRMember.avatar(m.avatar)}" alt="" width="30" height="30" /><span>${WRMember.esc(m.display_name)}</span>`;

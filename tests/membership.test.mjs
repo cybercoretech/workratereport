@@ -8,7 +8,7 @@ import { DAY, call, db, env, now, start } from './helpers/forum-api.mjs';
 /** A stand-in for api.stripe.com. */
 let stripe;
 const price = (key, amount, interval) => ({ id: `price_${key}`, lookup_key: key, unit_amount: amount, currency: 'usd', recurring: { interval, interval_count: 1 } });
-const PRICES = () => [price('wrw_ringside_month', 300, 'month'), price('wrw_front_month', 500, 'month'), price('wrw_front_year', 5000, 'year')];
+const PRICES = () => [price('wrw_ringside_month', 300, 'month'), price('wrw_front_month', 500, 'month'), price('wrw_front_year', 4500, 'year')];
 const sub = (id, who, extra = {}) => (stripe.subs[id] = { id, object: 'subscription', livemode: stripe.live, customer: `cus_${who}`, status: 'active', cancel_at_period_end: false, cancel_at: null, metadata: { member: `id-${who}` },
   items: { data: [{ current_period_end: now() + 30 * DAY, price: stripe.prices[1] }] }, ...extra });
 beforeEach(() => {
@@ -225,11 +225,59 @@ test('founding members are the first fifty', async () => {
 const html = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 test('the pages say what it costs, that it renews and that nothing earned is for sale', () => {
   const page = html('/membership/').split('<main')[1];
-  for (const words of [/\$3/, /\$5/, /\$50/, /\$10/, /renews/, /Cancel/, /never sold/, /Stripe/, /Opens soon/]) assert.match(page, words);
+  for (const words of [/\$3/, /\$5/, /\$45 a year/, /\$10/, /renews/, /Cancel/, /never sold/, /Stripe/, /Opens soon/]) assert.match(page, words);
   assert.match(html('/membership/join/'), /noindex/); assert.match(html('/membership/yours/'), /noindex/);
   assert.match(html('/privacy/'), /Memberships\./); assert.match(html('/support/').split('<main')[1], /href="\/membership\/"/);
   assert.ok(existsSync('dist/supporters/index.html'));
   // Only art we made ourselves goes on anything paid.
   const own = /^\/(avatars|sections|brand|board)\//;
   for (const p of ['/membership/', '/membership/join/', '/membership/yours/']) for (const [, src] of html(p).split('<main')[1].split('</main>')[0].matchAll(/<img[^>]+src="([^"]+)"/g)) assert.match(src, own, src);
+});
+
+/* What a Front Row seat unlocks */
+const FRONT = ['rocker', 'cowboy', 'ghoul', 'queen', 'punk', 'beast'];
+const wear = (who, avatar) => call(who, 'me', 'PATCH', { body: { avatar } });
+const face = (who) => db.prepare('SELECT avatar FROM members WHERE id = ?').get(`id-${who}`).avatar;
+test('the extra avatars need a Front Row seat', async () => {
+  assert.equal((await wear('ann', 'rocker')).status, 422);
+  await hook(sub('sub_1', 'ann', { items: { data: [{ current_period_end: now() + 30 * DAY, price: stripe.prices[0] }] } }));
+  assert.equal((await wear('ann', 'rocker')).status, 422, 'Ringside');
+  assert.equal((await call('ann', 'me', 'GET')).member.front, false);
+  await hook(sub('sub_1', 'ann'));
+  assert.equal((await call('ann', 'me', 'GET')).member.front, true);
+  for (const a of FRONT) { assert.equal((await wear('ann', a)).status, 200, a); assert.equal(face('ann'), `preset:${a}`); }
+  assert.equal((await wear('bob', 'the-ref')).status, 422);
+  assert.equal((await wear('boss', 'ghoul')).status, 200, 'the owner has all of them');
+});
+test('the extra avatar goes back when the seat does, and nobody else’s changes', async () => {
+  await hook(sub('sub_1', 'ann')); await hook(sub('sub_2', 'bob'));
+  await wear('ann', 'queen'); await wear('bob', 'punk'); await wear('boss', 'beast');
+  await hook(sub('sub_1', 'ann', { cancel_at_period_end: true }));
+  assert.equal(face('ann'), 'preset:queen', 'canceled, but still paid for');
+  await hook(sub('sub_1', 'ann', { status: 'canceled' }), 'customer.subscription.deleted');
+  await hook(sub('sub_2', 'bob', { items: { data: [{ current_period_end: now() + 30 * DAY, price: stripe.prices[0] }] } }));
+  assert.deepEqual([face('ann'), face('bob'), face('boss')], ['preset:belt', 'preset:belt', 'preset:beast']);
+});
+test('an avatar you picked yourself stays when a seat ends', async () => {
+  await hook(sub('sub_1', 'ann')); await wear('ann', 'fan');
+  await hook(sub('sub_1', 'ann', { status: 'canceled' }));
+  assert.equal(face('ann'), 'preset:fan');
+});
+test('Front Row reads a new era page first, and everyone can on the day', async () => {
+  const look = (who, era = 'test-era') => call(who, 'early', 'GET', { path: `/early/${era}/`, params: { path: [era, ''] } });
+  env.EARLY = { 'test-era': new Date(Date.now() + 864e5).toISOString() };
+  await hook(sub('sub_1', 'ann'));
+  assert.equal((await look('ann')).status, 200); assert.equal((await look('boss')).status, 200);
+  for (const who of [null, 'bob']) { const r = await look(who); assert.equal(r.status, 302); assert.equal(r.headers.get('location'), '/eras/test-era/#need-seat'); assert.match(r.headers.get('cache-control'), /no-store/); }
+  env.EARLY = { 'test-era': new Date(Date.now() - 1000).toISOString() };
+  assert.equal((await look(null)).status, 200);
+  assert.equal((await look('ann', 'nothing')).status, 302);
+});
+test('the pages show the avatars, the first look and the refund', () => {
+  const page = readFileSync('dist/membership/index.html', 'utf8'), account = readFileSync('dist/account/index.html', 'utf8');
+  for (const a of FRONT) {
+    assert.ok(existsSync(`dist/avatars/${a}.webp`), a); assert.ok(readFileSync(`dist/avatars/${a}.webp`).length < 40e3, a);
+    assert.ok(page.includes(`/avatars/${a}.webp`), a); assert.match(account, new RegExp(`<input[^>]*value="${a}"[^>]*disabled`), a);
+  }
+  assert.match(page, /a week before everyone else/); assert.match(page, /14 days/);
 });

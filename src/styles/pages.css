@@ -111,3 +111,8 @@
 .a-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding: 0 8px 8px; } .a-gallery .a-photo:first-child { grid-column: 1 / -1; }
 @media (max-width: 700px) { .a-gallery { grid-template-columns: minmax(0,1fr); } .a-gallery .a-photo { grid-column: auto; } }
 .a-cols [id] { scroll-margin-top: 90px; }
+.a-early { margin-top: 18px; padding: 22px; }
+.board .a-early h2 { margin: 0 0 14px; }
+.a-early .btn-row { margin-top: 18px; }
+.a-need:not(:target) { display: none; }
+.board .a-need { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--gold); }
