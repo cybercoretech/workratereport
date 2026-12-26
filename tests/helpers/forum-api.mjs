@@ -11,7 +11,7 @@ const load = async (file) => {
   const out = await build({ entryPoints: [`functions/${file}`], bundle: true, format: 'esm', platform: 'neutral', mainFields: ['browser', 'module', 'main'], write: false, logLevel: 'error' });
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
 };
-const names = { front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
+const names = { pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
 const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k, f]) => [k, await load(`${f}.ts`)])));
 
 class Statement {
@@ -24,15 +24,18 @@ class Statement {
   async run() { return { results: this.rows() }; }
 }
 /** The safety model: says "safe" unless a test sets ai.say to an answer, a function of the text, or an Error. */
-export const ai = { say: 'safe', asked: [] };
+export const ai = { say: 'safe', look: 'OK', asked: [] };
+/** The picture store. */
+export const bucket = new Map();
 export let db, env;
 export const DAY = 86400, now = () => Math.floor(Date.now() / 1000);
 beforeEach(() => {
   db = new DatabaseSync(':memory:');
   for (const f of readdirSync('migrations').sort()) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
-  ai.say = 'safe'; ai.asked = [];
+  ai.say = 'safe'; ai.look = 'OK'; ai.asked = []; bucket.clear();
   env = {
     AI: { run: async (model, { messages }) => {
+      if (messages.some((m) => Array.isArray(m.content))) { if (ai.look instanceof Error) throw ai.look; return { choices: [{ message: { content: ai.look } }] }; }
       const text = messages.map((m) => m.content).join('\n');
       ai.asked.push({ model, text });
       const say = typeof ai.say === 'function' ? ai.say(text) : ai.say;
@@ -40,6 +43,7 @@ beforeEach(() => {
       return { response: typeof say === 'string' ? `\n\n${say}` : say };
     } },
     SESSION_SECRET: 'test-secret',
+    PICTURES: { put: async (k, v) => { bucket.set(k, new Uint8Array(v)); }, get: async (k) => (bucket.has(k) ? { body: bucket.get(k) } : null), delete: async (k) => { for (const x of [k].flat()) bucket.delete(x); } },
     DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },
     ASSETS: { fetch: async () => Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
   };

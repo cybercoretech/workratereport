@@ -325,3 +325,9 @@ html[data-board=blue] .board :is(.is-super, .is-super a) { color: #00614a !impor
 :is(.f-body, .f-help) code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; background: var(--b-row-3); font: 14px/1.5 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
 .f-body pre { overflow-x: auto; margin: 0 0 1em; padding: 10px 14px; border: 1px solid var(--line); background: var(--b-row-3); }
 .f-body pre code { padding: 0; border: 0; background: none; }
+
+/* pictures and video in posts */
+.f-pic { display: block; width: auto; max-width: 100%; height: auto; max-height: 560px; margin: .5em 0; border: 1px solid var(--line); }
+.f-video { width: min(100%, 640px); margin: 0 0 1em; border-radius: 0; }
+.f-nopic { display: inline-block; padding: 8px 12px; border: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+.b-ranks .f-stars { display: block; }

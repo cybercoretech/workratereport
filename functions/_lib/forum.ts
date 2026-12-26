@@ -4,6 +4,7 @@ import { fail, type Env } from './env';
 import { champions } from './belts';
 import { rankOf } from './board';
 import { allow, currentMember, now, type Member } from './members';
+import { overLimit } from './pictures';
 import { isMod, outranks } from './staff';
 import ROOMS from './rooms.json';
 
@@ -39,13 +40,13 @@ export async function writer(env: Env, request: Request): Promise<{ me: Member; 
   } catch { return fail(400, 'Bad JSON'); }
 }
 
-/** Slows spam down: lower limits and few links while an account is new. */
-export async function mayPost(env: Env, me: Member, body: string, thread = false) {
+/** Slows spam down: lower limits while an account is new, links and pictures by rank. `had` is the text before an edit. */
+export async function mayPost(env: Env, me: Member, body: string, { thread = false, had = '' } = {}) {
   if (me.muted_until > now()) return fail(403, `The staff muted you until ${new Date(me.muted_until * 1000).toUTCString().slice(5, 16)}. You can still read.`);
+  const over = await overLimit(env, me, body, had);
+  if (over) return over;
   if (isMod(me)) return null;
-  const age = now() - me.created, fresh = age < 86400;
-  const links = (body.match(/https?:\/\//gi) ?? []).length;
-  if (links > (age < 3 * 86400 ? 1 : 6)) return fail(422, age < 3 * 86400 ? 'New members can share one link per post' : 'That’s too many links for one post');
+  const fresh = now() - me.created < 86400;
   if (thread && !(await allow(env, `thread:${me.id}`, fresh ? 2 : 6, 3600))) return fail(429, 'You’ve started a lot of topics. Try again in an hour.');
   if (!(await allow(env, `burst:${me.id}`, 5, 60))) return fail(429, 'Slow down a little. Try again in a minute.');
   if (!(await allow(env, `post:${me.id}`, fresh ? 15 : 60, 3600))) return fail(429, 'You’ve posted a lot this hour. Take a breather.');

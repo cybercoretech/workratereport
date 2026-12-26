@@ -20,7 +20,7 @@ export interface Member {
   favorite_era: string; favorite_promotion: string; favorite_wrestler: string; watching_since: number | null;
   visibility: string; role: string; banned: number; created: number; google_sub: string;
   signature: string; title: string; last_seen: number;
-  muted_until: number; banned_until: number; ban_reason: string;
+  muted_until: number; banned_until: number; ban_reason: string; media_ok: number; media_off_until: number;
   /** From the session: its key, when it signed in, and until when the staff tools are unlocked. */
   session: string; signed_in: number; staff_until: number;
 }

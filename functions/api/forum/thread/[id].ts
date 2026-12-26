@@ -5,6 +5,7 @@ import { currentMember } from '../../../_lib/members';
 import { here } from '../../../_lib/board';
 import { logged, outranks, staffOnly } from '../../../_lib/staff';
 import { MATCH_ROOM, PAGE, addPost, idOf, isMod, isRoom, line, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
+import { keepPictures, readyPictures } from '../../../_lib/pictures';
 import { enforce, heldText, judgePost } from '../../../_lib/ref';
 
 const load = async (env: Env, id: number) => (await threads(env, 'WHERE t.id = ?1', [id], 1))[0];
@@ -29,7 +30,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }
   if (!body) return fail(422, 'Write between 2 and 5,000 characters');
   const no = await mayPost(env, w.me, body);
   if (no) return no;
-  const call = await judgePost(env, w.me, body), hidden = call.do === 'hide', post = await addPost(env, id, w.me, body, hidden);
+  const pics = await readyPictures(env, w.me.id, body);
+  if (pics.no) return pics.no;
+  const call = await judgePost(env, w.me, body, pics.held), hidden = call.do === 'hide', post = await addPost(env, id, w.me, body, hidden);
+  await keepPictures(env, post, w.me.id, body);
   await enforce(env, w.me, call, post, id);
   return json({ ok: true, post, page: Math.ceil((t.posts + 1) / PAGE), ...(hidden && { held: heldText(call) }) }, hidden ? 202 : 201);
 };

@@ -193,6 +193,16 @@ The last section to move over: front, territories, each old promotion (`src/page
 
 One editor for new topics, replies and edits, in `public/js/forum.js`: `format()` turns markdown into safe HTML (everything escaped; finished pieces are set aside as tokens), `mark()` is what the buttons do, `wire()` adds the preview and a draft kept in the browser. Star ratings such as `***1/2` are never read as bold. Tests in `tests/editor.test.mjs`. Next: pictures and video, with who may post them set by rank (the owner agreed to the idea; the exact table is not confirmed). The owner is choosing a domain; connect it before search engine work and staff login, because passkeys are tied to the address.
 
+## Pictures and video in posts (2026-12-25)
+
+- Limits per rank live in `functions/_lib/board.json` (`links`, `pictures`) and are enforced in `functions/_lib/pictures.ts`. Staff have no link limit and four pictures. A mute turns both off until 30 days after it ends; "Member tools" can allow or stop them early.
+- The browser shrinks a picture to a clean JPEG, `PUT /api/forum/pictures` checks it, The Ref looks at it (Llama 4 Scout on Workers AI), and the file goes to the R2 bucket `workrate-pictures`. Posts name it as `![words](pic:<id>)`.
+- `/media/pic/<id>` shows a picture to everyone only while its post is up. Unclear pictures are held and reach the staff as a report with "Show the pictures".
+- Migration `0007_pictures.sql` must be on the live database **before** this version goes live: saving a post reads the new table.
+- When an account is deleted by hand, delete its files from the bucket first (`SELECT id FROM forum_pictures WHERE member = ...`).
+- A YouTube link alone on its line becomes a click-to-load player.
+- The owner is buying workratereport.com at Cloudflare. After that: custom domain, Google sign-in address, redirect, Cloudflare's CSAM scanning tool, then search work.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

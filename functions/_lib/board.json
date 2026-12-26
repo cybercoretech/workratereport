@@ -14,13 +14,13 @@
     { "slug": "video", "name": "WRW Video Champion", "kind": "staff", "note": "A moderator’s belt." }
   ],
   "ranks": [
-    { "name": "Dark Match", "posts": 0 },
-    { "name": "Curtain Jerker", "posts": 10 },
-    { "name": "Mid-Carder", "posts": 50 },
-    { "name": "Upper Mid-Carder", "posts": 150 },
-    { "name": "Main Eventer", "posts": 400 },
-    { "name": "Ring General", "posts": 1000 },
-    { "name": "Hall of Famer", "posts": 2500 }
+    { "name": "Dark Match", "posts": 0, "links": 1, "pictures": 0 },
+    { "name": "Curtain Jerker", "posts": 10, "links": 3, "pictures": 0 },
+    { "name": "Mid-Carder", "posts": 50, "links": 6, "pictures": 1 },
+    { "name": "Upper Mid-Carder", "posts": 150, "links": 6, "pictures": 4 },
+    { "name": "Main Eventer", "posts": 400, "links": 6, "pictures": 4 },
+    { "name": "Ring General", "posts": 1000, "links": 6, "pictures": 4 },
+    { "name": "Hall of Famer", "posts": 2500, "links": 6, "pictures": 4 }
   ],
   "smilies": ["smile", "markout", "holy", "heat", "work", "cool", "mask", "bump", "resthold", "heartbreak", "juice", "ref", "five", "dud"]
 }

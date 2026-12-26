@@ -43,8 +43,9 @@ const groups = [
     </div>
     <h2>Fan ranks</h2>
     <p class="b-lede">Everyone climbs the card by posting. Deleted and removed posts don’t count.</p>
-    <table class="b-table b-ranks"><thead><tr><th scope="col">Rank</th><th scope="col" class="b-num">Posts</th><th scope="col">Stars</th></tr></thead>
-      <tbody>{BOARD.ranks.map((r, i) => <tr><th scope="row">{r.name}</th><td class="b-num">{r.posts.toLocaleString('en-US')}+</td><td><span class="f-stars" role="img" aria-label={`${i + 1} of ${BOARD.ranks.length}`}>{'★'.repeat(i + 1)}</span></td></tr>)}</tbody></table>
+    <p>Links and pictures are how many you can add to one post. Links and pictures past the first rank also need a three-day-old account.</p>
+    <table class="b-table b-ranks"><thead><tr><th scope="col">Rank</th><th scope="col" class="b-num">Posts</th><th scope="col">Links</th><th scope="col">Pictures</th></tr></thead>
+      <tbody>{BOARD.ranks.map((r, i) => <tr><th scope="row">{r.name} <span class="f-stars" role="img" aria-label={`${i + 1} of ${BOARD.ranks.length}`}>{'★'.repeat(i + 1)}</span></th><td class="b-num">{r.posts.toLocaleString('en-US')}+</td><td>{r.links}</td><td>{r.pictures || 'None'}</td></tr>)}</tbody></table>
     <h2>Smilies</h2>
     <p class="b-lede">Type the code in a post or your signature, or pick one under the reply box.</p>
     <ul class="b-smilies">{BOARD.smilies.map((s) => <li><img src={`/board/smilies/${s}.svg`} alt="" width="46" height="46" loading="lazy" /><code>:{s}:</code></li>)}</ul>

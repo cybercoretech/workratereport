@@ -4,7 +4,8 @@ import { fail, json, type Env } from '../../../_lib/env';
 import { allow, now } from '../../../_lib/members';
 import { logged, notice, outranks, staffOnly } from '../../../_lib/staff';
 import { idOf, isMod, mayPost, text, writer } from '../../../_lib/forum';
-import { closed, enforce, heldText, hidByRef, judge } from '../../../_lib/ref';
+import { keepPictures, readyPictures } from '../../../_lib/pictures';
+import { closed, enforce, heldText, hidByRef, judge, withPictures } from '../../../_lib/ref';
 
 interface Row { id: number; thread: number; author: string | null; role: string | null; body: string; state: string; moderated: number; first: number; posts: number; locked: number; hidden: number }
 const load = (env: Env, id: number) => env.DB.prepare(`SELECT p.id, p.thread, p.author, p.body, p.state, p.moderated, m.role, t.posts, t.locked, t.hidden,
@@ -39,13 +40,16 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
   if (p.state !== 'ok' || p.hidden || (p.locked && !isMod(w.me))) return fail(403, 'This post can’t be edited');
   const body = text(w.body.body);
   if (!body) return fail(422, 'Write between 2 and 5,000 characters');
-  const no = await mayPost(env, w.me, body);
+  const no = await mayPost(env, w.me, body, { had: p.body });
   if (no) return no;
-  const call = await judge(env, w.me, body), hidden = call.do === 'hide';
+  const pics = await readyPictures(env, p.author, body, p.id);
+  if (pics.no) return pics.no;
+  const call = withPictures(await judge(env, w.me, body), pics.held && !isMod(w.me)), hidden = call.do === 'hide';
   await env.DB.batch([
     env.DB.prepare('UPDATE forum_posts SET body = ?2, edited = ?3, moderated = MAX(moderated, ?4) WHERE id = ?1').bind(p.id, body, now(), mine ? 0 : 1),
     ...(mine ? [] : [logged(env, w.me, 'edit', { about: p.author, post: p.id, thread: p.thread, detail: p.body })]),
   ]);
+  await keepPictures(env, p.id, p.author, body);
   await enforce(env, w.me, call, p.id, p.thread, Boolean(p.first) && p.posts === 1);
   if (hidden) return json({ ok: true, held: heldText(call) }, 202);
   return json({ ok: true, body, moderated: !mine || Boolean(p.moderated) });
@@ -62,6 +66,7 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env, params
   const whole = Boolean(p.first) && p.posts === 1;
   if (whole) jobs.push(env.DB.prepare('UPDATE forum_threads SET hidden = 1 WHERE id = ?1').bind(p.thread));
   await env.DB.batch(jobs);
+  await keepPictures(env, p.id, null, '');
   return json({ ok: true, whole });
 };
 
