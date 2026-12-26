@@ -315,3 +315,4 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - After the final a new random 16 is saved as a draft. The owner swaps names or draws again on `/dream/`, then opens the voting.
 - Who can be drawn: `src/lib/dream.ts` (`/data/dream.json`): a free photo at least 300px wide, an era, and no memorial page. `src/data/dream-photos.json` holds free photos of legends in their prime.
 - Each match's forum topic is `match_id = dream-<id>`, made by the first post, in Match Talk.
+- **The Ref announces it** (`feat/ref-announces`, no migration): one Main Event topic a bracket (`match_id = draw-<bracket>`), one post for each draw plus the final result, written in the same batch as the draw. His posts have no author; the `ref-draw` line in `staff_log` marks them (`BY_REF` in `functions/_lib/forum.ts`). A bracket opened earlier gets its topic on the next visit.

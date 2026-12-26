@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { DAY, call, db, join, lock, now, pool } from './helpers/forum-api.mjs';
+import { DAY, call, db, lock, now, pool } from './helpers/forum-api.mjs';
 
 const FIRST = { modern: ['kyle-fletcher', 'kenny-omega', 'bryan-danielson', 'konosuke-takeshita', 'mjf', 'penta', 'ricochet', 'kazuchika-okada'], classic: ['ric-flair', 'dusty-rhodes', 'steve-austin', 'the-rock', 'shawn-michaels', 'triple-h', 'undertaker', 'mick-foley'] };
 const get = (who = null) => call(who, 'dream', 'GET');
@@ -183,4 +183,54 @@ test('the page is in the menu and on the main page, and the older photos are cre
   assert.match(page.split('<main')[0], /href="\/dream\/"/);
   const credits = readFileSync('dist/credits/index.html', 'utf8');
   for (const p of Object.values(JSON.parse(readFileSync('src/data/dream-photos.json', 'utf8')))) assert.ok(credits.includes(p.src), p.src);
+});
+
+/* ---------- The Ref's announcements ---------- */
+const topic = async (who = 'ann') => { const id = db.prepare("SELECT id FROM forum_threads WHERE match_id = 'draw-1'").get()?.id; return id ? call(who, 'thread', 'GET', { id }) : null; };
+test('The Ref announces the first draw in the Main Event room, once', async () => {
+  assert.equal(await topic(), null);
+  await open();
+  const all = last(await get()); await get('ann');
+  const t = await topic();
+  assert.deepEqual([t.thread.room, t.thread.match, t.thread.posts, t.posts.length], ['main-event', null, 1, 1]);
+  assert.match(t.thread.title, /^Dream matches: Modern vs\. Classic, \w+ \d{4}$/);
+  assert.deepEqual([t.thread.author.name, t.posts[0].author.name, t.posts[0].author.avatar, t.posts[0].author.bot, t.posts[0].author.handle], ['The Ref', 'The Ref', 'preset:the-ref', true, undefined]);
+  assert.equal(t.posts[0].body.match(/ vs\. /g).length, all.length);
+  assert.match(t.posts[0].body, /Sunday, \w+ \d+/); assert.match(t.posts[0].body, /\/dream\//);
+  assert.equal((await call('ann', 'threads', 'GET', { query: '?view=latest' })).threads[0].last_by, 'The Ref');
+});
+test('a bracket that opened before The Ref was watching still gets its topic', async () => {
+  await open(); db.exec("DELETE FROM forum_threads; DELETE FROM staff_log WHERE action = 'ref-draw'");
+  await Promise.all([get(), get('ann'), get('bob')]);
+  assert.equal((await topic()).posts.length, 1);
+});
+test('each Sunday The Ref posts the results and the new draw in the same topic, then the winner', async () => {
+  await open(); await play();
+  let t = await topic();
+  assert.equal(t.posts.length, 2); assert.match(t.posts[1].body, /100%/); assert.match(t.posts[1].body, /quarterfinals/i);
+  assert.equal(t.posts[1].body.match(/ beat /g).length, 8); assert.equal(t.posts[1].body.match(/ vs\. /g).length, 4);
+  await play(); await play(); await play();
+  t = await topic();
+  assert.equal(t.posts.length, 5); assert.equal(t.thread.posts, 5);
+  assert.match(t.posts[4].body, /wins the bracket/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM forum_threads WHERE match_id LIKE 'draw-%'").get().n, 1);
+});
+test('a tie holds the announcement until the owner calls it, and says who called it', async () => {
+  await open();
+  const all = last(await get());
+  for (const m of all.slice(1)) await vote('ann', m.id, m.a);
+  sunday(); await get();
+  assert.equal((await topic()).posts.length, 1);
+  await send('boss', { action: 'call', match: all[0].id, pick: all[0].b, why: 'Heart.' });
+  const t = await topic();
+  assert.equal(t.posts.length, 2); assert.match(t.posts[1].body, /Darkstar’s call/);
+});
+test('nobody else’s post is ever shown as The Ref’s, and the staff can still take one of his down', async () => {
+  await open();
+  const { thread, posts } = await topic();
+  const r = await call('bob', 'thread', 'POST', { id: thread.id, body: { body: 'My pick is easy.' } });
+  db.prepare("DELETE FROM member_sessions WHERE member = 'id-bob'").run(); db.prepare("UPDATE forum_posts SET author = NULL WHERE id = ?").run(r.post);
+  assert.equal((await topic()).posts.find((p) => p.id === r.post).author, null);
+  assert.equal((await call('mod', 'post', 'PATCH', { id: posts[0].id, body: { state: 'hidden' } })).status, 200);
+  assert.equal((await topic()).posts[0].body, '');
 });

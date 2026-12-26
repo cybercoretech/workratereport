@@ -49,6 +49,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // Pressing twice draws once: the second draw hits the first one's rows.
     try { await openBracket(env, next); } catch (e) { if ((await latest(env))?.id !== next.id) throw e; }
     await logged(env, me, 'dream', { detail: 'Bracket opened' }).run();
+    await settle(env, request); // The Ref announces the draw
     return json({ ok: true });
   }
   const all = await entrants(env, request), now16 = { modern: JSON.parse(next.modern) as string[], classic: JSON.parse(next.classic) as string[] };
