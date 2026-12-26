@@ -31,7 +31,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
     ['/matches/modern/', 'Modern era', 'WWE, AEW, NJPW and more'], ['/matches/classic/', 'Classic era', 'NWA, WCW, WWF and ECW'],
     ['/matches/promotion/', 'By promotion', 'Pick a company'], ['/matches/year/', 'By year', 'Pick a year'],
     ['/watch/', 'Watch', 'Official video and where to stream'] ] },
-  { id: 'current', label: 'Current', items: [['/current/', 'All current promotions', 'Everyone on one page'], ['/titles/', 'Title history', 'Every champion, every belt']] },
+  { id: 'current', label: 'Current', items: [['/now/', 'What’s happening', 'News, dates and results'], ['/current/', 'All current promotions', 'Everyone on one page'], ['/titles/', 'Title history', 'Every champion, every belt']] },
   { id: 'rankings', label: 'Rankings', items: [
     ['/matches/top-rated/', 'Top rated matches', 'Best first'], ['/me-vs-meltzer/', 'Me vs. Meltzer', 'Where the ratings differ'],
     ['/ratings/', 'How we rate', 'What the stars mean'] ] },
@@ -58,6 +58,7 @@ export const SECTIONS = [
     ['/matches/modern/', 'Modern era'], ['/matches/classic/', 'Classic era'],
     ['/matches/promotion/', 'By promotion'], ['/matches/year/', 'By year'] ] },
   { href: '/current/', label: 'Current', sub: [
+    ['/now/', 'What’s happening'],
     ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
   { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/titles/', 'Titles and ranks'], ['/forum/rules/', 'House rules']] },

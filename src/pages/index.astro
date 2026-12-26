@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Block from '../components/Block.astro';
 import Board from '../components/Board.astro';
 import ForumScripts from '../components/ForumScripts.astro';
+import Happening from '../components/Happening.astro';
 import MatchRows from '../components/MatchRows.astro';
 import PromoLogo from '../components/PromoLogo.astro';
 import RoomRow from '../components/RoomRow.astro';
@@ -60,10 +61,12 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
           <div class="p-stars">{motw.data.my_rating !== null && <Stars rating={motw.data.my_rating} who="Mine" />}{motw.data.meltzer_rating !== null && <Stars rating={motw.data.meltzer_rating} who="Meltzer" />}</div>
           <p class="p-btns"><a class="btn" href={`/matches/${motw.id}/`}>Read the review</a><a class="btn ghost" href={`/matches/${motw.id}/#discuss`}>Talk about it</a></p>
         </Block>
+        <Happening part="headlines" />
         <MatchRows id="latest" title="Latest matches" list={latest} ratings />
         <p class="p-more"><a href="/matches/all/">All {all.length} matches</a></p>
       </div>
       <div class="p-right">
+        <Happening part="soon" />
         <Block id="champions" title="Current champions">
           <ul class="p-champs">{champs.map((c) => (
             <li data-title={c.title} data-champ={c.slug}><img src={c.photo.src} width={c.photo.width} height={c.photo.height} alt="" loading="lazy" /><div><a href={`/wrestlers/${c.slug}/`}>{c.name}</a><span>{c.title.startsWith(c.short) || c.title.includes('WWE') ? c.title : `${c.short} ${c.title}`}</span>{c.belt && <img class="p-belt" src={c.belt} width="720" height="380" alt="" loading="lazy" />}</div></li>
@@ -92,5 +95,5 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
       </table>
     </div>
   </Board>
-  <ForumScripts slot="scripts" />
+  <ForumScripts slot="scripts" also={['happening.js']} />
 </Base>

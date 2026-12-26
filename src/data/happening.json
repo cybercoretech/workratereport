@@ -1,0 +1,193 @@
+{
+ "checked": "2026-12-25",
+ "news": [
+  {
+   "id": "ali-aew",
+   "date": "2026-12-23",
+   "promotion": "aew",
+   "headline": "Mustafa Ali signs with AEW",
+   "text": "Ali was FTR’s mystery partner on Dynamite: Holiday Bash in Chicago, and AEW confirmed the signing that night.",
+   "sources": [
+    {
+     "name": "allelitewrestling.com",
+     "url": "https://www.allelitewrestling.com/news/mustafa-ali-is-all-elite-top-guy-enterprises"
+    },
+    {
+     "name": "POST Wrestling",
+     "url": "https://www.postwrestling.com/2026/12/23/mustafa-ali-makes-aew-debut-on-dynamite-signs-with-company/"
+    }
+   ]
+  },
+  {
+   "id": "womens-ic-vacant",
+   "date": "2026-12-21",
+   "promotion": "wwe",
+   "who": "iyo-sky",
+   "headline": "Women’s Intercontinental title is vacant",
+   "text": "WWE took the title off IYO SKY, who will be away for a while. A ladder match on the January 11 Raw will crown a new champion.",
+   "sources": [
+    {
+     "name": "wwe.com",
+     "url": "https://www.wwe.com/shows/raw/2026-12-21"
+    },
+    {
+     "name": "Yahoo Sports",
+     "url": "https://sports.yahoo.com/wrestling/articles/iyo-sky-stripped-women-intercontinental-011528987.html"
+    }
+   ]
+  },
+  {
+   "id": "priest-us",
+   "date": "2026-12-18",
+   "promotion": "wwe",
+   "who": "damian-priest",
+   "headline": "Damian Priest is United States Champion again",
+   "teaser": "New United States Champion (spoiler)",
+   "text": "Priest took the title from Trick Williams on SmackDown. It is Priest’s second run with it.",
+   "sources": [
+    {
+     "name": "wwe.com",
+     "url": "https://www.wwe.com/shows/smackdown/2026-12-18"
+    },
+    {
+     "name": "F4W",
+     "url": "https://www.f4wonline.com/news/wwe/title-change-takes-place-on-wwe-smackdown/"
+    },
+    {
+     "name": "Slam Wrestling",
+     "url": "https://slamwrestling.net/news/wwe-smackdown-results-major-title-change/"
+    }
+   ]
+  },
+  {
+   "id": "rumble-2027",
+   "date": "2026-11-02",
+   "promotion": "wwe",
+   "headline": "Royal Rumble 2027 goes to Arizona",
+   "text": "The 40th Rumble is on February 6 at State Farm Stadium in Glendale.",
+   "sources": [
+    {
+     "name": "wwe.com",
+     "url": "https://www.wwe.com/shows/royalrumble"
+    },
+    {
+     "name": "Fightful",
+     "url": "https://www.fightful.com/wrestling-news/wwe-announces-date-for-wwe-royal-rumble-2027"
+    }
+   ]
+  }
+ ],
+ "shows": [
+  {
+   "id": "new-years-smash",
+   "date": "2027-01-01",
+   "promotion": "aew",
+   "name": "Dynamite: New Year’s Smash",
+   "place": "Gateway Arena, Atlanta",
+   "main": "AEW World title: MJF vs. Konosuke Takeshita",
+   "source": "https://www.allelitewrestling.com/events"
+  },
+  {
+   "id": "wk21",
+   "date": "2027-01-04",
+   "promotion": "njpw",
+   "name": "Wrestle Kingdom 21",
+   "place": "Tokyo Dome, Tokyo",
+   "main": "IWGP Heavyweight title: Yota Tsuji vs. Kenny Omega",
+   "watch": "MyAEW, 2:30 a.m. ET",
+   "big": true,
+   "faces": [
+    "yota-tsuji",
+    "kenny-omega"
+   ],
+   "intro": "Yota Tsuji defends the IWGP Heavyweight title against Kenny Omega. Ten matches in all.",
+   "source": "https://wrestlekingdom.njpw.co.jp/en/"
+  },
+  {
+   "id": "raw-jan-11",
+   "date": "2027-01-11",
+   "promotion": "wwe",
+   "name": "Raw",
+   "place": "Chicago",
+   "main": "Ladder match for the vacant Women’s Intercontinental title",
+   "source": "https://www.wwe.com/shows/raw/2026-12-21"
+  },
+  {
+   "id": "genesis-2027",
+   "date": "2027-02-04",
+   "promotion": "tna",
+   "name": "Genesis",
+   "place": "Curtis Culwell Center, Dallas area",
+   "watch": "TNA+ and AMC",
+   "source": "https://tnawrestling.com/events/"
+  },
+  {
+   "id": "royal-rumble-2027",
+   "date": "2027-02-06",
+   "promotion": "wwe",
+   "name": "Royal Rumble",
+   "place": "State Farm Stadium, Glendale, Arizona",
+   "main": "Men’s and women’s 30-person Rumbles",
+   "big": true,
+   "intro": "Two 30-person Rumbles. Each winner gets a title match at WrestleMania 43.",
+   "source": "https://www.wwe.com/shows/royalrumble"
+  },
+  {
+   "id": "dynasty-2027",
+   "date": "2027-02-07",
+   "promotion": "aew",
+   "name": "Dynasty",
+   "place": "M&S Bank Arena, Liverpool, England",
+   "big": true,
+   "intro": "AEW’s next pay-per-view, and its first in Liverpool.",
+   "source": "https://www.allelitewrestling.com/events"
+  },
+  {
+   "id": "elimination-chamber-2027",
+   "date": "2027-02-27",
+   "promotion": "wwe",
+   "name": "Elimination Chamber",
+   "place": "Newark, New Jersey",
+   "big": true,
+   "intro": "The next stop after the Rumble. The card has not been announced yet.",
+   "source": "https://www.wwe.com/events"
+  },
+  {
+   "id": "revolution-2027",
+   "date": "2027-04-10",
+   "promotion": "aew",
+   "name": "Revolution",
+   "place": "SoFi Stadium, Los Angeles area",
+   "big": true,
+   "intro": "AEW runs a stadium in Los Angeles. The card has not been announced yet.",
+   "source": "https://www.allelitewrestling.com/events"
+  }
+ ],
+ "results": [
+  {
+   "id": "worlds-end-2026",
+   "date": "2026-12-19",
+   "promotion": "aew",
+   "name": "Worlds End",
+   "place": "Target Center, Minneapolis",
+   "lines": [
+    "MJF beat Kyle Fletcher in a ladder match to win the vacant AEW World title.",
+    "Jon Moxley beat “Hangman” Adam Page in the Continental Classic final.",
+    "Konosuke Takeshita won the Casino Battle Royale."
+   ],
+   "source": "https://www.allelitewrestling.com/news/aew-worlds-end-results-december-19-2026"
+  },
+  {
+   "id": "smackdown-2026-12-18",
+   "date": "2026-12-18",
+   "promotion": "wwe",
+   "name": "SmackDown",
+   "place": "Hartford, Connecticut",
+   "lines": [
+    "Damian Priest beat Trick Williams to win the United States title.",
+    "Charlotte Flair and Tatum Paxley kept the Women’s Tag Team titles against the Irresistible Forces."
+   ],
+   "source": "https://www.wwe.com/shows/smackdown/2026-12-18"
+  }
+ ]
+}
