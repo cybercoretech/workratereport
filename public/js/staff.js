@@ -107,15 +107,15 @@
   }
 
   /* ---------- member tools ---------- */
-  const DID = { warn: 'Warning', mute: 'Mute', unmute: 'Mute lifted', ban: 'Suspension', unban: 'Suspension lifted', edit: 'Post edited', hide: 'Post removed', 'ref-hide': 'Post hidden', 'ref-refuse': 'Profile change refused' };
+  const DID = { warn: 'Warning', mute: 'Mute', unmute: 'Mute lifted', ban: 'Suspension', unban: 'Suspension lifted', edit: 'Post edited', hide: 'Post removed', 'ref-hide': 'Post hidden', 'ref-refuse': 'Profile change refused', 'ref-picture': 'Picture refused', media: 'Links and pictures allowed', 'media-off': 'Links and pictures turned off' };
   const LENGTHS = [[1, '1 day'], [3, '3 days'], [7, '1 week'], [14, '2 weeks'], [30, '30 days'], [90, '90 days'], [365, '1 year']];
   async function member(handle, done) {
     const d = popup(`Member tools for ${handle}`), r = await api(`/mod?member=${encodeURIComponent(handle)}`);
     if (r.locked) { d.remove(); return; }
     if (!r.ok) { d.draw(`<h2>Member tools</h2><p>${esc(r.error)}</p><button class="btn" type="button" data-close>Close</button>`); return; }
     const m = r.member, name = esc(m.display_name || m.handle), now = Date.now() / 1000;
-    const state = [m.banned ? `Suspended ${m.banned_until ? `until ${day(m.banned_until)}` : 'for good'}` : '', m.muted_until > now ? `Muted until ${day(m.muted_until)}` : ''].filter(Boolean);
-    const extra = [m.muted_until > now && ['unmute', 'Lift mute'], m.banned && ['unban', 'Lift suspension'], ['avatar', 'Reset avatar'], m.signature && ['signature', 'Clear signature']].filter(Boolean);
+    const state = [m.banned ? `Suspended ${m.banned_until ? `until ${day(m.banned_until)}` : 'for good'}` : '', m.muted_until > now ? `Muted until ${day(m.muted_until)}` : '', m.media_off_until > now ? `No links or pictures until ${day(m.media_off_until)}` : ''].filter(Boolean);
+    const extra = [m.muted_until > now && ['unmute', 'Lift mute'], m.banned && ['unban', 'Lift suspension'], (!m.media_ok || m.media_off_until > now) && ['media', 'Allow links and pictures now'], m.media_off_until <= now && ['media-off', 'No links or pictures for 30 days'], ['avatar', 'Reset avatar'], m.signature && ['signature', 'Clear signature']].filter(Boolean);
     d.draw(`<div class="s-who">${face({ avatar: m.avatar }, 56)}<div><h2>${name}</h2><p class="muted">@${esc(m.handle)}, ${ROLE[m.role]}. ${m.posts.toLocaleString()} posts since ${day(m.created)}.</p></div></div>
       ${state.length ? `<p>${state.map(tag).join('')}</p>` : ''}
       ${r.history.length ? `<details class="s-past"${r.history.length < 4 ? ' open' : ''}><summary>Record (${r.history.length}${r.history.length === 20 ? '+' : ''})</summary><ul>${r.history.map((h) => `<li><b>${DID[h.action]}</b>${h.detail ? `: ${esc(h.detail)}` : ''} <span class="muted">by ${h.action.startsWith('ref-') ? 'The Ref' : esc(h.actor ?? 'former staff')}, ${when(h.created)}</span></li>`).join('')}</ul></details>` : '<p class="muted">Nothing on their record.</p>'}
@@ -145,13 +145,13 @@
 
   /* ---------- the desk ---------- */
   const WHAT = { login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
-    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by' };
+    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   function reports(r) {
     const card = (x) => `<li class="panel f-report" data-id="${x.id}" data-handle="${esc(x.handle)}" data-post="${x.post ?? ''}">
       <p><b>${esc(x.reason)}</b></p><p class="muted${x.ref ? ' s-ref' : ''}">${x.ref ? '<img src="/avatars/the-ref.webp" alt="" width="24" height="24">From The Ref' : `Reported by ${esc(x.reporter ?? 'a former member')}`}, ${when(x.created)}</p>
       <div class="f-about">${face({ avatar: x.avatar }, 56)}<div><p>${x.handle ? `<a href="/u/${encodeURIComponent(x.handle)}/">${esc(x.display_name || x.handle)}</a>` : 'Former member'}${x.post ? ` in <a href="/forum/t/${x.thread}/#p${x.post}">${esc(x.title)}</a>` : ', profile or avatar'}</p>${x.body ? `<div class="f-body">${format(x.body)}</div>` : ''}</div></div>
-      <div class="f-send">${x.manage && x.post && x.state === 'ok' ? '<button type="button" class="btn" data-do="hide">Remove post</button>' : ''}${x.manage && x.post && x.state === 'hidden' ? '<button type="button" class="btn" data-do="restore">Put it back</button>' : ''}${x.handle ? '<button type="button" class="btn ghost" data-do="member">Member tools</button>' : ''}
+      <div class="f-send">${x.manage && x.held ? '<button type="button" class="btn" data-do="pictures">Show the pictures</button>' : ''}${x.manage && x.post && x.state === 'ok' ? '<button type="button" class="btn" data-do="hide">Remove post</button>' : ''}${x.manage && x.post && x.state === 'hidden' ? '<button type="button" class="btn" data-do="restore">Put it back</button>' : ''}${x.handle ? '<button type="button" class="btn ghost" data-do="member">Member tools</button>' : ''}
         <button type="button" class="btn ghost" data-do="resolve">${x.ref && x.state === 'hidden' ? 'Keep it hidden' : 'Close report'}</button><span class="desk-msg" role="status"></span></div></li>`;
     const held = [...r.banned.map((m) => ({ ...m, note: `Suspended ${m.banned_until ? `until ${day(m.banned_until)}` : 'for good'}${m.ban_reason ? `: ${m.ban_reason}` : ''}` })), ...r.muted.map((m) => ({ ...m, note: `Muted until ${day(m.muted_until)}` }))];
     return `<section><h2>Open reports</h2>${r.reports.length ? `<ul class="f-reports">${r.reports.map(card).join('')}</ul>` : '<p class="placeholder">No open reports.</p>'}</section>
@@ -188,6 +188,7 @@
       if (d.do === 'member') member(li.dataset.handle, again);
       else if (d.do === 'hide') { if (await run(() => api(`/post/${li.dataset.post}`, 'PATCH', { state: 'hidden' }))) b.textContent = 'Removed'; }
       else if (d.do === 'restore') { if (await run(() => api(`/post/${li.dataset.post}`, 'PATCH', { state: 'ok' }))) again(); }
+      else if (d.do === 'pictures') { if (await run(() => api('/mod', 'POST', { action: 'pictures', post: li.dataset.post }))) again(); }
       else if (d.do === 'resolve') { if (await run(() => api('/mod', 'POST', { action: 'resolve', report: li.dataset.id }))) again(); }
       else if (d.teamDo) { if (sure(d.teamDo === 'reset' ? 'Really reset it? They’ll be signed out.' : 'Really take them off?') && await run(() => crew(d.teamDo === 'reset' ? { action: 'reset', handle: li.dataset.handle } : { action: 'set', handle: li.dataset.handle, role: 'member' }))) again(); }
       else if (d.remove) { if (sure('Really remove it?') && await run(() => staff('remove', { id: d.remove }))) again(); }

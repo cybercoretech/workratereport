@@ -2,6 +2,7 @@
 import { fail, json, type Env } from '../../_lib/env';
 import { now } from '../../_lib/members';
 import { MATCH_ROOM, PAGE, addPost, isRoom, line, mayPost, pageOf, text, threads, writer } from '../../_lib/forum';
+import { keepPictures, readyPictures } from '../../_lib/pictures';
 import { enforce, heldText, judgePost } from '../../_lib/ref';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
@@ -27,11 +28,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (w.body.room === MATCH_ROOM) return fail(422, 'Review topics start from the match’s own page');
   if (!title) return fail(422, 'Give it a title of 4 to 120 characters');
   if (!body) return fail(422, 'Write between 2 and 5,000 characters');
-  const no = await mayPost(env, w.me, `${title} ${body}`, true);
+  const no = await mayPost(env, w.me, `${title} ${body}`, { thread: true });
   if (no) return no;
-  const t = now(), spoiler = w.body.spoiler === true, call = await judgePost(env, w.me, body, { title, room: w.body.room, spoiler }), hidden = call.do === 'hide';
+  const pics = await readyPictures(env, w.me.id, body);
+  if (pics.no) return pics.no;
+  const t = now(), spoiler = w.body.spoiler === true, call = await judgePost(env, w.me, body, pics.held, { title, room: w.body.room, spoiler }), hidden = call.do === 'hide';
   const row = await env.DB.prepare('INSERT INTO forum_threads (room, title, author, spoiler, created, last_post, hidden) VALUES (?1, ?2, ?3, ?4, ?5, ?5, ?6) RETURNING id')
     .bind(w.body.room, title, w.me.id, spoiler ? 1 : 0, t, hidden ? 1 : 0).first<{ id: number }>();
-  await enforce(env, w.me, call, await addPost(env, row!.id, w.me, body, hidden), row!.id, true);
+  const post = await addPost(env, row!.id, w.me, body, hidden);
+  await keepPictures(env, post, w.me.id, body);
+  await enforce(env, w.me, call, post, row!.id, true);
   return hidden ? json({ ok: true, id: row!.id, held: heldText(call) }, 202) : json({ ok: true, id: row!.id }, 201);
 };

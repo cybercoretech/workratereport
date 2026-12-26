@@ -30,6 +30,7 @@
       .replace(/~~(?=[^\s~])(.*?[^\s~])~~/g, (_, x) => keep(`<s>${emph(x)}</s>`));
     let t = String(line).replace(/\u0001/g, '')
       .replace(/`([^`]+)`/g, (_, x) => keep(`<code>${esc(x)}</code>`))
+      .replace(/!\[([^[\]]*)\]\(pic:([\w-]{24})\)/g, (_, alt, id) => keep(`<img class="f-pic" src="/media/pic/${id}" alt="${esc(alt === ALT ? '' : alt) || 'Picture without a description'}" loading="lazy" decoding="async">`))
       .replace(/\\([\\`*_~|[\]()#>-])/g, (_, c) => keep(esc(c)))
       // A label that looks like an address could lie, so the real address is shown instead.
       .replace(/\[([^[\]]+)\]\((https?:\/\/(?:[^\s()<>"]|\([^\s()<>"]*\))+)\)/g, (_, words, url) => (/https?:|\w\.[a-z]{2,}(?:\/|$|\s)/i.test(words)
@@ -43,6 +44,10 @@
     while (/\u0001/.test(t)) t = t.replace(/\u0001(\d+)\u0001/g, (_, n) => done[n]);
     return t;
   }
+  const ALT = 'Describe the picture';
+  /** A YouTube link alone on its line becomes a player that loads when it's pressed. */
+  const VIDEO = /^\s*https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/]\S*)?\s*$/;
+  const video = (id) => `<div class="video f-video" data-yt="${id}"><button type="button" style="--thumb:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Play YouTube video"></button></div>`;
   /** Post text to safe HTML: markdown, links, smilies, > quotes and ||spoilers||. */
   function format(body) {
     const out = [], rows = String(body ?? '').split('\n');
@@ -65,6 +70,7 @@
       } else if (!row.trim()) flush();
       else if ((m = row.match(/^>\s?(.*)$/))) add('quote', m[1]);
       else if ((m = row.match(/^(#{1,3})\s+(.+)$/))) { flush(); out.push(`<h${m[1].length + 2}>${inline(m[2])}</h${m[1].length + 2}>`); }
+      else if ((m = row.match(VIDEO))) { flush(); out.push(video(m[1])); }
       else if (/^-{3,}\s*$/.test(row)) { flush(); out.push('<hr>'); }
       else if ((m = row.match(/^\s{0,3}[-*+]\s+(.+)$/))) add('ul', m[1]);
       else if ((m = row.match(/^\s{0,3}(\d{1,3})[.)]\s+(.+)$/))) { if (kind !== 'ol') { flush(); start = Number(m[1]); } add('ol', m[2]); }
@@ -99,7 +105,7 @@
     return swap(from, to, m + inner + m, [n, n + inner.length]);
   }
   /** The text a Quote button puts in the reply box: no nested quotes, spoilers kept hidden. */
-  const quoted = (name, body) => `> ${name} wrote:\n${body.split('\n').filter((l) => l.trim() && !l.startsWith('>')).slice(0, 8).map((l) => `> ${l}`).join('\n')}\n\n`;
+  const quoted = (name, body) => `> ${name} wrote:\n${body.replace(/!\[([^[\]\n]*)\]\(pic:[\w-]{24}\)/g, (_, alt) => `(Picture${alt && alt !== ALT ? `: ${alt}` : ''})`).split('\n').filter((l) => l.trim() && !l.startsWith('>')).slice(0, 8).map((l) => `> ${l}`).join('\n')}\n\n`;
   function ago(t, now = Date.now() / 1000) {
     const s = Math.max(0, now - t);
     for (const [size, word] of [[86400, 'day'], [3600, 'hour'], [60, 'minute']]) {
@@ -160,12 +166,13 @@
 
   /* ---------- writing ---------- */
   const PICKER = `<div class="f-smilies" role="group" aria-label="Smilies">${SMILIES.map((c) => `<button type="button" data-smile="${c}" aria-label="Add :${c}:" title=":${c}:"><img src="/board/smilies/${c}.svg" alt="" width="26" height="26" loading="lazy"></button>`).join('')}</div>`;
-  const BUTTONS = [['bold', '<b>B</b>', 'Bold (Ctrl B)'], ['italic', '<i>I</i>', 'Italic (Ctrl I)'], ['strike', '<s>S</s>', 'Crossed out'], ['heading', 'Heading'], ['list', 'List'], ['numbers', '1. 2. 3.', 'Numbered list'], ['quote', 'Quote'], ['link', 'Link', 'Link (Ctrl K)'], ['spoiler', 'Spoiler', 'Hide as a spoiler'], ['code', 'Code']];
-  const HELP = [['**bold**', '**bold**'], ['*italic*', '*italic*'], ['## Heading', ''], ['- a list', ''], ['1. a numbered list', ''], ['> a quote', ''], ['[the match](https://…)', ''], ['||hidden||', ''], ['~~crossed out~~', '~~crossed out~~']];
+  const BUTTONS = [['bold', '<b>B</b>', 'Bold (Ctrl B)'], ['italic', '<i>I</i>', 'Italic (Ctrl I)'], ['strike', '<s>S</s>', 'Crossed out'], ['heading', 'Heading'], ['list', 'List'], ['numbers', '1. 2. 3.', 'Numbered list'], ['quote', 'Quote'], ['link', 'Link', 'Link (Ctrl K)'], ['picture', 'Picture', 'Add a picture'], ['spoiler', 'Spoiler', 'Hide as a spoiler'], ['code', 'Code']];
+  const HELP = [['**bold**', '**bold**'], ['*italic*', '*italic*'], ['## Heading', ''], ['- a list', ''], ['1. a numbered list', ''], ['> a quote', ''], ['[the match](https://…)', ''], ['a YouTube link on its own line', ''], ['||hidden||', ''], ['~~crossed out~~', '~~crossed out~~']];
   /** The post editor: used for new topics, replies and edits. */
   const editor = (label, rows = 7) => `<div class="f-ed"><div class="f-tabs" role="group" aria-label="View"><button type="button" data-view="write" aria-pressed="true">Write</button><button type="button" data-view="show" aria-pressed="false">Preview</button></div>
     <div class="f-bar" role="group" aria-label="Formatting">${BUTTONS.map(([k, face, title]) => `<button type="button" class="b-btn" data-md="${k}"${title ? ` title="${title}" aria-label="${title.replace(/ \(.*/, '')}"` : ''}>${face}</button>`).join('')}</div>
     <label class="field">${label}<textarea name="body" rows="${rows}" maxlength="5000" required></textarea></label>
+    <input type="file" accept="image/*" data-pic aria-label="Choose a picture" hidden>
     <div class="f-show f-body" aria-label="Preview" role="region" tabindex="-1" hidden></div>
     ${PICKER}
     <p class="f-under"><span data-left></span><span data-draft hidden>We kept your unfinished words. <button type="button" class="linkish" data-fresh>Start over</button></span></p>
@@ -195,6 +202,9 @@
       if (what) { ev.preventDefault(); apply(a, what); }
     });
     form.addEventListener('submit', () => view(false), true);
+    const pick = ed.querySelector('[data-pic]'), found = (list) => [...(list ?? [])].find((f) => f.type.startsWith('image/'));
+    pick.addEventListener('change', () => { if (pick.files[0]) picture(form, pick.files[0]); pick.value = ''; });
+    for (const [on, from] of [['paste', 'clipboardData'], ['drop', 'dataTransfer']]) a.addEventListener(on, (ev) => { const f = found(ev[from]?.files); if (f) { ev.preventDefault(); picture(form, f); } });
     return { sent: () => drafts.set(key, '') };
   }
   /** Types into the box the way a person would, so Ctrl Z still works. */
@@ -203,7 +213,39 @@
     if (document.execCommand?.(words ? 'insertText' : 'delete', false, words)) return;
     a.setRangeText(words, from, to, 'end'); a.dispatchEvent(new Event('input', { bubbles: true }));
   }
+  /** Shrinks a picture to a clean JPEG. Drawing it again leaves out camera and location data. */
+  async function shrink(file) {
+    const pic = await createImageBitmap(file);
+    let side = 1600;
+    for (let quality = 0.86; ; quality -= 0.12) {
+      const k = Math.min(1, side / Math.max(pic.width, pic.height)), c = document.createElement('canvas');
+      c.width = Math.round(pic.width * k); c.height = Math.round(pic.height * k);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(pic, 0, 0, c.width, c.height);
+      const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', quality));
+      if (blob.size <= 650_000 || quality < 0.4) return blob;
+      side = 1280;
+    }
+  }
+  /** Uploads a picture and names it in the text, with its description selected to type over. */
+  async function picture(form, file) {
+    const a = form.elements.body, max = M.me?.media;
+    if (max && !max.pictures) return say(form, `You can’t add pictures yet. ${max.note}`);
+    if (max && (a.value.match(/\]\(pic:/g) ?? []).length >= max.pictures) return say(form, `That’s the most pictures for one post. ${max.note}`);
+    if (!file) return form.querySelector('[data-pic]').click();
+    say(form, 'Adding your picture…', false);
+    let blob;
+    try { blob = await shrink(file); } catch { return say(form, 'That file isn’t a picture this browser can read'); }
+    const r = await M.json('/api/forum/pictures', { method: 'PUT', body: blob, headers: { 'content-type': 'image/jpeg' } }).catch(() => ({}));
+    if (!r.ok) return say(form, r.error || 'The picture didn’t upload. Try again.');
+    const at = a.selectionEnd, lead = at && a.value[at - 1] !== '\n' ? '\n' : '', words = `${lead}![${ALT}](pic:${r.id})\n`;
+    if (a.value.length + words.length > a.maxLength) return say(form, 'There’s no room left in this post for a picture');
+    form.querySelector('[data-view=write]').click();
+    type(a, words, at, at); a.setSelectionRange(at + lead.length + 2, at + lead.length + 2 + ALT.length);
+    say(form, r.held ? 'Added. The staff will check it before others can see it.' : 'Added. Now describe it for people who can’t see it.', false);
+  }
   function apply(a, what) {
+    if (what === 'picture') { picture(a.form); return; }
     const old = a.value, r = mark(what, old, a.selectionStart, a.selectionEnd);
     if (r.text.length > a.maxLength) return;
     let x = 0, y = 0; // change only the part that differs
@@ -226,6 +268,12 @@
     });
   }
   document.addEventListener('click', (ev) => {
+    const play = ev.target.closest('.f-video button');
+    if (play) {
+      const box = play.parentElement, f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`; f.title = 'YouTube video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      box.replaceChildren(f); return;
+    }
     const spoil = ev.target.closest('[data-spoil]');
     if (spoil) { spoil.nextElementSibling.hidden = false; spoil.remove(); return; }
     const face = ev.target.closest('[data-smile]');
@@ -237,6 +285,11 @@
     const button = ev.target.closest('[data-md]');
     if (button) apply(button.closest('form').querySelector('textarea'), button.dataset.md);
   });
+
+  // A picture that is waiting for the staff, or was taken down, says so.
+  document.addEventListener('error', (ev) => {
+    if (ev.target.matches?.('img.f-pic')) ev.target.replaceWith(Object.assign(document.createElement('span'), { className: 'f-nopic', textContent: 'This picture is waiting for the staff or was removed.' }));
+  }, true);
 
   /* ---------- reporting ---------- */
   function report(what) {

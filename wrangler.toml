@@ -13,6 +13,11 @@ CONTENT_BRANCH = "main"
 [ai]
 binding = "AI"
 
+# Pictures in forum posts (functions/_lib/pictures.ts).
+[[r2_buckets]]
+binding = "PICTURES"
+bucket_name = "workrate-pictures"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "workrate-report"

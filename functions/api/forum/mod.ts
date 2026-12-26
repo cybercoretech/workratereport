@@ -5,23 +5,24 @@ import { fail, json, type Env } from '../../_lib/env';
 import { allow, currentMember, now } from '../../_lib/members';
 import { idOf, line, writer } from '../../_lib/forum';
 import { level, logged, longest, notice, outranks, staffOnly } from '../../_lib/staff';
-import { REF } from '../../_lib/ref';
+import { MONTH } from '../../_lib/pictures';
+import { REF, closed } from '../../_lib/ref';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const me = await currentMember(env, request), no = staffOnly(me);
   if (no) return no;
   const t = now(), handle = new URL(request.url).searchParams.get('member');
   if (handle) {
-    const m = await env.DB.prepare('SELECT id, handle, display_name, avatar, signature, role, created, muted_until, banned, banned_until, ban_reason, (SELECT COUNT(*) FROM forum_posts p WHERE p.author = members.id) AS posts FROM members WHERE handle = ?1')
+    const m = await env.DB.prepare('SELECT id, handle, display_name, avatar, signature, role, created, muted_until, media_ok, media_off_until, banned, banned_until, ban_reason, (SELECT COUNT(*) FROM forum_posts p WHERE p.author = members.id) AS posts FROM members WHERE handle = ?1')
       .bind(handle).first<{ id: string; role: string; banned: number; banned_until: number }>();
     if (!m) return fail(404, 'No member with that handle');
     const { results } = await env.DB.prepare(`SELECT l.action, l.detail, l.created, a.handle AS actor FROM staff_log l LEFT JOIN members a ON a.id = l.actor
-      WHERE l.about = ?1 AND l.action IN ('warn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide', 'ref-hide', 'ref-refuse') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
+      WHERE l.about = ?1 AND l.action IN ('warn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide', 'ref-hide', 'ref-refuse', 'ref-picture', 'media', 'media-off') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
     const { id, ...member } = m;
     return json({ ok: true, member: { ...member, banned: Boolean(m.banned) && (!m.banned_until || m.banned_until > t) }, history: results.map((h) => (h.action === 'edit' ? { ...h, detail: '' } : h)), manage: outranks(me, m.role), longest: longest(me!.role), forGood: me!.role === 'admin' });
   }
   const [reports, banned, muted] = await env.DB.batch([
-    env.DB.prepare(`SELECT r.id, r.reason, r.created, r.post, p.body, p.state, p.thread, t.title, a.handle, a.display_name, a.avatar, a.banned, a.role, b.handle AS reporter
+    env.DB.prepare(`SELECT r.id, r.reason, r.created, r.post, p.body, p.state, p.thread, t.title, a.handle, a.display_name, a.avatar, a.banned, a.role, b.handle AS reporter, (SELECT COUNT(*) FROM forum_pictures c WHERE c.post = r.post AND c.state = 'held') AS held
       FROM forum_reports r LEFT JOIN forum_posts p ON p.id = r.post LEFT JOIN forum_threads t ON t.id = p.thread LEFT JOIN members a ON a.id = r.about LEFT JOIN members b ON b.id = r.reporter
       WHERE r.resolved IS NULL ORDER BY r.id DESC LIMIT 100`),
     env.DB.prepare('SELECT handle, display_name, banned_until, ban_reason FROM members WHERE banned = 1 AND (banned_until = 0 OR banned_until > ?1) ORDER BY updated DESC LIMIT 100').bind(t),
@@ -45,6 +46,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     await env.DB.batch([env.DB.prepare('UPDATE forum_reports SET resolved = ?2 WHERE id = ?1').bind(idOf(w.body.report), t), logged(env, me, 'resolve', { detail: `Report ${idOf(w.body.report)}` })]);
     return json({ ok: true });
   }
+  if (action === 'pictures') {
+    const post = idOf(w.body.post), p = await env.DB.prepare('SELECT p.thread, p.author, m.role FROM forum_posts p JOIN members m ON m.id = p.author WHERE p.id = ?1').bind(post).first<{ thread: number; author: string; role: string }>();
+    if (!p) return fail(404, 'No such post');
+    if (!outranks(me, p.role)) return fail(403, 'You can only do that to people below you on the staff');
+    await env.DB.batch([env.DB.prepare("UPDATE forum_pictures SET state = 'ok' WHERE post = ?1").bind(post), closed(env, post, p.author), logged(env, me, 'pictures', { about: p.author, post, thread: p.thread })]);
+    return json({ ok: true });
+  }
   const m = await env.DB.prepare('SELECT id, role, banned, banned_until FROM members WHERE handle = ?1').bind(String(w.body.handle ?? '')).first<{ id: string; role: string; banned: number; banned_until: number }>();
   if (!m) return fail(404, 'No member with that handle');
   if (!outranks(me, m.role)) return fail(403, m.id === me.id ? 'You can’t do that to yourself' : 'You can only do that to people below you on the staff');
@@ -53,7 +61,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   if (action === 'avatar') return done(env.DB.prepare("UPDATE members SET avatar = 'preset:belt' WHERE id = ?1").bind(m.id), env.DB.prepare('DELETE FROM member_avatars WHERE member = ?1').bind(m.id), log());
   if (action === 'signature') return done(env.DB.prepare("UPDATE members SET signature = '' WHERE id = ?1").bind(m.id), log());
-  if (action === 'unmute') return done(env.DB.prepare('UPDATE members SET muted_until = 0 WHERE id = ?1').bind(m.id), log());
+  if (action === 'unmute') return done(env.DB.prepare('UPDATE members SET muted_until = 0, media_off_until = 0 WHERE id = ?1').bind(m.id), log());
+  if (action === 'media') return done(env.DB.prepare('UPDATE members SET media_ok = 1, media_off_until = 0 WHERE id = ?1').bind(m.id), log());
+  if (action === 'media-off') return done(env.DB.prepare('UPDATE members SET media_ok = 0, media_off_until = ?2 WHERE id = ?1').bind(m.id, t + MONTH), log());
   // A ban for good is the owner's call, so nobody else can lift or shorten it.
   if ((action === 'ban' || action === 'unban') && m.banned && !m.banned_until && me.role !== 'admin') return fail(403, 'Only the owner can change a permanent suspension');
   if (action === 'unban') return done(env.DB.prepare("UPDATE members SET banned = 0, banned_until = 0, ban_reason = '', updated = ?2 WHERE id = ?1").bind(m.id, t), log());
@@ -67,7 +77,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (good && me.role !== 'admin') return fail(403, 'Only the owner can suspend someone for good');
   if (!good && (!Number.isInteger(days) || days < 1 || days > most)) return fail(422, `Pick 1 to ${most} days`);
   const until = good ? 0 : t + days * 86400, length = good ? 'For good' : `${days} ${days === 1 ? 'day' : 'days'}`;
-  if (action === 'mute') return done(env.DB.prepare('UPDATE members SET muted_until = ?2 WHERE id = ?1').bind(m.id, until), notice(env, m.id, 'mute', `You can’t post for ${length.toLowerCase()}. Reason: ${reason}`), log(`${length}: ${reason}`));
+  if (action === 'mute') return done(env.DB.prepare('UPDATE members SET muted_until = ?2, media_off_until = ?3 WHERE id = ?1').bind(m.id, until, until + MONTH), notice(env, m.id, 'mute', `You can’t post for ${length.toLowerCase()}. Links and pictures come back 30 days after that. Reason: ${reason}`), log(`${length}: ${reason}`));
   const res = await done(
     env.DB.prepare('UPDATE members SET banned = 1, banned_until = ?2, ban_reason = ?3, updated = ?4 WHERE id = ?1').bind(m.id, until, reason, t),
     env.DB.prepare('DELETE FROM member_sessions WHERE member = ?1').bind(m.id),

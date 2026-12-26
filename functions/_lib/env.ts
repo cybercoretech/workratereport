@@ -3,6 +3,8 @@ export interface Env {
   ASSETS: Fetcher;
   /** Workers AI, for The Ref's safety check. */
   AI?: Ai;
+  /** Pictures members add to their posts. */
+  PICTURES: R2Bucket;
   CONTENT_REPO: string;
   CONTENT_BRANCH: string;
   /** pbkdf2-sha256$<iterations>$<salt b64>$<hash b64>, from scripts/set-desk-password.mjs */
