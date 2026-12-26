@@ -295,3 +295,33 @@ html[data-board=blue] .board :is(.is-super, .is-super a) { color: #00614a !impor
 .avatar-crop > div { display: grid; gap: 12px; flex: 1 1 220px; }
 .avatar-crop input[type=range] { width: 100%; max-width: 280px; accent-color: var(--gold); padding: 0; }
 .avatar-pick img { object-fit: cover; }
+
+/* the post editor and markdown */
+.f-write:has(.f-ed) { max-width: 900px; }
+.f-ed { display: grid; gap: 10px; min-width: 0; }
+.f-ed > * { min-width: 0; }
+.f-ed [hidden] { display: none; }
+.f-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.f-tabs button { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-bottom: 0; border-radius: 5px 5px 0 0; background: var(--b-row-2); color: var(--soft); font: 700 14px/1 Verdana, 'DejaVu Sans', Geneva, sans-serif; cursor: pointer; }
+.f-tabs button[aria-pressed=true] { background: var(--b-head); color: var(--b-head-text); }
+.f-bar { display: flex; flex-wrap: wrap; gap: 4px; }
+.f-bar .b-btn { min-width: 40px; min-height: 40px; }
+.f-bar :is(b, i, s) { font-size: 16px; }
+.f-ed textarea { min-height: 170px; }
+.f-show { min-height: 220px; border: 1px solid var(--line); background: var(--b-row); }
+.f-under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 0; font-size: 13px; color: var(--muted); }
+.f-under .linkish { min-height: 28px; }
+.f-help { font-size: 14px; color: var(--soft); }
+.f-help summary { padding: 6px 0; cursor: pointer; }
+.f-ed .f-help ul { max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 6px 18px; margin: 6px 0 10px; padding: 0; list-style: none; }
+.f-help p { margin: 0; }
+.board .f-body :is(h3, h4, h5) { max-width: none; margin: 1.1em 0 .4em; font-family: Verdana, 'DejaVu Sans', Geneva, sans-serif; font-weight: 700; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--text); }
+.board .f-body h3 { font-size: 21px; } .board .f-body h4 { font-size: 18px; } .board .f-body h5 { font-size: 16px; }
+.board .f-body > :first-child { margin-top: 0; }
+.f-body :is(ul, ol) { max-width: 75ch; margin: 0 0 .9em; padding-left: 26px; }
+.f-body ul { list-style: disc; } .f-body ol { list-style: decimal; }
+.f-body li { margin: .2em 0; }
+.f-body hr { margin: 1.2em 0; border: 0; border-top: 1px solid var(--line); }
+:is(.f-body, .f-help) code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; background: var(--b-row-3); font: 14px/1.5 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
+.f-body pre { overflow-x: auto; margin: 0 0 1em; padding: 10px 14px; border: 1px solid var(--line); background: var(--b-row-3); }
+.f-body pre code { padding: 0; border: 0; background: none; }

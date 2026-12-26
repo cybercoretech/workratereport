@@ -14,30 +14,89 @@
   /** A signature: plain text and smilies, never links. */
   const signature = (s) => smilies(esc(s));
 
-  /** Post text to safe HTML. Everything is escaped first; then links, smilies, > quotes and ||spoilers||. */
+  const REL = 'target="_blank" rel="nofollow ugc noopener noreferrer"';
+  /** One line of post text to safe HTML. Finished pieces are set aside as numbered tokens, so
+   * nothing inside a link or `code` is formatted again and tags always close in order. */
+  function inline(line) {
+    const done = [], keep = (html) => `\u0001${done.push(html) - 1}\u0001`;
+    const anchor = (url, inner) => `<a href="${esc(url)}" ${REL}>${inner}</a>`;
+    const emph = (t) => t
+      .replace(/\|\|(.+?)\|\|/g, (_, x) => keep(`<span class="f-spoil"><button type="button" data-spoil>Show spoiler</button><span hidden>${emph(x)}</span></span>`))
+      // A run of stars is a rating (***1/2) unless it hugs words on both sides.
+      .replace(/(^|[^*\w])\*\*\*(?=[^\s*])(.*?[^\s*])\*\*\*(?![*\w])/g, (_, a, x) => a + keep(`<strong><em>${emph(x)}</em></strong>`))
+      .replace(/(^|[^*\w])\*\*(?=[^\s*])(.*?[^\s*])\*\*(?![*\w])/g, (_, a, x) => a + keep(`<strong>${emph(x)}</strong>`))
+      .replace(/(^|[^*\w])\*(?=[^\s*])(.*?[^\s*])\*(?![*\w])/g, (_, a, x) => a + keep(`<em>${emph(x)}</em>`))
+      .replace(/(^|[^\w])_(?=[^\s_])(.*?[^\s_])_(?!\w)/g, (_, a, x) => a + keep(`<em>${emph(x)}</em>`))
+      .replace(/~~(?=[^\s~])(.*?[^\s~])~~/g, (_, x) => keep(`<s>${emph(x)}</s>`));
+    let t = String(line).replace(/\u0001/g, '')
+      .replace(/`([^`]+)`/g, (_, x) => keep(`<code>${esc(x)}</code>`))
+      .replace(/\\([\\`*_~|[\]()#>-])/g, (_, c) => keep(esc(c)))
+      // A label that looks like an address could lie, so the real address is shown instead.
+      .replace(/\[([^[\]]+)\]\((https?:\/\/(?:[^\s()<>"]|\([^\s()<>"]*\))+)\)/g, (_, words, url) => (/https?:|\w\.[a-z]{2,}(?:\/|$|\s)/i.test(words)
+        ? keep(anchor(url, esc(url))) : keep(`<a href="${esc(url)}" ${REL}>`) + words + keep('</a>')))
+      .replace(/https?:\/\/[^\s<>|\u0001]+|:[a-z]+:/g, (u) => {
+        if (u[0] === ':') return SMILIES.includes(u.slice(1, -1)) ? keep(smilies(u)) : u;
+        const end = u.match(/["'>.,;:!?)\]*_~]+$/)?.[0] ?? '', url = u.slice(0, u.length - end.length);
+        return keep(anchor(url, esc(url))) + end;
+      });
+    t = emph(esc(t));
+    while (/\u0001/.test(t)) t = t.replace(/\u0001(\d+)\u0001/g, (_, n) => done[n]);
+    return t;
+  }
+  /** Post text to safe HTML: markdown, links, smilies, > quotes and ||spoilers||. */
   function format(body) {
-    const inline = (s) => esc(s)
-      .replace(/https?:\/\/[^\s<>|]+|:[a-z]+:/g, (u) => {
-        if (u[0] === ':') return smilies(u);
-        const end = u.match(/(?:&quot;|&#39;|&gt;|[.,;:!?)\]])+$/)?.[0] ?? '', url = u.slice(0, u.length - end.length);
-        return `<a href="${url}" target="_blank" rel="nofollow ugc noopener noreferrer">${url}</a>${end}`;
-      })
-      .replace(/\|\|(.+?)\|\|/g, '<span class="f-spoil"><button type="button" data-spoil>Show spoiler</button><span hidden>$1</span></span>');
-    const out = [];
-    let quote = [], para = [];
+    const out = [], rows = String(body ?? '').split('\n');
+    let kind = '', held = [], start = 1;
     const flush = () => {
-      if (quote.length) out.push(`<blockquote>${quote.map(inline).join('<br>')}</blockquote>`);
-      if (para.length) out.push(`<p>${para.map(inline).join('<br>')}</p>`);
-      quote = []; para = [];
+      if (kind === 'p') out.push(`<p>${held.map(inline).join('<br>')}</p>`);
+      if (kind === 'quote') out.push(`<blockquote>${held.map(inline).join('<br>')}</blockquote>`);
+      if (kind === 'ul' || kind === 'ol') out.push(`<${kind}${kind === 'ol' && start !== 1 ? ` start="${start}"` : ''}>${held.map((x) => `<li>${inline(x)}</li>`).join('')}</${kind}>`);
+      kind = ''; held = [];
     };
-    for (const row of String(body ?? '').split('\n')) {
-      const q = row.match(/^>\s?(.*)$/);
-      if (q) { if (para.length) flush(); quote.push(q[1]); }
-      else if (!row.trim()) flush();
-      else { if (quote.length) flush(); para.push(row); }
+    const add = (k, row) => { if (kind !== k) flush(); kind = k; held.push(row); };
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      let m;
+      if (/^```/.test(row)) {
+        flush();
+        const code = [];
+        while (++i < rows.length && !/^```\s*$/.test(rows[i])) code.push(rows[i]);
+        out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+      } else if (!row.trim()) flush();
+      else if ((m = row.match(/^>\s?(.*)$/))) add('quote', m[1]);
+      else if ((m = row.match(/^(#{1,3})\s+(.+)$/))) { flush(); out.push(`<h${m[1].length + 2}>${inline(m[2])}</h${m[1].length + 2}>`); }
+      else if (/^-{3,}\s*$/.test(row)) { flush(); out.push('<hr>'); }
+      else if ((m = row.match(/^\s{0,3}[-*+]\s+(.+)$/))) add('ul', m[1]);
+      else if ((m = row.match(/^\s{0,3}(\d{1,3})[.)]\s+(.+)$/))) { if (kind !== 'ol') { flush(); start = Number(m[1]); } add('ol', m[2]); }
+      else add('p', row);
     }
     flush();
     return out.join('');
+  }
+
+  const WRAPS = { bold: ['**', 'bold words'], italic: ['*', 'italic words'], strike: ['~~', 'crossed out'], spoiler: ['||', 'spoiler'], code: ['`', 'code'] };
+  const LINES = { heading: [/^#{1,3}\s+/, () => '## '], list: [/^[-*+]\s+/, () => '- '], numbers: [/^\d{1,3}[.)]\s+/, (i) => `${i + 1}. `], quote: [/^>\s?/, () => '> '] };
+  /** What a toolbar button does to the text and the selection. Pressing it again takes it off. */
+  function mark(what, text, from, to) {
+    const swap = (a, b, words, pick = [0, words.length]) => ({ text: text.slice(0, a) + words + text.slice(b), from: a + pick[0], to: a + pick[1] });
+    if (LINES[what]) {
+      const [has, prefix] = LINES[what], a = text.lastIndexOf('\n', from - 1) + 1, z = text.indexOf('\n', to), b = z < 0 ? text.length : z;
+      const rows = text.slice(a, b).split('\n'), off = rows.every((r) => has.test(r));
+      const next = rows.map((r, i) => (off ? r.replace(has, '') : prefix(i) + (what === 'quote' ? r : r.replace(/^(?:#{1,3}|[-*+]|\d{1,3}[.)])\s+/, '')))).join('\n');
+      return swap(a, b, next, from === to ? [next.length, next.length] : undefined);
+    }
+    while (from < to && /\s/.test(text[from])) from++;
+    while (to > from && /\s/.test(text[to - 1])) to--;
+    const words = text.slice(from, to);
+    if (what === 'link') {
+      const url = /^https?:\/\/\S+$/.test(words), label = url ? 'link words' : words || 'link words';
+      return swap(from, to, `[${label}](${url ? words : 'https://'})`, url ? [1, 1 + label.length] : [label.length + 3, label.length + 11]);
+    }
+    const [m, example] = WRAPS[what], n = m.length, before = text.slice(0, from), after = text.slice(to);
+    const lone = what !== 'italic' || !/(^|[^*])\*\*$/.test(before); // the stars around it are bold's, not italic's
+    if (words && lone && before.endsWith(m) && after.startsWith(m)) return swap(from - n, to + n, words);
+    const inner = words || example;
+    return swap(from, to, m + inner + m, [n, n + inner.length]);
   }
   /** The text a Quote button puts in the reply box: no nested quotes, spoilers kept hidden. */
   const quoted = (name, body) => `> ${name} wrote:\n${body.split('\n').filter((l) => l.trim() && !l.startsWith('>')).slice(0, 8).map((l) => `> ${l}`).join('\n')}\n\n`;
@@ -50,7 +109,7 @@
     }
     return 'just now';
   }
-  if (typeof module !== 'undefined') { module.exports = { format, quoted, ago, signature, SMILIES }; return; }
+  if (typeof module !== 'undefined') { module.exports = { format, mark, quoted, ago, signature, SMILIES }; return; }
 
   const M = window.WRMember, api = async (path, method = 'GET', body) => {
     const r = await M.json(`/api/forum${path}`, method === 'GET' ? {} : { method, body: JSON.stringify(body ?? {}) });
@@ -101,9 +160,58 @@
 
   /* ---------- writing ---------- */
   const PICKER = `<div class="f-smilies" role="group" aria-label="Smilies">${SMILIES.map((c) => `<button type="button" data-smile="${c}" aria-label="Add :${c}:" title=":${c}:"><img src="/board/smilies/${c}.svg" alt="" width="26" height="26" loading="lazy"></button>`).join('')}</div>`;
-  const TOOLS = `${PICKER}<div class="f-tools"><button type="button" class="linkish" data-wrap>Hide selection as a spoiler</button><span>Links work. Start a line with &gt; to quote.</span></div>`;
-  const composer = (label, button) => `<form class="f-write" novalidate><label class="field">${label}<textarea name="body" rows="5" maxlength="5000" required></textarea></label>${TOOLS}
+  const BUTTONS = [['bold', '<b>B</b>', 'Bold (Ctrl B)'], ['italic', '<i>I</i>', 'Italic (Ctrl I)'], ['strike', '<s>S</s>', 'Crossed out'], ['heading', 'Heading'], ['list', 'List'], ['numbers', '1. 2. 3.', 'Numbered list'], ['quote', 'Quote'], ['link', 'Link', 'Link (Ctrl K)'], ['spoiler', 'Spoiler', 'Hide as a spoiler'], ['code', 'Code']];
+  const HELP = [['**bold**', '**bold**'], ['*italic*', '*italic*'], ['## Heading', ''], ['- a list', ''], ['1. a numbered list', ''], ['> a quote', ''], ['[the match](https://…)', ''], ['||hidden||', ''], ['~~crossed out~~', '~~crossed out~~']];
+  /** The post editor: used for new topics, replies and edits. */
+  const editor = (label, rows = 7) => `<div class="f-ed"><div class="f-tabs" role="group" aria-label="View"><button type="button" data-view="write" aria-pressed="true">Write</button><button type="button" data-view="show" aria-pressed="false">Preview</button></div>
+    <div class="f-bar" role="group" aria-label="Formatting">${BUTTONS.map(([k, face, title]) => `<button type="button" class="b-btn" data-md="${k}"${title ? ` title="${title}" aria-label="${title.replace(/ \(.*/, '')}"` : ''}>${face}</button>`).join('')}</div>
+    <label class="field">${label}<textarea name="body" rows="${rows}" maxlength="5000" required></textarea></label>
+    <div class="f-show f-body" aria-label="Preview" role="region" tabindex="-1" hidden></div>
+    ${PICKER}
+    <p class="f-under"><span data-left></span><span data-draft hidden>We kept your unfinished words. <button type="button" class="linkish" data-fresh>Start over</button></span></p>
+    <details class="f-help"><summary>Formatting help</summary><ul>${HELP.map(([x, y]) => `<li><code>${esc(x)}</code>${y ? ` ${inline(y)}` : ''}</li>`).join('')}</ul><p>Put <code>\\</code> in front of a symbol to show it as it is. Star ratings like ***1/2 are safe.</p></details></div>`;
+  const composer = (label, button, rows) => `<form class="f-write" novalidate>${editor(label, rows)}
     <div class="f-send"><button class="btn" type="submit">${button}</button><p class="desk-msg" role="status" aria-live="polite"></p></div></form>`;
+  const drafts = {
+    get(key) { try { return localStorage.getItem(`wr-draft${key}`); } catch { return null; } },
+    set(key, text) { try { if (text) localStorage.setItem(`wr-draft${key}`, text); else localStorage.removeItem(`wr-draft${key}`); } catch {} },
+  };
+  /** Wires an editor: the preview, the letter count, and a draft kept in this browser until it's sent. */
+  function wire(form, key, first = '') {
+    const a = form.elements.body, ed = form.querySelector('.f-ed'), show = ed.querySelector('.f-show'), note = ed.querySelector('[data-draft]'), kept = drafts.get(key);
+    const left = () => { ed.querySelector('[data-left]').textContent = `${a.value.length.toLocaleString()} of 5,000 characters`; };
+    const view = (on) => {
+      if (on) show.innerHTML = format(a.value) || '<p>Nothing to show yet.</p>';
+      show.hidden = !on;
+      ed.querySelectorAll('.f-bar, .field, .f-smilies').forEach((x) => { x.hidden = on; });
+      ed.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.view === 'show') === on));
+    };
+    a.value = kept ?? first; note.hidden = kept === null || kept === first; left();
+    a.addEventListener('input', () => { left(); drafts.set(key, a.value.trim() && a.value !== first ? a.value : ''); });
+    ed.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view(b.dataset.view === 'show'); if (b.dataset.view === 'write') a.focus(); }));
+    ed.querySelector('[data-fresh]').addEventListener('click', () => { a.value = first; drafts.set(key, ''); note.hidden = true; left(); view(false); a.focus(); });
+    a.addEventListener('keydown', (ev) => {
+      const what = (ev.ctrlKey || ev.metaKey) && !ev.altKey && !ev.shiftKey && { b: 'bold', i: 'italic', k: 'link' }[ev.key.toLowerCase()];
+      if (what) { ev.preventDefault(); apply(a, what); }
+    });
+    form.addEventListener('submit', () => view(false), true);
+    return { sent: () => drafts.set(key, '') };
+  }
+  /** Types into the box the way a person would, so Ctrl Z still works. */
+  function type(a, words, from, to) {
+    a.focus(); a.setSelectionRange(from, to);
+    if (document.execCommand?.(words ? 'insertText' : 'delete', false, words)) return;
+    a.setRangeText(words, from, to, 'end'); a.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  function apply(a, what) {
+    const old = a.value, r = mark(what, old, a.selectionStart, a.selectionEnd);
+    if (r.text.length > a.maxLength) return;
+    let x = 0, y = 0; // change only the part that differs
+    while (x < old.length && x < r.text.length && old[x] === r.text[x]) x++;
+    while (y < old.length - x && y < r.text.length - x && old.at(-1 - y) === r.text.at(-1 - y)) y++;
+    if (old !== r.text) type(a, r.text.slice(x, r.text.length - y), x, old.length - y);
+    a.setSelectionRange(r.from, r.to);
+  }
   const say = (form, text, bad = true) => { const p = form.querySelector('.desk-msg'); p.className = `desk-msg${bad ? ' warn' : ''}`; p.textContent = text; };
   /** Sends a form once at a time, and keeps unsent words if it fails. */
   function onSend(form, send, wait = 'Posting…') {
@@ -122,15 +230,12 @@
     if (spoil) { spoil.nextElementSibling.hidden = false; spoil.remove(); return; }
     const face = ev.target.closest('[data-smile]');
     if (face) {
-      const a = face.closest('form').querySelector('textarea'), at = a.selectionStart, gap = at && !/\s/.test(a.value[at - 1]) ? ' ' : '';
-      a.setRangeText(`${gap}:${face.dataset.smile}: `, at, a.selectionEnd, 'end'); a.focus();
+      const a = face.closest('form').querySelector('textarea'), at = a.selectionStart, gap = at && !/\s/.test(a.value[at - 1]) ? ' ' : '', words = `${gap}:${face.dataset.smile}: `;
+      if (a.value.length + words.length <= a.maxLength) type(a, words, at, a.selectionEnd);
       return;
     }
-    const wrap = ev.target.closest('[data-wrap]');
-    if (wrap) {
-      const a = wrap.closest('form').querySelector('textarea'), [from, to] = [a.selectionStart, a.selectionEnd], words = a.value.slice(from, to) || 'spoiler';
-      a.setRangeText(`||${words}||`, from, to); a.focus(); a.setSelectionRange(from + 2, from + 2 + words.length);
-    }
+    const button = ev.target.closest('[data-md]');
+    if (button) apply(button.closest('form').querySelector('textarea'), button.dataset.md);
   });
 
   /* ---------- reporting ---------- */
@@ -204,21 +309,24 @@
       if (act === 'quote') {
         const a = ol.parentElement.querySelector('.f-reply textarea');
         if (!a) return;
-        a.value += (a.value.trim() ? '\n\n' : '') + quoted(p.author?.name ?? 'Former member', p.body);
-        a.focus(); a.scrollIntoView({ block: 'center' });
+        a.form.querySelector('[data-view=write]').click();
+        type(a, (a.value.trim() ? '\n\n' : '') + quoted(p.author?.name ?? 'Former member', p.body), a.value.length, a.value.length);
+        a.scrollIntoView({ block: 'center' });
         return;
       }
       if (act === 'edit') {
         const box = li.querySelector('.f-body');
-        box.innerHTML = composer(p.own ? 'Edit your post' : `Edit ${esc(p.author?.name ?? 'this')}’s post`, 'Save changes');
+        box.innerHTML = composer(p.own ? 'Edit your post' : `Edit ${esc(p.author?.name ?? 'this')}’s post`, 'Save changes', Math.min(16, Math.max(7, p.body.split('\n').length + 2)));
         li.querySelectorAll('footer, .f-sig').forEach((x) => { x.hidden = true; });
         const form = box.querySelector('form');
-        form.elements.body.value = p.body; form.elements.body.focus();
+        const { sent } = wire(form, `/post/${p.id}`, p.body);
+        form.elements.body.focus();
         const cancel = Object.assign(document.createElement('button'), { type: 'button', className: 'btn ghost', textContent: 'Cancel' });
-        cancel.addEventListener('click', () => posts(ol, s, reload));
+        cancel.addEventListener('click', () => { sent(); posts(ol, s, reload); });
         form.querySelector('[type=submit]').after(cancel);
         onSend(form, async () => {
           const r = await api(`/post/${p.id}`, 'PATCH', { body: form.elements.body.value });
+          if (r.ok) sent();
           if (r.held) { p.state = 'hidden'; p.body = r.body = ''; posts(ol, s, reload); } else if (r.ok) { p.body = r.body; p.moderated = r.moderated; p.edited = Date.now() / 1000; posts(ol, s, reload); }
           return r;
         });
@@ -249,9 +357,10 @@
     if (s.closed) { el.innerHTML = '<p class="placeholder">This topic is locked, so it takes no new replies.</p>'; return; }
     if (!s.signedIn) { el.innerHTML = `<p class="f-join"><a class="btn" href="${signIn()}">Sign in to join in</a> <span>It’s free, and your name stays private.</span></p>`; return; }
     el.innerHTML = composer(label, button);
-    const form = el.querySelector('form');
+    const form = el.querySelector('form'), { sent } = wire(form, url);
     onSend(form, async () => {
       const r = await api(url, 'POST', { body: form.elements.body.value });
+      if (r.ok) sent();
       if (r.ok && !r.held) await s.done(r);
       return r;
     });
@@ -319,11 +428,13 @@
       const me = await M.ready, form = el.querySelector('form');
       if (!me) { el.querySelector('[data-gate]').innerHTML = `<p class="f-join"><a class="btn" href="${signIn()}">Sign in to start a topic</a></p>`; return; }
       form.hidden = false; el.querySelector('[data-gate]').hidden = true;
-      form.querySelector('.f-tools').insertAdjacentHTML('beforebegin', PICKER);
+      form.querySelector('[data-editor]').innerHTML = editor('Your post', 10);
+      const { sent } = wire(form, '/new');
       const want = params.get('room');
       if (want && [...form.elements.room.options].some((o) => o.value === want)) form.elements.room.value = want;
       onSend(form, async () => {
         const f = form.elements, r = await api('/threads', 'POST', { room: f.room.value, title: f.title.value, body: f.body.value, spoiler: f.spoiler.checked });
+        if (r.ok) sent();
         if (r.ok && !r.held) location.href = `/forum/t/${r.id}/`;
         return r;
       });
