@@ -1,0 +1,27 @@
+---
+// Promotions as board rows: logo, name, what they were, matches on file and years.
+import type { CollectionEntry } from 'astro:content';
+import PromoLogo from './PromoLogo.astro';
+import { matches } from '../lib/site';
+import '../styles/portal.css';
+interface Props { id: string; title: string; groups: { name?: string; list: CollectionEntry<'promotions'>[] }[] }
+const { id, title, groups } = Astro.props;
+const all = await matches();
+const count = (p: string) => all.filter((m) => m.data.promotion.id === p).length;
+---
+<table class="b-table p-matches">
+  <thead><tr><th scope="col" colspan="2"><h2 id={id}>{title}</h2></th><th scope="col" class="b-num">Matches</th><th scope="col" class="b-last">Years</th></tr></thead>
+  {groups.map((g) => (
+    <tbody>
+      {g.name && <tr class="b-group"><th scope="rowgroup" colspan="4">{g.name}</th></tr>}
+      {g.list.map((p) => { const n = count(p.id); return (
+        <tr data-promo={p.id}>
+          <td class="p-logo"><PromoLogo slug={p.id} short={p.data.short} size="xs" /></td>
+          <td class="b-main"><h3><a href={`/vault/${p.id}/`}>{p.data.name}</a></h3><p>{p.data.summary}<span class="p-small">{p.data.years}, {n} {n === 1 ? 'match' : 'matches'}</span></p></td>
+          <td class="b-num">{n}</td>
+          <td class="b-last">{p.data.years}</td>
+        </tr>
+      ); })}
+    </tbody>
+  ))}
+</table><Fragment set:html="<!--/block-->" />

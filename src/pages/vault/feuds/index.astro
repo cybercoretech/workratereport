@@ -1,17 +1,31 @@
 ---
 import { getCollection, getEntries } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Board from '../../../components/Board.astro';
 import Crumbs from '../../../components/Crumbs.astro';
+import ForumScripts from '../../../components/ForumScripts.astro';
+import { pictureFor } from '../../../lib/facts';
 import { matches } from '../../../lib/site';
 import { feudMatches } from '../../../lib/vault';
+import '../../../styles/portal.css';
 const all = await matches();
 const feuds = await Promise.all((await getCollection('feuds')).map(async (f) => ({ f, sides: await getEntries(f.data.sides), n: feudMatches(f, all).length })));
 ---
 <Base title="Feuds" section="/vault/" vault>
   <Crumbs trail={[['Classic Vault', '/vault/'], ['Feuds']]} />
-  <section class="section wrap">
-    <p class="eyebrow">Classic Vault</p><h1>The great feuds</h1>
-    <p class="lede">The rivalries that drew the houses, with every match on the site in order.</p>
-    <div class="grid wide">{feuds.map(({ f, sides, n }) => <a class="card reveal" href={`/vault/feuds/${f.id}/`}><div class="card-meta"><span class="promo">{f.data.years}</span></div><h3>{f.data.name}</h3><p class="event">{sides.map((s) => s.data.name).join(' vs. ')}</p><p class="summary">{f.data.summary}</p><div class="card-foot"><span class="rating-who">{n} {n === 1 ? 'match' : 'matches'} logged</span></div></a>)}</div>
-  </section>
+  <Board section="/vault/">
+    <h1>The great feuds</h1>
+    <p class="b-lede">The rivalries that drew the houses, with every match on the site in order.</p>
+    <table class="b-table p-matches">
+      <thead><tr><th scope="col" colspan="2">Feud</th><th scope="col" class="b-num">Matches</th><th scope="col" class="b-last">Years</th></tr></thead>
+      <tbody>{feuds.map(({ f, sides, n }) => (
+        <tr data-feud={f.id}>
+          <td class="b-icon"><span class="p-faces">{sides.flatMap((w) => pictureFor(w.id) ?? []).map((p) => <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />)}</span></td>
+          <td class="b-main"><h2><a href={`/vault/feuds/${f.id}/`}>{f.data.name}</a></h2><p>{f.data.summary}<span class="p-small">{f.data.years}, {n} {n === 1 ? 'match' : 'matches'}</span></p></td>
+          <td class="b-num">{n}</td><td class="b-last">{f.data.years}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>

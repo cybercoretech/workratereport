@@ -1,32 +1,56 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import MatchGrid from '../../components/MatchGrid.astro';
+import ForumScripts from '../../components/ForumScripts.astro';
+import Block from '../../components/Block.astro';
+import MatchRows from '../../components/MatchRows.astro';
+import PromoLogo from '../../components/PromoLogo.astro';
+import RosterRows from '../../components/RosterRows.astro';
+import TitleRows from '../../components/TitleRows.astro';
 import { matches, byRatingDesc } from '../../lib/site';
+import { titlesIn } from '../../lib/titles';
+import '../../styles/portal.css';
 export async function getStaticPaths() {
   return (await getCollection('promotions')).filter((p) => p.data.group !== 'modern').map((p) => ({ params: { promo: p.id }, props: { p } }));
 }
-const { p } = Astro.props;
-const list = (await matches()).filter((m) => m.data.promotion.id === p.id).sort(byRatingDesc);
+const { p } = Astro.props, d = p.data;
+const all = await matches(), list = all.filter((m) => m.data.promotion.id === p.id).sort(byRatingDesc);
+const ws = await getCollection('wrestlers');
+const seen = (id: string) => list.filter((m) => m.data.wrestlers.some((w) => w.id === id)).length;
+const roster = ws.filter((w) => w.data.promotions.some((x) => x.id === p.id)).sort((a, b) => seen(b.id) - seen(a.id) || a.data.name.localeCompare(b.data.name));
+const plain = (n: string) => n.replace(/"/g, '').toLowerCase();
+// Found with or without the nickname: "Macho Man" Randy Savage is also Randy Savage.
+const profile = new Map(ws.flatMap((w) => [w.data.name.replace(/"[^"]*"\s*/g, ''), w.data.name].map((n) => [plain(n), w.id] as const)));
+const belts = titlesIn(p.id);
 const { Content } = await render(p);
 const hasHistory = (p.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
-const territory = p.data.group === 'territory';
+const territory = d.group === 'territory';
+const facts = ([['Years', d.years], ['Founded', d.founded], ['Founders', d.founders.join(', ')], ['Owner', d.owner], ['Based', d.based], ['Status', d.status]] as [string, string | undefined][]).filter(([, v]) => v);
+const events = (await getCollection('events')).filter((e) => e.data.promotions.some((x) => x.id === p.id));
 ---
-<Base title={p.data.name} section="/vault/" vault description={p.data.summary} search="Promotion">
-  <Crumbs trail={[['Classic Vault', '/vault/'], ...(territory ? [['Territories', '/vault/territories/'] as [string, string]] : []), [p.data.short]]} />
-  <section class="hero vault-hero"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
-    <p class="eyebrow">{territory ? 'Territory' : 'Classic Vault'} · {p.data.years}</p>
-    <h1>{p.data.name}</h1>
-    <p class="lede">{p.data.summary}</p>
-  </div></section>
-  <section class="section wrap">
-    <SectionHead eyebrow="History" title="The story" />
-    {hasHistory ? <div class="prose"><Content /></div> : <p class="placeholder">The history of {p.data.short} (rise, peak, key feuds and how it ended) is being written.</p>}
-  </section>
-  <section class="section wrap">
-    <SectionHead eyebrow="Must-watch" title="Matches, best first" href={`/matches/promotion/${p.id}/`} />
-    <MatchGrid list={list} />
-  </section>
+<Base title={d.name} section="/vault/" vault description={d.summary} search="Promotion">
+  <Crumbs trail={[['Classic Vault', '/vault/'], ...(territory ? [['Territories', '/vault/territories/'] as [string, string]] : []), [d.short]]} />
+  <Board section="/vault/">
+    <header class="m-tape v-top">
+      <PromoLogo slug={p.id} short={d.short} size="lg" />
+      <h1>{d.name}</h1><p>{d.summary}</p>
+    </header>
+    <div class="w-cols">
+      <aside aria-label="Facts and more">
+        <Block id="facts" title="At a glance"><table class="facts"><tbody>{facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></Block>
+        {d.standouts.length > 0 && <Block id="stars" title="Standout stars"><ul class="m-list">{d.standouts.map((n) => { const id = profile.get(plain(n)); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : n}</li>; })}</ul></Block>}
+        {events.length > 0 && <Block id="events" title="The big shows"><ul class="m-list">{events.map((e) => <li><a href={`/vault/events/${e.id}/`}>{e.data.name}</a></li>)}</ul></Block>}
+        <Block id="more" title="See also"><ul class="p-counts"><li><a href={`/promotions/${p.id}/`}>Company page</a></li><li><a href={`/matches/promotion/${p.id}/`}>All its matches <b>{list.length}</b></a></li><li><a href="/forum/r/vault/">Talk about it</a></li></ul></Block>
+      </aside>
+      <div>
+        <Block id="story" title="The story" class="w-career">{hasHistory ? <div class="prose"><Content /></div> : <p class="placeholder">The history of {d.short} is being written.</p>}</Block>
+        <MatchRows id="matches" title="Matches, best first" list={list} ratings />
+        {belts.length > 0 && <TitleRows id="titles" title="Championships" groups={[{ id: 'belts', list: belts }]} />}
+        {roster.length > 0 && <RosterRows id="roster" title="Who worked here" list={roster} />}
+      </div>
+    </div>
+  </Board>
+  <ForumScripts slot="scripts" />
 </Base>
