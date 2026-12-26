@@ -238,6 +238,14 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Before any ads or shop links: update the privacy page, deal with the fair-use pictures, and keep ads off title pages, the forum and the tributes.
 - `CONTACT` in `src/lib/site.ts` moves to an @workratereport.com address once the owner's email forwarding is tested.
 
+## Support email (2026-12-25)
+
+- `workers/support/` is a separate Worker (`workrate-support`) for `support@workratereport.com`. It forwards to the owner's inbox first, then sends one automatic reply. It never answers robots, lists or follow-ups, and stores nothing.
+- The inbox address is the secret `SUPPORT_INBOX`; it must be a verified destination address in Cloudflare Email Routing. Never write it in the repo.
+- Cloudflare does not deploy it with the site. From `workers/support`: `npx wrangler deploy`, then `npx wrangler secret put SUPPORT_INBOX`.
+- It gets mail only once the routing rule for `support@` says "Send to a Worker". To switch it off, point that rule back at the inbox.
+- Cloudflare refuses the automatic reply when the sender's mail fails DMARC; the message is still forwarded.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
