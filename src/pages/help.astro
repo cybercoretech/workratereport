@@ -1,0 +1,47 @@
+---
+// Help: The Manager's desk, then every answer he can give (functions/_lib/help.json).
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
+import SiteMenu from '../components/SiteMenu.astro';
+import HELP from '../../functions/_lib/help.json';
+import { MAIL } from '../lib/site';
+import '../styles/help.css';
+const FIRST = ['links-pictures', 'win-belt', 'avatar'];
+const items = HELP.flatMap((g) => g.items.map(({ id, q, ask }) => ({ id, q, ask, group: g.group })));
+const title = (id: string) => items.find((x) => x.id === id)!.q;
+/** Splits out our own email addresses, so they can be links. */
+const parts = (text: string) => text.split(/([a-z]+@workratereport\.com)/);
+---
+<BoardPage title="Help" description="Ask The Manager, or find the answer yourself: signing in, avatars, posting, ranks, title belts, ratings and more at The Workrate Report." section="/about/" trail={[['Help']]} scripts={['help.js']}>
+  <div class="i-cols">
+    <div>
+      <Block id="office" title="The Manager’s office">
+        <div class="h-desk" id="manager">
+          <div class="h-who"><img src="/avatars/the-manager.webp" alt="" width="640" height="640" /><p><b>The Manager</b><span>Help desk bot</span></p></div>
+          <div class="h-side">
+            <div class="h-talk" data-talk role="log" aria-label="Chat with The Manager" tabindex="0"><div class="h-say"><p>You’ve got a problem, I’ve got a phone. What do you need, champ?</p></div></div>
+            <ul class="h-pick" data-pick aria-label="Suggested questions">{FIRST.map((id) => <li><a class="b-btn" data-id={id} href={`#${id}`}>{title(id)}</a></li>)}</ul>
+            <form class="h-ask" hidden><label class="visually-hidden" for="helpQ">Your question</label><input id="helpQ" name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask The Manager" /><button class="btn" type="submit">Ask</button></form>
+            <p class="h-note">The Manager is a bot. He picks from the answers on this page, and we don’t save your questions.</p>
+          </div>
+        </div>
+      </Block>
+      {HELP.map((g, n) => (
+        <Block id={`help-${n}`} title={g.group}>
+          <div class="h-list">{g.items.map((x) => (
+            <details id={x.id}><summary>{x.q}</summary><div class="h-a"><p>{parts(x.a).map((t) => t.endsWith('@workratereport.com') ? <a href={`mailto:${t}`}>{t}</a> : t)}</p>{x.go && <p><a class="btn" href={x.go[1]}>{x.go[0]}</a></p>}</div></details>
+          ))}</div>
+        </Block>
+      ))}
+      <Block id="stuck" title="Still stuck?" class="i-text"><div>
+        <p>Some jobs need a person. Email us and we’ll get back to you as soon as we can.</p>
+        <p><a class="btn" href={`mailto:${MAIL.support}`}>Email support</a></p>
+        <p>{MAIL.support}</p>
+      </div></Block>
+    </div>
+    <SiteMenu />
+  </div>
+  <template id="helpMaybe"><p>Not sure I caught that, champ. Is it one of these? If not, email <a href={`mailto:${MAIL.support}`}>{MAIL.support}</a>.</p></template>
+  <template id="helpNone"><p>That one’s not in my playbook. For wrestlers, matches and titles, <a href="/search/">search the site</a>. For anything else, email <a href={`mailto:${MAIL.support}`}>{MAIL.support}</a>.</p></template>
+  <script is:inline type="application/json" id="helpItems" set:html={JSON.stringify(items).replace(/</g, '\\u003c')}></script>
+</BoardPage>

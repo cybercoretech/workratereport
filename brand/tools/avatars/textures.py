@@ -59,3 +59,10 @@ g = .5 + .5 * np.sin((xx * 34 + low * 9 + .6 * np.sin(yy * 5)) * 2.1); g = .55 *
 seam = np.minimum.reduce([abs(xx - k) for k in (.25, .5, .75)]) < .003
 w = np.array([92, 40, 17]) * (.42 + .75 * g[..., None]); w[seam] = (8, 4, 2); Image.fromarray(np.clip(w, 0, 255).astype('uint8')).save(W / 'wood.png')
 belt = Image.open(ROOT / 'brand/wrw/title-belt.png').convert('RGBA'); belt.save(W / 'belt.png')
+
+# The Manager's plaid jacket.
+pl = np.zeros((512, 512, 3)); pl[:] = (18, 92, 104)
+for ax in (0, 1):
+    for at, wide, col, k in ((40, 120, (8, 40, 52), .62), (200, 26, (240, 120, 24), .72), (250, 26, (240, 120, 24), .72), (380, 12, (250, 214, 120), .8)):
+        s_ = [slice(None)] * 2; s_[ax] = slice(at, at + wide); pl[tuple(s_)] = pl[tuple(s_)] * (1 - k) + np.array(col) * k
+Image.fromarray(pl.astype('uint8')).save(W / 'plaid.png')

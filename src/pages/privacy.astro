@@ -14,6 +14,7 @@ import { MAIL } from '../lib/site';
   <p><strong>Staff logins.</strong> Staff accounts have a second sign-in step. For a passkey we keep only its public key, never your fingerprint or face. An authenticator app’s key is stored encrypted, and backup codes are stored scrambled so we can’t read them. Fans don’t need any of this.</p>
   <p><strong>Sign-in cookie.</strong> We set one secure cookie to keep you signed in for up to 90 days. We store only a scrambled version of it, and signing out deletes it.</p>
   <p><strong>Profile visibility.</strong> You can make your profile public, members-only or private at any time from <a href="/account/">your account</a>.</p>
+  <p><strong>The Manager.</strong> The help page’s bot runs on Cloudflare too. We send only the question you typed, to find the written answer that fits it best. We don’t save your questions. To stop one visitor using up the day’s allowance, we count questions against a scrambled version of your network address, not the address itself.</p>
   <p><strong>Emails to support.</strong> Mail to support@workratereport.com passes through Cloudflare to our own inbox, and an automatic reply goes back to you. The site itself keeps no copy.</p>
   <p><strong>Leaving.</strong> To delete your account and everything attached to it, posts included, email <a href={`mailto:${MAIL.support}`}>{MAIL.support}</a> from the address you signed in with.</p>
   <p class="muted">Members must be 13 or older.</p>

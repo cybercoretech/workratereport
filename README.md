@@ -300,4 +300,4 @@ An independent fan site, not affiliated with any wrestling promotion.
 
 ## 📬 Contact
 
-**contact@workratereport.com**: questions and corrections. **copyright@workratereport.com**: takedown requests. **support@workratereport.com**: account help.
+**[Help](https://workratereport.com/help/)**: ask The Manager, our help desk bot, or read the answers yourself. **contact@workratereport.com**: questions and corrections. **copyright@workratereport.com**: takedown requests. **support@workratereport.com**: account help.
