@@ -1,8 +1,61 @@
 ---
+// The owner's own story. The facts are theirs or checked; keep home towns and age off the page unless they say otherwise.
+import { getCollection } from 'astro:content';
+import Block from '../components/Block.astro';
 import InfoPage from '../components/InfoPage.astro';
+import WrestlerPhoto from '../components/WrestlerPhoto.astro';
+
+const names = new Map((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
+const nameOf = (id: string) => { const n = names.get(id); if (!n) throw new Error(`About: no wrestler page for "${id}"`); return n; };
+/** [[ric-flair]] or [[ric-flair|Flair]] = a wrestler's page; {{awa|the AWA}} = a promotion's page. */
+const linked = (t: string) => t
+  .replace(/\[\[([a-z-]+)(?:\|([^\]]+))?\]\]/g, (_, id, as) => `<a href="/wrestlers/${id}/">${as ?? nameOf(id)}</a>`)
+  .replace(/\{\{([a-z-]+)\|([^}]+)\}\}/g, '<a href="/promotions/$1/">$2</a>');
+
+const STORY: [string, string, string[]][] = [
+  ['Early 1980s', 'An antenna in Washington State', [
+    'No cable, just an antenna. That meant Don Owen’s Portland show, All-Star Wrestling out of Vancouver, Stampede from Calgary and the {{wwf|WWF}} on weekends, with the [[junkyard-dog|Junkyard Dog]]. In 1985, Saturday Night’s Main Event came along on NBC.']],
+  ['The 1980s', 'Verne Gagne’s AWA', [
+    'The {{awa|AWA}} is where I first saw [[hulk-hogan]]. Verne Gagne and [[nick-bockwinkel]] were the champions, and the High Flyers, Greg Gagne and Jim Brunzell, were up against teams like Jesse “The Body” Ventura and Adrian Adonis, or Jerry Blackwell and Ken Patera.',
+    'I stayed with it through the decade: [[rick-martel]], [[stan-hansen]], Larry Zbyszko, The Crusher, Baron Von Raschke and the Road Warriors. Then [[curt-hennig|Curt Hennig]], [[scott-hall]] and [[jerry-lawler]], the Midnight Rockers with a young [[shawn-michaels]] and Marty Jannetty, the original Midnight Express of Dennis Condrey and Randy Rose, and Badd Company, Paul Diamond and Pat Tanaka.']],
+  ['1986', 'The UWF in Massachusetts', [
+    'Bill Watts turned {{mid-south|Mid-South into the UWF}} and I watched it over the air: [[terry-gordy]] and the Freebirds, [[steve-williams]], [[ted-dibiase|Ted DiBiase]] and [[sting|Sting]] just starting out, with Jim Ross on the call.']],
+  ['1987', 'Cable, finally, in Vermont', [
+    'Now there was wrestling almost every night. The {{jcp-nwa|NWA}} and the Four Horsemen on TBS, Gorilla Monsoon and Bobby Heenan hosting Prime Time Wrestling on USA, and the AWA and {{world-class|World Class}} on ESPN.']],
+  ['1994', 'Raw and lucha libre in Arizona', [
+    'Raw was in its second year, [[hulk-hogan|Hogan]] signed with {{wcw|WCW}} and beat [[ric-flair|Flair]] that July, and Spanish-language TV brought me {{aaa|AAA}} and lucha libre.']],
+  ['1995', 'The Monday night war, from California', [
+    'Nitro went live from the Mall of America on September 4, and [[lex-luger]] walked out on the first show. From then on, Monday had two channels.']],
+  ['1996', 'The nWo, back in Arizona', [
+    '[[scott-hall|Hall]] came through the crowd in May, [[kevin-nash|Nash]] followed, and Hogan joined them in July. Over on Raw it was Austin 3:16. And WCW had the cruiserweights.']],
+  ['The 2000s', 'Ian Rotten’s IWA Mid-South', ['A lot of {{iwa-ms|IWA Mid-South}}.']],
+  ['2008 to today', 'Oregon, and everything at once', [
+    'I went from cable to fiber, and from {{tna|TNA}} on Spike to {{aew|AEW}}. I’ve watched {{njpw|New Japan}} since Bullet Club started in 2013.']],
+];
+
+const NOW = ['will-ospreay', 'kyle-fletcher', 'penta', 'darby-allin', 'konosuke-takeshita'];
+const NWA = ['nikita-koloff', 'magnum-ta', 'tully-blanchard', 'dusty-rhodes', 'ric-flair', 'barry-windham', 'ricky-steamboat', 'harley-race', 'sting', 'terry-funk', 'lex-luger'];
+const FACES: [string, string[]][] = [['Favorite of all time', ['ric-flair']], ['Favorite right now', ['mjf']], ['My current top five', NOW], ['My NWA favorites of the 1980s', NWA]];
+const TEAMS = ['The Road Warriors: [[road-warrior-hawk|Hawk]] and [[road-warrior-animal|Animal]]', 'The Midnight Express: [[bobby-eaton]] with Dennis Condrey, then Stan Lane', 'The Rock ’n’ Roll Express: [[ricky-morton]] and [[robert-gibson]]', '[[arn-anderson]] and [[tully-blanchard]]'];
 ---
-<InfoPage title="About" box="Ringside since 1980" description="Who writes The Workrate Report: one fan who has watched wrestling since 1980, from the territories to today.">
-  <p>The Workrate Report is written by a fan who started watching in 1980 and never stopped: the NWA and Jim Crockett Promotions, WCW, the UWF, the USWA, the AWA, the WWF and the independents, through to today's WWE, AEW and New Japan.</p>
-  <p>Cagematch tells you what the crowd thought. This site tells you why: one voice, one scale, and the context of having watched it the first time around.</p>
-  <p class="muted">A longer story is on the way.</p>
+<InfoPage title="About" box="Ringside since 1980" description="Who writes The Workrate Report: one fan who has watched wrestling since 1980, from the AWA and the territories to AEW and New Japan.">
+  <p>I started watching wrestling in 1980, when I was about six, and I never stopped. I watched it on whatever I could get: an antenna, then cable, then a dial-up modem, and now fiber. The Workrate Report is where I put all of it.</p>
+  <ol class="a-story">
+    {STORY.map(([when, head, text]) => <li><p class="a-when">{when}</p><h3>{head}</h3>{text.map((t) => <p set:html={linked(t)} />)}</li>)}
+  </ol>
+  <Fragment slot="more">
+    <Block id="online" title="Online the whole time" class="i-text"><div class="prose">
+      <p>I got on in the early days of the World Wide Web with AOL, CompuServe and any other free disc that would connect me, on a 14.4k modem. Then came 56k, DSL, cable and fiber. I was always on: reading, posting, hunting for news and buying tickets.</p>
+    </div></Block>
+    <Block id="favorites" title="My favorites" class="a-favs">
+      {FACES.map(([head, list]) => <><h3>{head}</h3><ul class="a-faces">{list.map((id) => <li><a href={`/wrestlers/${id}/`}><WrestlerPhoto slug={id} name={nameOf(id)} /><span>{nameOf(id)}</span></a></li>)}</ul></>)}
+      <h3>Favorite faction</h3>
+      <p>The <a href="/wrestlers/factions/four-horsemen/">Four Horsemen</a>, and the 1988 lineup above all: <Fragment set:html={linked('[[ric-flair]], [[arn-anderson]], [[tully-blanchard]] and [[barry-windham]], with J.J. Dillon.')} /></p>
+      <h3>Favorite NWA tag teams of the 1980s</h3>
+      <ul class="a-teams">{TEAMS.map((t) => <li set:html={linked(t)} />)}</ul>
+    </Block>
+    <Block id="why" title="Why this site" class="i-text"><div class="prose">
+      <p>Cagematch tells you what the crowd thought. This site tells you why: one voice, one scale, and the context of having watched it the first time around. Want to argue about it? <a href="/forum/">The forum is open</a>.</p>
+    </div></Block>
+  </Fragment>
 </InfoPage>
