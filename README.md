@@ -300,4 +300,4 @@ An independent fan site, not affiliated with any wrestling promotion.
 
 ## 📬 Contact
 
-**info@cybercoretech.net**: questions, corrections and takedown requests.
+**contact@workratereport.com**: questions and corrections. **copyright@workratereport.com**: takedown requests. **support@workratereport.com**: account help.

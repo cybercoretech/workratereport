@@ -7,7 +7,8 @@ export { ROOMS };
 
 export type Match = CollectionEntry<'matches'>;
 
-export const CONTACT = 'info@cybercoretech.net';
+/** Each one forwards to the owner (Cloudflare Email Routing). admin@ exists too, but stays off the site. */
+export const MAIL = { contact: 'contact@workratereport.com', support: 'support@workratereport.com', copyright: 'copyright@workratereport.com', mods: 'mods@workratereport.com', press: 'press@workratereport.com' } as const;
 /** The same page as the Cybercore footer (data/contact.json on the org site). */
 export const SUPPORT = 'https://buymeacoffee.com/cybercoretech';
 

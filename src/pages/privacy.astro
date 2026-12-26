@@ -1,6 +1,6 @@
 ---
 import InfoPage from '../components/InfoPage.astro';
-import { CONTACT } from '../lib/site';
+import { MAIL } from '../lib/site';
 ---
 <InfoPage title="Privacy" box="What we keep, and why" description="What The Workrate Report stores about members and visitors.">
   <p><strong>Visitors.</strong> The site has no ads or trackers. Your theme, effects and bell settings are saved only in your own browser.</p>
@@ -15,6 +15,6 @@ import { CONTACT } from '../lib/site';
   <p><strong>Sign-in cookie.</strong> We set one secure cookie to keep you signed in for up to 90 days. We store only a scrambled version of it, and signing out deletes it.</p>
   <p><strong>Profile visibility.</strong> You can make your profile public, members-only or private at any time from <a href="/account/">your account</a>.</p>
   <p><strong>Emails to support.</strong> Mail to support@workratereport.com passes through Cloudflare to our own inbox, and an automatic reply goes back to you. The site itself keeps no copy.</p>
-  <p><strong>Leaving.</strong> To delete your account and everything attached to it, posts included, email <a href={`mailto:${CONTACT}`}>{CONTACT}</a> from the address you signed in with.</p>
+  <p><strong>Leaving.</strong> To delete your account and everything attached to it, posts included, email <a href={`mailto:${MAIL.support}`}>{MAIL.support}</a> from the address you signed in with.</p>
   <p class="muted">Members must be 13 or older.</p>
 </InfoPage>

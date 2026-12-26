@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import BrandMark from '../components/BrandMark.astro';
 import HeaderMenu from '../components/HeaderMenu.astro';
-import { SECTIONS, CONTACT, matches } from '../lib/site';
+import { SECTIONS, MAIL, matches } from '../lib/site';
 import { short } from '../lib/describe';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -162,7 +162,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
       <button class="pyro-toggle" type="button" data-pyro-toggle aria-pressed="true">Pyro effects <span data-pyro-state>ON</span></button>
       <button class="pyro-toggle" type="button" data-bell-toggle aria-pressed="false">Ring bell on video play <span data-bell-state>OFF</span></button>
     </div>
-    <p class="drawer-contact">Corrections or questions: <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+    <p class="drawer-contact">Corrections or questions: <a href={`mailto:${MAIL.contact}`}>{MAIL.contact}</a></p>
   </aside>
 
   <dialog id="jump" class="jump" aria-label="Search and jump">
@@ -230,7 +230,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
       </section>
       <div class="footer-legal">
         <span>© {new Date().getFullYear()} The Workrate Report. Original writing and design.</span>
-        <span>Theme: <span data-active-theme>TEN POUNDS OF GOLD</span> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></span>
+        <span>Theme: <span data-active-theme>TEN POUNDS OF GOLD</span> · <a href={`mailto:${MAIL.contact}`}>{MAIL.contact}</a></span>
       </div>
     </div>
   </footer>
