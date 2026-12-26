@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://workrate-report.pages.dev',
+  site: 'https://workratereport.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
 });

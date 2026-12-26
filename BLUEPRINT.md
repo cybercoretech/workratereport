@@ -14,7 +14,7 @@ Status: **Blueprint v1.1** (2026-10-16). Phase 0 (brand) merged; Phase 1 (Astro 
 | Name | **The Workrate Report** |
 | Short mark | **WRW** (Workrate Report Wrestling) metal logo, chosen 2026-12-23. The site keeps the name The Workrate Report. |
 | Tagline | *By a fan. For the fans. Since 1980.* (owner's pick, 2026-12-23: this is a fan site, not only match ratings) |
-| Temporary home | `workrate-report.pages.dev` (Cloudflare Pages, free) |
+| Home | `workratereport.com` (Cloudflare Pages; `workrate-report.pages.dev` is the old address) |
 | Domain (later) | `workratereport.com`: unregistered as of 2026-10-16 (whois "No match"). `theworkratereport.com` is also free. |
 | Name checks | Web search found no wrestling site, podcast or newsletter named "The Workrate Report", and no trademark hits. A formal USPTO search is still worth doing before buying the domain. |
 
