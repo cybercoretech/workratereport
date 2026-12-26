@@ -45,8 +45,9 @@
   }
   const score = (r, word, note) => `<div class="t-score"><b>${r.score}/${r.of}</b><p><strong>${word}</strong>${note}</p></div>${bar(r.score, r.of)}`;
   function passed(r) {
-    put(`${score(r, 'You passed', `${r.pass} or more gets you through`)}${say(r.score === r.of ? 'Perfect score. I don’t see many of those.' : 'Clean match. You know your stuff.', 'Now tell me about yourself. Four quick ones, and none of them are graded.')}${row('<button type="button" class="btn">Keep going</button>')}`);
-    side.querySelector('button').addEventListener('click', () => about(0));
+    put(`${score(r, 'You passed', `${r.pass} or more gets you through`)}${say(r.score === r.of ? 'Perfect score. I don’t see many of those.' : 'Clean match. You know your stuff.', 'Now tell me about yourself. Four quick ones, and none of them are graded.')}${row('<button type="button" class="linkish" data-leave>Withdraw</button><button type="button" class="btn">Keep going</button>')}`);
+    leaving(side);
+    side.querySelector('.btn').addEventListener('click', () => about(0));
   }
   const mine = { roles: [], about: '', link: '', hours: '' };
   const STEPS = [
