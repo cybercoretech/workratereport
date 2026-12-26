@@ -2,6 +2,8 @@
 // The memories are theirs (quotes are their words, never invented); dates and results are checked.
 import { getCollection } from 'astro:content';
 import HISTORY from '../data/title-history.json';
+import PHOTOS from '../data/era-photos.json';
+import type { Photo } from './facts';
 
 const names = new Map((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
 export const nameOf = (id: string) => { const n = names.get(id); if (!n) throw new Error(`Eras: no wrestler page for "${id}"`); return n; };
@@ -10,17 +12,31 @@ export const linked = (t: string) => t
   .replace(/\[\[([a-z-]+)(?:\|([^\]]+))?\]\]/g, (_, id, as) => `<a href="/wrestlers/${id}/">${as ?? nameOf(id)}</a>`)
   .replace(/\{\{([a-z-]+)\|([^}]+)\}\}/g, '<a href="/promotions/$1/">$2</a>');
 
+/** Free photos for these pages: scripts/fetch-tribute-photos.mjs --eras. */
+export const eraPhoto = (id: string): Photo => {
+  const p = (PHOTOS as Record<string, Photo>)[id];
+  if (!p) throw new Error(`Eras: no photo "${id}"`);
+  return p;
+};
+export const allEraPhotos = () => Object.values(PHOTOS as Record<string, Photo>);
+
 /** Sort by `date`; `when` is what's shown if there is no one day. `me` is the owner's own line. */
-export interface Moment { date?: string; when?: string; title: string; text: string; me?: string }
+export interface Moment { date?: string; when?: string; title: string; text: string; me?: string; pic?: Pic }
+export interface Pic { id: string; alt: string }
+export interface Titles { belt: keyof typeof HISTORY; name: string; dates: string[]; mine?: string }
+/** One person's own part of an era. `id` is their wrestler page, if they have one. */
+export interface Star { id?: string; name: string; tag: string; text: string[]; me?: string; pic?: Pic }
 export interface Era {
-  id: string; pic: string; when: string; title: string; card: string; /** A promotion's logo, and whether it needs to be drawn in white */ logo?: string; white?: boolean;
+  id: string; pic: string; /** The photo `pic` was made from, if it is one */ cover?: string; when: string; title: string; card: string; /** A promotion's logo, and whether it needs to be drawn in white */ logo?: string; white?: boolean; /** Black letters with white details: swap the two */ flip?: boolean;
   story: { head?: string; text: string[] }[];
   there?: { src: string; alt: string; text: string[]; me?: string };
-  moments?: Moment[]; titles?: { belt: keyof typeof HISTORY; name: string; dates: string[]; mine?: string }; people?: string[];
+  /** The person at the center of it, start to finish. */
+  lead?: { id: string; title: string; short: string; intro: string[]; steps: Moment[] };
+  stars?: Star[]; women?: Star[]; gallery?: Pic[]; matches?: Moment[]; moments?: Moment[]; titles?: Titles[]; people?: string[];
 }
 
 /** The title changes an era page lists, read from the title history so the two can't disagree. */
-export function changes(t: NonNullable<Era['titles']>) {
+export function changes(t: Titles) {
   const reigns = HISTORY[t.belt].reigns as { champion: string; date: string; event: string | null; place: string | null }[];
   return t.dates.map((date) => {
     const r = reigns.find((x) => x.date === date && x.champion !== 'Vacant');
@@ -71,6 +87,113 @@ export const ERAS: Era[] = [
     ],
   },
   {
+    id: 'ecw', pic: 'ecw', cover: 'ecw-heyman', when: '1993 to 2001', title: 'ECW', logo: 'ecw', flip: true,
+    card: 'Paul E., The Franchise, Sabu, Sandman, Dreamer and RVD.',
+    story: [
+      { text: [
+        'You can’t tell this story without {{ecw|ECW}} and Paul E. A small promotion out of Philadelphia threw down a world title, called itself Extreme, and gave a home to people the big companies didn’t know what to do with.',
+        'So many awesome talents came through: Cactus Jack, [[eddie-guerrero|Eddie Guerrero]], Dean Malenko, [[chris-jericho|Chris Jericho]], [[rey-mysterio|Rey Mysterio]], the Dudley Boyz, the Eliminators, the Gangstas, Jerry Lynn, Tajiri, Super Crazy, Lance Storm and Justin Credible.'] },
+    ],
+    lead: {
+      id: 'paul-e', title: 'Paul E., from the Bronx to the end of ECW', short: 'Paul E.',
+      intro: ['Paul Heyman was born in the Bronx in 1965. His father was a lawyer who served in the Navy in World War II. His mother survived the Łódź Ghetto, Auschwitz and Bergen-Belsen. He has spoken with pride about both of them and about being Jewish.',
+        'On camera he became Paul E. Dangerously: loud, obnoxious, a phone in his hand, and impossible to ignore. Off camera he was already working out how to run a wrestling show.'],
+      steps: [
+        { date: '1978', when: 'Age 13', title: 'The kid with the camera', text: 'He starts photographing wrestling in New York City, and puts out his own newsletter, The Wrestling Times Magazine.' },
+        { date: '1980', when: '1980, age 14', title: 'Backstage at the Garden', text: 'He gets in touch with the WWF’s parent company, calls himself a photojournalist, and lands a press pass to Madison Square Garden.' },
+        { date: '1985', when: '1985, age 19', title: 'Studio 54', text: 'He goes from photographer to promoter at the club and puts on Wrestle Party ’85 there. [[bam-bam-bigelow|Bam Bam Bigelow]] makes his debut, and [[ric-flair|Ric Flair]] and [[dusty-rhodes|Dusty Rhodes]] show up.' },
+        { date: '1987-01-02', title: 'He becomes a manager', text: 'His first night managing, with a push from Bigelow. A month later in Florida he takes the name Paul E. Dangerously, from the Michael Keaton movie Johnny Dangerously. The mobile phone becomes his trademark, and sometimes his weapon.' },
+        { date: '1987-06', when: 'The late 1980s', title: 'Memphis, the AWA and Alabama', text: 'He feuds with [[jerry-lawler|Jerry Lawler]] in Memphis, takes the original Midnight Express to the {{awa|AWA}}, and learns to book beside Eddie Gilbert in Alabama.' },
+        { date: '1988', when: '1988', title: 'Midnight against Midnight', text: 'In {{jcp-nwa|Jim Crockett Promotions}} his Midnight Express, Dennis Condrey and Randy Rose, go after Jim Cornette’s, [[bobby-eaton|Bobby Eaton]] and Stan Lane. Then he moves to the desk and calls matches on TBS with Jim Ross.' },
+        { date: '1991', when: '1991 to 1992', title: 'The Dangerous Alliance', text: '[[rick-rude|Rick Rude]], [[arn-anderson|Arn Anderson]], [[bobby-eaton|Bobby Eaton]], Larry Zbyszko and a young [[steve-austin|Steve Austin]], all with Paul E. doing the talking. It’s a big part of {{wcw|WCW}} for all of 1992.' },
+        { date: '1993-01', when: 'Early 1993', title: 'Out of WCW', text: 'He clashes with the new boss, Bill Watts, and he’s gone. He sues the company, and it’s settled out of court.' },
+        { date: '1993-09', when: 'September 1993', title: 'He takes over in Philadelphia', text: 'He joins Tod Gordon’s Eastern Championship Wrestling to help people with their characters and promos. When Eddie Gilbert leaves, Paul E. gets the book. He’s 28.' },
+        { date: '1994-08-27', title: 'Eastern becomes Extreme', text: 'Only three people know what [[shane-douglas|Shane Douglas]] is about to do with the NWA title: Douglas, Gordon and Paul E. Soon the E stands for Extreme.' },
+        { date: '1995-05', when: 'May 1995', title: 'It’s all his', text: 'He buys out Gordon and owns ECW. That fall he hires an injured [[steve-austin|Steve Austin]] just to talk. Austin credits him as the man who taught him to cut a promo.' },
+        { date: '1997-04-13', title: 'Pay-per-view, at last', text: 'After about a year and a half of asking, ECW gets on pay-per-view with Barely Legal.', pic: { id: 'ecw-heyman', alt: 'Paul Heyman in a black leather jacket and cap, talking to the crowd from the ring with a microphone' } },
+        { date: '1999-08', when: 'August 1999', title: 'National TV', text: 'ECW on TNN starts. The show does well, but there’s hardly any money behind it, and the big companies keep signing his people away.' },
+        { date: '2001-01-13', title: 'The last show', text: 'TNN is gone and nobody else picks ECW up. The final show is in Pine Bluff, Arkansas. Paul E. is calling Raw with Jim Ross by March, and ECW closes in April. The bankruptcy papers list $8.9 million owed, a lot of it to the wrestlers.' },
+        { date: '2024-04', when: 'April 2024', title: 'Hall of Fame', text: 'He goes into the WWE Hall of Fame during WrestleMania weekend, back in Philadelphia.' },
+      ],
+    },
+    stars: [
+      { id: 'shane-douglas', name: 'Shane Douglas', tag: 'The Franchise', text: [
+        'Four times ECW champion, and the voice of the place. He held the world title for 385 days in his second run and 406 in his last, still the longest in ECW.',
+        'Douglas started the Triple Threat in 1995 with Dean Malenko. The later version put him with Chris Candido and [[bam-bam-bigelow|Bam Bam Bigelow]], and with Francine at his side.'],
+        me: 'The Franchise of ECW and one of the best heels of all time! Forget Dean Douglas.' },
+      { id: 'sabu', name: 'Sabu', tag: 'Homicidal, suicidal, genocidal', text: [
+        'Tables, chairs and no fear at all. In 1993 he held the World and TV titles at the same time. In 1997 he tore his arm open on barbed wire, asked for tape, wrapped it up and kept going.',
+        'His wars with [[taz|Taz]] and [[terry-funk|Terry Funk]] are ECW history, and so is his team with [[rob-van-dam|Rob Van Dam]].'], pic: { id: 'ecw-sabu', alt: 'Sabu walking past the fans at the rail after a match, blood on his face' } },
+      { id: 'the-sandman', name: 'The Sandman', tag: 'Beer, a cigarette and a Singapore cane', text: [
+        'He started out as a surfer in a wet suit. Then he lit a cigarette, picked up a cane and became ECW itself. Five times champion, a record, and he came to the ring through the crowd with Metallica’s “Enter Sandman” playing.',
+        'With [[raven|Raven]] it got personal: Raven turned Sandman’s own son, Tyler, against him.'], pic: { id: 'ecw-sandman-dreamer', alt: 'The Sandman and Tommy Dreamer posing in the ring in front of the crowd' } },
+      { id: 'tommy-dreamer', name: 'Tommy Dreamer', tag: 'The heart and soul of ECW', text: [
+        'He lost a caning match to Sandman in 1994, took his ten lashes, and asked for another. That was the night the crowd started to love him.',
+        'Then came [[raven|Raven]], two and a half years of losing to him, and beautiful Beulah, who left Raven for Dreamer.'], pic: { id: 'ecw-dreamer', alt: 'Tommy Dreamer driving Justin Credible to the mat in front of an ECW banner' } },
+      { id: 'rob-van-dam', name: 'Rob Van Dam', tag: 'The Whole F’n Show', text: [
+        'He beat [[bam-bam-bigelow|Bigelow]] for the TV title on April 4, 1998, and held it for 700 days. Nobody beat him for it: he got hurt and had to give it up.',
+        'He was never ECW World champion in the original company. That came in 2006: he beat [[john-cena|John Cena]] for the WWE title at One Night Stand, and two days later Paul E. handed him the revived ECW title too.'],
+        me: '“RVD 420 says I just smoked your ass!” I loved that.', pic: { id: 'ecw-rvd', alt: 'Rob Van Dam with his arms out, wearing the ECW Television title' } },
+      { id: 'taz', name: 'Taz', tag: 'The Human Suplex Machine', text: [
+        'The Tazmaniac dropped the act, picked up an orange towel and started throwing people. He called out [[sabu|Sabu]] for more than a year before they finally met at Barely Legal. World champion for 252 days in 1999.'], pic: { id: 'ecw-taz-sabu', alt: 'Taz throwing Sabu with a suplex' } },
+      { id: 'raven', name: 'Raven', tag: 'Quoth the Raven, nevermore', text: [
+        'He showed up in January 1995 with a grudge against [[tommy-dreamer|Dreamer]] and a flock of misfits, the Nest. Two world titles, and for two and a half years Dreamer couldn’t beat him one on one, until Raven’s last night.'] },
+      { id: 'terry-funk', name: 'Terry Funk', tag: 'The legend who came to help', text: [
+        'A former NWA champion who was ECW champion too by the end of 1993. At 52 he won it again, in the main event of the first pay-per-view.'] },
+      { name: 'Mike Awesome', tag: 'A giant who could fly', text: [
+        'A man that size had no business diving over the top rope, and he did it every night. Twice ECW World champion, with [[taz|Taz]] and Masato Tanaka on the other end of his best matches.'], pic: { id: 'ecw-awesome-dive', alt: 'Mike Awesome in the air, diving over the top rope to the floor' } },
+      { name: 'New Jack', tag: 'The Gangstas', text: [
+        'He came out with a trash can full of weapons, and his music never stopped playing. He and Mustafa beat the Eliminators for the tag titles in August 1996.'], pic: { id: 'ecw-new-jack', alt: 'New Jack in a No Limit shirt, standing beside a trash can' } },
+    ],
+    women: [
+      { name: 'Francine', tag: 'The Head Cheerleader', text: [
+        'She was selling life insurance when she saw a commercial for ECW’s wrestling school and signed up. She led the Pitbulls to the tag titles in September 1995, then crossed them in July 1996 to stand with [[shane-douglas|Shane Douglas]]. The Pitbulls answered by powerbombing her through a table.',
+        'She was in his corner until he left in 1999, and she got in the ring too, with Douglas against Dreamer and Beulah through late 1996 and into 1997.'], pic: { id: 'ecw-francine', alt: 'Francine with Chris Candido at an ECW show in 1998' } },
+      { name: 'Beulah McGillicutty', tag: 'The girl from summer camp', text: [
+        'She came in with [[raven|Raven]] to get even with [[tommy-dreamer|Dreamer]], and left with Dreamer. She took piledrivers and hit moonsaults. In September 1997 she beat Bill Alfonso in a match Paul E. called one of the most brutal in ECW history.',
+        'She and Dreamer got married for real in 2002.'] },
+      { name: 'Kimona Wanalaya', tag: 'Raven’s new girl', text: [
+        'Her first night was January 27, 1996, and [[raven|Raven]] won the world title with her beside him. In April she grabbed the microphone, told Dreamer she was the one seeing Beulah, and kissed her in the middle of the ring. Nobody in wrestling was doing that story in 1996.'] },
+      { name: 'Dawn Marie', tag: 'The three-week job that lasted', text: [
+        'She arrived in August 1998 for a three-week job with Lance Storm and was so good that Paul E. gave her a contract. She managed the Impact Players, Storm and Justin Credible, called matches on TNN, and stayed until ECW closed.'], pic: { id: 'ecw-dawn-marie', alt: 'Dawn Marie smiling, in a white crochet top' } },
+    ],
+    matches: [
+      { date: '1994-02-05', title: 'Terry Funk, Shane Douglas and Sabu', text: 'The Night the Line Was Crossed. A three-way for the title goes sixty minutes to a draw, and people start talking about a little promotion in Philadelphia.' },
+      { date: '1995-08-26', title: 'Eddie Guerrero and Dean Malenko', text: 'Two out of three falls, on the last night in ECW for both. It ends in a draw, and the fans say goodbye.' },
+      { date: '1997-04-13', title: 'Taz and Sabu', text: 'Barely Legal, more than a year in the making. [[taz|Taz]] makes [[sabu|Sabu]] give up.' },
+      { date: '1997-04-13', title: 'Terry Funk and Raven', text: 'The first pay-per-view main event. [[terry-funk|Funk]] beats [[raven|Raven]] and is a world champion again.' },
+      { date: '1997-08-09', title: 'Sabu and Terry Funk, Born to be Wired', text: 'Barbed wire instead of ropes. [[sabu|Sabu]] wins the title with his arm taped shut. He needed about 100 stitches.' },
+      { date: '1998-08', when: 'August 1998', title: 'Masato Tanaka and Mike Awesome', text: 'Heat Wave. The big man hits him with everything, and Tanaka keeps getting up and wins.' },
+      { date: '1999-05', when: '1999', title: 'Rob Van Dam and Jerry Lynn', text: 'Hardcore Heaven, no time limit. [[rob-van-dam|RVD]] keeps the TV title, and it’s so good that Paul E. puts it on TV.' },
+      { date: '1999-09-19', title: 'Taz, Mike Awesome and Masato Tanaka', text: 'Anarchy Rulz. Awesome walks in unannounced, and leaves with the title.' },
+      { date: '2000-03-12', title: 'Dusty Rhodes and Steve Corino', text: 'Living Dangerously. The “King of Old School” gets old school: a bloody bullrope match, and [[dusty-rhodes|Dusty]] wins it.' },
+    ],
+    moments: [
+      { date: '1994-08-27', title: 'The Franchise throws down the NWA title', text: '[[shane-douglas|Shane Douglas]] wins a tournament for the NWA World title, throws the belt to the mat and calls the NWA a dead promotion. He picks up the ECW belt and declares that one the world title.' },
+      { date: '1994-11', when: 'Late 1994', title: 'Sandman goes blind', text: 'In an “I Quit” match with [[tommy-dreamer|Dreamer]], a lit cigarette goes in [[the-sandman|Sandman]]’s eye. Dreamer drops everything to help him, and the whole locker room runs out. It was all part of the story.' },
+      { date: '1995-09', when: 'Fall 1995', title: 'Steve Austin finds his voice', text: 'Fired by WCW and too hurt to wrestle, [[steve-austin|Austin]] picks up a microphone. He makes fun of the Hulkster, and turns Nitro into “Monday NyQuil, where the big boys play with each other.” Stone Cold starts here.' },
+      { date: '1996-01', when: 'January 1996', title: '“I’m pregnant”', text: 'Beulah tells [[raven|Raven]] she’s having a baby, and that it’s [[tommy-dreamer|Dreamer]]’s. She walks out with Dreamer. It turned out there was no baby.' },
+      { date: '1996-02-03', title: 'The Eliminators take the tag titles', text: 'Saturn and Kronus beat [[mick-foley|Cactus Jack]] and Mikey Whipwreck, the first of three title wins.' },
+      { date: '1996-10-26', title: 'Raven goes too far', text: 'High Incident. The Nest ties [[the-sandman|Sandman]] to a cross. [[kurt-angle|Kurt Angle]], there as a guest, cuts ties with ECW, and Paul E. sends [[raven|Raven]] out to apologize to the crowd.' },
+      { date: '1997-02-24', title: 'ECW invades Raw', text: 'Sandman, Dreamer, Taz and the rest take over the Manhattan Center. [[tommy-dreamer|Dreamer]] wrestles with Beulah in his corner, and Paul E. argues with [[jerry-lawler|Jerry Lawler]] at the desk.' },
+      { date: '1997-06', when: 'June 1997', title: 'Dreamer finally beats Raven', text: 'Loser leaves town at Wrestlepalooza, and [[tommy-dreamer|Dreamer]] wins at last. He barely gets to enjoy it before Lawler, [[sabu|Sabu]] and [[rob-van-dam|RVD]] jump him.' },
+      { date: '1997-10-17', title: 'Look who’s here: Rick Rude', text: '[[rick-rude|Rick Rude]], five years after the Dangerous Alliance. ECW was full of nights like that, when somebody you never expected came through the curtain.', pic: { id: 'ecw-rude', alt: 'Rick Rude in an ECW ring on October 17, 1997' } },
+      { date: '2000-04-13', title: 'A WWF wrestler beats a WCW wrestler for the ECW title', text: 'Mike Awesome turns up on Nitro while he’s still ECW champion. Three days later [[taz|Taz]], by then in the WWF, comes back for one night in Indianapolis and takes the belt off him.', pic: { id: 'ecw-awesome', alt: 'Mike Awesome in the ring, staring down the crowd' } },
+      { date: '2000-04-22', title: 'Tommy Dreamer, champion for half an hour', text: 'The man who never wanted a title beats Taz for the big one at CyberSlam. Thirty minutes later Justin Credible takes it.' },
+    ],
+    titles: [
+      { belt: 'ecw-world', name: 'ECW World title', dates: ['1994-03-26', '1995-04-15', '1996-01-27', '1997-04-13', '1997-08-09', '1997-11-30', '1999-01-10', '1999-09-19', '2000-04-13', '2000-04-22', '2000-11-05', '2001-01-07'] },
+      { belt: 'ecw-tv', name: 'ECW TV title', dates: ['1995-04-08', '1996-06-22', '1996-07-13', '1997-06-07', '1998-03-01', '1998-04-04'] },
+      { belt: 'ecw-tag', name: 'ECW Tag Team titles', dates: ['1996-02-03', '1996-08-03', '1996-12-20', '1997-04-13', '1998-06-27'] },
+    ],
+    gallery: [
+      { id: 'ecw-rvd-frog-splash', alt: 'Rob Van Dam folded up in midair on a Five-Star Frog Splash, with a camera flash going off below him' },
+      { id: 'ecw-sabu-moonsault', alt: 'Sabu springing off the ropes into a moonsault on Rhino' },
+      { id: 'ecw-sabu-table', alt: 'Sabu in the air above Rhino, with a table leaning in the corner' },
+    ],
+    people: ['shane-douglas', 'sabu', 'the-sandman', 'tommy-dreamer', 'rob-van-dam', 'taz', 'raven', 'terry-funk', 'bam-bam-bigelow', 'mick-foley'],
+  },
+  {
     id: 'attitude', pic: 'attitude', when: '1997 to 2002', title: 'The Attitude Era', logo: 'wwf', white: true,
     card: 'Austin, McMahon, The Rock, Mankind. And my ticket to Raw.',
     story: [
@@ -94,7 +217,7 @@ export const ERAS: Era[] = [
       { date: '2000-08-27', title: 'Tables, ladders and chairs', text: '[[edge|Edge]] and [[christian|Christian]], the [[jeff-hardy|Hardys]] and the Dudleys at SummerSlam, in the first TLC match.' },
       { date: '2001-04-01', title: 'WrestleMania X-Seven', text: '[[steve-austin|Austin]] beats [[the-rock|The Rock]] in Houston, about a week after the WWF bought WCW.' },
     ],
-    titles: { belt: 'wwe-championship', name: 'WWF Championship', mine: '1999-01-26', dates: ['1997-11-09', '1998-03-29', '1998-06-28', '1998-11-15', '1998-12-29', '1999-01-26', '1999-03-28', '2000-01-03', '2000-06-25', '2000-10-22', '2001-04-01', '2001-12-09'] },
+    titles: [{ belt: 'wwe-championship', name: 'WWF Championship', mine: '1999-01-26', dates: ['1997-11-09', '1998-03-29', '1998-06-28', '1998-11-15', '1998-12-29', '1999-01-26', '1999-03-28', '2000-01-03', '2000-06-25', '2000-10-22', '2001-04-01', '2001-12-09'] }],
     people: ['steve-austin', 'the-rock', 'mick-foley', 'undertaker', 'triple-h', 'kane', 'shawn-michaels', 'kurt-angle', 'jeff-hardy', 'edge'],
   },
   {

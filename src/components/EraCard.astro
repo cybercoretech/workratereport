@@ -5,5 +5,5 @@ interface Props { era: Era }
 const { era } = Astro.props;
 ---
 <li class="e-card"><a href={`/eras/${era.id}/`}><img class="e-bg" src={`/eras/${era.pic}.webp`} width="1400" height="500" alt="" loading="lazy" decoding="async" />
-  {era.logo && <img class:list={['e-logo', era.white && 'is-white']} src={`/promotions/${era.logo}.png`} alt="" loading="lazy" />}
+  {era.logo && <img class:list={['e-logo', era.white && 'is-white', era.flip && 'is-flip']} src={`/promotions/${era.logo}.png`} alt="" loading="lazy" />}
   <span class="e-in"><small>{era.when}</small><b>{era.title}</b><span>{era.card}</span></span></a></li>

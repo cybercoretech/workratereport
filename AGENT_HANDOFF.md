@@ -283,6 +283,10 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - IWA Mid-South, ROH ("I watched all of it") and Bullet Club through the Firing Squad were asked for by the owner; title facts come from `title-history.json`, the rest from Wikipedia. El Generico stays unlinked (masked).
 - **Eras** (`feat/eras`): the story is now nine picture cards on `/about/`, each opening `/eras/<id>/`. Everything is in `src/lib/eras.ts`: story, `there` (a keepsake), `moments`, `titles` (dates looked up in `title-history.json`, the build fails if one is wrong) and `people`. Only the Attitude Era has all of them; the owner sends memories for the rest. `me` lines are the owner's exact words. They lead, we check dates. Booker T belongs to WCW and the Monday night war, not the Attitude Era.
 - Era pictures: `brand/tools/avatars/make_eras.py` (4 threads, so it doesn't load the owner's computer). No free photos of these eras turned up on Commons.
+- **ECW** (`feat/ecw-era`, `/eras/ecw/`): the first era with every part: `lead` (Paul E.'s story, the centerpiece), `stars`, `women`, `matches`, `moments`, `gallery` and three title lists. Other eras can use the same fields.
+- Era photos: picks in `src/data/era-picks.json`, then `node scripts/fetch-tribute-photos.mjs --eras`. Free licenses only; it writes the credits. If Wikimedia answers 429, wait the ten minutes it asks for. The top picture was made from `ecw-heyman` (cropped, faded on the left), so the page says so.
+- Owner's calls on ECW: the Triple Threat line is "Douglas started the Triple Threat in 1995 with Dean Malenko" and stops there. No bikini pictures: ringside and character photos only.
+- RVD was TV champion in the original ECW and got the revived world title in 2006, from WWE. The NWA belt was thrown down in the ring; no source has it in the garbage.
 - Wanted from the owner: more live shows, favorite moments in their own words.
 
 ## Owner's queue (2026-12-23), after the photos/Titantron PR

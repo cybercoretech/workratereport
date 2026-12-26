@@ -1,0 +1,6 @@
+---
+// A photo on an era page, with who took it right below, as its license asks.
+import { eraPhoto, type Pic } from '../lib/eras';
+const { id, alt } = Astro.props as Pic, p = eraPhoto(id);
+---
+<figure class="a-photo"><img src={p.src} width={p.width} height={p.height} alt={alt} loading="lazy" decoding="async" /><figcaption>Photo: <a href={p.source} rel="noopener" target="_blank">{p.credit}</a>, {p.license_url ? <a href={p.license_url} rel="license noopener" target="_blank">{p.license}</a> : p.license}</figcaption></figure>

@@ -1,0 +1,9 @@
+---
+// People on an era page who get their own part: a photo, who they were and what they did.
+import EraPhoto from './EraPhoto.astro';
+import WrestlerPhoto from './WrestlerPhoto.astro';
+import { linked, type Star } from '../lib/eras';
+interface Props { list: Star[] }
+const { list } = Astro.props;
+---
+<div class="a-stars">{list.map((x) => <article class={x.pic || x.id ? undefined : 'is-plain'}>{x.pic ? <EraPhoto {...x.pic} /> : x.id && <WrestlerPhoto slug={x.id} name={x.name} />}<div><h3>{x.id ? <a href={`/wrestlers/${x.id}/`}>{x.name}</a> : x.name}</h3><p class="a-tag">{x.tag}</p>{x.text.map((t) => <p set:html={linked(t)} />)}{x.me && <blockquote>{x.me}</blockquote>}</div></article>)}</div>
