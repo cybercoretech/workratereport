@@ -134,6 +134,9 @@ test('turning someone down deletes what they wrote, and they can come back in 30
 test('anyone can withdraw or leave, and then nothing is kept', async () => {
   seed(); await apply('ann'); await signed('bob');
   for (const who of ['ann', 'bob']) { assert.equal((await act(who, 'leave')).state, 'new'); assert.equal(row(who), undefined); }
+  join('dan'); await quiz('dan', 9);
+  assert.equal((await act('dan', 'leave')).state, 'new', 'also after the quiz, before applying');
+  assert.equal(row('dan'), undefined);
   join('cat'); await quiz('cat', 2);
   assert.equal((await act('cat', 'leave')).status, 409, 'leaving isn’t a way around the wait');
 });

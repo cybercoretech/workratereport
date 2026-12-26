@@ -65,7 +65,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       return show();
     }
     case 'leave': {
-      const gone = await env.DB.prepare("DELETE FROM tryouts WHERE member = ?1 AND state IN ('applied', 'offered', 'signed') RETURNING member").bind(me.id).first();
+      const gone = await env.DB.prepare("DELETE FROM tryouts WHERE member = ?1 AND state IN ('passed', 'applied', 'offered', 'signed') RETURNING member").bind(me.id).first();
       return gone ? show() : moved();
     }
   }
