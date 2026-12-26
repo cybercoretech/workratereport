@@ -213,6 +213,14 @@ Picture credit: the House rules, the note after adding a picture and the formatt
 - `robots.txt` allows `/api/forum` so search engines can draw forum pages; the rest of `/api/` stays closed.
 - The scrolling strip under the header is gone (owner found it annoying). Latest matches are in the footer; On this day is a box on the main page.
 
+## The neon board (owner's pick 2026-12-25)
+The forum look with the navbar's parts, from three mockups (A neon board, B terminal, C chrome). Shared styles only, so every page inside `Board.astro` gets it.
+- **Tokens** in `forum.css`, one set per style: `--b-line` (red/gold/blue light line), `--b-tab`, `--b-tab-text`, `--b-tab-edge`, `--b-bar`, `--b-glow`, and `--cut` (cut corners). "2003 blue" has the same shapes in its own colors.
+- Menus are slanted tabs, title bars and buttons use the display font, `.p-block` has cut corners. Buttons take their fill from `--btn` (the slanted plate is `::before`). Nothing moves by itself.
+- `tests/neon.test.mjs` holds the rules.
+- **Known, older:** the closed navbar menu (`.mega`) sticks out 3px for a moment while a window is resized to 1280px. It was there before this work.
+- **Next:** 2) the old-format pages (About, Contact, Privacy, Current, Promotions, DNA, Watch, Lists, Columns, Search, profiles) into the board, tributes stay quiet; 3) hero cards, icons and link pictures per section.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.
