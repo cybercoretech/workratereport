@@ -59,7 +59,7 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **DNA launch pairs:** MJF ↔ Ric Flair (flagship), Cody Rhodes ↔ Dusty Rhodes.
 - **MJF ↔ Flair is filled in (2026-12-24, `feat/dna-mjf-flair`)** with documented facts only. Every card needs a source link (`tape`, `charges`, `groups`, `threads`, `quotes` in the frontmatter; `tests/dna.test.mjs` checks it). "The gold" is built from the title histories. The verdict stays empty for the owner. Left out on purpose: legal and personal matters outside the ring, and the 1986 bat attack on Dusty Rhodes, which was the Andersons, Blanchard and Dillon, not Flair. Cody ↔ Dusty can use the same fields.
 - **Launch matches:** the original 10 minus open slots 5–6, plus Savage–Steamboat WM3 and Bret–Austin WM13.
-- **Contact:** info@cybercoretech.net.
+- **Contact:** `MAIL` in `src/lib/site.ts` (contact@, support@, copyright@, mods@, press@ workratereport.com).
 - **Promotions:** ECW added to the Vault, ROH to the modern side; then (user, 2026-10-16) NXT, MLW, GCW, HOG, West Coast Pro, PWG, RevPro, Progress, CZW, CMLL, NWA and Evolve. 26 in all, each with a `/promotions/<slug>/` page. `tier: major | independent` drives the page sections. The modern `nwa` is Billy Corgan's NWA; the 1980s NWA stays `jcp-nwa`.
 - **Logos:** only free-license Commons logos (WWE, AEW, ROH, GCW, JCP, WCW); everyone else gets the site's own name badge, never a copy of their artwork. Logos sit on a light plate so dark marks stay visible.
 - **Official photos where no free one exists** (user, 2026-12-24): 12 wrestlers, `src/data/official-photos.json`, fair use, taken from the promotion's own site. Free Commons photos stay first choice.
@@ -236,7 +236,6 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 
 - `/support/` links to Buy Me a Coffee (`SUPPORT` in `src/lib/site.ts`, the same page as the Cybercore footer). A plain link on purpose: no widget, so nothing loads from their site.
 - Before any ads or shop links: update the privacy page, deal with the fair-use pictures, and keep ads off title pages, the forum and the tributes.
-- `CONTACT` in `src/lib/site.ts` moves to an @workratereport.com address once the owner's email forwarding is tested.
 
 ## Support email (2026-12-25)
 

@@ -16,7 +16,7 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
 ---
 <BoardPage title="Photo credits" description="Authors and licenses for every photo on The Workrate Report." section="/about/" trail={[["About", "/about/"], ["Photo credits"]]}>
   <Block id="photos" title="Wrestler photos">
-  <p>Most wrestler photos come from <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> and are used under the free licenses shown. Birth and career facts come from <a href="https://www.wikidata.org/" rel="noopener" target="_blank">Wikidata</a> (CC0). The photos here are resized copies, and each one stays under its original license. If you took one of these photos and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a>.</p>
+  <p>Most wrestler photos come from <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> and are used under the free licenses shown. Birth and career facts come from <a href="https://www.wikidata.org/" rel="noopener" target="_blank">Wikidata</a> (CC0). The photos here are resized copies, and each one stays under its original license. If you took one of these photos and want it changed or removed, email <a href="mailto:copyright@workratereport.com">copyright@workratereport.com</a>.</p>
   <div class="credits-grid">
     {photos.map(({ slug, photo }) => (
       <div class="credit-item">
@@ -27,7 +27,7 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
   </div>
   </Block>
   <Block id="official" title="Official photos">
-  <p>Nobody has shared a free photo of these wrestlers yet, so we show one small picture of each from their promotion. <b>These belong to the promotions named and are not free to reuse.</b> They are cropped, some have the background changed, and they appear only to identify the wrestler, which we believe is fair use. We will switch to a free photo when there is one. If you own one and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a> and we will take it down.</p>
+  <p>Nobody has shared a free photo of these wrestlers yet, so we show one small picture of each from their promotion. <b>These belong to the promotions named and are not free to reuse.</b> They are cropped, some have the background changed, and they appear only to identify the wrestler, which we believe is fair use. We will switch to a free photo when there is one. If you own one and want it changed or removed, email <a href="mailto:copyright@workratereport.com">copyright@workratereport.com</a> and we will take it down.</p>
   <div class="credits-grid">
     {officials.map(({ slug, photo }) => (
       <div class="credit-item">
@@ -60,7 +60,7 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
   </div>
   </Block>
   <Block id="belts" title="Title belts">
-  <p>The belt designs, and most of these pictures, belong to the promotions named. <b>Unless a license is shown they are not free to reuse.</b> We show one small picture of each belt, with the background changed, to identify the title its page is about, which we believe is fair use. We are not affiliated with any promotion. If you own one and want it changed or removed, email <a href="mailto:info@cybercoretech.net">info@cybercoretech.net</a> and we will take it down. The WRW belt is our own artwork.</p>
+  <p>The belt designs, and most of these pictures, belong to the promotions named. <b>Unless a license is shown they are not free to reuse.</b> We show one small picture of each belt, with the background changed, to identify the title its page is about, which we believe is fair use. We are not affiliated with any promotion. If you own one and want it changed or removed, email <a href="mailto:copyright@workratereport.com">copyright@workratereport.com</a> and we will take it down. The WRW belt is our own artwork.</p>
   <div class="credits-grid">
     {allBelts.map(({ t, belt }) => (
       <div class="credit-item">
