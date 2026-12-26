@@ -95,5 +95,8 @@ export const publicMember = (m: Member) => ({
 // The bot's own face, the-ref, isn't here: nobody else may wear it.
 export const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
 
+/** The extra ones that come with a Front Row seat. */
+export const FRONT_AVATARS = ['rocker', 'cowboy', 'ghoul', 'queen', 'punk', 'beast'];
+
 /** Same-origin path only: blocks open redirects. */
 export const safeReturn = (v: string | null) => (v && /^\/(?!\/)[\w\-./?=&%#]*$/.test(v) ? v : '/');

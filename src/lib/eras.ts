@@ -1,6 +1,7 @@
 // The eras the owner lived through: the cards on the About page and the page behind each one.
 // The memories are theirs (quotes are their words, never invented); dates and results are checked.
 import { getCollection } from 'astro:content';
+import EARLY from '../data/early.json';
 import HISTORY from '../data/title-history.json';
 import PHOTOS from '../data/era-photos.json';
 import type { Photo } from './facts';
@@ -34,6 +35,12 @@ export interface Era {
   lead?: { id: string; title: string; short: string; intro: string[]; steps: Moment[] };
   stars?: Star[]; women?: Star[]; gallery?: Pic[]; matches?: Moment[]; moments?: Moment[]; titles?: Titles[]; people?: string[];
 }
+
+/** The day an era opens to everyone, or nothing if it's open. New pages go in data/early.json for a week: { "ecw": "2027-01-10T00:00:00-08:00" }. */
+export const opens = (era: Era) => {
+  const at = (EARLY as Record<string, string>)[era.id];
+  return at && Date.parse(at) > Date.now() ? new Date(at).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'long', day: 'numeric' }) : undefined;
+};
 
 /** The title changes an era page lists, read from the title history so the two can't disagree. */
 export function changes(t: Titles) {

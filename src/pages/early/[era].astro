@@ -1,0 +1,8 @@
+---
+// A new era page before it opens to everyone. functions/early/[[path]].ts decides who gets it.
+import EraPage from '../../components/EraPage.astro';
+import { ERAS, opens } from '../../lib/eras';
+export const getStaticPaths = () => ERAS.filter(opens).map((era) => ({ params: { era: era.id }, props: { era } }));
+const { era } = Astro.props;
+---
+<EraPage era={era} early />

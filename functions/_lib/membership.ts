@@ -1,11 +1,11 @@
 // Memberships. Stripe holds the cards, the payments and the receipts. The site keeps a copy of each
 // subscription's state, and always asks Stripe for it: nothing in a browser or a message is taken at its word.
 import type { Env } from './env';
-import { now, type Member } from './members';
+import { FRONT_AVATARS, now, type Member } from './members';
 
 export const SEATS: Record<string, { name: string; prices: Record<string, number> }> = {
   ringside: { name: 'Ringside', prices: { month: 300 } },
-  front: { name: 'Front Row', prices: { month: 500, year: 5000 } },
+  front: { name: 'Front Row', prices: { month: 500, year: 4500 } },
 };
 export const FOUNDERS = 50;
 /** How long a seat outlives its paid time while Stripe retries a card. */
@@ -72,12 +72,21 @@ export async function refresh(env: Env, id: string) {
       WHERE live < excluded.live OR (live = excluded.live AND checked <= excluded.checked AND (subscription = excluded.subscription OR excluded.status IN ${ALIVE}))`)
       .bind(member, live, s.customer, id, plan, item.price.recurring?.interval ?? 'month', item.price.unit_amount, s.status, item.current_period_end, s.cancel_at_period_end || s.cancel_at ? 1 : 0, asked),
     env.DB.prepare(`UPDATE memberships SET since = ?2, seat = (SELECT COALESCE(MAX(x.seat), 0) + 1 FROM memberships x WHERE x.live = memberships.live) WHERE member = ?1 AND seat IS NULL AND status IN ${ALIVE}`).bind(member, now()),
+    // No Front Row seat anymore: an avatar that came with it goes back to the belt.
+    env.DB.prepare(`UPDATE members SET avatar = 'preset:belt', updated = ?2 WHERE id = ?1 AND role != 'admin' AND avatar IN (${FRONT_AVATARS.map((a) => `'preset:${a}'`).join(', ')})
+      AND NOT EXISTS (SELECT 1 FROM memberships WHERE member = ?1 AND plan = 'front' AND status IN ${ALIVE})`).bind(member, now()),
   ]);
 }
 
 export interface Seat { customer: string; subscription: string; plan: string; per: string; amount: number; status: string; until: number; ending: number; seat: number | null; since: number | null; shown: number }
 export const seatOf = (env: Env, me: Member) => env.DB.prepare('SELECT * FROM memberships WHERE member = ?1 AND live = ?2').bind(me.id, Number(isLive(env))).first<Seat>();
 export const holds = (s: Seat | null) => Boolean(s && alive(s.status) && s.until > now() - GRACE);
+/** Front Row's extras. The owner has them all. */
+export const frontRow = async (env: Env, me: Member) => {
+  if (me.role === 'admin') return true;
+  const s = await seatOf(env, me);
+  return holds(s) && s?.plan === 'front';
+};
 /** The same test in SQL, for a memberships row called x. */
 export const paidUp = (env: Env) => `x.live = ${Number(isLive(env))} AND x.status IN ${ALIVE} AND x.until > ${now() - GRACE}`;
 export const shownSeat = (s: Seat | null) => s && {

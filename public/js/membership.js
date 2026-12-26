@@ -4,7 +4,7 @@
   const box = document.querySelector('[data-membership]');
   if (!box) return;
   const M = window.WRMember, { json, esc } = M, view = box.dataset.membership, $ = (s) => box.querySelector(s), all = (s) => box.querySelectorAll(s);
-  const OPTIONS = [['front', 'month', 5, 'Front Row, $5 a month'], ['front', 'year', 50, 'Front Row, $50 a year. Two months free'], ['ringside', 'month', 3, 'Ringside, $3 a month']];
+  const OPTIONS = [['front', 'month', 5, 'Front Row, $5 a month'], ['front', 'year', 45, 'Front Row, $45 a year. Three months free'], ['ringside', 'month', 3, 'Ringside, $3 a month']];
   const NAME = { front: 'Front Row', ringside: 'Ringside' }, OOPS = 'No connection. Try again.';
   const day = (d) => d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }), at = (t) => day(new Date(t * 1000));
   const send = (body) => json('/api/membership', { method: 'POST', body: JSON.stringify(body) }).catch(() => ({ error: OOPS }));

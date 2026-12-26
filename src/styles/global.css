@@ -759,6 +759,8 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 .avatar-pick label { position: relative; cursor: pointer; }
 .avatar-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0; }
 .avatar-pick img { border-radius: 14px; border: 3px solid transparent; transition: transform .15s, border-color .15s; }
+.avatar-front{margin-top:10px}
+.avatar-front input:disabled + img { opacity: .55; cursor: not-allowed; }
 .avatar-pick input:checked + img { border-color: var(--gold); transform: scale(1.06); }
 .avatar-pick input:focus-visible + img { outline: 2px solid var(--gold); outline-offset: 2px; }
 .member-head { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }

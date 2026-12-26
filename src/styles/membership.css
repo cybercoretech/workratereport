@@ -84,3 +84,7 @@
 .board .mb-s-main .mb-s-line{max-width:40%}.mb-fans+.mb-go{margin-top:20px}
 [data-membership] .p-block h2{margin:0}
 @media(max-width:560px){.board .mb-s-main .mb-s-line{max-width:64%}}
+.mb-six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.board .mb-six li{display:block;padding:0 0 10px;border:1px solid var(--line);background:var(--b-row);text-align:center;font-weight:700}
+.mb-six img{display:block;width:100%;height:auto;margin-bottom:10px}
+@media(max-width:860px){.mb-six{grid-template-columns:repeat(3,minmax(0,1fr))}}
