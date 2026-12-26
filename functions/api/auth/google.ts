@@ -6,8 +6,10 @@ import { allow, now, randomToken, safeReturn, sha256 } from '../../_lib/members'
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return fail(503, 'Google sign-in is not configured yet.');
-  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
-  if (!(await allow(env, `auth:${ip}`, 20, 600))) return fail(429, 'Too many sign-in attempts. Try again in a few minutes.');
+  // Counted against a scrambled address, never the address itself. Counts older than a day go.
+  const who = await sha256(`auth:${env.SESSION_SECRET}:${request.headers.get('cf-connecting-ip') ?? ''}`);
+  await env.DB.prepare("DELETE FROM rate_limits WHERE bucket > 'auth:' AND bucket < 'auth;' AND window < ?1").bind(now() - 86400).run();
+  if (!(await allow(env, `auth:${who}`, 20, 600))) return fail(429, 'Too many sign-in attempts. Try again in a few minutes.');
   const url = new URL(request.url);
   const state = randomToken(24), verifier = randomToken(48), browser = randomToken(24);
   const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));

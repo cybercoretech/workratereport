@@ -12,4 +12,5 @@ const WHO = [
 <InfoPage title="Contact" box="Get in touch" description="How to reach The Workrate Report about a correction, a photo, a match we missed or anything else.">
   <p>Pick the address that fits, and it gets to the right place faster. For a quick answer, try <a href="/help/">Help</a> first.</p>
   {WHO.map(([what, mail]) => <p><strong>{what}</strong><br /><a href={`mailto:${mail}`}>{mail}</a></p>)}
+  <p><strong>Want to help build the site?</strong><br /><a href="/join/">Try out for the team</a></p>
 </InfoPage>

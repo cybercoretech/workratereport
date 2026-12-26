@@ -263,6 +263,12 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Needs migration `0008_tryouts.sql` BEFORE the merge, because the forum reads `tryouts` for the team badge.
 - Ideas the owner liked for later: a monthly WRW Tag Team belt for the best contributor (no belt art yet), and the Open Challenge.
 
+## Info pages (checked 2026-12-26)
+
+- `tests/site-info.test.mjs` fails when a page starts loading from a new outside company: name it on the privacy page, and change the "Last updated" date there.
+- Never store a raw network address. `auth/google.ts` and `help.ts` hash it first.
+- Open owner jobs: register a copyright agent with the US Copyright Office (needed for the legal shelter for members' pictures), and add a DMARC record for the domain.
+
 ## Owner's queue (2026-12-23), after the photos/Titantron PR
 
 0. **WRW rebrand:** merged and live (PR #10). Tagline: "By a fan. For the fans. Since 1980." Describe the site as a fan site, not a match-rating site. Everything is drawn by `brand/tools/make_wrw.py` (masters in `brand/wrw/`). The owner rejected flat vector, clip-art and Blender-chrome looks; new art must use the same metal finish. White River Wrestling (Indiana) also uses the initials WRW, so keep the full name with the logo.

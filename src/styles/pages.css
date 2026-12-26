@@ -66,3 +66,4 @@
 .board .search-box .pagefind-ui__result-title { font-weight: 400; }
 @media (max-width: 819px) { .d-top .dna-pair { grid-template-columns: 1fr 1fr; gap: 10px; } .d-top .dna-pair > :not(.dna-side) { display: none; } .board .d-top .wphoto { width: 100%; } }
 @media (max-width: 640px) { .board :is(.tron, .tron-band) { margin-inline: -10px; } .board .tron { margin-top: -14px; } .board :is(.tron, .tron-band) .wrap { padding-inline: 14px; } }
+.i-text ul { margin: 0 0 14px; padding-left: 22px; list-style: disc; } .i-text li { margin-bottom: 4px; }
