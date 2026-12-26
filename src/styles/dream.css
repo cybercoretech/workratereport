@@ -1,0 +1,72 @@
+/* The dream match bracket (/dream/). The photo cards are dark in every theme, like the pictures on them. */
+.dm-head { margin: 0 0 6px; padding: 34px 28px 28px; background: linear-gradient(100deg, #0d2a55, #120c1c 42%, #1b0b10 58%, #6a1020); text-align: center; }
+.board .dm-head h1 { margin: 0 0 10px; font-size: clamp(38px, 7vw, 80px); line-height: 1; color: #fff; }
+.board .dm-head p { max-width: 62ch; margin: 0 auto; font-size: 17px; line-height: 1.6; color: #f0eadd; }
+.dm-state { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; margin: 20px 0 6px; color: var(--soft); }
+.board .dm-state h2 { margin: 0 auto 0 0; font-size: 28px; line-height: 1; }
+.dm-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.board .dm-cols h3 { margin: 14px 0 12px; padding-bottom: 6px; border-bottom: 4px solid #3f7fd9; font: 400 24px/1.1 var(--display); text-transform: uppercase; }
+.board .dm-cols h3.is-classic { border-color: #c8102e; text-align: right; }
+
+.duel { margin-bottom: 20px; border: 1px solid var(--line); background: var(--b-row); }
+.dm-foot { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 14px; }
+.dm-foot p { margin: 10px 0; } .dm-foot > :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; }
+.dm-faces { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: #0b0a0e; }
+.dm-side { position: relative; display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 5 / 6; overflow: hidden; background: #0b0a0e; color: #fff; }
+button.dm-side { cursor: pointer; }
+.dm-side img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: filter .2s, scale .3s; }
+button.dm-side:hover img { scale: 1.04; }
+.dm-side::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(#0000, #000d); }
+.dm-side:focus-visible { outline: 3px solid #ffd46b; outline-offset: -3px; }
+.dm-name { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 10px; font: 400 clamp(21px, 2.4vw, 31px)/1 var(--display); text-transform: uppercase; text-align: left; overflow-wrap: break-word; }
+.dm-pct { position: absolute; z-index: 1; left: 12px; bottom: clamp(40px, 4vw, 50px); padding: 4px 9px; background: #0b0a0ee6; font: 400 28px/1 var(--display); }
+.dm-side:last-child .dm-name { text-align: right; } .dm-side:last-child .dm-pct { left: auto; right: 12px; }
+.dm-side.is-on { box-shadow: inset 0 0 0 4px #e2b84a; } .dm-side.is-on img { position: relative; z-index: -1; } .dm-side.is-on { isolation: isolate; } .is-on .dm-pct { color: #ffd46b; }
+.dm-side.is-off img { filter: grayscale(.85) brightness(.6); }
+.dm-vs { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 54px; height: 54px; border: 2px solid #e2b84a; border-radius: 50%; background: #0b0a0e; color: #ffd46b; font: 400 23px/1 var(--display); text-transform: uppercase; }
+.dm-bar { height: 8px; background: #c8102e; } .dm-bar i { display: block; height: 100%; border-right: 3px solid #fff; background: #3f7fd9; }
+.duel.is-big .dm-side { aspect-ratio: 1; } .is-big .dm-name { left: 22px; right: 22px; bottom: 18px; font-size: clamp(28px, 6vw, 66px); } .is-big .dm-side img { object-position: 50% 8%; }
+.is-big .dm-vs { width: clamp(64px, 10vw, 110px); height: clamp(64px, 10vw, 110px); font-size: clamp(28px, 5vw, 50px); } .is-big .dm-pct { left: 22px; bottom: clamp(58px, 8vw, 100px); font-size: 44px; } .is-big .dm-side:last-child .dm-pct { right: 22px; }
+.dm-talk { display: grid; gap: 10px; padding: 0 14px 14px; } .dm-talk textarea { width: 100%; }
+.dm-call { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 0 14px 14px; } .dm-call label { flex: 1 1 100%; }
+.dm-msg { margin: 0; font-size: 14px; } .dm-msg:empty { display: none; }
+
+.dm-tree { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); gap: 14px; align-items: center; padding: 20px 16px; border: 1px solid var(--line); background: var(--b-row); }
+.dm-half { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px; gap: 16px; height: 480px; } .dm-half.is-right { grid-template-columns: 64px 64px minmax(0, 1fr); }
+.is-right .dm-r0 { order: 3; } .is-right .dm-r1 { order: 2; }
+.dm-r { display: grid; align-items: center; }
+.dm-slot { display: flex; gap: 10px; align-items: center; height: 50px; padding-right: 8px; border: 1px solid var(--line); background: var(--b-cat); font-size: 14px; line-height: 1.25; overflow: hidden; }
+.dm-slot img { flex: none; width: 46px; height: 48px; object-fit: cover; object-position: 50% 0; }
+.is-right .dm-r0 .dm-slot { flex-direction: row-reverse; padding: 0 0 0 8px; text-align: right; }
+:is(.dm-r1, .dm-r2, .dm-mid) .dm-slot { width: 64px; height: 78px; padding: 0; border-color: var(--gold); } :is(.dm-r1, .dm-r2, .dm-mid) .dm-slot img { width: 100%; height: 100%; }
+.dm-slot.is-empty { border: 1px dashed var(--line) !important; background: none; }
+.dm-slot.is-out img { opacity: .5; filter: grayscale(1); } .dm-r0 .is-out b { color: var(--soft); text-decoration: line-through; }
+.dm-mid { display: grid; justify-items: center; gap: 8px; text-align: center; } .dm-mid > img { width: 150px; height: auto; } .dm-mid > b { font: 400 26px/1 var(--display); text-transform: uppercase; } .dm-mid > div { display: flex; gap: 8px; }
+
+.dm-champ { display: grid; grid-template-columns: 260px minmax(0, 1fr) 300px; gap: 28px; align-items: center; margin: 14px 0; padding-right: 28px; background: radial-gradient(70% 130% at 70% 50%, #7a5510, #150d05 75%); color: #fff; }
+.dm-champ > img:first-child { width: 260px; height: 320px; object-fit: cover; object-position: 50% 0; } .dm-champ > img:last-child { width: 100%; height: auto; }
+.board .dm-champ h2 { margin: 6px 0 12px; font-size: clamp(38px, 6vw, 72px); line-height: 1; color: #ffd46b; } .board .dm-champ p { margin: 0; font-size: 17px; color: #fff; }
+
+.dm-desk .dm-cols { gap: 14px 26px; } .dm-desk ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .dm-desk select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); background: var(--b-row); color: var(--text); font: inherit; }
+.dm-past, .dm-how { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .board .dm-how li { display: block; padding: 0; border: 0; line-height: 1.6; }
+.dm-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.dm-credits { margin-top: 18px; font-size: 14px; } .dm-credits summary { min-height: 44px; padding: 11px 0; cursor: pointer; } .dm-credits p { line-height: 1.7; overflow-wrap: anywhere; }
+
+/* The box on the main page */
+.p-dream { position: relative; } .p-dream .dm-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: #0b0a0e; } .p-dream .dm-strip img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; }
+
+@media (max-width: 860px) {
+  .dm-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; } .board .dm-cols h3.is-classic { text-align: left; }
+  .dm-tree { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 14px; }
+  .dm-half, .dm-half.is-right { grid-template-columns: minmax(0, 1fr) 54px 54px; gap: 10px; } .is-right .dm-r0 { order: 0; } .is-right .dm-r1 { order: 1; } .is-right .dm-r2 { order: 2; }
+  .is-right .dm-r0 .dm-slot { flex-direction: row; padding: 0 4px 0 0; text-align: left; } .dm-slot { gap: 7px; padding-right: 4px; font-size: 13px; } .dm-slot img { width: 38px; } :is(.dm-r1, .dm-r2) .dm-slot { width: 54px; height: 68px; }
+  .dm-champ { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding-right: 16px; } .dm-champ > img:first-child { width: 120px; height: 210px; } .dm-champ > img:last-child { grid-column: 1 / -1; width: min(300px, 100%); margin: 0 auto 18px; }
+}
+@media (max-width: 480px) {
+  .dm-head { padding: 26px 16px 22px; } .dm-name { font-size: 20px; } .dm-pct { bottom: 54px; font-size: 24px; }
+  .duel.is-big .dm-side { aspect-ratio: 3 / 5; } .is-big .dm-name { left: 12px; right: 12px; bottom: 12px; font-size: 24px; } .is-big .dm-pct { left: 12px; bottom: 62px; font-size: 28px; } .is-big .dm-side:last-child .dm-pct { right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .dm-side img { transition: none; } }
+.p-dream p { margin: 10px 0 0; }
+/* This one photo is very bright, and white names have to stay readable on it. */
+.dm-side:not(.is-off) img[src$="kenny-omega.jpg"] { filter: brightness(.8) contrast(1.12); }

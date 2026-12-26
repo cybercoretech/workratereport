@@ -25,6 +25,7 @@ A pro wrestling fan site: current champions, wrestler profiles, promotions, hist
 - ⚖️ **Me vs. Meltzer:** the matches where our rating and Meltzer's differ most, with a tug-of-war meter on each match page.
 - 📼 **Classic Vault:** NWA/Crockett, WCW and WWF history pages plus the territories.
 - 🎥 **Video on the page:** official YouTube embeds only (click-to-load), or links to licensed services.
+- 🥊 **Dream matches:** a monthly 16-wrestler bracket, Modern against Classic. Members vote, the winners go into a random draw every Sunday, and ties go to the owner.
 - 🔥 **Pyro effects:** entrance spotlights, pyro bursts on 5-star matches, filling stars, holo-foil cards, a tale-of-the-tape VS intro, camera flashes, a rope scroll bar, VHS scanlines in the Vault. All of it can be switched off and respects reduced-motion.
 - 🎨 **Cybercore theme picker:** 82 shared Cybercore palettes plus 8 wrestling mashups (default **Ten Pounds of Gold**).
 

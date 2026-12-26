@@ -147,7 +147,7 @@
     const state = `${t.locked ? 'Locked' : fresh ? 'New posts' : 'No new posts'}`;
     return `<tr class="${fresh ? 'is-unread' : ''}"><td class="b-icon"><span class="b-dot${t.locked ? ' is-locked' : fresh ? ' is-new' : ''}">${face(t.author, 44)}<span class="visually-hidden">${state}</span></span></td>
       <td class="b-main"><h3>${t.pinned ? '<b class="b-kind">Sticky:</b> ' : ''}<a href="/forum/t/${t.id}/">${esc(t.title)}</a></h3>
-        <p>${t.locked ? tag('Locked') : ''}${t.spoiler ? tag('Spoilers') : ''}${t.unread ? tag(`${t.unread} new`) : ''}${t.author ? `By ${person(t.author)}` : 'Review topic'}${showRoom && roomName(t.room) ? ` in <a href="/forum/r/${t.room}/">${esc(roomName(t.room))}</a>` : ''}
+        <p>${t.locked ? tag('Locked') : ''}${t.spoiler ? tag('Spoilers') : ''}${t.unread ? tag(`${t.unread} new`) : ''}${t.author ? `By ${person(t.author)}` : t.match?.startsWith('dream-') ? 'Dream match' : 'Review topic'}${showRoom && roomName(t.room) ? ` in <a href="/forum/r/${t.room}/">${esc(roomName(t.room))}</a>` : ''}
         <span class="b-small">${count(t.match ? t.posts : Math.max(0, t.posts - 1), 'reply', 'replies')}, last post ${when(t.last_post)}</span></p></td>
       <td class="b-num">${(t.match ? t.posts : Math.max(0, t.posts - 1)).toLocaleString()}</td><td class="b-num b-views">${(t.views ?? 0).toLocaleString()}</td>
       <td class="b-last">${when(t.last_post)}${t.last_by ? `<br>by ${esc(t.last_by)}` : ''}</td></tr>`;
@@ -503,7 +503,7 @@
         read.mark(`t${id}`, Math.max(read.all()[`t${id}`] ?? 0, Math.min(t.posts, r.page * 25)));
         el.innerHTML = `<nav class="f-crumbs" aria-label="Forum"><a href="/forum/">Forum index</a> <span aria-hidden="true">»</span> <a href="/forum/r/${t.room}/">${esc(roomName(t.room))}</a></nav>
           <div class="f-top"><h1>${esc(t.title)}</h1><p>${t.pinned ? tag('Pinned') : ''}${t.locked ? tag('Locked') : ''}${t.hidden ? tag('Removed') : ''}${t.spoiler ? tag('Spoilers') : ''}
-            ${t.match ? `<a class="btn ghost" href="/matches/${esc(t.match)}/">Read the review</a>` : ''}
+            ${t.match ? (t.match.startsWith('dream-') ? '<a class="btn ghost" href="/dream/">See the bracket</a>' : `<a class="btn ghost" href="/matches/${esc(t.match)}/">Read the review</a>`) : ''}
             ${r.signedIn ? `<button type="button" class="btn ghost" data-follow aria-pressed="${r.following}">${r.following ? 'Following' : 'Follow'}</button>` : ''}</p></div>
           ${r.mod ? `<div class="f-mod" role="group" aria-label="Moderator tools"><b>Moderator</b>${[['pinned', 'Pin', 'Unpin'], ['locked', 'Lock', 'Unlock'], ['spoiler', 'Mark spoilers', 'Clear spoilers'], ['hidden', 'Remove topic', 'Restore topic']].map(([k, on, off]) => `<button type="button" class="linkish" data-set="${k}">${t[k] ? off : on}</button>`).join('')}
             ${t.match ? '' : `<label>Move to <select data-move>${rooms.filter((x) => x.id !== 'matches').map((x) => `<option value="${x.id}"${x.id === t.room ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`}<span class="desk-msg" role="status"></span></div>` : ''}

@@ -11,7 +11,7 @@ const load = async (file) => {
   const out = await build({ entryPoints: [`functions/${file}`], bundle: true, format: 'esm', platform: 'neutral', mainFields: ['browser', 'module', 'main'], write: false, logLevel: 'error' });
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
 };
-const names = { ratings: 'api/ratings/[match]', switch: 'api/staff/switch', google: 'api/auth/google', tryout: 'api/tryout', tryouts: 'api/staff/tryouts', crew: 'api/team', help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
+const names = { dream: 'api/dream', ratings: 'api/ratings/[match]', switch: 'api/staff/switch', google: 'api/auth/google', tryout: 'api/tryout', tryouts: 'api/staff/tryouts', crew: 'api/team', help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
 const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k, f]) => [k, await load(`${f}.ts`)])));
 
 class Statement {
@@ -25,6 +25,8 @@ class Statement {
 }
 /** The safety model: says "safe" unless a test sets ai.say to an answer, a function of the text, or an Error. */
 export const ai = { say: 'safe', look: 'OK', asked: [], vector: null, matched: [] };
+/** Who can be in a dream match bracket: 30 a side, one of them on both. */
+export const pool = [...Array.from({ length: 30 }, (_, i) => ({ id: `new-${i}`, name: `New ${i}`, sides: ['modern'], draw: i < 29 })), ...Array.from({ length: 30 }, (_, i) => ({ id: `old-${i}`, name: `Old ${i}`, sides: ['classic'], draw: true })), { id: 'both', name: 'Both', sides: ['modern', 'classic'], draw: true }];
 /** The picture store. */
 export const bucket = new Map();
 export let db, env;
@@ -46,7 +48,7 @@ beforeEach(() => {
     SESSION_SECRET: 'test-secret',
     PICTURES: { put: async (k, v) => { bucket.set(k, new Uint8Array(v)); }, get: async (k) => (bucket.has(k) ? { body: bucket.get(k) } : null), delete: async (k) => { for (const x of [k].flat()) bucket.delete(x); } },
     DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },
-    ASSETS: { fetch: async () => Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
+    ASSETS: { fetch: async (u) => String(u).endsWith('/dream.json') ? Response.json(pool) : Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
   };
   join('ann'); join('bob'); join('mod', 'moderator'); join('deputy', 'supermod'); join('boss', 'admin'); join('newbie', 'member', 60);
 });

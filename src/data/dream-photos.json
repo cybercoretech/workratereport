@@ -1,0 +1,65 @@
+{
+  "dusty-rhodes": {
+    "src": "/dream/dusty-rhodes.webp",
+    "width": 360,
+    "height": 480,
+    "credit": "Bill Apter",
+    "license": "Public domain",
+    "license_url": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Dusty_Rhodes_as_NWA_Champion,_circa_1979_to_1981.jpg"
+  },
+  "mick-foley": {
+    "src": "/dream/mick-foley.webp",
+    "width": 360,
+    "height": 480,
+    "credit": "Ming",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mick_Foley_Hardcore_Legend.jpg"
+  },
+  "shawn-michaels": {
+    "src": "/dream/shawn-michaels.webp",
+    "width": 360,
+    "height": 480,
+    "credit": "David Seto",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Michaels_DX_Attire.jpg"
+  },
+  "steve-austin": {
+    "src": "/dream/steve-austin.webp",
+    "width": 360,
+    "height": 480,
+    "credit": "MandyJC72",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:WWF_Champion_Stone_Cold_Steve_Austin.jpg"
+  },
+  "the-rock": {
+    "src": "/dream/the-rock.webp",
+    "width": 360,
+    "height": 480,
+    "credit": "Nick Noid, edited by others",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Therockaswwfchampion_b.jpg"
+  },
+  "triple-h": {
+    "src": "/dream/triple-h.webp",
+    "width": 360,
+    "height": 479,
+    "credit": "Mshake3 at English Wikipedia",
+    "license": "Public domain",
+    "license_url": null,
+    "source": "https://commons.wikimedia.org/wiki/File:HHH_after_winning_the_WWE_Undisputed_Championship.jpg"
+  },
+  "undertaker": {
+    "src": "/dream/undertaker.webp",
+    "width": 360,
+    "height": 480,
+    "credit": "Mandy Coombes",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Undertaker_standing_1997.jpg"
+  }
+}
