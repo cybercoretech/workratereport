@@ -1,3 +1,52 @@
 {
-  "shows": []
+  "shows": [
+    {
+      "id": "auto-aaa-2027-01-16-lucha-libre-worldwide",
+      "promotion": "aaa",
+      "name": "Lucha Libre Worldwide",
+      "date": "2027-01-16",
+      "place": "Arena CDMX, Mexico City, MEX",
+      "source": "https://www.wwe.com/event/aaa-lucha-libre-worldwide-7"
+    },
+    {
+      "id": "auto-njpw-2027-01-17-yuji-nagata-presents-blue-justice-xx",
+      "promotion": "njpw",
+      "name": "Yuji Nagata Presents Blue Justice XX",
+      "date": "2027-01-17",
+      "place": "Yachiyo City Gymnasium",
+      "source": "https://www.njpw1972.com/tornament/679989"
+    },
+    {
+      "id": "auto-aew-2027-01-20-dynamite-maximum-carnage",
+      "promotion": "aew",
+      "name": "Dynamite: Maximum Carnage",
+      "date": "2027-01-20",
+      "place": "UNO Lakefront Arena, New Orleans, LA",
+      "source": "https://www.allelitewrestling.com/events/43"
+    },
+    {
+      "id": "auto-njpw-2027-01-27-all-together",
+      "promotion": "njpw",
+      "name": "ALL TOGETHER",
+      "date": "2027-01-27",
+      "place": "EBARA WAVE ARENA Ota (Ota-City General Gymnasium)",
+      "source": "https://www.njpw1972.com/tornament/688831"
+    },
+    {
+      "id": "auto-njpw-2027-02-17-njpw-presents-cmll-fantastica-mania-2027",
+      "promotion": "njpw",
+      "name": "NJPW PRESENTS CMLL FANTASTICA MANIA 2027",
+      "date": "2027-02-17",
+      "place": "Sendai SunplazaHall",
+      "source": "https://www.njpw1972.com/tornament/676536"
+    },
+    {
+      "id": "auto-wwe-2027-03-06-saturday-night-s-main-event-orlando",
+      "promotion": "wwe",
+      "name": "Saturday Night’s Main Event Orlando",
+      "date": "2027-03-06",
+      "place": "Kia Center, Orlando, FL",
+      "source": "https://www.wwe.com/event/saturday-nights-main-event-orlando"
+    }
+  ]
 }
