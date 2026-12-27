@@ -343,3 +343,9 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Seat numbers are handed out once, in order; 1 to 50 are founding members. A failed payment keeps the seat for 7 days.
 - Before deleting or suspending a member for good, cancel their subscription in Stripe: they can't sign in to do it themselves.
 - **Before the live key goes in:** make the extra Front Row avatars, settle how "first look at new era pages" works, and add the refund rule.
+
+## Outlaw Territory Wrestling (feat/otw-titles)
+- OTW is the site's own fantasy league, set in 1985. It isn't open yet. `/outlaw/` = the story and all eight titles, `/outlaw/<slug>/` = one title. Everything comes from `src/data/otw.json`.
+- Always write "Outlaw Territory" or "OTW", never "Outlaw" alone (real promotions use it). Its titles say OTW, never WRW, and stay out of the forum's belts and record book.
+- Every belt comes in two leathers and six colors: `public/outlaw/belts/<slug>-<black|color>-<color>[-small].webp`. `OtwPicker.astro` + `public/js/outlaw.js` switch them all and keep the choice in the visitor's browser (`wr-otw`). Nothing is sent to the server.
+- Still to come: the roster at `/outlaw/`, the forum room's new name, pick'em, then the test season.

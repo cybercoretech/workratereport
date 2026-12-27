@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { value } from './ratings';
 import ROOMS from '../../functions/_lib/rooms.json';
+import OTW from '../data/otw.json';
 
 /** Forum rooms: one list, shared with the server. */
 export { ROOMS };
@@ -49,6 +50,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
   { id: 'forum', label: 'Forum', items: [
     ['/forum/', 'All rooms', 'The forum index'], ['/forum/titles/', 'WRW titles', 'Our belts and who holds them'], ...ROOMS.map((r): [string, string, string] => [`/forum/r/${r.id}/`, r.name, r.note])] },
   { id: 'more', label: 'More', items: [
+    ['/outlaw/', 'Outlaw Territory', 'Our own league, coming later'],
     ['/dna/', 'Territory DNA', 'Then meets now'], ['/on-this-day/', 'On this day', 'Matches from today’s date'],
     ['/promotions/', 'All promotions', 'Past and present'], ['/lists/', 'Lists', 'Ranked and themed'], ['/columns/', 'Columns', 'Longer reads'],
     ['/about/', 'About', 'Who writes this'], ['/join/', 'Join the team', 'Try out with The Ref'], ['/help/', 'Help', 'Ask The Manager'], ['/membership/', 'Membership', 'A seat closer to the ring'], ['/support/', 'Support the site', 'Help keep it running'] ] },
@@ -65,6 +67,7 @@ export const SECTIONS = [
     ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
   { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/titles/', 'WRW titles and ranks'], ['/forum/rules/', 'House rules']] },
+  { href: '/outlaw/', label: 'Outlaw Territory', sub: OTW.titles.map((t) => [`/outlaw/${t.slug}/`, t.name] as const) },
   { href: '/matches/top-rated/', label: 'Rankings', sub: [
     ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate'] ] },
   { href: '/wrestlers/', label: 'Wrestlers', sub: [

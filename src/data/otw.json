@@ -1,0 +1,14 @@
+{
+  "leathers": [["black", "Black leather"], ["color", "Colored leather"]],
+  "colors": [["blue", "Blue", "#2f55c4"], ["white", "Dirty white", "#d8cdb2"], ["red", "Dark red", "#8e1420"], ["purple", "Deep purple", "#5a2c9c"], ["green", "Neon green", "#4fd01c"], ["orange", "Bright orange", "#f07a1a"]],
+  "titles": [
+    { "slug": "territory-crown", "art": "G", "name": "Territory Crown", "champion": "Outlaw Territory Champion", "note": "The top title in the league. Whoever holds it is the best wrestler The Office won’t hire.", "belt": "Cracked glass, a steel star and letters somebody has tried to break" },
+    { "slug": "hardcore", "art": "N1", "name": "Hardcore Title", "champion": "Hardcore Champion", "note": "Chairs are legal. So is most of the kitchen.", "belt": "A steel chair, broken glass and barbed wire" },
+    { "slug": "womens", "art": "N2", "name": "Women’s Title", "champion": "Women’s Champion", "note": "Fought over by the toughest women The Office ever sent home.", "belt": "Tarnished gold and barbed wire" },
+    { "slug": "tag-team", "art": "N3", "name": "Tag Team Titles", "champion": "Tag Team Champions", "note": "For two people who trust each other. Or need each other, which is close enough.", "belt": "A rusty badge, a chain and flames" },
+    { "slug": "pacific-northwest", "art": "N4", "name": "Pacific Northwest Title", "champion": "Pacific Northwest Champion", "note": "Rain, tall trees and a long drive to the next town. Nobody up here cancels.", "belt": "A saw blade with a pine tree on top", "territory": true },
+    { "slug": "new-england", "art": "N5", "name": "New England Title", "champion": "New England Champion", "note": "Small halls, loud crowds and snow in the parking lot. They’ll tell you what they think of you.", "belt": "A lighthouse, a chain and cracked glass", "territory": true },
+    { "slug": "texas", "art": "N6", "name": "Texas Title", "champion": "Texas Champion", "note": "Everything’s bigger down here, and that goes for the grudges.", "belt": "Rusted iron, barbed wire and one star", "territory": true },
+    { "slug": "florida", "art": "N7", "name": "Florida Title", "champion": "Florida Champion", "note": "Hot buildings, short tempers and no air conditioning.", "belt": "A palm tree, a chain and tarnished gold", "territory": true }
+  ]
+}
