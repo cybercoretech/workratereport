@@ -80,7 +80,7 @@ jobs:
           COUNT: ${{ steps.look.outputs.count }}
           ADDED: ${{ steps.look.outputs.added }}
           PUBLISHED: ${{ steps.publish.outcome }}
-          FAILED: ${{ failure() }}
+          FAILED: ${{ job.status == 'failure' }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -z "$PHONE" ]; then echo 'No phone address set.'; exit 0; fi

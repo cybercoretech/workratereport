@@ -181,6 +181,8 @@ test('a phone notification goes out when there is something new, and its address
   const flow = read('.github/workflows/update-shows.yml'), step = flow.slice(flow.indexOf('name: Tell the owner’s phone'));
   assert.ok(step.length < flow.length, 'the step is there');
   assert.match(step, /PHONE: \$\{\{ secrets\.OWNER_PUSH_URL \}\}/);
+  // GitHub refuses the whole file when a status check is used outside an "if".
+  for (const l of flow.split('\n').filter((x) => /\b(failure|success|cancelled|always)\(\)/.test(x))) assert.match(l, /^\s+if:/, l);
   assert.match(step, /if \[ -z "\$PHONE" \]/); // no address yet: skip, do not fail
   assert.doesNotMatch(flow + read('docs/coming-up-bot.md'), /ntfy\.sh\/[\w-]{6,}/);
 });
