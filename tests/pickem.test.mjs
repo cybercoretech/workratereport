@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { call, cards, db, lock, now } from './helpers/forum-api.mjs';
+import { call, cards, db, join as joined, lock, now } from './helpers/forum-api.mjs';
 
 const get = (who = null, show = '') => call(who, 'pickem', 'GET', { query: show && `?show=${show}` });
 const send = (who, body) => call(who, 'pickem', 'POST', { body });
@@ -108,6 +108,37 @@ test('deleting an account takes its picks with it', async () => {
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM pickem_entries').get().n, 0);
 });
 
+/* ---------- how the fans picked ---------- */
+const FIVE = ['ann', 'bob', 'mod', 'deputy', 'boss'];
+test('once you save, you see how many played and how the fans split', async () => {
+  for (const w of FIVE) await save(w, { ...ALL, world: w === 'ann' || w === 'bob' ? 'bo' : 'ann' });
+  const { crowd } = (await get('ann')).show;
+  assert.equal(crowd.players, 5);
+  assert.equal(crowd.split.world.ann, 60); assert.equal(crowd.split.world.bo, 40);
+  assert.equal(crowd.split.tag.ed, 100); assert.equal(crowd.split.tag.cy, 0, 'a side nobody took is still there');
+});
+test('the split waits for five people, so nobody can work out who picked whom', async () => {
+  for (const w of FIVE.slice(0, 4)) await save(w, ALL);
+  assert.deepEqual((await get('ann')).show.crowd, { players: 4, need: 5, split: {} });
+  await save('boss', { world: 'ann' });
+  assert.deepEqual(Object.keys((await get('ann')).show.crowd.split), ['world'], 'each match needs its own five');
+});
+test('before the bell the split is only for people who played, on the matches they picked', async () => {
+  for (const w of FIVE) await save(w, ALL);
+  assert.equal((await get()).show.crowd, null);
+  await save('ann', { tag: 'ed' });
+  await save('bob', ALL); await joined('zed'); await save('zed', ALL);
+  assert.deepEqual(Object.keys((await get('ann')).show.crowd.split), ['tag'], 'saving one pick is no way to peek at the rest');
+  bell();
+  assert.deepEqual(Object.keys((await get()).show.crowd.split).sort(), ['opener', 'tag', 'world'], 'after the bell it’s for everyone');
+});
+test('suspended members and characters don’t count in the split', async () => {
+  for (const w of FIVE) await save(w, ALL);
+  db.exec("UPDATE members SET banned = 1 WHERE id = 'id-bob'"); db.exec("UPDATE members SET played_by = 'id-boss' WHERE id = 'id-mod'");
+  assert.deepEqual((await get('ann')).show.crowd, { players: 3, need: 5, split: {} });
+});
+test('no show yet, no crowd', async () => { await save('ann', ALL); assert.equal((await get('bob')).show.crowd, null); });
+
 /* ---------- the real cards and the page ---------- */
 const real = JSON.parse(existsSync('dist/data/pickem.json') ? readFileSync('dist/data/pickem.json', 'utf8') : '[]');
 test('every card is complete: a source, a bell, and sides nobody can mix up', () => {
@@ -126,5 +157,5 @@ test('the pick’em has its own page, a way in, and a line in the privacy page',
   const html = readFileSync('dist/pickem/index.html', 'utf8');
   assert.match(html, /<h1>Pick’em<\/h1>/); assert.match(html, /data-pickem/); assert.match(html, /No money and no prizes/);
   assert.match(readFileSync('dist/index.html', 'utf8'), /id="pickem"/); assert.match(html, /<a[^>]*href="\/pickem\/"/);
-  assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /Pick’em picks/);
+  assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /Pick’em picks.*once at least five people/s);
 });

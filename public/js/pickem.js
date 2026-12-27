@@ -3,7 +3,7 @@
   const box = document.querySelector('[data-pickem]');
   if (!box) return;
   const M = window.WRMember, { json, esc } = M;
-  let r, mine, dirty = false, seen = '';
+  let r, mine, dirty = false, seen = '', editing = false;
   const $ = (q) => box.querySelector(q);
   const load = (show = '') => json(`/api/pickem${show && `?show=${encodeURIComponent(show)}`}`).catch(() => ({}));
   const send = (body) => json('/api/pickem', { method: 'POST', body: JSON.stringify(body) }).catch(() => ({ error: 'No connection. Try again.' }));
@@ -23,7 +23,7 @@
   }
   function foot(m) {
     const on = mine.lock === m.id;
-    if (open()) return `<div class="pk-foot"><button type="button" class="pk-lock" data-lock="${esc(m.id)}" aria-pressed="${on}">${on ? 'My lock: worth double' : 'Make this my lock'}</button></div>`;
+    if (playing()) return `<div class="pk-foot"><button type="button" class="pk-lock" data-lock="${esc(m.id)}" aria-pressed="${on}">${on ? 'My lock: worth double' : 'Make this my lock'}</button></div>`;
     const won = r.show.result?.winners[m.id], pick = mine.picks[m.id], name = m.sides.find((x) => x.id === won)?.name;
     if (!won) return `<div class="pk-foot"><p>${on ? 'My lock: worth double' : ''}</p></div>`;
     if (won === 'none') return '<div class="pk-foot"><p>No winner, so this one counts for nobody.</p></div>';
@@ -31,7 +31,42 @@
     if (!pick) return `<div class="pk-foot"><p>${esc(name)} ${s}.</p></div>`;
     return pick === won ? `<div class="pk-foot is-right"><p>You called it: ${esc(name.replace(/\.$/, ''))}. ${on ? '+2 for your lock' : '+1'}</p></div>` : `<div class="pk-foot is-wrong"><p>${esc(name)} ${s}. No points.</p></div>`;
   }
-  const match = (m) => `<fieldset class="pk"><legend>${esc(m.title)}</legend><div class="pk-two${m.sides.length > 2 ? ' is-many' : ''}">${m.sides.map((x) => side(m, x)).join('')}${m.sides.length > 2 ? '' : '<span class="pk-vs" aria-hidden="true">vs</span>'}</div>${foot(m)}</fieldset>`;
+  const match = (m) => `<fieldset class="pk"><legend>${esc(m.title)}</legend><div class="pk-two${m.sides.length > 2 ? ' is-many' : ''}">${m.sides.map((x) => side(m, x)).join('')}${m.sides.length > 2 ? '' : '<span class="pk-vs" aria-hidden="true">vs</span>'}</div>${foot(m)}${playing() ? '' : split(m)}</fieldset>`;
+
+  /* ---------- your card: what you see once your picks are in ---------- */
+  const playing = () => open() && (!r.show.mine || editing || dirty);
+  /** How the fans split on a match, or nothing until enough people have picked it. */
+  function split(m) {
+    const c = r.show.crowd?.split[m.id], you = r.show.mine?.picks[m.id];
+    if (!c) return '';
+    return `<div class="pk-split"><div class="pk-bar" aria-hidden="true">${m.sides.filter((x) => c[x.id]).map((x) => `<i${x.id === you ? ' class="is-you"' : ''} style="flex-grow:${c[x.id]}"></i>`).join('')}</div><p>${m.sides.map((x) => `<span${x.id === you ? ' class="is-you"' : ''}>${esc(x.name)} <b>${c[x.id]}%</b></span>`).join(' ')}</p></div>`;
+  }
+  /** With the fans: nobody else has more votes. Alone: under a quarter of them agree. */
+  function stand(m) {
+    const c = r.show.crowd?.split[m.id], you = c?.[r.show.mine.picks[m.id]];
+    if (you === undefined) return '';
+    return you === Math.max(...Object.values(c)) ? 'with' : you < 25 ? 'alone' : 'against';
+  }
+  const SAY = { with: 'You’re with the fans.', against: 'You’re going against the fans.', alone: 'You’re out on your own here.' };
+  function cardRow(m) {
+    const s = r.show, pick = m.sides.find((x) => x.id === s.mine.picks[m.id]), won = s.result?.winners[m.id], on = s.mine.lock === m.id, name = m.sides.find((x) => x.id === won)?.name;
+    const pic = pick?.pics.length ? `<img src="${esc(pick.pics[0])}" alt="" width="64" height="64">` : `<span class="pk-none" aria-hidden="true">${pick ? esc(pick.name.split(/ (?:& )?/).slice(0, 2).map((w) => w[0]).join('')) : '?'}</span>`;
+    const result = !won ? '' : won === 'none' ? '<p class="pk-res">No winner, so this one counts for nobody.</p>' : pick?.id === won ? `<p class="pk-res is-right">You called it. ${on ? '+2 for your lock' : '+1'}</p>` : `<p class="pk-res is-wrong">${esc(name)} won. No points.</p>`;
+    const where = !won && SAY[stand(m)];
+    return `<li>${pic}<div><h3>${esc(m.title)}</h3><p class="pk-mine"><b>${pick ? esc(pick.name) : 'No pick'}</b>${on ? ' <em>My lock</em>' : ''}</p>${result}${where ? `<p>${where}</p>` : ''}</div>${split(m)}</li>`;
+  }
+  const left = () => { const m = Math.max(1, Math.ceil((r.show.closes * 1000 - Date.now()) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24; return d ? `${plural(d, 'day')}, ${plural(h, 'hour')}` : h ? `${plural(h, 'hour')}, ${plural(m % 60, 'minute')}` : plural(m, 'minute'); };
+  function mineBoard() {
+    const s = r.show, c = s.crowd, n = Object.keys(s.mine.picks).length, all = s.matches.length, some = c && Object.keys(c.split).length;
+    const lock = s.matches.find((m) => m.id === s.mine.lock), stands = s.matches.map(stand), tile = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    const scored = s.mine.points !== null, withFans = stands.filter((x) => x === 'with').length, judged = stands.filter(Boolean).length;
+    const tiles = [scored ? tile('Points', s.mine.points) + tile('Right', `${s.mine.got} of ${Object.values(s.result.winners).filter((v) => v !== 'none').length}`) + (s.mine.place ? tile(s.state === 'done' ? 'You finished' : 'Right now', `Number ${s.mine.place}`) : '') : tile('Matches picked', `${n} of ${all}`),
+      c ? tile('People playing', c.players) : '', open() ? tile('Time to the bell', `<span data-left>${left()}</span>`) : '', scored ? '' : tile('Tiebreaker', s.mine.minutes ? plural(s.mine.minutes, 'minute') : 'No guess yet'), judged ? tile('With the fans', `${withFans} of ${judged}`) : ''].join('');
+    const todo = [n < all && 'pick the rest of the card', !lock && 'choose a lock worth double', !s.mine.minutes && 'guess the tiebreaker'].filter(Boolean);
+    const more = open() && todo.length ? `<p>You can still ${todo.length > 1 ? `${todo.slice(0, -1).join(', ')} and ${todo.at(-1)}` : todo[0]}.</p>` : '';
+    const wait = c && !some ? `<p>${open() ? `You’ll see how the fans split on a match once ${c.need} people have picked it. Check back before the bell.` : 'Not enough people played to show how the fans split.'}</p>` : '';
+    return `<section class="pk-yours" aria-labelledby="yours"><div class="pk-yhead"><h2 id="yours" tabindex="-1">${open() ? 'Your picks are in' : 'Your card'}</h2>${open() ? '<button type="button" class="btn" data-edit>Change my picks</button>' : ''}</div><dl class="pk-tiles">${tiles}</dl>${more}${wait}<ul class="pk-list">${s.matches.map(cardRow).join('')}</ul></section>`;
+  }
 
   const row = (x, note) => `<li${x.you ? ' class="is-you"' : ''}><i>${x.place}</i><img class="f-face" src="${M.avatar(x.who.avatar)}" alt="" width="46" height="46"><a href="/u/${esc(x.who.handle)}">${esc(x.who.name)}${x.you ? ' (you)' : ''}</a><span>${note}</span><strong>${x.points}<span class="visually-hidden"> points</span></strong></li>`;
   function boards() {
@@ -61,10 +96,10 @@
     const top = `${shows}<div class="pk-top"><h2>${esc(s.name)}</h2><p>${esc(s.place)}. ${line} <a href="${esc(s.source)}" target="_blank" rel="noopener">Official card<span class="visually-hidden"> (opens in a new tab)</span></a></p>`;
     if (hidden()) { box.innerHTML = `${top}</div><div class="pk-spoiler"><p>The results give away who won. Haven’t watched yet? Come back later.</p><button type="button" class="btn" data-reveal>Show me the results</button></div>`; return; }
     const save = r.canPlay ? `<button type="button" class="btn" data-save>Save my picks</button>` : r.signedIn ? '<span>WRW characters don’t play the pick’em.</span>' : `<a class="btn" href="/api/auth/google?return=/pickem/">Sign in to save your picks</a>`;
-    box.innerHTML = `${top}<p aria-live="polite"><strong data-line>${esc(open() ? count() : score())}</strong></p></div>${desk()}<div class="pk-card">${s.matches.map(match).join('')}</div>
-      ${open() ? `<div class="pk-tie"><label for="pk-min"><b>Tiebreaker:</b> how many minutes will ${esc(s.main)} go?</label><input id="pk-min" type="number" min="1" max="120" inputmode="numeric" value="${mine.minutes ?? ''}">${save}<p role="status" data-msg></p></div>` : ''}${boards()}
+    box.innerHTML = `${top}<p aria-live="polite"><strong data-line>${esc(playing() ? count() : score())}</strong></p></div>${desk()}${s.mine && !playing() ? mineBoard() : `<div class="pk-card">${s.matches.map(match).join('')}</div>`}
+      ${playing() ? `<div class="pk-tie"><label for="pk-min"><b>Tiebreaker:</b> how many minutes will ${esc(s.main)} go?</label><input id="pk-min" type="number" min="1" max="120" inputmode="numeric" value="${mine.minutes ?? ''}">${save}<p role="status" data-msg></p></div>` : ''}${boards()}
       ${r.champions.length ? `<section class="p-block" aria-labelledby="wall"><h2 id="wall">Wall of champions</h2><div><ul class="pk-wall">${r.champions.map((c) => `<li><b>${esc(c.season)}:</b> <a href="/u/${esc(c.who.handle)}">${esc(c.who.name)}</a>, ${plural(c.points, 'point')}</li>`).join('')}</ul></div></section>` : ''}`;
-    if (open()) say(dirty ? 'Not saved yet.' : s.mine ? 'Your picks are saved. You can change them until the bell.' : '');
+    if (playing()) say(dirty ? 'Not saved yet.' : s.mine ? 'Your picks are saved. You can change them until the bell.' : '');
   }
   const say = (t) => { const p = $('[data-msg]'); if (p) p.textContent = t; };
   // Changes only the buttons, so the keyboard stays where it was.
@@ -75,7 +110,7 @@
     $('[data-line]').textContent = count(); say('Not saved yet.');
   }
   function take(x) {
-    r = x; dirty = false;
+    r = x; dirty = false; editing = false;
     if (!r.show) return draw();
     const s = r.show, d = open() ? draft.get() : null, from = d ?? s.mine ?? {};
     // A card can change after you pick, so anything that isn't on it any more is dropped.
@@ -88,8 +123,11 @@
     const x = await send({ action: 'save', show: r.show.id, ...mine });
     btn.disabled = false;
     if (!x.ok) return say(x.error || 'That didn’t work. Try again.');
-    dirty = false; draft.set(null); r.show.mine = { ...mine, got: null, points: null, place: null };
-    say('Your picks are saved. You can change them until the bell.');
+    draft.set(null);
+    // The board comes from the server, so the split is up to date. If that fails, show the picks we just saved.
+    const id = r.show.id, y = await load(id);
+    take(y.ok && y.show?.id === id ? y : { ...r, show: { ...r.show, crowd: null, mine: { ...mine, got: null, points: null, place: null } } });
+    const h = $('#yours'); h?.focus({ preventScroll: true }); h?.closest('section').scrollIntoView({ block: 'start' });
   }
 
   box.addEventListener('click', async (e) => {
@@ -99,6 +137,7 @@
     if (d.side) { mine.picks[d.m] = d.side; touched(); }
     else if (d.lock) { if (!mine.picks[d.lock]) { const t = 'Pick a winner in that match first, then make it your lock.'; say(t); $('[data-line]').textContent = t; return; } mine.lock = mine.lock === d.lock ? '' : d.lock; touched(); }
     else if ('save' in d) save(b);
+    else if ('edit' in d) { editing = true; draw(); $('.pk-side')?.focus({ preventScroll: true }); $('.pk-top').scrollIntoView({ block: 'start' }); }
     else if ('reveal' in d) { seen = r.show.id; draw(); box.querySelector('h2')?.scrollIntoView({ block: 'nearest' }); }
     else if ('unlock' in d) window.WRStaff?.login();
     else if (d.show) { const x = await load(d.show); if (x.ok) { take(x); $(`[data-show="${CSS.escape(d.show)}"]`)?.focus(); } }
@@ -116,6 +155,9 @@
     seen = show; take(await load(show));
   });
   window.addEventListener('beforeunload', (e) => { if (dirty && r?.canPlay && open()) e.preventDefault(); });
+
+  // The countdown on your card. When the bell rings, the page moves on by itself.
+  setInterval(async () => { const p = $('[data-left]'); if (!p) return; if (open()) { p.textContent = left(); return; } const x = await load(r.show.id); if (x.ok) take(x); }, 20_000);
 
   Promise.all([load(new URLSearchParams(location.search).get('show') ?? ''), M.ready]).then(([x]) => {
     if (!x.ok) { box.innerHTML = '<p class="pk-state">The card didn’t load. Refresh the page to try again.</p>'; return; }
