@@ -90,3 +90,11 @@ test('menu text stays readable on red, even when a theme has a pale red', () => 
   const dim = guard({ bg: '000000', panel: '000000', white: '00b000', muted: '00a000', orange: '00b000', red: 'ff0000', cyan: '00b000' }).palette;
   assert.ok(ratio(dim.white, dim.red_plate) >= 4.5);
 });
+
+test('the navbar buttons are slanted like the menus, with no rounded boxes', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  const rule = css.split('\n').filter((l) => l.startsWith('.header-tools :is(.theme-button, .account-btn, .search-link, .menu-toggle)'));
+  assert.match(rule[0], /border-radius: 0/);
+  assert.match(rule[1], /skewX\(-12deg\)/);
+  assert.match(css, /\.header-tools \.theme-menu \{[^}]*clip-path: polygon/);
+});
