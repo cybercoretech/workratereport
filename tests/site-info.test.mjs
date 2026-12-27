@@ -30,3 +30,10 @@ test('no credit repeats itself', () => {
   for (const f of readdirSync('src/data').filter((x) => x.endsWith('.json'))) assert.doesNotMatch(readFileSync(`src/data/${f}`, 'utf8'), /Unknown authorUnknown author/, f);
 });
 test('the contact page points helpers to the tryout', () => assert.match(read('contact').split('<main')[1], /href="\/join\/"/));
+
+test('the privacy page says how visits are counted', () => {
+  const html = readFileSync('dist/privacy/index.html', 'utf8');
+  assert.match(html, /Counting visits\./);
+  assert.match(html, /Cloudflare Web Analytics/);
+  assert.match(html, /no cookies/);
+});
