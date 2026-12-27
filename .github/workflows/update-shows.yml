@@ -1,6 +1,6 @@
 name: Coming up bot
 
-# Once a day: verified WWE and AEW dates go on the site by themselves, anything else becomes an issue
+# Once a day: verified dates go on the site by themselves, anything else becomes an issue
 # with a box to tick for each date.
 # The rules are in docs/coming-up-bot.md.
 on:

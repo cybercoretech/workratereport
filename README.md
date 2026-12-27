@@ -124,7 +124,7 @@ Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides 
 - `shows`: date, place and card from the promotion's own page. `big` ones take the top spot in turn. `public/js/happening.js` takes a show down the day after its date.
 - `results`: only after the show has aired, always behind the spoiler button.
 - Set `checked` to the day you checked. No rumors, no taped results.
-- **Coming up bot:** adds verified WWE and AEW dates by itself, to `src/data/shows-auto.json`, and asks about the rest in an issue. Its rules: [docs/coming-up-bot.md](docs/coming-up-bot.md). Try it with `node scripts/update-shows.mjs` (changes nothing).
+- **Coming up bot:** adds verified dates by itself (WWE, AEW, AAA, ROH, New Japan, House of Glory), to `src/data/shows-auto.json`, and asks about the rest in an issue. Its rules: [docs/coming-up-bot.md](docs/coming-up-bot.md). Try it with `node scripts/update-shows.mjs` (changes nothing).
 
 ## Title history (`/titles/`)
 
