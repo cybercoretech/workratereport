@@ -350,4 +350,5 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Every belt comes in two leathers and six colors: `public/outlaw/belts/<slug>-<black|color>-<color>[-small].webp`. `OtwPicker.astro` + `public/js/outlaw.js` switch them all and keep the choice in the visitor's browser (`wr-otw`). Nothing is sent to the server.
 - **The roster (feat/otw-roster):** `/outlaw/roster/` = 37 wanted posters in eight groups, `/outlaw/roster/<slug>/` = one character. Words live in `src/data/otw-roster.json`, pictures in `public/outlaw/roster/<slug>.webp`, and `<slug>-share.jpg` is the poster shown when the link is shared (`src/lib/share.ts`). Everyone is made up: keep them out of `/wrestlers/` and the member avatars, and keep the 1985 props.
 - The clay models are `brand/tools/avatars/roster.py` (first sixteen) and `roster_two.py` (the rest). Render one with `textures.py <tex folder>`, then `blender -b -P roster_two.py -- <tex folder> <out folder> 640 48 <slug>`.
-- Still to come: the forum room's new name, pick'em, then the test season.
+- **The forum room** "Fantasy League" keeps its old id and address (`booking`, `/forum/r/booking/`), so old links work. Its icon is `public/avatars/otw.webp`, cropped from the Territory Crown.
+- Still to come: pick'em, then the test season.

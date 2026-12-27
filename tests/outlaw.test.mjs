@@ -88,3 +88,10 @@ test('the roster keeps the league’s name whole, and the menus lead to it', () 
 test('league wrestlers stay out of the real wrestler list and the member avatars', () => {
   const all = page('/wrestlers/all/'); for (const p of cast) { assert.ok(!all.includes(`>${p.name}<`), p.slug); assert.ok(!existsSync(`public/avatars/${p.slug}.webp`), p.slug); }
 });
+test('the forum has a Fantasy League room with its own icon, at the same address as before', () => {
+  const r = JSON.parse(readFileSync('functions/_lib/rooms.json', 'utf8')).find((r) => r.id === 'booking');
+  assert.equal(r.name, 'Fantasy League'); assert.equal(r.icon, 'otw'); assert.ok(existsSync('public/avatars/otw.webp'));
+  const room = page('/forum/r/booking/'), text = words(room);
+  assert.match(text, /Outlaw Territory Wrestling\. Every territory needs an outlaw\./); assert.doesNotMatch(text, /outlaw\.\./); assert.match(room, /href="\/outlaw\/roster\/"/); assert.match(text, /hasn’t opened yet/);
+  assert.doesNotMatch(page('/forum/'), /fantasy booking/i);
+});
