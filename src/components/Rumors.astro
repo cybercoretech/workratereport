@@ -1,0 +1,27 @@
+---
+// The Rumor mill, from src/data/rumors.json: who reported it, how firm it is, and what nobody knows yet.
+import Block from './Block.astro';
+import data from '../data/rumors.json';
+import { getCollection } from 'astro:content';
+import { fmtFactDate, pictureFor } from '../lib/facts';
+import { PROMO_COLOR } from '../lib/site';
+import '../styles/portal.css';
+interface Rumor { id: string; promotion: string; who: string[]; names: string[]; headline: string; firm: string; text: string; said: { who: string; date: string; what: string; via?: string; url: string }[]; unknown: string }
+const rumors: Rumor[] = data.rumors;
+const shorts = new Map((await getCollection('promotions')).map((p) => [p.id, p.data.short]));
+const bars: Record<string, number> = { 'One report': 1, 'Reporters disagree': 2, 'Well sourced': 3 };
+---
+{rumors.length > 0 && <Block id="rumors" title="Rumor mill" class="n-mill">
+  <p class="n-warn"><b>Nothing here is confirmed.</b> These are reports from wrestling journalists, checked {fmtFactDate(data.checked)}.</p>
+  {rumors.map((r) => { const pics = r.who.flatMap((w) => pictureFor(w) ?? []); return (<article style={`--c:${PROMO_COLOR[r.promotion] ?? '#5a5560'}`}>
+    {pics.length > 0 && <div class="n-faces">{pics.map((p) => <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" />)}</div>}
+    <div>
+      <p class="n-tag"><b>{shorts.get(r.promotion)}</b><span class="n-firm"><i class={`is-${bars[r.firm]}`} aria-hidden="true"></i>{r.firm}</span></p>
+      <h3 id={r.id}>{r.headline}</h3>
+      <p>{r.text}</p>
+      <ul>{r.said.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.who}</a>{s.via && ` (through ${s.via})`}, {fmtFactDate(s.date)}: {s.what}</li>)}</ul>
+      <p class="n-unknown"><b>Still unknown:</b> {r.unknown}</p>
+      <p class="n-more">{r.who.map((w, i) => <a href={`/wrestlers/${w}/`}>{r.names[i]}</a>)}<a href="/forum/r/modern/">Talk about it</a></p>
+    </div>
+  </article>); })}
+</Block>}

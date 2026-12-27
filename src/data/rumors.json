@@ -1,0 +1,101 @@
+{
+ "checked": "2026-12-26",
+ "rumors": [
+  {
+   "id": "rumor-bayley",
+   "promotion": "wwe",
+   "who": [
+    "bayley"
+   ],
+   "names": [
+    "Bayley"
+   ],
+   "headline": "Is Bayley leaving WWE?",
+   "firm": "Reporters disagree",
+   "text": "Bayley’s WWE contract is reported to run out within weeks, and no new one is known to be signed. Most reports say WWE still expects to keep Bayley, but AEW is said to be very interested.",
+   "said": [
+    {
+     "who": "PWInsider",
+     "date": "2026-12-22",
+     "what": "No new deal is signed, the current one ends within weeks, and talks are still going on.",
+     "via": "Wrestling Inc.",
+     "url": "https://sports.yahoo.com/wrestling/articles/report-bayley-not-yet-signed-160845055.html"
+    },
+    {
+     "who": "Fightful Select",
+     "date": "2026-12-23",
+     "what": "AEW would put big money on the table. People in WWE say they want Bayley to stay.",
+     "via": "Wrestling Inc.",
+     "url": "https://www.wrestlinginc.com/2355956/aew-wwe-bayley-backstage-report-interest-contract-nears-expiration/"
+    },
+    {
+     "who": "Wrestling Observer",
+     "date": "2026-12-26",
+     "what": "Bayley may be open to leaving, but people in WWE don’t expect it.",
+     "via": "WrestleZone",
+     "url": "https://sports.yahoo.com/wrestling/articles/details-emerge-bayley-contract-situation-012923630.html"
+    },
+    {
+     "who": "WrestleVotes",
+     "date": "2026-12-07",
+     "what": "WWE expects Bayley to sign again, and AEW doesn’t expect to land Bayley.",
+     "via": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/bayley-wwe-contract-and-free-agency-tracker/"
+    }
+   ],
+   "unknown": "Whether a new deal gets done. We found no public comment on it from Bayley, WWE or AEW."
+  },
+  {
+   "id": "rumor-okada",
+   "promotion": "aew",
+   "who": [
+    "kazuchika-okada"
+   ],
+   "names": [
+    "Kazuchika Okada"
+   ],
+   "headline": "Is Okada’s AEW deal nearly up?",
+   "firm": "One report",
+   "text": "Kazuchika Okada is said to be in the final months of an AEW contract. The timing fits: the deal was reported as three years when Okada signed in March 2024.",
+   "said": [
+    {
+     "who": "Fightful Select",
+     "date": "2026-12-24",
+     "what": "The deal is in its final months. AEW hopes to keep Okada, and WWE is expected to be interested if Okada is free to talk.",
+     "url": "https://www.fightful.com/wrestling-news/kazuchika-okada-in-final-months-of-aew-contract"
+    }
+   ],
+   "unknown": "Whether AEW and Okada have started talking about a new deal. No offer from WWE or New Japan has been reported. The other stories we read all repeat this one report."
+  },
+  {
+   "id": "rumor-good-brothers",
+   "promotion": "tna",
+   "who": [
+    "karl-anderson",
+    "doc-gallows"
+   ],
+   "names": [
+    "Karl Anderson",
+    "Doc Gallows"
+   ],
+   "headline": "Are the Good Brothers going back to TNA?",
+   "firm": "Well sourced",
+   "text": "Karl Anderson and Doc Gallows are reported to be leaving MLW for TNA, where they were tag team champions before.",
+   "said": [
+    {
+     "who": "Wrestling Observer",
+     "date": "2026-12-26",
+     "what": "First to report that a TNA return looks likely.",
+     "url": "https://www.f4wonline.com/news/tna-wrestling/good-brothers-possible-tna-return/"
+    },
+    {
+     "who": "Fightful Select",
+     "date": "2026-12-26",
+     "what": "Confirmed the report: they are leaving MLW and going back to TNA.",
+     "url": "https://www.fightful.com/wrestling-news/the-good-brothers-departing-mlw-returning-to-tna"
+    }
+   ],
+   "unknown": "When it happens. We found no announcement from TNA, MLW or the team."
+  }
+ ]
+}

@@ -355,3 +355,12 @@ html[data-board=blue] .board .plogo-text { color: #ffd46b; }
   .board .s-hero h1 { align-self: end; padding-left: 36px; max-width: 56%; }
   .s-hero p { position: relative; z-index: 1; padding: 0 0 0 36px; max-width: 46%; }
 }
+/* Rumor mill: dashed, so it never looks like the news. */
+.n-mill { border-style: dashed; } .n-mill article { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px dashed var(--line); }
+.n-mill .n-warn { margin: 0 0 16px; padding: 10px 12px; border-left: 4px solid var(--gold); background: var(--b-row-3); } .n-mill article:last-child { padding-bottom: 0; }
+.n-faces { display: grid; gap: 6px; align-content: start; } .n-faces img { width: 92px; height: 104px; object-fit: cover; object-position: 50% 12%; border: 1px solid var(--line); }
+.n-mill h3 { margin: 9px 0 6px; font: 400 25px/1.15 var(--display); } .n-mill article p { margin: 0; } .n-mill ul { margin: 12px 0; padding: 0 0 0 18px; list-style: disc; display: grid; gap: 7px; }
+.n-mill .n-tag { flex-wrap: wrap; } .n-firm { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; } .n-firm i { width: 36px; height: 9px; background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 13px) 0 0 / 0 100% no-repeat, repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 13px); }
+.n-firm .is-1 { background-size: 10px 100%, auto; } .n-firm .is-2 { background-size: 23px 100%, auto; } .n-firm .is-3 { background-size: 100% 100%, auto; }
+.n-more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px !important; }
+@media (max-width: 560px) { .n-mill article { grid-template-columns: minmax(0, 1fr); } .n-faces { display: flex; } }
