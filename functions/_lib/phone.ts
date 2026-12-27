@@ -1,32 +1,25 @@
-// A pop-up on the owner's phone, through the ntfy app. The address is a secret,
-// and the message never carries a name or anything a member wrote.
+// Pop-up alerts on the staff's phones, through their own browser. The message
+// never carries a name or anything a member wrote.
 import type { Env } from './env';
 import { allow } from './members';
+import { push, type Device } from './push';
 
-/** The address as pasted into Cloudflare: forgives spaces, quotes and a missing "https://ntfy.sh/". */
-function address(env: Env) {
-  const v = env.OWNER_PUSH_URL?.trim().replace(/^["']|["']$/g, '') ?? '';
-  if (!v || /^https:\/\//.test(v)) return v;
-  return v.startsWith('ntfy.sh/') ? `https://${v}` : `https://ntfy.sh/${v}`;
+const body = 'Tap to open the control page.';
+/** Sends to one member's own devices. The answer says what went wrong, never an address. */
+export async function test(env: Env, member: string): Promise<{ sent: number; why: string }> {
+  const { results } = await env.DB.prepare('SELECT endpoint, p256dh, auth FROM alert_devices WHERE member = ?1').bind(member).all<Device>();
+  if (!results.length) return { sent: 0, why: 'Turn alerts on first.' };
+  const answers = await Promise.all(results.map((d) => push(env, d, { title: 'WRW: test alert, it works', body })));
+  const sent = answers.filter((s) => s >= 200 && s < 300).length, bad = answers.find((s) => s < 200 || s >= 300);
+  return { sent, why: sent ? '' : bad ? `The browser’s push service answered ${bad}.${bad === 404 || bad === 410 ? ' Turn alerts on again.' : ''}` : 'The browser’s push service didn’t answer.' };
 }
 
-/** Sends one alert. The answer says what went wrong in words the owner can act on, never the address. */
-export async function send(env: Env, title: string): Promise<{ sent: boolean; why: string }> {
-  const to = address(env);
-  if (!to) return { sent: false, why: 'No alert address is set in Cloudflare yet.' };
-  try {
-    const r = await fetch(to, { method: 'POST', body: 'Tap to open the control page.', headers: { Title: `WRW: ${title}`, Click: 'https://workratereport.com/forum/mod/' }, signal: AbortSignal.timeout(4000) });
-    if (r.ok) return { sent: true, why: '' };
-    return { sent: false, why: `ntfy answered ${r.status}${r.status === 429 ? ': too many messages from this sender' : r.status === 404 || r.status === 400 ? ': the address looks wrong' : ''}.` };
-  } catch (e) { return { sent: false, why: (e as Error).name === 'TimeoutError' ? 'ntfy took too long to answer.' : 'The site couldn’t reach ntfy. The address may be wrong.' }; }
-}
-
-/** At most one every ten minutes, so a busy night doesn't mean a buzzing pocket. Never stops what called it. */
+/** Tells every staff device, at most once every ten minutes. Never stops what called it. */
 export async function buzz(env: Env, title: string) {
-  if (!env.OWNER_PUSH_URL) return;
   try {
-    if (!(await allow(env, 'phone', 1, 600))) return;
-    const { sent, why } = await send(env, title);
-    if (!sent) console.error('Phone alert failed.', why);
-  } catch { /* the control page still lists it */ }
+    const { results } = await env.DB.prepare("SELECT d.endpoint, d.p256dh, d.auth FROM alert_devices d JOIN members m ON m.id = d.member WHERE m.role IN ('moderator', 'supermod', 'admin') AND m.banned = 0 LIMIT 40").all<Device>();
+    if (!results.length || !(await allow(env, 'phone', 1, 600))) return;
+    const answers = await Promise.all(results.map((d) => push(env, d, { title: `WRW: ${title}`, body }))), bad = answers.filter((s) => s < 200 || s >= 300);
+    if (bad.length) console.error('Phone alerts that failed:', bad.join(', '));
+  } catch (e) { console.error('Phone alerts failed.', (e as Error).message); }
 }

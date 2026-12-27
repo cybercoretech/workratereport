@@ -160,13 +160,19 @@ test('a strike that was lifted by the staff doesn’t count', async () => {
   await mod('mod', 'ban', 'ann', { days: 7 }); await mod('mod', 'unban', 'ann');
   assert.equal((await call('boss', 'mod', 'GET', { query: '?member=ann' })).next.strikes, 0);
 });
+test('undoing a warning takes the strike and its message away', async () => {
+  await mod('mod', 'warn', 'ann'); assert.equal((await call('mod', 'mod', 'GET', { query: '?member=ann' })).next.strikes, 1);
+  await call('mod', 'mod', 'POST', { body: { action: 'unwarn', handle: 'ann' } });
+  assert.equal((await call('mod', 'mod', 'GET', { query: '?member=ann' })).next.strikes, 0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM member_notices WHERE member = 'id-ann' AND kind = 'warn'").get().n, 0);
+});
 test('history offers Undo only for the latest move, and only when it can be undone', async () => {
   const id = await start(), post = one('SELECT id FROM forum_posts').id;
   await put('mod', post, 'hidden'); await put('mod', post, 'ok'); await put('mod', post, 'hidden');
   await mod('mod', 'mute', 'bob', { days: 1 }); await mod('mod', 'warn', 'bob');
   await call('mod', 'thread', 'PATCH', { id, body: { locked: true } });
   const { entries } = await call('boss', 'log', 'GET');
-  assert.deepEqual(entries.map((e) => [e.action, e.undo ?? null]), [['topic', null], ['warn', null], ['mute', 'unmute'], ['hide', 'restore'], ['restore', null], ['hide', null]]);
+  assert.deepEqual(entries.map((e) => [e.action, e.undo ?? null]), [['topic', null], ['warn', 'unwarn'], ['mute', 'unmute'], ['hide', 'restore'], ['restore', null], ['hide', null]]);
 });
 
 /* ---------- the page ---------- */

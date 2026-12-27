@@ -107,7 +107,7 @@
   }
 
   /* ---------- member tools ---------- */
-  const DID = { warn: 'Warning', mute: 'Mute', unmute: 'Mute lifted', ban: 'Suspension', unban: 'Suspension lifted', edit: 'Post edited', hide: 'Post removed', 'ref-hide': 'Post hidden', 'ref-hold': 'First post held', 'ref-refuse': 'Profile change refused', 'ref-picture': 'Picture refused', media: 'Links and pictures allowed', 'media-off': 'Links and pictures turned off' };
+  const DID = { warn: 'Warning', unwarn: 'Warning taken back', mute: 'Mute', unmute: 'Mute lifted', ban: 'Suspension', unban: 'Suspension lifted', edit: 'Post edited', hide: 'Post removed', 'ref-hide': 'Post hidden', 'ref-hold': 'First post held', 'ref-refuse': 'Profile change refused', 'ref-picture': 'Picture refused', media: 'Links and pictures allowed', 'media-off': 'Links and pictures turned off' };
   const LENGTHS = [[1, '1 day'], [3, '3 days'], [7, '1 week'], [14, '2 weeks'], [30, '30 days'], [90, '90 days'], [365, '1 year']];
   async function member(handle, done) {
     const d = popup(`Member tools for ${handle}`), r = await api(`/mod?member=${encodeURIComponent(handle)}`);
@@ -147,7 +147,7 @@
   }
 
   /* ---------- the desk ---------- */
-  const WHAT = { 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', dream: 'ran the dream matches:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
+  const WHAT = { 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', dream: 'ran the dream matches:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', unwarn: 'took back the warning to', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
     avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-hold': 'held the first post of', setting: 'changed a switch:', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   const KIND = (x) => (x.first ? 'First post' : x.ref && x.state === 'hidden' ? 'Held post' : x.ref ? 'Check this' : 'Report');
@@ -181,6 +181,40 @@
     <ul class="f-banned">${s.methods.map((m) => `<li><span>${esc(m.name)} <span class="muted">added ${day(m.created)}${m.last_used ? `, last used ${when(m.last_used)}` : ''}</span></span>${s.methods.length > 1 ? `<button type="button" class="linkish" data-remove="${esc(m.id)}">Remove</button>` : ''}</li>`).join('')}</ul>
     <div class="f-send">${canKey ? '<button type="button" class="btn ghost" data-me="key">Add a passkey</button>' : ''}<button type="button" class="btn ghost" data-me="app">Add an authenticator app</button><button type="button" class="btn ghost" data-me="codes">New backup codes</button><button type="button" class="btn ghost" data-me="lock">Lock staff tools</button></div>${MSG}</section>`;
 
+  /* ---------- phone alerts, one browser at a time ---------- */
+  const ALERTS = '/api/staff/alerts', canAlert = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const alertBox = `<section><h2>Phone alerts</h2><p>A pop-up on this device when a post or report needs somebody, at most once every ten minutes. Turn it on from each phone or computer you want it on.</p>
+    ${canAlert ? '<div class="f-send" data-alerts><button type="button" class="btn" data-alert="on" hidden>Turn on alerts here</button><button type="button" class="btn ghost" data-alert="test" hidden>Send a test alert</button><button type="button" class="btn ghost" data-alert="off" hidden>Turn off here</button></div>' : '<p>This browser can’t show alerts. On an iPhone, add the site to your Home Screen first and open it from there.</p>'}<p role="status" data-alert-msg></p></section>`;
+  const post = (body) => M.json(ALERTS, { method: 'POST', body: JSON.stringify(body) });
+  const mySub = async () => (await navigator.serviceWorker.getRegistration('/forum/mod/'))?.pushManager.getSubscription();
+  async function alertButtons(el) {
+    const on = canAlert && Boolean(await mySub().catch(() => null)) && Notification.permission === 'granted';
+    el.querySelectorAll('[data-alert]').forEach((b) => { b.hidden = (b.dataset.alert === 'on') === on; b.disabled = false; });
+  }
+  async function turnOn() {
+    if (await Notification.requestPermission() !== 'granted') return 'Your browser is blocking alerts from this site. Allow notifications in its site settings, then try again.';
+    const r = await M.json(ALERTS);
+    if (!r.ok) return r.error || 'Try again.';
+    const reg = await navigator.serviceWorker.register('/alerts.js', { scope: '/forum/mod/' });
+    await new Promise((ok) => { const w = reg.installing ?? reg.waiting; if (reg.active || !w) ok(); else w.addEventListener('statechange', () => w.state === 'activated' && ok()); });
+    const applicationServerKey = Uint8Array.from(atob(r.key.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    let sub;
+    try { sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey }); }
+    catch { return navigator.brave ? 'Brave has push turned off. Open Brave’s settings, then Privacy and security, turn on “Use Google services for push messaging”, restart Brave and try again.' : 'Your browser couldn’t set up alerts. Try again, or use another browser.'; }
+    const x = await post({ action: 'on', sub: sub.toJSON() });
+    if (!x.ok) { await sub.unsubscribe(); return x.error || 'Try again.'; }
+    return 'Alerts are on. Send a test to be sure.';
+  }
+  async function alertAct(el, what) {
+    const msg = el.querySelector('[data-alert-msg]'); msg.textContent = 'One moment…';
+    try {
+      if (what === 'on') msg.textContent = await turnOn();
+      else if (what === 'off') { const s = await mySub(); if (s) { await post({ action: 'off', endpoint: s.endpoint }); await s.unsubscribe(); } msg.textContent = 'Alerts are off on this device.'; }
+      else { const x = await post({ action: 'test' }); msg.textContent = !x.ok ? x.error || 'Try again.' : x.sent ? 'Sent. It should show in a few seconds.' : `It didn’t go through. ${x.why}`; }
+    } catch { msg.textContent = 'That didn’t work. Try again.'; }
+    alertButtons(el);
+  }
+
   /* ---------- the parts of the control page ---------- */
   const numbers = (n) => `<ul class="k-nums">${[[n.members, 'Members', `${n.members_day} new today`], [n.topics, 'Topics', 'on the forum'], [n.posts, 'Posts', `${n.posts_day} new today`], [n.votes, 'Dream votes', 'all rounds'], [n.tryouts, 'Tryouts', 'waiting'], [n.seats, 'Paid seats', 'right now']].map(([b, w, x]) => `<li><b>${b.toLocaleString()}</b><span>${w}</span><small>${x}</small></li>`).join('')}</ul>`;
   const SWITCH = {
@@ -189,7 +223,6 @@
     posting: ['Posting', 'Turn it off in an emergency. Everyone can still read, and the staff can still post.', 'Really stop all posting?'],
   };
   const siteTools = (on) => `<ul class="k-list">${Object.entries(SWITCH).map(([k, [name, note, sure]]) => `<li><div><b>${name}</b><p data-note>${note}</p></div><button type="button" class="k-sw" role="switch" aria-checked="${on[k]}" aria-label="${name}" data-switch="${k}"${sure ? ` data-ask="${sure}"` : ''}><i></i><span>${on[k] ? 'On' : 'Off'}</span></button></li>`).join('')}
-    <li><div><b>Phone alerts</b><p data-note role="status">Your phone buzzes when a post or report needs you, at most once every ten minutes.</p></div><button type="button" class="btn ghost" data-phone>Send a test alert</button></li>
     <li><div><b>Dream match voting</b><p>Open the voting and see the draw on its own page.</p></div><a class="btn ghost" href="/dream/">Dream matches</a></li></ul>${MSG}`;
   const people = (list, owner) => (list.length ? `<ul class="k-list">${list.map((m) => `<li data-handle="${esc(m.handle)}">${face({ avatar: m.avatar }, 44)}<div><b>${esc(m.name)}</b> ${at(m.handle)}<p>${ROLE[m.role] ?? 'Member'}. ${m.posts} ${m.posts === 1 ? 'post' : 'posts'}, joined ${when(m.created)}.${m.banned ? ' Suspended.' : m.muted_until > Date.now() / 1000 ? ' Muted.' : ''}</p></div><div class="f-send"><button type="button" class="btn ghost" data-do="member">Member tools</button>${owner && m.role === 'member' && !m.banned ? '<button type="button" class="btn ghost" data-do="promote">Promote</button>' : ''}</div></li>`).join('')}</ul>` : '<p class="placeholder">Nobody by that name.</p>');
   const memberTools = (list, owner) => `<form class="k-find" data-people><label class="field">Find a member<input type="search" name="q" maxlength="60" placeholder="Name or handle" autocapitalize="none"></label><button class="btn" type="submit">Find</button></form><h2>Members, newest first</h2><div data-found>${people(list, owner)}</div>`;
@@ -257,13 +290,14 @@
       ['members', 'Members', `${memberTools(found?.members ?? [], owner)}${rep.held}${t?.ok ? team(t) : ''}${tries.team}`],
       ...(c?.ok ? [['site', 'Site switches', siteTools(c.switches)]] : []),
       ...(l?.ok ? [['history', 'History', `${l.entries.length ? `<ul class="s-log">${l.entries.map(entry).join('')}</ul>${l.more ? '<button type="button" class="btn ghost" data-more>Show older</button>' : ''}` : '<p class="placeholder">Nothing yet.</p>'}${MSG}`]] : []),
-      ...(s.ok ? [['login', 'Your login', mine(s)]] : []),
+      ...(s.ok ? [['login', 'Alerts and login', alertBox + mine(s)]] : []),
     ];
     if (owner) document.querySelector('.b-page h1').textContent = 'Control page';
     el.innerHTML = `${c?.ok ? numbers(c.numbers) : ''}<div class="k-tabs" role="tablist" aria-label="${owner ? 'Control page' : 'Staff desk'}">${tabs.map(([id, name]) => `<button type="button" role="tab" id="t-${id}" aria-controls="k-${id}">${name}</button>`).join('')}</div>${tabs.map(([id, , html]) => `<div role="tabpanel" class="k-panel" id="k-${id}" aria-labelledby="t-${id}">${html}</div>`).join('')}`;
     const buttons = [...el.querySelectorAll('[role=tab]')], show = (b) => { buttons.forEach((x) => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; el.querySelector(`#${x.getAttribute('aria-controls')}`).hidden = !on; }); el.dataset.tab = b.id; if (b.id === 't-live') live(el); };
     buttons.forEach((b, i) => { b.addEventListener('click', () => { show(b); if (b.id === 't-needs' && el.dataset.stale) { delete el.dataset.stale; again(); } }); b.addEventListener('keydown', (ev) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (by) { const n = buttons[(i + by + buttons.length) % buttons.length]; show(n); n.focus(); } }); });
     show(buttons.find((b) => b.id === el.dataset.tab) ?? buttons[0]);
+    alertButtons(el);
     if (owner) updates(el.querySelector('[data-updates]'));
     el.querySelector('[data-topics]').addEventListener('submit', (ev) => { ev.preventDefault(); findTopics(el); });
     el.querySelector('[data-people]').addEventListener('submit', async (ev) => {
@@ -278,16 +312,12 @@
       const li = b.closest('li'), d = b.dataset, msg = (b.closest('li, section') ?? el).querySelector('.desk-msg');
       const sure = (word) => { if (d.sure) return true; d.sure = '1'; b.textContent = word; return false; };
       const run = async (job) => { b.disabled = true; const x = await job(); if (x.ok) return x; b.disabled = false; if (msg) { msg.className = 'desk-msg warn'; msg.textContent = x.error || 'Try again'; } return null; };
+      if (d.alert) { b.disabled = true; alertAct(el, d.alert); return; }
       if (d.do === 'member') member(li.dataset.handle, again);
       else if (d.do === 'promote') { const f = el.querySelector('[data-add]'); f.elements.handle.value = li.dataset.handle; f.scrollIntoView({ block: 'center' }); f.elements.role.focus(); }
       else if (d.do === 'greet') { const go = li.querySelector('.f-about p a[href*="/forum/t/"]').href; if (await run(() => api(`/post/${li.dataset.post}`, 'PATCH', { state: 'ok' }))) location.href = go; }
       else if (d.set) { const t = await run(() => api(`/thread/${li.dataset.thread}`, 'PATCH', { [d.set]: d.to === 'true' })); if (t) findTopics(el); }
       else if (d.undo) { if (sure('Really undo it?') && await run(() => (d.undo === 'restore' ? api(`/post/${d.post}`, 'PATCH', { state: 'ok' }) : api('/mod', 'POST', { action: d.undo, handle: d.handle })))) again(); }
-      else if (d.phone !== undefined) {
-        const x = await run(() => M.json('/api/staff/control', { method: 'POST', body: JSON.stringify({ action: 'phone' }) }));
-        b.disabled = false;
-        if (x) li.querySelector('[data-note]').textContent = x.sent ? 'Sent. Check your phone.' : `It didn’t go through. ${x.why}`;
-      }
       else if (d.switch) {
         const on = b.getAttribute('aria-checked') !== 'true', note = li.querySelector('[data-note]');
         if (!on && d.ask && !d.sure) { d.sure = '1'; note.innerHTML = `<b>${d.ask}</b> Press it again to be sure.`; return; }
