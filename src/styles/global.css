@@ -860,3 +860,7 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 .title-source { font-size: 13px; min-height: 24px; }
 @media (min-width: 760px) { .title-list li { grid-template-columns: 1.2fr 1.4fr auto; align-items: baseline; } }
 .title-list small { display: block; font-size: 13px; color: var(--muted); }
+
+/* The tagline: two facts, a slanted gold bar between them */
+.tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font: 400 17px/1.1 var(--display); letter-spacing: .07em; text-transform: uppercase; }
+.tagline i { width: 4px; height: 1em; background: #f0b23c; transform: skewX(-18deg); }

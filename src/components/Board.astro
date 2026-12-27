@@ -2,6 +2,7 @@
 // The frame of the main page, the forum and the site's sections: a classic 2000s board in two
 // styles, WRW night (follows the site theme) and 2003 blue. The choice is kept in the browser.
 // `section` (such as /matches/) adds that section's own menu under the main one.
+import Tagline from './Tagline.astro';
 import { SECTIONS } from '../lib/site';
 import '../styles/forum.css';
 interface Props { index?: boolean; home?: boolean; section?: string }
@@ -15,7 +16,7 @@ const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Cha
 <div class:list={['board', 'wrap', index && 'is-index']}>
   <div class="b-banner" data-pagefind-ignore>
     <a href={site ? '/' : '/forum/'}><img src="/brand/wrw-logo.webp" alt={site ? 'WRW home' : 'WRW forum index'} width="190" height="130" /></a>
-    <div>{index ? <h1>{name}</h1> : <p class="b-name">{name}</p>}<p>Since 1980. Released: 2027.</p></div>
+    <div>{index ? <h1>{name}</h1> : <p class="b-name">{name}</p>}<Tagline /></div>
     <img class="b-belt" src="/board/belts/wrw.webp" alt="" width="760" height="352" />
   </div>
   <div class="b-bar" data-pagefind-ignore>
