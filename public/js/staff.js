@@ -208,6 +208,34 @@
       if (y?.ok) findTopics(el);
     }));
   }
+  /* The Live tab asks again every 20 seconds, only while it's open and the page is in front. */
+  const WARN = { flood: (w) => `${at(w.handle)} wrote ${w.n} posts in ten minutes.`, rush: (w) => `${w.n} posts in the last ten minutes.`, signups: (w) => `${w.n} people signed up in the last hour.`, hidden: (w) => `The Ref hid ${w.n} posts in the last hour.` };
+  let ticking;
+  async function live(el) {
+    clearTimeout(ticking);
+    const box = el.querySelector('[data-live]');
+    if (!box?.isConnected || el.dataset.tab !== 't-live') return;
+    // Never redraw under a button somebody is about to press.
+    if (!document.hidden && !box.querySelector('[data-sure], button:focus-visible')) {
+      const r = await M.json('/api/staff/watch');
+      if (!box.isConnected || el.dataset.tab !== 't-live') return;
+      if (r.locked) { desk(el); return; }
+      if (r.ok) {
+        const last = Number(box.dataset.last ?? Infinity), badge = el.querySelector('#t-needs em');
+        box.dataset.last = r.posts[0]?.id ?? 0;
+        const row = (p) => `<li class="${p.state === 'hidden' ? 'is-hidden' : ''}${p.id > last ? ' is-fresh' : ''}" data-handle="${esc(p.handle)}" data-post="${p.id}">${face({ avatar: p.avatar }, 44)}<div><b>${p.handle ? `<a href="/u/${encodeURIComponent(p.handle)}/">${esc(p.name)}</a>` : 'The Ref'}</b> in <a href="/forum/t/${p.thread}/#p${p.id}">${esc(p.title)}</a> <span class="muted">${when(p.created)}</span>${p.state === 'hidden' ? ` ${tag('Not showing')}` : ''}<p>${esc(p.text)}</p><span class="desk-msg" role="status"></span></div>
+          <div class="f-send">${p.handle && p.role === 'member' ? `${p.state === 'ok' ? '<button type="button" class="btn ghost" data-do="hide">Remove</button>' : ''}<button type="button" class="btn ghost" data-do="member">Member tools</button>` : ''}</div></li>`;
+        const others = r.online - r.here.length;
+        box.innerHTML = `<p class="k-pulse"><b>Live</b> Checked at ${new Date(r.at * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}. ${r.hour} ${r.hour === 1 ? 'post' : 'posts'} and ${r.signups} ${r.signups === 1 ? 'sign-up' : 'sign-ups'} in the last hour.</p>
+          <div role="status">${r.warnings.map((w) => `<p class="k-warn"><b>Heads up.</b> ${WARN[w.kind](w)}</p>`).join('')}</div>
+          <p>${r.online ? `Here now: ${r.here.map((m) => at(m.handle)).join(', ')}${others ? `${r.here.length ? ' and ' : ''}${others} with a private profile` : ''}.` : 'No members here right now.'}</p>
+          <h2>Newest posts</h2>${r.posts.length ? `<ul class="k-list k-live">${r.posts.map(row).join('')}</ul>` : '<p class="placeholder">No posts yet.</p>'}`;
+        const n = r.waiting + el.querySelectorAll('#k-needs [data-tryout-do=offer]').length;
+        if (badge && Number(badge.textContent) !== n) { badge.textContent = n; badge.hidden = !n; el.dataset.stale = '1'; }
+      }
+    }
+    ticking = setTimeout(() => live(el), 20000);
+  }
   /** Site updates waiting on GitHub, the bots' included. Public list, so no key is needed. */
   async function updates(box) {
     const list = await fetch('https://api.github.com/repos/cybercoretech/workratereport/pulls?state=open&per_page=20').then((x) => (x.ok ? x.json() : null), () => null);
@@ -223,6 +251,7 @@
     const rep = reports(r), tries = tr?.ok ? tryouts(tr) : { cards: '', team: '' }, count = r.reports.length + (tr?.waiting?.length ?? 0);
     const tabs = [
       ['needs', `Needs you <em${count ? '' : ' hidden'}>${count}</em>`, `<ul class="f-reports">${rep.cards}${tries.cards}</ul><p class="k-done"${count ? ' hidden' : ''}>All caught up. Nothing needs you.</p>${owner ? '<div data-updates></div>' : ''}`],
+      ['live', 'Live', '<div data-live><p class="placeholder">Looking…</p></div>'],
       ['forum', 'Forum', topicTools()],
       ['members', 'Members', `${memberTools(found?.members ?? [], owner)}${rep.held}${t?.ok ? team(t) : ''}${tries.team}`],
       ...(c?.ok ? [['site', 'Site switches', siteTools(c.switches)]] : []),
@@ -231,8 +260,8 @@
     ];
     if (owner) document.querySelector('.b-page h1').textContent = 'Control page';
     el.innerHTML = `${c?.ok ? numbers(c.numbers) : ''}<div class="k-tabs" role="tablist" aria-label="${owner ? 'Control page' : 'Staff desk'}">${tabs.map(([id, name]) => `<button type="button" role="tab" id="t-${id}" aria-controls="k-${id}">${name}</button>`).join('')}</div>${tabs.map(([id, , html]) => `<div role="tabpanel" class="k-panel" id="k-${id}" aria-labelledby="t-${id}">${html}</div>`).join('')}`;
-    const buttons = [...el.querySelectorAll('[role=tab]')], show = (b) => { buttons.forEach((x) => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; el.querySelector(`#${x.getAttribute('aria-controls')}`).hidden = !on; }); el.dataset.tab = b.id; };
-    buttons.forEach((b, i) => { b.addEventListener('click', () => show(b)); b.addEventListener('keydown', (ev) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (by) { const n = buttons[(i + by + buttons.length) % buttons.length]; show(n); n.focus(); } }); });
+    const buttons = [...el.querySelectorAll('[role=tab]')], show = (b) => { buttons.forEach((x) => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; el.querySelector(`#${x.getAttribute('aria-controls')}`).hidden = !on; }); el.dataset.tab = b.id; if (b.id === 't-live') live(el); };
+    buttons.forEach((b, i) => { b.addEventListener('click', () => { show(b); if (b.id === 't-needs' && el.dataset.stale) { delete el.dataset.stale; again(); } }); b.addEventListener('keydown', (ev) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (by) { const n = buttons[(i + by + buttons.length) % buttons.length]; show(n); n.focus(); } }); });
     show(buttons.find((b) => b.id === el.dataset.tab) ?? buttons[0]);
     if (owner) updates(el.querySelector('[data-updates]'));
     el.querySelector('[data-topics]').addEventListener('submit', (ev) => { ev.preventDefault(); findTopics(el); });

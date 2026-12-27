@@ -9,6 +9,7 @@ import type { Env } from './env';
 import { b64 } from './crypto';
 import { allow, now, type Member } from './members';
 import { isMod, level, notice } from './staff';
+import { buzz } from './phone';
 import { switches } from './switches';
 
 export const REF = '[ref] ';
@@ -171,6 +172,7 @@ export async function enforce(env: Env, me: Member, call: Call, post: number, th
     log(env, hold ? 'ref-hold' : hidden ? 'ref-hide' : 'ref-flag', me.id, reason, post, thread),
     ...(call.do === 'hide' ? [notice(env, me.id, 'ref', heldText(call))] : call.care ? [notice(env, me.id, 'care', CARE)] : []),
   ]);
+  await buzz(env, call.care ? 'a member may need help' : hold ? 'a first post is waiting' : hidden ? 'The Ref hid a post' : 'The Ref wants you to look at a post');
 }
 /** Acts on a call about a profile. Returns the refusal to show, or null when it may be saved. */
 export async function enforceProfile(env: Env, me: Member, call: Call) {
