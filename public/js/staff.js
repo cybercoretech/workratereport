@@ -189,6 +189,7 @@
     posting: ['Posting', 'Turn it off in an emergency. Everyone can still read, and the staff can still post.', 'Really stop all posting?'],
   };
   const siteTools = (on) => `<ul class="k-list">${Object.entries(SWITCH).map(([k, [name, note, sure]]) => `<li><div><b>${name}</b><p data-note>${note}</p></div><button type="button" class="k-sw" role="switch" aria-checked="${on[k]}" aria-label="${name}" data-switch="${k}"${sure ? ` data-ask="${sure}"` : ''}><i></i><span>${on[k] ? 'On' : 'Off'}</span></button></li>`).join('')}
+    <li><div><b>Phone alerts</b><p data-note role="status">Your phone buzzes when a post or report needs you, at most once every ten minutes.</p></div><button type="button" class="btn ghost" data-phone>Send a test alert</button></li>
     <li><div><b>Dream match voting</b><p>Open the voting and see the draw on its own page.</p></div><a class="btn ghost" href="/dream/">Dream matches</a></li></ul>${MSG}`;
   const people = (list, owner) => (list.length ? `<ul class="k-list">${list.map((m) => `<li data-handle="${esc(m.handle)}">${face({ avatar: m.avatar }, 44)}<div><b>${esc(m.name)}</b> ${at(m.handle)}<p>${ROLE[m.role] ?? 'Member'}. ${m.posts} ${m.posts === 1 ? 'post' : 'posts'}, joined ${when(m.created)}.${m.banned ? ' Suspended.' : m.muted_until > Date.now() / 1000 ? ' Muted.' : ''}</p></div><div class="f-send"><button type="button" class="btn ghost" data-do="member">Member tools</button>${owner && m.role === 'member' && !m.banned ? '<button type="button" class="btn ghost" data-do="promote">Promote</button>' : ''}</div></li>`).join('')}</ul>` : '<p class="placeholder">Nobody by that name.</p>');
   const memberTools = (list, owner) => `<form class="k-find" data-people><label class="field">Find a member<input type="search" name="q" maxlength="60" placeholder="Name or handle" autocapitalize="none"></label><button class="btn" type="submit">Find</button></form><h2>Members, newest first</h2><div data-found>${people(list, owner)}</div>`;
@@ -282,6 +283,11 @@
       else if (d.do === 'greet') { const go = li.querySelector('.f-about p a[href*="/forum/t/"]').href; if (await run(() => api(`/post/${li.dataset.post}`, 'PATCH', { state: 'ok' }))) location.href = go; }
       else if (d.set) { const t = await run(() => api(`/thread/${li.dataset.thread}`, 'PATCH', { [d.set]: d.to === 'true' })); if (t) findTopics(el); }
       else if (d.undo) { if (sure('Really undo it?') && await run(() => (d.undo === 'restore' ? api(`/post/${d.post}`, 'PATCH', { state: 'ok' }) : api('/mod', 'POST', { action: d.undo, handle: d.handle })))) again(); }
+      else if (d.phone !== undefined) {
+        const x = await run(() => M.json('/api/staff/control', { method: 'POST', body: JSON.stringify({ action: 'phone' }) }));
+        b.disabled = false;
+        if (x) li.querySelector('[data-note]').textContent = x.sent ? 'Sent. Check your phone.' : `It didn’t go through. ${x.why}`;
+      }
       else if (d.switch) {
         const on = b.getAttribute('aria-checked') !== 'true', note = li.querySelector('[data-note]');
         if (!on && d.ask && !d.sure) { d.sure = '1'; note.innerHTML = `<b>${d.ask}</b> Press it again to be sure.`; return; }
