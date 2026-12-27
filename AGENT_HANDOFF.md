@@ -37,6 +37,7 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **AAA** (WWE-owned) is in CURRENT. All 11 of its champions have profiles. Masked wrestlers' real names are never shown.
 - **Champions change weekly.** Recheck the promotions' own sites before editing (MLW's women's title moved from Shotzi to Masha Slamovich on 2026-12-17).
 - **Menu code:** content in `src/lib/site.ts`, markup in `src/components/HeaderMenu.astro`, behaviour in `public/js/menu.js`, jump data from `src/pages/data/jump.json.ts`. Tests: `npm test` after a build (also in CI).
+- **Grand Opening (January 1, 2027):** `GrandOpening.astro`, `public/js/opening.js`, `src/styles/opening.css`, main page only. The dates are in `opening.js`; `/?party=1` shows it any day. After the party, delete the three files, the line in `src/pages/index.astro` and `tests/opening.test.mjs`.
 - **Red behind text:** use `--red-plate` with `--canvas` text. The contrast guard darkens it per theme and the audit checks it.
 
 ## ✅ Resume checklist

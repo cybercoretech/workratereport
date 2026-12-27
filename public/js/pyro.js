@@ -198,8 +198,8 @@
       o.start(at); o.stop(at + 1.9);
     });
   }
-  function ringBell() {
-    if (!bellOn || reduced.matches) return;
+  function ringBell(pressed) { // true: somebody pressed a "ring the bell" button
+    if (pressed !== true && (!bellOn || reduced.matches)) return;
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       const t = ctx.currentTime + 0.02;
