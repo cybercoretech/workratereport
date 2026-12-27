@@ -11,10 +11,23 @@ const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turn
 test('header, drawer and footer show the WRW logo', () => {
   const home = html('/');
   const header = home.slice(home.indexOf('<header class="site-header"'), home.indexOf('</header>'));
-  assert.match(header, /src="\/brand\/wrw-mark\.webp"/);
+  assert.match(header, /src="\/brand\/wrw-mark\.webp\?v=purple"/);
   assert.match(header, /aria-label="The Workrate Report, home"/);
   assert.match(home.slice(home.indexOf('id="siteDrawer"')), /wrw-mark\.webp/);
-  assert.match(home.slice(home.indexOf('<footer class="site-footer"')), /src="\/brand\/wrw-logo\.webp"[^>]*alt="WRW: Workrate Report Wrestling"/);
+  assert.match(home.slice(home.indexOf('<footer class="site-footer"')), /src="\/brand\/wrw-logo\.webp\?v=purple"[^>]*alt="WRW: Workrate Report Wrestling"/);
+});
+
+test('the banner shows the name as a drawn nameplate, with the real words kept for search and screen readers', () => {
+  for (const [page, words] of [['/', 'The Workrate Report'], ['/forum/', 'The Workrate Report forum'], ['/pickem/', 'The Workrate Report']]) {
+    const b = html(page).split('class="b-banner"')[1].split('class="b-bar"')[0];
+    assert.match(b, new RegExp(`<span class="visually-hidden">${words}</span>`), page);
+    assert.match(b, /<source media="\(max-width: 820px\)" srcset="\/brand\/name-stack\.webp"[^>]*>\s*<img src="\/brand\/name-line\.webp" alt=""/, page);
+  }
+  for (const f of ['name-line', 'name-stack']) assert.ok(statSync(`dist/brand/${f}.webp`).size / 1024 < 60, f);
+});
+
+test('no page asks for the red logo: browsers keep pictures for hours, so the new one has a new address', () => {
+  for (const f of ['dist/index.html', 'dist/forum/index.html', 'dist/about/index.html', 'public/js/tryout.js', 'src/styles/global.css']) assert.doesNotMatch(readFileSync(f, 'utf8'), /wrw-(?:logo|mark)\.webp(?!\?v=purple)/, f);
 });
 
 test('icons and share card exist at the right sizes', () => {
@@ -62,7 +75,7 @@ test('the tagline is the owner’s, not about ratings', () => {
   const home = html('/');
   const h1 = home.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   assert.equal(h1, 'The Workrate Report');
-  assert.match(home, /<\/h1><p class="tagline"><span>Est\. 1980<\/span><time data-clock hidden><\/time><\/p>/);
+  assert.match(home, /<\/h1>\s*<p class="tagline"><span>Est\. 1980<\/span><time data-clock hidden><\/time><\/p>/);
   assert.match(home, /<title>The Workrate Report: a pro wrestling fan site, Est\. 1980<\/title>/);
   assert.doesNotMatch(home, /Every match\. <em>|Match ratings from a fan|Pro wrestling match reviews/);
 });

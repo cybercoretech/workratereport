@@ -70,7 +70,7 @@
   }
   function contract(r) {
     const name = esc(M.me?.display_name || M.me?.handle || ''), done = r.state === 'signed', jobs = r.roles.map((x) => `<b>${esc(x)}</b>`), list = jobs.length > 1 ? `${jobs.slice(0, -1).join(', ')} and ${jobs.at(-1)}` : jobs[0];
-    block.innerHTML = `<div class="t-contract"><div class="t-paper"><img src="/brand/wrw-logo.webp" alt=""><h3 tabindex="-1">Welcome to the team</h3><p>This makes it official between <b>The Workrate Report</b> and <b>${name}</b>, signing on as ${list}.</p>
+    block.innerHTML = `<div class="t-contract"><div class="t-paper"><img src="/brand/wrw-logo.webp?v=purple" alt=""><h3 tabindex="-1">Welcome to the team</h3><p>This makes it official between <b>The Workrate Report</b> and <b>${name}</b>, signing on as ${list}.</p>
       <ul><li>I’ll check my facts and name my sources.</li><li>I’ll only share work that’s mine to share.</li><li>I’ll follow the house rules, in the ring and out.</li><li>I’m a volunteer, and I can leave any time.</li><li>My name and what I do go on the Team page.</li></ul>
       <div class="t-sign"><p><span>${done ? name : ''}</span>${done ? `Signed ${day(r.since)}` : 'Your name goes here'}</p><p><span>Darkstar</span>WRW Champion</p></div></div>
       <div class="t-under">${row(`<button type="button" class="linkish" data-leave>${done ? 'Leave the team' : 'No thanks'}</button>${done ? '<a class="btn" href="/team/">Meet the team</a>' : '<button type="button" class="btn" data-sign>Sign it</button>'}`)}</div></div>`;
