@@ -38,6 +38,7 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **Champions change weekly.** Recheck the promotions' own sites before editing (MLW's women's title moved from Shotzi to Masha Slamovich on 2026-12-17).
 - **Menu code:** content in `src/lib/site.ts`, markup in `src/components/HeaderMenu.astro`, behaviour in `public/js/menu.js`, jump data from `src/pages/data/jump.json.ts`. Tests: `npm test` after a build (also in CI).
 - **Grand Opening (January 1, 2027):** `GrandOpening.astro`, `public/js/opening.js`, `src/styles/opening.css`, main page only. The dates are in `opening.js`; `/?party=1` shows it any day. After the party, delete the three files, the line in `src/pages/index.astro` and `tests/opening.test.mjs`.
+- **Visitor counts:** Cloudflare Web Analytics, switched on in the dashboard (Workers & Pages → workrate-report → Metrics). Cloudflare adds its script to the pages on the next deployment, so it isn’t in this repo. The Privacy page covers it.
 - **Red behind text:** use `--red-plate` with `--canvas` text. The contrast guard darkens it per theme and the audit checks it.
 
 ## ✅ Resume checklist
