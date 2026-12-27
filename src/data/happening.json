@@ -1,6 +1,264 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "news": [
+  {
+   "id": "cena-femi-raw",
+   "date": "2026-12-25",
+   "promotion": "wwe",
+   "who": "john-cena",
+   "faces": [
+    "john-cena",
+    "oba-femi"
+   ],
+   "headline": "John Cena and Oba Femi are coming back to Raw",
+   "text": "WWE says both will be on the January 11 Raw in Chicago. Cena has a special announcement, and WWE isn’t saying what it is.",
+   "sources": [
+    {
+     "name": "wwe.com",
+     "url": "https://www.wwe.com/shows/raw"
+    },
+    {
+     "name": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/oba-femis-wwe-return-date-announced-john-cena-set-for-special-announcement-on-raw/"
+    }
+   ],
+   "story": [
+    "Two big names are on their way back to Raw. WWE used Christmas Day to announce that John Cena and Oba Femi will both be on the January 11 show at the United Center in Chicago.",
+    "Cena’s last match was in December 2025. WWE says he has a special announcement and footage nobody has seen before. It hasn’t said what either one is about.",
+    "For Femi, it’s a return after some time away from TV. WWE hasn’t named an opponent for him.",
+    "The same Raw has the ladder match for the vacant Women’s Intercontinental title. It starts at 8 p.m. Eastern on Netflix."
+   ],
+   "links": [
+    [
+     "/wrestlers/john-cena/",
+     "John Cena"
+    ],
+    [
+     "/wrestlers/oba-femi/",
+     "Oba Femi"
+    ],
+    [
+     "/now/womens-ic-vacant/",
+     "Women’s Intercontinental title is vacant"
+    ],
+    [
+     "/promotions/wwe/",
+     "WWE"
+    ]
+   ]
+  },
+  {
+   "id": "jayne-record",
+   "date": "2026-12-26",
+   "promotion": "wwe",
+   "who": "jacy-jayne",
+   "headline": "Jacy Jayne sets a Women’s United States title record",
+   "text": "She reached 134 days as champion on December 26, one more than Giulia’s best run. Charlotte Flair is next.",
+   "sources": [
+    {
+     "name": "Fightful",
+     "url": "https://www.fightful.com/wrestling-news/jacy-jayne-becomes-longest-reigning-wwe-womens-us-champion"
+    },
+    {
+     "name": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/jacy-jayne-sets-new-record-in-wwe/"
+    }
+   ],
+   "story": [
+    "Nobody has held the Women’s United States title longer in one run than Jacy Jayne. She reached 134 days on Saturday, December 26, and passed the 133 days of Giulia’s first reign in 2025.",
+    "Jayne beat Tiffany Stratton for the title on the August 14 SmackDown in Boston. Since then she has kept it against Paige on August 24 and Tatum Paxley on December 4.",
+    "The title is still young, so there will be more records to come. Jayne’s run is the seventh in its history.",
+    "Her next test is a big one. She’s set to defend against Charlotte Flair on the New Year’s Day SmackDown, which goes back to three hours that night."
+   ],
+   "links": [
+    [
+     "/wrestlers/jacy-jayne/",
+     "Jacy Jayne"
+    ],
+    [
+     "/wrestlers/charlotte-flair/",
+     "Charlotte Flair"
+    ],
+    [
+     "/titles/womens-us/",
+     "Title history"
+    ],
+    [
+     "/promotions/wwe/",
+     "WWE"
+    ]
+   ]
+  },
+  {
+   "id": "grand-slam-london",
+   "date": "2026-12-26",
+   "promotion": "aew",
+   "headline": "AEW brings Grand Slam to London",
+   "text": "Grand Slam is at The O2 on Wednesday, February 10, three days after Dynasty in Liverpool.",
+   "sources": [
+    {
+     "name": "allelitewrestling.com",
+     "url": "https://www.allelitewrestling.com/news/aew-grand-slam-london-the-o2-february-10"
+    }
+   ],
+   "story": [
+    "AEW is making a week of it in England. The company announced on December 26 that Grand Slam will be at The O2 in London on Wednesday, February 10, 2027.",
+    "That’s three days after Dynasty, AEW’s pay-per-view in Liverpool on Sunday, February 7.",
+    "AEW hasn’t named any wrestlers or matches for London yet. What happens at Dynasty will probably have a lot to do with the card.",
+    "Tickets for Grand Slam are already on sale through Ticketmaster, and AEW’s own ticket page covers both shows. Anyone planning the trip has two arenas, two cities and two days in between to get from one to the other."
+   ],
+   "links": [
+    [
+     "/promotions/aew/",
+     "AEW"
+    ],
+    [
+     "/now/",
+     "Every date we’re watching"
+    ]
+   ]
+  },
+  {
+   "id": "kairi-stardom",
+   "date": "2026-12-24",
+   "promotion": "stardom",
+   "headline": "Kairi Sane returns to STARDOM",
+   "text": "She showed up unannounced at Korakuen Hall on Christmas Eve, and she’ll be in Natsupoi’s last match on January 3.",
+   "sources": [
+    {
+     "name": "Sports Illustrated",
+     "url": "https://si.com/fannation/wrestling/wwe/chelsea-green-undergoes-surgery-kairi-sane-returns-to-wrestling"
+    },
+    {
+     "name": "F4W",
+     "url": "https://www.f4wonline.com/news/japan/kairi-returns-to-stardom-marina-shafir-issues-iwgp-womens-title-challenge/"
+    }
+   ],
+   "story": [
+    "Kairi Sane is back where many fans first saw her. She made a surprise appearance at STARDOM’s Christmas Eve show at Korakuen Hall in Tokyo. WWE had released her in April.",
+    "She came for a friend. Natsupoi is retiring, and Kairi will be in the ring for the last match of her career at New Year Dream on Sunday, January 3.",
+    "Kairi teams with Aya Sakura that night. Natsupoi’s partner is Saori Anou.",
+    "STARDOM hasn’t announced a long-term deal, so this could be one night or the start of another run with the company. Kairi, who uses just her first name in Japan, hasn’t said what comes after January 3."
+   ],
+   "links": [
+    [
+     "/now/",
+     "More news"
+    ],
+    [
+     "/promotions/njpw/",
+     "New Japan, STARDOM’s sister company"
+    ]
+   ]
+  },
+  {
+   "id": "athena-1475",
+   "date": "2026-12-24",
+   "promotion": "roh",
+   "headline": "Athena passes Hulk Hogan’s 1,474 days",
+   "text": "The ROH Women’s World Champion hit 1,475 days on Christmas Eve. Hogan’s first WWF title run lasted 1,474.",
+   "sources": [
+    {
+     "name": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/athena-hulk-hogan-roh-title-reign/"
+    },
+    {
+     "name": "WebIsJericho",
+     "url": "https://www.webisjericho.com/athena-reacts-after-surpassing-hulk-hogans-longest-wwf-title-reign/"
+    }
+   ],
+   "story": [
+    "Here’s one for everybody who grew up on Hulkamania. On Christmas Eve, Athena’s run as ROH Women’s World Champion reached 1,475 days. That’s one day longer than Hulk Hogan’s first run with the WWF title.",
+    "Hogan won his from The Iron Sheik at Madison Square Garden on January 23, 1984, and held it until February 5, 1988. WWE counts it as 1,474 days.",
+    "Athena beat Mercedes Martinez at Final Battle on December 10, 2022, and hasn’t lost the title since. She’s only the fourth champion in its history.",
+    "If she keeps it, day 1,500 comes on January 18, 2027."
+   ],
+   "links": [
+    [
+     "/titles/roh-womens/",
+     "Title history"
+    ],
+    [
+     "/wrestlers/hulk-hogan/",
+     "Hulk Hogan"
+    ],
+    [
+     "/promotions/roh/",
+     "ROH"
+    ]
+   ]
+  },
+  {
+   "id": "chelsea-green-surgery",
+   "date": "2026-12-24",
+   "promotion": "wwe",
+   "headline": "Chelsea Green has foot and ankle surgery",
+   "text": "She says she worked for months with a ruptured tendon and torn ligaments. There’s no return date.",
+   "sources": [
+    {
+     "name": "Fightful",
+     "url": "https://www.fightful.com/wrestling-news/chelsea-green-says-shes-been-working-through-a-ruptured-tendon-and-torn-ligaments-in-my-foot-and-ankle"
+    },
+    {
+     "name": "Sports Illustrated",
+     "url": "https://si.com/fannation/wrestling/wwe/chelsea-green-undergoes-surgery-kairi-sane-returns-to-wrestling"
+    }
+   ],
+   "story": [
+    "Chelsea Green is home after surgery on her foot and ankle. She shared the news herself on December 24 and said she had worked through months of pain with a ruptured tendon and torn ligaments.",
+    "The operation was the day before. Her husband, Matt Cardona, said that night that it was a success.",
+    "It ends a hard year for Green, who also listed a broken ankle, heart surgery and a broken orbital bone. The same year she was WWE Women’s Champion and won at Crown Jewel.",
+    "On TV, Blake Monroe attacked her leg after their match on the December 18 SmackDown to explain the time off. WWE hasn’t given a return date. Green’s wish for 2027 is “a little less breaking and a lot more healing.”"
+   ],
+   "links": [
+    [
+     "/titles/wwe-womens/",
+     "WWE Women’s title history"
+    ],
+    [
+     "/promotions/wwe/",
+     "WWE"
+    ]
+   ]
+  },
+  {
+   "id": "hardys-tna-2027",
+   "date": "2026-12-19",
+   "promotion": "tna",
+   "who": "jeff-hardy",
+   "faces": [
+    "matt-hardy",
+    "jeff-hardy"
+   ],
+   "headline": "The Hardys are staying with TNA in 2027",
+   "text": "TNA says Matt and Jeff Hardy have signed on for another year. They told the crowd in El Paso first.",
+   "sources": [
+    {
+     "name": "tnawrestling.com",
+     "url": "https://tnawrestling.com/news/tna-wrestling-resigns-the-hardys"
+    }
+   ],
+   "story": [
+    "Matt and Jeff Hardy aren’t going anywhere. TNA announced that the brothers have signed again for 2027.",
+    "The fans in El Paso, Texas, heard it before anyone else. The Hardys told the crowd themselves at TNA’s live event there.",
+    "TNA hasn’t said how the deal works or exactly how long it runs, only that it covers 2027.",
+    "They’re part of a longer list. In the past two weeks TNA has also announced new deals for Cedric Alexander, Trey Miguel, Alisha Edwards, John Skyler, Mr. Elegance and AJ Francis. The company’s next big show is Genesis on February 4 in the Dallas area."
+   ],
+   "links": [
+    [
+     "/wrestlers/matt-hardy/",
+     "Matt Hardy"
+    ],
+    [
+     "/wrestlers/jeff-hardy/",
+     "Jeff Hardy"
+    ],
+    [
+     "/promotions/tna/",
+     "TNA"
+    ]
+   ]
+  },
   {
    "id": "ali-aew",
    "date": "2026-12-23",
@@ -167,9 +425,18 @@
    "date": "2027-01-01",
    "promotion": "aew",
    "name": "Dynamite: New Year’s Smash",
-   "place": "Gateway Arena, Atlanta",
-   "main": "AEW World title: MJF vs. Konosuke Takeshita",
-   "source": "https://www.allelitewrestling.com/events"
+   "place": "Gateway Arena, Atlanta, 3:45 p.m. ET",
+   "main": "AEW World title: MJF vs. Konosuke Takeshita. Also Ilja Dragunov vs. Brody King and Darby Allin vs. Kyle Fletcher",
+   "source": "https://www.allelitewrestling.com/news/aew-collision-holiday-bash-results-december-26-2026"
+  },
+  {
+   "id": "collision-new-years-smash",
+   "date": "2027-01-02",
+   "promotion": "aew",
+   "name": "Collision: New Year’s Smash",
+   "place": "Gateway Arena, Atlanta, 7:30 p.m. ET",
+   "main": "Night two in Atlanta",
+   "source": "https://www.allelitewrestling.com/events/37"
   },
   {
    "id": "wk21",
@@ -192,9 +459,9 @@
    "date": "2027-01-11",
    "promotion": "wwe",
    "name": "Raw",
-   "place": "Chicago",
-   "main": "Ladder match for the vacant Women’s Intercontinental title",
-   "source": "https://www.wwe.com/shows/raw/2026-12-21"
+   "place": "United Center, Chicago",
+   "main": "John Cena, Oba Femi and the Women’s Intercontinental ladder match",
+   "source": "https://www.wwe.com/shows/raw"
   },
   {
    "id": "genesis-2027",
@@ -227,6 +494,14 @@
    "source": "https://www.allelitewrestling.com/events"
   },
   {
+   "id": "grand-slam-london-2027",
+   "date": "2027-02-10",
+   "promotion": "aew",
+   "name": "Grand Slam: London",
+   "place": "The O2, London",
+   "source": "https://www.allelitewrestling.com/news/aew-grand-slam-london-the-o2-february-10"
+  },
+  {
    "id": "elimination-chamber-2027",
    "date": "2027-02-27",
    "promotion": "wwe",
@@ -248,6 +523,35 @@
   }
  ],
  "results": [
+  {
+   "id": "collision-2026-12-26",
+   "date": "2026-12-26",
+   "promotion": "aew",
+   "name": "Collision: Holiday Bash",
+   "place": "Wintrust Arena, Chicago",
+   "lines": [
+    "Jon Moxley, Claudio Castagnoli and Wheeler Yuta beat Austin Gunn, Colten Gunn and Ace Austin.",
+    "Megan Bayne and Lena Kross beat Queen Aminata and Thunder Rosa. Bayne pinned Aminata, the TBS Champion.",
+    "Kevin Knight beat Darius Martin.",
+    "Clark Connors and David Finlay beat Kyle O’Reilly and Roderick Strong.",
+    "Mercedes Moné attacked Marina Shafir to end the show."
+   ],
+   "source": "https://www.allelitewrestling.com/news/aew-collision-holiday-bash-results-december-26-2026"
+  },
+  {
+   "id": "smackdown-2026-12-25",
+   "date": "2026-12-25",
+   "promotion": "wwe",
+   "name": "SmackDown",
+   "place": "Washington, D.C.",
+   "lines": [
+    "Cody Rhodes, Kevin Owens, Finn Bálor, Trick Williams and The Street Profits won the 12-man tag. Rhodes pinned Johnny Gargano.",
+    "Danhausen beat Ricky Saints in a street fight, with help from Bálor dressed as Santa.",
+    "Tiffany Stratton beat Paige.",
+    "Tatum Paxley beat Nia Jax."
+   ],
+   "source": "https://www.wwe.com/shows/smackdown/2026-12-25"
+  },
   {
    "id": "worlds-end-2026",
    "date": "2026-12-19",

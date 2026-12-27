@@ -45,10 +45,22 @@ test('shows are in date order and carry the date that takes them down', () => {
   assert.equal(next.length, data.shows.filter((s) => s.big).length);
 });
 
+// The main page's news: the top story, then the next headlines.
+const front = (h) => block(h, 'top-story') + block(h, 'headlines');
+
+test('the main page opens with the news, and the match of the week comes after it', () => {
+  const h = page('/'), at = (id) => { const i = h.indexOf(`id="${id}"`); assert.ok(i > 0, id); return i; };
+  assert.ok(at('top-story') < at('headlines') && at('headlines') < at('motw') && at('motw') < at('latest'));
+  const top = block(h, 'top-story'), [first, ...rest] = data.news;
+  assert.ok(top.includes(`href="/now/${first.id}/"`), 'the first story is the top story');
+  assert.ok(!block(h, 'headlines').includes(`href="/now/${first.id}/"`), 'and is not listed twice');
+  for (const n of rest.slice(0, 6)) assert.ok(block(h, 'headlines').includes(`href="/now/${n.id}/"`), n.id);
+});
+
 test('the main page has the headlines and dates, without giving results away', () => {
-  const h = page('/'), news = plain(block(h, 'headlines'));
+  const h = page('/'), news = plain(front(h));
   assert.ok(block(h, 'soon').includes('data-until'));
-  for (const n of data.news.filter((x) => x.teaser)) assert.ok(!news.includes(n.headline), `${n.id}: spoiler`);
+  for (const n of data.news.filter((x) => x.teaser)) assert.ok(!news.includes(n.headline) && !news.includes(n.text), `${n.id}: spoiler`);
   assert.ok(h.includes('href="/now/"'));
 });
 
@@ -62,7 +74,7 @@ test('links and pictures on the page exist, and it is in the menus', () => {
 });
 
 test('every headline opens its own story with sources and links', () => {
-  const home = block(page('/'), 'headlines'), list = block(page('/now/'), 'news');
+  const home = front(page('/')), list = block(page('/now/'), 'news');
   for (const n of data.news) {
     const url = `/now/${n.id}/`, h = page(url), words = n.story.join(' ').split(/\s+/).length;
     assert.ok(words >= 80, `${n.id}: only ${words} words`);

@@ -1,6 +1,6 @@
 ---
-// The main page: a 2000s portal in the forum's style, blocks around the match
-// of the week. Everything but the forum rooms is built from the site's own files.
+// The main page: a 2000s portal in the forum's style, blocks around the
+// latest news. Everything but the forum rooms is built from the site's own files.
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { dreamers } from '../lib/dream';
@@ -58,6 +58,7 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
         </Block>
       </div>
       <div class="p-mid">
+        <Happening part="front" />
         <Block id="motw" title="Match of the week" class="p-main">
           {corners.length === 2 && <div class="p-versus">{corners.map((c, i) => <>{i === 1 && <b>vs.</b>}<img src={c.src} width={c.width} height={c.height} alt="" /></>)}</div>}
           <h3><a href={`/matches/${motw.id}/`}>{motw.data.title}</a></h3>
@@ -66,7 +67,6 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
           <div class="p-stars">{motw.data.my_rating !== null && <Stars rating={motw.data.my_rating} who="Mine" />}{motw.data.meltzer_rating !== null && <Stars rating={motw.data.meltzer_rating} who="Meltzer" />}</div>
           <p class="p-btns"><a class="btn" href={`/matches/${motw.id}/`}>Read the review</a><a class="btn ghost" href={`/matches/${motw.id}/#discuss`}>Talk about it</a></p>
         </Block>
-        <Happening part="headlines" />
         <MatchRows id="latest" title="Latest matches" list={latest} ratings />
         <p class="p-more"><a href="/matches/all/">All {all.length} matches</a></p>
       </div>
