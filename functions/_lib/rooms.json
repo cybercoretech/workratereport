@@ -6,5 +6,5 @@
   { "id": "vault", "name": "The Vault", "note": "Territories, WCW, ECW and the golden years", "group": "The eras", "icon": "ladder" },
   { "id": "world", "name": "Japan, Mexico & Indies", "note": "Puroresu, lucha and the independents", "group": "The eras", "icon": "mask" },
   { "id": "ratings", "name": "Star Ratings Debate", "note": "Five stars or a DUD? Make your case", "group": "The crowd", "icon": "stars" },
-  { "id": "booking", "name": "Fantasy Booking", "note": "Book the card you always wanted", "group": "The crowd", "icon": "chair" }
+  { "id": "booking", "name": "Fantasy League", "note": "Outlaw Territory Wrestling. Every territory needs an outlaw", "group": "The crowd", "icon": "otw" }
 ]
