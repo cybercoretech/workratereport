@@ -1,7 +1,7 @@
 // The signed-in member's own profile: GET to read, PATCH to update.
 import { fail, json, type Env } from '../_lib/env';
 import { line } from '../_lib/forum';
-import { impersonates } from '../_lib/names';
+import { impersonates, unlabelled } from '../_lib/names';
 import { hasRole, isMod } from '../_lib/staff';
 import { AVATARS, FRONT_AVATARS, allow, currentMember, now, publicMember, signedIn } from '../_lib/members';
 import { frontRow } from '../_lib/membership';
@@ -45,7 +45,8 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
   }
   const text: [string, number][] = [['display_name', 40], ['bio', 500], ['favorite_era', 40], ['favorite_promotion', 60], ['favorite_wrestler', 60]];
   for (const [k, n] of text) if (b[k] !== undefined) set[k] = clip(b[k], n) ?? '';
-  if (typeof set.display_name === 'string' && set.display_name !== m.display_name && await impersonates(env, m, set.display_name)) errors.push('That name is reserved for the staff');
+  if (typeof set.display_name === 'string' && m.role === 'admin') set.display_name = unlabelled(set.display_name);
+  if (typeof set.display_name === 'string' && set.display_name !== m.display_name && await impersonates(env, m, set.display_name)) errors.push('That name is reserved for the staff. The site adds staff labels by itself');
   if (b.signature !== undefined) {
     const sig = line(b.signature, 0, 160);
     if (sig === null) errors.push('Signature: 160 characters at most'); else set.signature = sig;

@@ -3,6 +3,7 @@ import type { Env } from './env';
 import { now, type Member } from './members';
 import { STAFF } from './belts';
 import BOARD from './board.json';
+import { staffTag } from './names';
 
 const beltName = (slug: string) => BOARD.titles.find((t) => t.slug === slug)?.name;
 export const ONLINE = 15 * 60;
@@ -40,7 +41,7 @@ export async function stats(env: Env) {
   ]);
   return {
     ...totals!, newest, online: online.results.length, votes: dream?.votes ?? null,
-    champion: champion && { handle: champion.handle, name: champion.name, days: Math.round((now() - champion.won) / 86400) },
-    names: online.results.filter((m) => m.visibility === 'public').map(({ handle, name, role }) => ({ handle, name, role })),
+    champion: champion && { handle: champion.handle, name: champion.name, staff: staffTag('admin'), days: Math.round((now() - champion.won) / 86400) },
+    names: online.results.filter((m) => m.visibility === 'public').map(({ handle, name, role }) => ({ handle, name, role, staff: staffTag(role) })),
   };
 }

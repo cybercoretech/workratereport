@@ -13,12 +13,27 @@ export const shape = (name: string) => [...name.normalize('NFKD').toLowerCase()]
 const INSIDE = ['darkstar', 'workratereport', 'moderator', 'supermod', 'administrator', 'wrwchampion', 'wrwstaff'].map(shape);
 const EXACT = ['ref', 'theref', 'thereferee', 'referee', 'bot', 'admin', 'mod', 'mods', 'staff', 'owner', 'founder', 'official', 'support', 'desk', 'wrw', 'workrate', 'meltzer', 'system'].map(shape);
 
+/** The label the site puts after a staff member's name. It comes from the role, never from what they typed. */
+export const staffTag = (role?: string | null, character?: unknown) => (character ? undefined : ({ admin: 'Admin', supermod: 'SuperMod', moderator: 'Mod' } as Record<string, string>)[role ?? '']);
+
+const WORDS = new Set(['admin', 'admins', 'mod', 'mods', 'supermod', 'moderator', 'administrator', 'staff', 'founder'].map(shape));
+const BOXED = new Set([...WORDS, ...['owner', 'official', 'bot', 'ref', 'referee', 'support', 'system', 'wrw'].map(shape)]);
+/** "Bob [Admin]", "Mod Bob", "BobAdmin": a staff word standing on its own, in any kind of brackets, or stuck to either end. */
+function labelled(name: string) {
+  const s = shape(name), plain = name.normalize('NFKC');
+  if (s.startsWith('admin') || s.endsWith('admin')) return true;
+  if ([...plain.matchAll(/[^\p{L}\p{N}\s@$!|+_-]([^\p{Ps}\p{Pe}<>]+)/gu)].some(([, w]) => BOXED.has(shape(w)))) return true;
+  return plain.split(/[^\p{L}\p{N}@$!|+]+/u).some((w) => WORDS.has(shape(w)));
+}
+/** The owner's name without a typed label, so it never shows twice. */
+export const unlabelled = (name: string) => name.replace(/\s*[[({<]\s*(admin|supermod|mod|founder|owner)\s*[\])}>]\s*/gi, ' ').trim();
+
 /** True when a member may not use this name. The owner may use any. */
 export async function impersonates(env: Env, me: Member, name: string) {
   if (me.role === 'admin') return false;
   const s = shape(name);
   if (!s) return false;
-  if (INSIDE.some((w) => s.includes(w)) || EXACT.includes(s) || /^theref(\d|z|s|i)*$/.test(s)) return true;
+  if (INSIDE.some((w) => s.includes(w)) || EXACT.includes(s) || labelled(name) || /^theref(\d|z|s|i)*$/.test(s)) return true;
   const { results } = await env.DB.prepare("SELECT handle, display_name FROM members WHERE role <> 'member' AND id <> ?1").bind(me.id).all<{ handle: string; display_name: string }>();
   return results.some((m) => [m.handle, m.display_name].some((n) => n && shape(n) === s));
 }

@@ -84,13 +84,14 @@
     ]);
     if (!r.ok) { el.innerHTML = `<p class="placeholder">${esc(r.error || 'No member with that handle.')}</p>`; return; }
     const m = r.member, days = (n) => `${n.toLocaleString()} ${n === 1 ? 'day' : 'days'}`;
+    const tag = { admin: 'Admin', supermod: 'SuperMod', moderator: 'Mod' }[m.role];
     document.title = `${m.display_name} · The Workrate Report`;
     const facts = [['Watching since', m.watching_since], ['Favorite era', m.favorite_era], ['Favorite promotion', m.favorite_promotion], ['Favorite wrestler', m.favorite_wrestler],
       ['Member since', m.joined ? new Date(m.joined * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'long' }) : null]].filter(([, v]) => v);
     el.innerHTML = `
       <div class="member-head">
         <img class="member-avatar" src="${avatar(m.avatar)}" alt="" width="128" height="128" />
-        <div><p class="muted">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}</h1><p class="muted">@${esc(m.handle)}</p>${m.player ? `<p class="f-player">WRW character, played by ${esc(m.player)}</p>` : ''}
+        <div><p class="muted">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}${m.player || !tag ? '' : ` [${tag}]`}</h1><p class="muted">@${esc(m.handle)}</p>${m.player ? `<p class="f-player">WRW character, played by ${esc(m.player)}</p>` : ''}
         ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : me ? '<button type="button" class="linkish" data-report-member>Report this member</button>' : ''}${!r.self && me?.unlocked ? ' <button type="button" class="linkish" data-member-tools>Member tools</button>' : ''}</div>
       </div>
       ${m.hidden ? '<p class="placeholder">This profile is private.</p>' : `

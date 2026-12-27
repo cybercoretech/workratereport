@@ -1,5 +1,6 @@
 // The forum's belts: who holds each one, and the change of champions on the
 // 1st of the month (UTC). There is no timer: the first visit of the month does it.
+import { staffTag } from './names';
 import type { Env } from './env';
 import { now } from './members';
 import { SITE } from './topic';
@@ -98,11 +99,11 @@ export async function champions(env: Env) {
   return held;
 }
 
-interface Row { belt: string; member: string | null; won: number; lost: number | null; defenses: number; score: number | null; votes: number | null; handle: string | null; display_name: string | null; avatar: string | null; joined: number | null }
+interface Row { belt: string; member: string | null; won: number; lost: number | null; defenses: number; score: number | null; votes: number | null; handle: string | null; display_name: string | null; avatar: string | null; role: string | null; played_by: string | null; joined: number | null }
 /** Every reign, oldest first, with its length and which one it was for that champion. */
 export const reigns = async (env: Env, member?: string) => (await history(env, member)).map(({ joined, ...r }) => r);
 async function history(env: Env, member?: string) {
-  const { results } = await env.DB.prepare(`SELECT r.belt, r.member, r.won, r.lost, r.defenses, r.score, r.votes, m.handle, m.display_name, m.avatar,
+  const { results } = await env.DB.prepare(`SELECT r.belt, r.member, r.won, r.lost, r.defenses, r.score, r.votes, m.handle, m.display_name, m.avatar, m.role, m.played_by,
       CASE m.visibility WHEN 'public' THEN m.created END AS joined
     FROM belt_reigns r LEFT JOIN members m ON m.id = r.member ${member ? 'WHERE r.member = ?1' : ''} ORDER BY r.won, r.id`).bind(...(member ? [member] : [])).all<Row>();
   const seen: Record<string, number> = {}, t = now();
@@ -112,7 +113,7 @@ async function history(env: Env, member?: string) {
     return {
       belt: r.belt, won: r.won, lost: r.lost, days: Math.max(0, Math.round(((r.lost ?? t) - r.won) / 86400)), no: r.member ? seen[key] : null,
       defenses: r.defenses, score: two(r.score), votes: r.votes, joined: r.joined,
-      who: r.handle ? { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar } : null,
+      who: r.handle ? { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar, ...(staffTag(r.role, r.played_by) && { staff: staffTag(r.role, r.played_by) }) } : null,
     };
   });
 }

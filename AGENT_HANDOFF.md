@@ -42,6 +42,8 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **Live tab and phone alerts:** `functions/api/staff/watch.ts` (warning limits in `LIMIT`), asked every 20 seconds while the tab is open. `functions/_lib/phone.ts` sends the owner a pop-up, at most one every ten minutes, without names or words. It needs the Pages secret `OWNER_PUSH_URL`.
 - **Site switches:** `functions/_lib/switches.ts`, table `site_switches` (migration 0012). A missing row means the starting value in `STARTS`. `hold_first` holds a new member's first post (The Ref's call `hold`, log action `ref-hold`, report reason starting `[ref] First post`).
 - **Strikes:** warnings, mutes and suspensions from the last year that nobody lifted. Warning, then 7 days, then for good. The staff tools suggest the next step; a person always decides.
+- **Staff labels:** [Admin], [SuperMod] and [Mod] after a name come from the role (`staffTag` in `functions/_lib/names.ts`), never from the name. `impersonates` refuses typed ones, and the owner's own typed one is dropped on save. Characters get none.
+- **Online now:** shown beside posts for public profiles seen in the last 15 minutes (`ONLINE` in `board.ts`).
 - **Visitor counts:** Cloudflare Web Analytics, switched on in the dashboard (Workers & Pages → workrate-report → Metrics). Cloudflare adds its script to the pages on the next deployment, so it isn’t in this repo. The Privacy page covers it.
 - **Red behind text:** use `--red-plate` with `--canvas` text. The contrast guard darkens it per theme and the audit checks it.
 
