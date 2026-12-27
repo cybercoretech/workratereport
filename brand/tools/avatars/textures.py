@@ -45,7 +45,12 @@ c.filter(ImageFilter.GaussianBlur(1)).save(W / 'mask.png'); h.filter(ImageFilter
 st = Image.new('RGB', (S, S), (225, 225, 222)); d = ImageDraw.Draw(st)
 for x in range(0, S, 204): d.rectangle((x, 0, x + 102, S), fill=(9, 9, 11))
 st.filter(ImageFilter.GaussianBlur(1)).save(W / 'stripes.png')
-logo = Image.open(ROOT / 'brand/wrw/wrw-mark.png').convert('RGBA'); logo = logo.crop(logo.getbbox()); logo.save(W / 'logo.png')
+logo = Image.open(ROOT / 'brand/wrw/wrw-mark.png').convert('RGBA'); logo = logo.crop(logo.getbbox())
+# The render washes purple out, so it goes in deeper. The canvas is the shape the models expect, with room at the sides.
+rgb = np.asarray(logo.convert('RGB')).astype(float) / 255; purple = np.clip((rgb[..., 2:] - rgb[..., 1:2]) * 3, 0, 1)
+rgb = rgb * (1 - purple) + rgb * (.85, .45, .92) * purple
+logo = Image.merge('RGBA', (*Image.fromarray((rgb * 255).astype('uint8')).split(), logo.getchannel('A')))
+w = round(logo.width * 1.07); pad = Image.new('RGBA', (w, round(w * 810 / 1420))); pad.paste(logo, ((w - logo.width) // 2, (pad.height - logo.height) // 2)); pad.save(W / 'logo.png')
 f = ImageFont.truetype(str(ROOT / 'brand/fonts/Anton-Regular.ttf'), 420); p = Image.new('RGBA', (S, 512), (255, 255, 255, 0))
 a = Image.new('L', (S, 512), 0); ImageDraw.Draw(a).text((S / 2, 256), 'WRW', font=f, fill=255, anchor='mm')
 wear = Image.fromarray((np.clip(np.asarray(Image.fromarray((rnd.random((128, 256)) * 255).astype('uint8')).resize((S, 512), Image.BICUBIC), float) / 255 * 3 - .35, 0, 1) * 255).astype('uint8'))
