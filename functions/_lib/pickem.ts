@@ -60,6 +60,24 @@ const seasonBoard = async (env: Env, season: string) => (await env.DB.prepare(`S
 const wall = async (env: Env) => (await env.DB.prepare(`SELECT * FROM (${SEASONS}) WHERE place = 1 AND points > 0 AND season < ?1 ORDER BY season DESC, handle LIMIT 40`)
   .bind(seasonOf(new Date().toISOString())).all<Row>()).results.map((r) => ({ season: seasonName(r.season), who: who(r), points: r.points }));
 
+/** How many people have to pick a match before anyone sees how it split. With fewer, you could work out who picked whom. */
+const CROWD = 5;
+/** How the fans picked, in percent. Before the bell it's only for people who have played, and only for the matches they picked, so nobody can peek first. */
+async function crowd(env: Env, card: Card, mine: Picks | null, closed: boolean) {
+  if (!closed && !mine) return null;
+  const from = `FROM pickem_entries e ${PEOPLE}`;
+  const [all, tally] = await env.DB.batch<{ n: number; k: string; v: string }>([
+    env.DB.prepare(`SELECT COUNT(*) AS n ${from} WHERE e.show = ?1`).bind(card.id),
+    env.DB.prepare(`SELECT p.key AS k, p.value AS v, COUNT(*) AS n ${from} JOIN json_each(e.picks) p WHERE e.show = ?1 GROUP BY p.key, p.value`).bind(card.id),
+  ]);
+  const split: Record<string, Record<string, number>> = {};
+  for (const m of card.matches) {
+    const got = m.sides.map((x) => tally.results.find((t) => t.k === m.id && t.v === x.id)?.n ?? 0), sum = got.reduce((a, b) => a + b, 0);
+    if (sum >= CROWD && (closed || Object.hasOwn(mine!, m.id))) split[m.id] = Object.fromEntries(m.sides.map((x, i) => [x.id, Math.round((got[i] / sum) * 100)]));
+  }
+  return { players: all.results[0].n, need: CROWD, split };
+}
+
 /** Everything the page draws. Nobody's picks are ever sent to anybody else. */
 export async function shown(env: Env, request: Request, me: Member | null, want: string | null) {
   const all = (await cards(env, request)).sort((a, b) => bell(a) - bell(b)), t = now();
@@ -73,6 +91,7 @@ export async function shown(env: Env, request: Request, me: Member | null, want:
     me && env.DB.prepare('SELECT picks, lock, minutes, got, points FROM pickem_entries WHERE show = ?1 AND member = ?2').bind(card.id, me.id).first<{ picks: string; lock: string; minutes: number | null; got: number | null; points: number | null }>(),
     result ? tonight(env, result) : [], seasonBoard(env, season),
   ]);
+  const picks = mine ? (JSON.parse(mine.picks) as Picks) : null;
   const line = (r: Row) => ({ who: who(r), place: r.place, points: r.points, you: r.member === me?.id });
   // The top of the board, plus your own line when you're further down.
   const top = <T extends { you: boolean }>(list: T[]) => list.filter((x, i) => i < TOP || x.you);
@@ -80,7 +99,8 @@ export async function shown(env: Env, request: Request, me: Member | null, want:
     show: {
       ...card, closes: bell(card), state: state(card),
       result: result ? { winners: JSON.parse(result.winners) as Picks, minutes: result.minutes } : null,
-      mine: mine ? { ...mine, picks: JSON.parse(mine.picks) as Picks, place: board.find((r) => r.member === me!.id)?.place ?? null } : null,
+      mine: mine ? { ...mine, picks: picks!, place: board.find((r) => r.member === me!.id)?.place ?? null } : null,
+      crowd: await crowd(env, card, picks, bell(card) <= t),
       board: top(board.map((r) => ({ ...line(r), got: r.got }))),
     },
     shows: all.map((c) => ({ id: c.id, name: c.name, date: c.date, state: state(c) })),
