@@ -1,5 +1,6 @@
 // The WRW brand: header mark, icons, share card, belt and member avatars.
 import test from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 
@@ -61,15 +62,15 @@ test('the tagline is the owner’s, not about ratings', () => {
   const home = html('/');
   const h1 = home.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   assert.equal(h1, 'The Workrate Report');
-  assert.ok(home.includes('</h1><p class="tagline"><span>Since 1980</span><i aria-hidden="true"></i><span>Released 2027</span></p>'));
-  assert.match(home, /<title>The Workrate Report: Since 1980 \/ Released 2027<\/title>/);
+  assert.match(home, /<\/h1><p class="tagline"><span>Est\. 1980<\/span><time data-clock hidden><\/time><\/p>/);
+  assert.match(home, /<title>The Workrate Report: a pro wrestling fan site, Est\. 1980<\/title>/);
   assert.doesNotMatch(home, /Every match\. <em>|Match ratings from a fan|Pro wrestling match reviews/);
 });
 
 test('the old tagline is gone from the whole site', () => {
   for (const page of ['index.html', 'forum/index.html', 'about/index.html', 'support/index.html']) {
     const html = readFileSync(`dist/${page}`, 'utf8');
-    assert.doesNotMatch(html, /For the fans/i, page); assert.match(html, /<span>Since 1980<\/span>.*<span>Released 2027<\/span>/, page); assert.doesNotMatch(html, /Released: 2027/, page);
+    assert.doesNotMatch(html, /For the fans/i, page); assert.match(html, /<span>Est\. 1980<\/span>/, page); assert.doesNotMatch(html, /Released:? 2027/i, page);
   }
 });
 
@@ -78,4 +79,21 @@ test('every page ends with the inspired-by line', () => {
     const page_ = readFileSync(`dist/${page}`, 'utf8'), line = page_.match(/<p class="inspired">(.*?)<\/p>/s)?.[1].replace(/<[^>]+>/g, '');
     assert.equal(line, '// INSPIRED BY: ’80s &amp; ’90s pop culture', page);
   }
+});
+
+test('the clock beside “Est. 1980” shows the visitor’s own date and time, and keeps ticking', () => {
+  const code = html('/').split('<script>').map((s) => s.split('</script>')[0]).find((s) => s.includes('wrClock'));
+  const clocks = [0, 1].map(() => ({ hidden: true, innerHTML: '', dateTime: '' })); let now = Date.UTC(2026, 11, 27, 22, 45, 8, 300), next;
+  class D extends Date { constructor() { super(now); } }
+  const ctx = { window: {}, Date: D, clearTimeout() {}, setTimeout: (f, ms) => { next = [f, ms]; }, matchMedia: () => ({ matches: false }), document: { querySelectorAll: () => clocks } };
+  process.env.TZ = 'America/Los_Angeles'; vm.runInNewContext(code, ctx);
+  const text = () => clocks.map((c) => c.innerHTML.replace(/<[^>]+>/g, ''));
+  assert.deepEqual(text(), ['Live: Sun, Dec 27, 2:45:08 PM', 'Live: Sun, Dec 27, 2:45:08 PM']); assert.equal(clocks[0].hidden, false); assert.equal(next[1], 700);
+  now += 700; next[0](); assert.match(text()[0], /2:45:09 PM$/);
+  now = Date.UTC(2027, 0, 1, 8, 0, 0); next[0](); assert.match(text()[0], /Fri, Jan 1, 12:00:00 AM$/);
+});
+test('visitors who ask for less motion get a clock without seconds', () => {
+  const code = html('/').split('<script>').map((s) => s.split('</script>')[0]).find((s) => s.includes('wrClock')), c = {};
+  vm.runInNewContext(code, { window: {}, Date, clearTimeout() {}, setTimeout() {}, matchMedia: () => ({ matches: true }), document: { querySelectorAll: () => [c] } });
+  assert.match(c.innerHTML.replace(/<[^>]+>/g, ''), /, \d+:\d\d [AP]M$/);
 });

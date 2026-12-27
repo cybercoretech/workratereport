@@ -31,10 +31,10 @@ interface Props {
 }
 const { title, seo = title, data, section, vault = false, noindex = false, search } = Astro.props;
 const description = short(Astro.props.description);
-const pageTitle = title === 'Home' ? 'The Workrate Report: Since 1980 / Released 2027' : `${seo} · The Workrate Report`;
+const pageTitle = title === 'Home' ? 'The Workrate Report: a pro wrestling fan site, Est. 1980' : `${seo} · The Workrate Report`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const share = sharePicture(Astro.url.pathname);
-const og = new URL(share?.src ?? '/brand/og-card.png?v=fans', Astro.site);
+const og = new URL(share?.src ?? '/brand/og-card.png?v=est', Astro.site);
 
 const latest = (await matches()).slice(0, 6);
 const isActive = (href: string) => (section ? section === href : Astro.url.pathname.startsWith(href));

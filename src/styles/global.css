@@ -863,8 +863,12 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 
 /* The tagline: two facts, a slanted gold bar between them */
 .tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font: 400 17px/1.1 var(--display); letter-spacing: .07em; text-transform: uppercase; }
-.tagline i { width: 4px; height: 1em; background: #f0b23c; transform: skewX(-18deg); }
-.footer-brand .tagline { flex-wrap: nowrap; gap: 8px; font-size: 15px; letter-spacing: .03em; white-space: nowrap; }
+.tagline time:not([hidden]) { display: flex; align-items: center; white-space: pre; }
+.tagline time::before { content: ''; width: 4px; height: 1em; margin-right: 12px; background: #f0b23c; transform: skewX(-18deg); }
+.tagline i { color: #ff8d8d; font-style: normal; }
+.tagline b { display: inline-block; width: 1.12em; font-weight: 400; text-align: center; }
+.footer-brand .tagline { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 15px; letter-spacing: .03em; }
+.footer-brand .tagline time::before { display: none; }
 
 /* The last line of every page, like a comment in code */
 .inspired { margin: 22px 0 0; color: #a9d8a5; font: 400 14px/1.5 'JetBrains Mono', ui-monospace, monospace; }

@@ -1,6 +1,6 @@
 # 🏆 The Workrate Report
 
-> **Since 1980 / Released 2027**
+> **Est. 1980**
 
 A pro wrestling fan site: current champions, wrestler profiles, promotions, history and match reviews. It covers modern wrestling first (WWE, AEW, NJPW, TNA, indies) and backs that up with a deep **Classic Vault** of NWA/Crockett, WCW and the WWF: Dusty, Flair, Sting, the Four Horsemen, Savage, Steamboat, Bret and Austin. Every match gets a rating out of 5 stars (5 is the max), shown next to Dave Meltzer's.
 

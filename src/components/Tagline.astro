@@ -1,4 +1,14 @@
 ---
-// The owner's tagline. The slanted bar matches the buttons.
+// "Est. 1980", then a live clock in the visitor's own time zone. The clock stays hidden without scripts.
+// The script sits right here so the clock is there from the first paint. It isn't announced by screen readers.
 ---
-<p class="tagline"><span>Since 1980</span><i aria-hidden="true"></i><span>Released 2027</span></p>
+<p class="tagline"><span>Est. 1980</span><time data-clock hidden></time></p>
+<script is:inline>
+(window.wrClock ??= () => {
+  const d = new Date(), two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const day = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const text = `<i>Live:</i> ${day}, ${d.getHours() % 12 || 12}:${two(d.getMinutes())}${calm ? '' : `:<b>${two(d.getSeconds())}</b>`} ${d.getHours() < 12 ? 'AM' : 'PM'}`;
+  for (const c of document.querySelectorAll('[data-clock]')) if (c.innerHTML !== text) { c.innerHTML = text; c.hidden = false; }
+  clearTimeout(window.wrTick); window.wrTick = setTimeout(window.wrClock, 1000 - d.getMilliseconds());
+})();
+</script>
