@@ -53,7 +53,7 @@ test('forum rooms on the main page fill in from the live forum', () => {
   const rooms = block('rooms');
   assert.match(main, /data-forum="front"/);
   assert.ok((rooms.match(/data-room="/g) ?? []).length >= 4);
-  assert.match(main, /data-stats/);
+  assert.match(main, /data-numbers/);
   assert.match(main, /data-following-box hidden/);
 });
 

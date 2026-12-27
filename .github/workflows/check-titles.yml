@@ -1,0 +1,34 @@
+name: WRW titles check
+
+# Every night, just after midnight UTC, when belts change hands on the 1st.
+on:
+  schedule:
+    - cron: '7 0 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: [scripts/check-titles.mjs, .github/workflows/check-titles.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-titles.mjs
+      # A pop-up on the owner's phone, through the ntfy app. The address is a repository secret.
+      - name: Tell the owner’s phone
+        if: ${{ failure() && github.event_name != 'pull_request' }}
+        env:
+          PHONE: ${{ secrets.OWNER_PUSH_URL }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$PHONE" ] || exit 0
+          curl -fsS -m 20 --retry 2 -H 'Title: WRW: a title record looks wrong' -H "Click: $RUN" -d 'Tap to see which belt and why.' "$PHONE" > /dev/null || echo 'The notification did not go through.'

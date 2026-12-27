@@ -105,10 +105,48 @@ html[data-board=blue] .board .f-stars { color: #a45a00; }
 .b-champ { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 14px 0 0; padding: 12px; border: 1px solid var(--line); background: var(--b-row-2); color: var(--text); text-align: left; }
 .board .b-belts .b-champ .f-face { width: 64px; height: 64px; margin: 0; filter: none; }
 .b-belts .b-champ p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.b-belts details { margin-top: 10px; border: 1px solid var(--line); background: var(--b-row); color: var(--text); font-size: 14px; }
-.b-belts summary { padding: 9px 12px; background: var(--b-cat); color: var(--gold); font-weight: 700; cursor: pointer; }
-.b-belts details p { margin: 10px 12px; max-width: none; }
-.b-belts details .b-table { margin: 0; border-width: 1px 0 0; }
+.w-more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 14px; }
+.b-belts h3 a { color: inherit; }
+
+/* one title's page, and the record book */
+.w-hero { padding: 24px 18px; border: 1px solid var(--line); background: var(--b-hero); color: #d5d2cc; text-align: center; }
+.w-hero img { width: min(100%, 700px); height: auto; margin: auto; filter: drop-shadow(0 12px 16px #000a); }
+.board .w-hero h1 { margin: 14px 0 0; color: #f6f1e6; }
+.w-hero > p { margin: 6px auto 0; max-width: 56ch; }
+.board .w-hero .b-champ { max-width: 460px; margin-inline: auto; }
+.board .w-hero .f-face { width: 64px; height: 64px; margin: 0; filter: none; }
+.w-hero .b-champ p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.w-facts { display: flex; flex-wrap: wrap; gap: 1px; margin: 0 0 28px; border: 1px solid var(--line); border-top: 0; background: var(--line); }
+.w-facts:empty { display: none; }
+.w-facts div { flex: 1 1 150px; padding: 12px; background: var(--b-row-2); text-align: center; overflow-wrap: anywhere; }
+.w-facts dt { color: var(--muted); font-size: 13px; }
+.w-facts dd { margin: 2px 0 0; font-weight: 700; }
+.w-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; margin-top: 28px; }
+.w-cols.is-one { grid-template-columns: minmax(0, 1fr); }
+.w-table td:nth-child(n + 3) { white-space: nowrap; }
+.w-table .is-now td { background: var(--b-row-3); font-weight: 700; }
+.w-table .is-now small { font-weight: 400; }
+.w-table small, .w-race small { color: var(--soft); font-size: 13px; }
+.w-race { list-style: none; counter-reset: w; margin: 0; padding: 0; border: 1px solid var(--line); }
+.w-race li { counter-increment: w; display: grid; grid-template-columns: 26px 48px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; background: var(--b-row); }
+.w-race li + li { border-top: 1px solid var(--line); }
+.w-race li::before { content: counter(w); color: var(--gold); font: 400 26px/1 var(--display); text-align: center; }
+.board .w-race .f-face { width: 48px; height: 48px; margin: 0; }
+.w-race p { margin: 0; overflow-wrap: anywhere; }
+.w-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+.w-next { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 12px 28px; align-items: center; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); font-weight: 700; }
+.w-next a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.w-next a:last-child { flex-direction: row-reverse; text-align: right; }
+.w-next img { width: 120px; height: auto; }
+@media (max-width: 860px) {
+  .w-cols, .w-books { grid-template-columns: minmax(0, 1fr); }
+  .w-next { grid-template-columns: 1fr 1fr; }
+  .w-next a:first-child, .w-next a:last-child { flex-direction: column; align-items: center; justify-content: end; text-align: center; }
+  .w-next a:last-child { order: -1; } .w-next a:first-child { order: -2; }
+  .w-next a:not(:first-child, :last-child) { justify-content: center; }
+}
+@media (max-width: 560px) { .w-table :is(th, td):first-child { display: none; } .w-table :is(th, td) { padding: 8px; font-size: 13px; } .w-table td:nth-child(n + 3) { white-space: normal; } .b-table.w-table .b-num:last-child { display: table-cell; width: 52px; } }
+
 .b-belts small { color: var(--soft); font-size: 13px; }
 .b-rules ul { margin: 0 0 24px; padding-left: 22px; }
 .b-rules li { margin-bottom: 8px; }

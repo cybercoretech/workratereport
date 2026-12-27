@@ -341,7 +341,7 @@
     const r = p.rank, role = { Founder: 'is-founder', SuperMod: 'is-super', Moderator: 'is-mod' }[r?.role] ?? '';
     return `<li class="f-post${p.state === 'hidden' ? ' is-hidden' : ''}" id="p${p.id}">
       <div class="f-who"><b class="f-name ${role}">${person(p.author)}</b>${p.author?.bot ? '<span class="f-player">WRW’s referee, a bot</span>' : ''}${p.author?.player ? `<span class="f-player">WRW character, played by ${esc(p.author.player)}</span>` : ''}${face(p.author, 112)}
-        ${r ? `<div class="f-rank"><span>${esc(r.name)}</span>${r.belt ? `<a href="/forum/titles/"><img class="f-belt" src="/board/belts/${esc(r.belt)}-small.webp" alt="${esc(r.name)} belt" width="380" height="178" loading="lazy" decoding="async"></a>` : ''}
+        ${r ? `<div class="f-rank"><span>${esc(r.name)}</span>${r.belt ? `<a href="/forum/titles/${esc(r.belt)}/"><img class="f-belt" src="/board/belts/${esc(r.belt)}-small.webp" alt="${esc(r.name)} belt" width="380" height="178" loading="lazy" decoding="async"></a>` : ''}
           ${r.also ? `<span>Also ${esc(r.also.join(' and '))}</span>` : ''}${r.stars ? `<span class="f-stars" role="img" aria-label="Rank ${r.stars} of 7">${'★'.repeat(r.stars)}</span>` : ''}${r.role && r.role !== r.name ? `<span>${r.role}</span>` : ''}${r.seat ? `<a class="f-seat" href="/membership/">${esc(r.seat)}</a>` : ''}${r.team ? '<a class="f-team" href="/team/">WRW Team</a>' : ''}<span class="f-total">Posts: ${r.posts.toLocaleString()}</span></div>` : ''}</div>
       <article aria-label="Post by ${esc(p.author?.name ?? 'former member')}">
         <header><span>Posted: ${when(p.created)}${p.moderated ? ', edited by the staff' : p.edited ? ', edited' : ''}${p.state === 'hidden' ? ` ${tag('Removed')}` : ''}</span><a class="f-when" href="#p${p.id}">Link</a></header>
@@ -420,13 +420,41 @@
   }
   function toPost(id) { const li = document.getElementById(`p${id}`); if (li) { li.scrollIntoView({ block: 'center' }); li.classList.add('is-new'); } }
 
+  /* ---------- the WRW titles ---------- */
+  const date = (t) => new Date(t * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`;
+  const crowning = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toLocaleDateString(undefined, { month: 'long', day: 'numeric', timeZone: 'UTC' }); };
+  const beltName = (slug) => `WRW ${slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')} title`;
+  const how = (x) => (!x.votes ? '' : x.score === null ? count(x.votes, 'thank-you', 'thanks') : `${x.score.toFixed(2)}★ from ${count(x.votes, 'rating')}`);
+  /** The champion's card: who holds the belt, since when, and how it was won. */
+  function champion(all, fan) {
+    const now = all.find((x) => !x.lost);
+    return now
+      ? `${face(now.who, 64)}<p><b>${person(now.who)}</b><br>${now.no > 1 ? `${nth(now.no)} reign, since` : 'Champion since'} ${date(now.won)} (${count(now.days, 'day')})${now.defenses ? `<br>${count(now.defenses, 'title defense')}` : ''}${how(now) ? `<br>Won with ${how(now)}` : ''}</p>`
+      : `<p><b>Vacant</b><br>${fan ? `The next champion is crowned on ${crowning()}.` : 'Nobody carries it right now.'}</p>`;
+  }
+
+  /** The main page's numbers: the live ones, and crowds once they're worth showing. */
+  function numbers(ul, n) {
+    if (!ul) return;
+    const d = new Date(), today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const show = [...ul.querySelectorAll('[data-show]')].find((li) => Date.parse(li.dataset.show) >= today);
+    if (show) { const days = Math.round((Date.parse(show.dataset.show) - today) / 864e5); show.querySelector('b').textContent = days || 'Today'; show.querySelector('[data-unit]').textContent = days ? `${days === 1 ? 'day' : 'days'} to` : 'is'; show.hidden = false; }
+    if (!n) return;
+    const live = (name, value, words) => { const li = ul.querySelector(`[data-live="${name}"]`); li.querySelector('b').textContent = value.toLocaleString(); li.querySelector('span').innerHTML = words; li.hidden = false; };
+    if (n.champion) live('champion', n.champion.days, `${n.champion.days === 1 ? 'day' : 'days'} with ${person(n.champion)} as <a href="/forum/titles/wrw/">WRW Champion</a>`);
+    if (n.votes) live('votes', n.votes, `<a href="/dream/">dream match ${n.votes === 1 ? 'vote' : 'votes'}</a>`);
+    ul.querySelectorAll('[data-crowd]').forEach((li) => { const x = n[li.dataset.crowd]; if (x >= Number(li.dataset.from)) { li.querySelector('b').textContent = x.toLocaleString(); li.hidden = false; } });
+  }
+
   /* ---------- pages ---------- */
   const pages = {
     async front(el) {
       const find = params.get('q')?.trim(), view = ['latest', 'unanswered'].includes(params.get('view')) ? params.get('view') : null;
       const [r, hits] = await Promise.all([api(''), find ? api(`/threads?q=${encodeURIComponent(find)}`) : view ? api(`/threads?view=${view}`) : null]);
       const feet = el.querySelector('[data-stats]');
-      if (!r.ok) { feet.innerHTML = problem(r); return; }
+      numbers(el.querySelector('[data-numbers]'), r.stats);
+      if (!r.ok) { if (feet) feet.innerHTML = problem(r); return; }
       const seen = read.all();
       for (const room of r.rooms) {
         const tr = el.querySelector(`[data-room="${room.id}"]`), t = room.last;
@@ -447,29 +475,40 @@
       }
       if (r.following.length) { el.querySelector('[data-following]').innerHTML = list(r.following, true, ''); el.querySelector('[data-following-box]').hidden = false; }
       const n = r.stats, others = n.online - n.names.length, role = { admin: 'is-founder', supermod: 'is-super', moderator: 'is-mod' };
-      feet.innerHTML = `<p>${count(n.posts, 'post')} in ${count(n.topics, 'topic')}. ${count(n.members, 'member')} signed up.${n.newest ? ` Newest member: <b>${person(n.newest)}</b>.` : ''}</p>
+      if (feet) feet.innerHTML = `<p>${count(n.posts, 'post')} in ${count(n.topics, 'topic')}. ${count(n.members, 'member')} signed up.${n.newest ? ` Newest member: <b>${person(n.newest)}</b>.` : ''}</p>
         <p>${count(n.online, 'member')} online in the last 15 minutes${n.names.length ? `: ${n.names.map((m) => `<span class="${role[m.role] ?? ''}">${person(m)}</span>`).join(', ')}${others > 0 ? ` and ${others} more` : ''}` : ''}.</p>
         <p class="b-key">Key: <span class="is-founder">Founder</span>, <span class="is-super">SuperMod</span>, <span class="is-mod">Moderator</span></p>`;
       if (r.reports) document.querySelectorAll('.b-bar [data-staff-link]').forEach((a) => { a.textContent = `Staff desk (${r.reports})`; });
     },
     async titles(el) {
       const r = await api('/titles');
-      const date = (t) => new Date(t * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
-      const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`;
-      const d = new Date(), first = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toLocaleDateString(undefined, { month: 'long', day: 'numeric', timeZone: 'UTC' });
       el.querySelectorAll('[data-belt]').forEach((li) => {
-        const champ = li.querySelector('[data-champ]'), all = r.belts?.[li.dataset.belt] ?? [], now = all.find((x) => !x.lost), fan = li.dataset.kind === 'fan';
-        if (!r.ok) { champ.innerHTML = problem(r); return; }
-        const how = (x) => (!x.votes ? '' : x.score === null ? count(x.votes, 'thank-you', 'thanks') : `${x.score.toFixed(2)}★ from ${count(x.votes, 'rating')}`);
-        champ.innerHTML = now
-          ? `${face(now.who, 64)}<p><b>${person(now.who)}</b><br>${now.no > 1 ? `${nth(now.no)} reign, since` : 'Champion since'} ${date(now.won)} (${count(now.days, 'day')})${now.defenses ? `<br>${count(now.defenses, 'title defense')}` : ''}${how(now) ? `<br>Won with ${how(now)}` : ''}</p>`
-          : `<p><b>Vacant</b><br>${fan ? `The next champion is crowned on ${first}.` : 'Nobody carries it right now.'}</p>`;
-        if (!all.length) return;
-        const best = Math.max(...all.map((x) => x.days)), long = best > 0 && all.length > 1 ? all.find((x) => x.days === best) : null;
-        li.querySelector('[data-history]').innerHTML = `<details><summary>Title history (${count(all.length, 'reign')})</summary>
-          ${long ? `<p>Longest reign: ${person(long.who)}, ${count(long.days, 'day')}.</p>` : ''}
-          <table class="b-table"><thead><tr><th scope="col">Champion</th><th scope="col">Won</th><th scope="col">Days</th></tr></thead>
-          <tbody>${all.slice().reverse().map((x) => `<tr><td>${person(x.who)}${x.no > 1 ? ` (${x.no})` : ''}${how(x) ? `<br><small>${how(x)}</small>` : ''}</td><td>${date(x.won)}</td><td>${x.days.toLocaleString()}${x.lost ? '' : '+'}${x.defenses ? `<br><small>${count(x.defenses, 'defense')}</small>` : ''}</td></tr>`).join('')}</tbody></table></details>`;
+        const all = r.belts?.[li.dataset.belt] ?? [];
+        li.querySelector('[data-champ]').innerHTML = r.ok ? champion(all, li.dataset.kind === 'fan') : problem(r);
+        if (all.length) li.querySelector('[data-history]').textContent = `Title history (${count(all.length, 'reign')})`;
+      });
+    },
+    async belt(el) {
+      const r = await api('/titles'), slug = el.dataset.belt, fan = el.dataset.kind === 'fan', all = r.belts?.[slug] ?? [], out = (name) => el.querySelector(`[data-${name}]`);
+      if (!r.ok) { out('champ').innerHTML = problem(r); return; }
+      out('champ').innerHTML = champion(all, fan);
+      const top = (k) => all.reduce((x, y) => (y[k] > (x?.[k] ?? 0) ? y : x), null), long = top('days'), wins = top('no'), def = top('defenses');
+      const facts = [['Reigns', all.length.toLocaleString()], ['Champions', new Set(all.map((x) => x.who?.handle)).size.toLocaleString()],
+        long && ['Longest reign', `${person(long.who)}, ${count(long.days, 'day')}`], wins && ['Most reigns', `${person(wins.who)}, ${wins.no}`], def && ['Most defenses', `${person(def.who)}, ${def.defenses}`]];
+      if (all.length) out('facts').innerHTML = facts.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+      out('history').innerHTML = all.length ? `<table class="b-table w-table"><thead><tr><th scope="col" class="b-num">No.</th><th scope="col">Champion</th><th scope="col">Won</th><th scope="col">Lost</th><th scope="col" class="b-num">Days</th></tr></thead>
+        <tbody>${all.map((x, i) => `<tr${x.lost ? '' : ' class="is-now"'}><td class="b-num">${i + 1}</td><td>${person(x.who)}${x.no > 1 ? ` (${x.no})` : ''}${how(x) || x.defenses ? `<br><small>${[how(x) && `Won with ${how(x)}`, x.defenses && count(x.defenses, 'title defense')].filter(Boolean).join(', ')}</small>` : ''}</td><td>${date(x.won)}</td><td>${x.lost ? date(x.lost) : 'Champion now'}</td><td class="b-num">${x.days.toLocaleString()}${x.lost ? '' : '+'}</td></tr>`).reverse().join('')}</tbody></table>`
+        : `<p class="placeholder">${fan ? `Nobody has held this one yet. The first champion could be crowned on ${crowning()}, and it could be you.` : 'Nobody has carried this one yet.'}</p>`;
+      const race = r.contenders?.[slug];
+      if (out('race')) out('race').innerHTML = race?.length ? `<ol class="w-race">${race.map((x) => `<li>${face(x.who, 48)}<p><b>${person(x.who)}</b>${x.champion ? ' <span class="f-tag">Champion</span>' : ''}<br><small>${how(x)}${x.ready ? '' : ', needs more votes to qualify'}</small></p></li>`).join('')}</ol>`
+        : '<p class="placeholder">Nobody is in the race yet this month. One great post could put you on top. <a href="/forum/new/">Start a topic</a></p>';
+    },
+    async records(el) {
+      const r = await api('/titles');
+      el.querySelectorAll('[data-record]').forEach((box) => {
+        const k = box.dataset.record, list = r.records?.[k] ?? [], unit = { titles: ['title'], days: ['day'], longest: ['day'], defenses: ['defense'], doubles: ['belt'], youngest: ['day old', 'days old'] }[k];
+        box.innerHTML = !r.ok ? problem(r) : list.length ? `<ol class="w-race">${list.map((x) => `<li>${face(x.who, 48)}<p><b>${person(x.who)}</b><br><small>${count(x.n, ...unit)}${x.belt ? `, <a href="/forum/titles/${esc(x.belt)}/">${esc(beltName(x.belt))}</a>, won ${date(x.won)}` : ''}</small></p></li>`).join('')}</ol>`
+          : `<p class="placeholder">${el.dataset.none}</p>`;
       });
     },
     async room(el) {

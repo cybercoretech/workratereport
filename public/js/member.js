@@ -83,7 +83,7 @@
       fetch('/data/catalog.json').then((x) => x.json()).then((c) => Object.fromEntries(c.matches.map((m) => [m.id, `${m.data.title} · ${m.data.event}`]))).catch(() => ({})),
     ]);
     if (!r.ok) { el.innerHTML = `<p class="placeholder">${esc(r.error || 'No member with that handle.')}</p>`; return; }
-    const m = r.member;
+    const m = r.member, days = (n) => `${n.toLocaleString()} ${n === 1 ? 'day' : 'days'}`;
     document.title = `${m.display_name} · The Workrate Report`;
     const facts = [['Watching since', m.watching_since], ['Favorite era', m.favorite_era], ['Favorite promotion', m.favorite_promotion], ['Favorite wrestler', m.favorite_wrestler],
       ['Member since', m.joined ? new Date(m.joined * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'long' }) : null]].filter(([, v]) => v);
@@ -96,7 +96,7 @@
       ${m.hidden ? '<p class="placeholder">This profile is private.</p>' : `
         ${m.bio ? `<section class="p-block i-text"><h2>About</h2><div class="prose member-bio">${esc(m.bio).replace(/\n/g, '<br />')}</div></section>` : ''}
         ${facts.length ? `<section class="p-block"><h2>At a glance</h2><div><table class="facts"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
-        ${(r.reigns || []).length ? `<section class="p-block"><h2>Forum titles</h2><div><ul class="member-belts">${r.reigns.slice().reverse().map((x) => `<li><a href="/forum/titles/"><img src="/board/belts/${esc(x.belt)}-small.webp" alt="${esc(x.belt.replace(/-/g, ' '))} belt" width="380" height="178" loading="lazy" /></a><span>${x.lost ? '' : '<b>Champion now</b><br>'}${new Date(x.won * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}, ${x.days.toLocaleString()} ${x.days === 1 ? 'day' : 'days'}</span></li>`).join('')}</ul></div></section>` : ''}
+        ${(r.reigns || []).length ? `<section class="p-block"><h2>Forum titles</h2><div><p>${r.reigns.length.toLocaleString()} ${r.reigns.length === 1 ? 'title' : 'titles'} won, ${days(r.reigns.reduce((n, x) => n + x.days, 0))} as champion. Longest reign: ${days(Math.max(...r.reigns.map((x) => x.days)))}.</p><ul class="member-belts">${r.reigns.slice().reverse().map((x) => `<li><a href="/forum/titles/${esc(x.belt)}/"><img src="/board/belts/${esc(x.belt)}-small.webp" alt="${esc(x.belt.replace(/-/g, ' '))} belt" width="380" height="178" loading="lazy" /></a><span>${x.lost ? '' : '<b>Champion now</b><br>'}${new Date(x.won * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}, ${days(x.days)}</span></li>`).join('')}</ul></div></section>` : ''}
         <section class="p-block"><h2>Recent ratings</h2><div>
         ${(r.ratings || []).length ? `<ul class="member-ratings">${r.ratings.map((x) => `<li><a href="/matches/${esc(x.match_id)}/">${esc(titles[x.match_id] || x.match_id)}</a> <span class="fan-avg">${Number(x.rating).toFixed(2)}★</span></li>`).join('')}</ul>` : '<p class="muted">No ratings yet.</p>'}</div></section>`}`;
   }

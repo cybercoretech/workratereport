@@ -17,16 +17,16 @@ const groups = [
   <Crumbs trail={[['Forum', '/forum/'], ['Titles and ranks']]} />
   <Board>
     <h1>The title belts</h1>
-    <p class="b-lede">Who holds the gold, and everyone who held it before. The belts are our own designs, and a champion’s belt shows under their name on every post. <a href="#how">How to win one</a></p>
+    <p class="b-lede">Who holds the gold, and everyone who held it before. The belts are our own designs, and a champion’s belt shows under their name on every post. See <a href="#how">how to win one</a>, or open <a href="/forum/titles/records/">the record book</a>.</p>
     <div data-forum="titles">
       {groups.map((g, n) => <>
         {g.title && <><h2>{g.title}</h2><p class="b-lede">{g.text}</p></>}
         <ul class="b-belts">{g.belts.map((t, i) => (
           <li data-belt={t.slug} data-kind={t.kind}>
             <img src={`/board/belts/${t.slug}.webp`} alt={`${t.name} belt`} width="760" height="352" loading={n + i ? 'lazy' : 'eager'} decoding="async" />
-            <h3>{t.name}</h3><p>{t.note}</p>
+            <h3><a href={`/forum/titles/${t.slug}/`}>{t.name}</a></h3><p>{t.note}</p>
             <div class="b-champ" data-champ><p>Checking who holds it…</p></div>
-            <div data-history></div>
+            <a class="w-more" href={`/forum/titles/${t.slug}/`} data-history>Title page</a>
           </li>
         ))}</ul>
       </>)}

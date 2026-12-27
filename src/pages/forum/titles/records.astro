@@ -1,0 +1,19 @@
+---
+// The record book for the belts members can win (filled in by forum.js).
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import Board from '../../../components/Board.astro';
+import ForumScripts from '../../../components/ForumScripts.astro';
+const books = [['titles', 'Most titles won'], ['days', 'Most days as champion'], ['longest', 'Longest reigns'], ['defenses', 'Most defenses in one reign'], ['doubles', 'Most belts at once'], ['youngest', 'Newest account to win a title']];
+---
+<Base title="WRW record book" section="/forum/" description="The WRW record book: most titles won, longest reigns, most defenses and more, from every champion in The Workrate Report forum.">
+  <Crumbs trail={[['Forum', '/forum/'], ['WRW titles', '/forum/titles/'], ['Record book']]} />
+  <Board>
+    <h1>The WRW record book</h1>
+    <p class="b-lede">Only the belts members can win count here. Staff belts come with the job, so they stay out of it. The book updates itself every time a title changes hands. <a href="/forum/titles/">See the belts</a></p>
+    <div class="w-books" data-forum="records" data-none="Nobody yet. This one is waiting for its first name.">
+      {books.map(([id, name]) => <section aria-labelledby={id}><h2 id={id}>{name}</h2><div data-record={id}><p class="placeholder">Opening the book…</p></div></section>)}
+    </div>
+  </Board>
+  <ForumScripts slot="scripts" />
+</Base>

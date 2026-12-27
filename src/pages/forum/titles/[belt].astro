@@ -1,0 +1,30 @@
+---
+// One WRW belt: its champion, records, history and this month's race (filled in by forum.js).
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import Board from '../../../components/Board.astro';
+import ForumScripts from '../../../components/ForumScripts.astro';
+import BOARD from '../../../../functions/_lib/board.json';
+import { ROOMS } from '../../../lib/site';
+export const getStaticPaths = () => BOARD.titles.map((t, i) => ({ params: { belt: t.slug }, props: { t, before: BOARD.titles.at(i - 1)!, after: BOARD.titles[(i + 1) % BOARD.titles.length] } }));
+const { t, before, after } = Astro.props;
+const { ratings, raters } = BOARD.contest, fan = t.kind === 'fan', name = `${t.name}ship`;
+const rooms = ROOMS.filter((r) => t.rooms?.includes(r.id));
+---
+<Base title={name} section="/forum/" description={`The ${name}: who holds it now, every champion before them${fan ? ', this month’s contenders and how to win it' : ''}. ${t.note}`}>
+  <Crumbs trail={[['Forum', '/forum/'], ['WRW titles', '/forum/titles/'], [name]]} />
+  <Board>
+    <div data-forum="belt" data-belt={t.slug} data-kind={t.kind}>
+      <header class="w-hero"><img src={`/board/belts/${t.slug}.webp`} alt={`${t.name} belt`} width="760" height="352" decoding="async" /><h1>{name}</h1><p>{t.note}</p><div class="b-champ" data-champ><p>Checking who holds it…</p></div></header>
+      <dl class="w-facts" data-facts></dl>
+      <div class:list={['w-cols', { 'is-one': !fan }]}>
+        <section aria-labelledby="history"><h2 id="history">Title history</h2><div data-history><p class="placeholder">Loading every reign…</p></div></section>
+        {fan && <section aria-labelledby="contenders"><h2 id="contenders">Contenders this month</h2><div data-race><p class="placeholder">Counting the votes…</p></div>
+          <h2>How to win it</h2>
+          <p>{t.by === 'thanks' ? 'Collect the most thanks on your posts in a month, in any room.' : <>Have the best rated posts of the month in {rooms.length ? rooms.map((r, i) => <>{i > 0 && (i === rooms.length - 1 ? ' and ' : ', ')}<a href={`/forum/r/${r.id}/`}>{r.name}</a></>) : 'any room'}. You need at least {ratings} ratings from {raters} different people.</>} The belt changes hands on the 1st. <a href="/forum/titles/#how">All the rules</a></p></section>}
+      </div>
+    </div>
+    <nav class="w-next" aria-label="More WRW titles"><a href={`/forum/titles/${before.slug}/`}><img src={`/board/belts/${before.slug}-small.webp`} alt="" width="380" height="178" loading="lazy" /><span>{before.name}</span></a><a href="/forum/titles/">All WRW titles</a><a href="/forum/titles/records/">Record book</a><a href={`/forum/titles/${after.slug}/`}><img src={`/board/belts/${after.slug}-small.webp`} alt="" width="380" height="178" loading="lazy" /><span>{after.name}</span></a></nav>
+  </Board>
+  <ForumScripts slot="scripts" />
+</Base>

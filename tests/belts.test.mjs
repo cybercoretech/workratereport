@@ -18,8 +18,10 @@ function old(who, room, stars, { created = month(-1, 15), raters = FANS, state =
 }
 const belts = async () => (await call(null, 'titles', 'GET')).belts;
 const champ = async (slug) => { const last = (await belts())[slug]?.at(-1); return last && !last.lost ? last.who.handle : null; };
+/** Opens the month again, without The Ref's report on it. */
+const reopen = () => { db.exec('DELETE FROM belt_months'); db.exec("DELETE FROM forum_threads WHERE match_id LIKE 'belts-%'"); };
 /** Pretends the calendar moved on: the month counts as open again, and reigns began a month earlier. */
-const nextMonth = () => { db.exec('DELETE FROM belt_months'); db.exec(`UPDATE belt_reigns SET won = ${month(-1)} WHERE won = ${month(0)}`); };
+const nextMonth = () => { reopen(); db.exec(`UPDATE belt_reigns SET won = ${month(-1)} WHERE won = ${month(0)}`); };
 
 test('members rate posts 1 to 5, once each, and can change or remove it', async () => {
   const id = await start(), post = (await call(null, 'thread', 'GET', { id })).posts[0].id;
@@ -99,7 +101,7 @@ test('a belt changes hands, is defended, and comes back as a second reign', asyn
   old('bob', 'live', [4, 4, 4, 4, 4], old2);
   assert.equal(await champ('television'), 'bob');
   db.exec(`UPDATE belt_reigns SET won = ${month(-2)} WHERE lost IS NULL`); db.exec(`UPDATE belt_reigns SET lost = ${month(-2)} WHERE lost IS NOT NULL`);
-  db.exec('DELETE FROM belt_months'); db.exec('DELETE FROM forum_ratings');
+  reopen(); db.exec('DELETE FROM forum_ratings');
   old('ann', 'live', [5, 5, 5, 5, 5], old2);
   const h = (await belts()).television;
   assert.deepEqual(h.map((r) => [r.who.handle, r.no, Boolean(r.lost)]), [['ann', 1, true], ['bob', 1, true], ['ann', 2, false]]);

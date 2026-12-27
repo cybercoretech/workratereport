@@ -18,6 +18,8 @@ import { pictureFor } from '../lib/facts';
 import { titlesOf } from '../lib/champions';
 import { beltSrc, titleFor, titles } from '../lib/titles';
 import { ROOMS, currentPromotions, matches, pick, byRatingDesc, fmtDate } from '../lib/site';
+import { getShows } from '../lib/shows';
+import BOARD from '../../functions/_lib/board.json';
 import '../styles/portal.css';
 
 const all = await matches();
@@ -38,7 +40,8 @@ const champs = promos.flatMap((p) => titlesOf(p.id).slice(0, p.id === 'wwe' ? 2 
 const dna = (await getCollection('dna')).find((d) => d.data.flagship)!;
 const pair = [await getEntry(dna.data.modern), await getEntry(dna.data.classic)].map((w) => ({ id: w!.id, photo: pictureFor(w!.id) }));
 const wyatt = pictureFor('bray-wyatt')!;
-const numbers = [[all.length, 'matches'], [wrestlers.length, 'wrestlers'], [(await getCollection('promotions')).length, 'promotions'], [titles.length, 'title histories']] as const;
+const numbers = [[all.length, 'matches', '/matches/'], [wrestlers.length, 'wrestlers', '/wrestlers/'], [(await getCollection('promotions')).length, 'promotions', '/promotions/'], [titles.length, 'title histories', '/titles/']] as const;
+const bigShows = getShows().filter((s) => s.big);
 const dream = (await dreamers()).filter((w) => ['kenny-omega', 'mjf', 'ric-flair', 'steve-austin'].includes(w.id)).sort((a, b) => a.sides.join().localeCompare(b.sides.join()) * -1);
 const MENU = [['/matches/', 'Match Guide'], ['/dream/', 'Dream matches'], ['/matches/top-rated/', 'Top rated'], ['/matches/year/', 'By year'], ['/wrestlers/all/', 'Wrestlers A to Z'], ['/titles/', 'Title history'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/dna/', 'Territory DNA'], ['/on-this-day/', 'On this day'], ['/watch/', 'Watch']];
 const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].includes(r.id));
@@ -85,7 +88,6 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
       <div><MatchRows id="vault" title="From the Vault" list={vault} /></div>
       <div>
         <Block id="dna" title="Territory DNA" class="p-dna">{pair.map((w) => w.photo && <img src={w.photo.src} width={w.photo.width} height={w.photo.height} alt="" loading="lazy" />)}<p><a href={`/dna/${dna.id}/`}>{dna.data.title}</a>{dna.data.summary}</p></Block>
-        <Block id="numbers" title="The numbers"><ul class="p-numbers">{numbers.map(([n, what]) => <li><b>{n}</b> {what}</li>)}</ul></Block>
       </div>
     </div>
     <div data-forum="front">
@@ -95,10 +97,12 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
         <tbody>{rooms.map((r) => <RoomRow room={r} level="h3" />)}</tbody>
       </table><Fragment set:html="<!--/block-->" />
       <p class="p-more"><a href="/forum/">All {ROOMS.length} rooms</a></p>
-      <table class="b-table b-online">
-        <thead><tr><th scope="col" colspan="2">Who is online</th></tr></thead>
-        <tbody><tr><td class="b-icon"><span class="b-dot is-new"><img src="/avatars/ropes.webp" alt="" width="60" height="60" /></span></td><td data-stats><p>Counting the crowd…</p></td></tr></tbody>
-      </table>
+      <Block id="numbers" title="WRW by the numbers" class="p-numbers"><ul data-numbers>
+        {numbers.map(([n, what, href]) => <li><b>{n}</b><span><a href={href}>{what}</a></span></li>)}
+        {bigShows.map((s) => <li data-show={s.date} hidden><b></b><span><span data-unit></span> <a href="/now/">{s.name}</a></span></li>)}
+        {['champion', 'votes'].map((k) => <li data-live={k} hidden><b></b><span></span></li>)}
+        {Object.entries(BOARD.crowd).map(([k, from]) => <li data-crowd={k} data-from={from} hidden><b></b><span>{{ members: 'members', posts: 'forum posts', online: 'members online now' }[k]}</span></li>)}
+      </ul></Block>
     </div>
   </Board>
   <ForumScripts slot="scripts" also={['happening.js']} />
