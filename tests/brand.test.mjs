@@ -72,3 +72,10 @@ test('the old tagline is gone from the whole site', () => {
     assert.doesNotMatch(html, /For the fans/i, page); assert.match(html, /<span>Since 1980<\/span>.*<span>Released 2027<\/span>/, page); assert.doesNotMatch(html, /Released: 2027/, page);
   }
 });
+
+test('every page ends with the inspired-by line', () => {
+  for (const page of ['index.html', 'forum/index.html', 'about/index.html', 'matches/index.html']) {
+    const page_ = readFileSync(`dist/${page}`, 'utf8'), line = page_.match(/<p class="inspired">(.*?)<\/p>/s)?.[1].replace(/<[^>]+>/g, '');
+    assert.equal(line, '// INSPIRED BY: ’80s &amp; ’90s pop culture', page);
+  }
+});
