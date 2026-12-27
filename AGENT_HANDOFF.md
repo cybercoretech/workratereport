@@ -41,6 +41,8 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **Control page:** `/forum/mod/`, built by `desk()` in `public/js/staff.js`. One page for all staff, and each role gets only its tabs: moderators see Needs you, Forum, Members and Your login; the SuperMod also gets History; the owner also gets the numbers, tryouts, team and Site switches. The server checks the role and the second step on every call (`functions/api/staff/control.ts`, `find.ts`, `log.ts`).
 - **Site switches:** `functions/_lib/switches.ts`, table `site_switches` (migration 0012). A missing row means the starting value in `STARTS`. `hold_first` holds a new member's first post (The Ref's call `hold`, log action `ref-hold`, report reason starting `[ref] First post`).
 - **Strikes:** warnings, mutes and suspensions from the last year that nobody lifted. Warning, then 7 days, then for good. The staff tools suggest the next step; a person always decides.
+- **Staff labels:** [Admin], [SuperMod] and [Mod] after a name come from the role (`staffTag` in `functions/_lib/names.ts`), never from the name. `impersonates` refuses typed ones, and the owner's own typed one is dropped on save. Characters get none.
+- **Online now:** shown beside posts for public profiles seen in the last 15 minutes (`ONLINE` in `board.ts`).
 - **Visitor counts:** Cloudflare Web Analytics, switched on in the dashboard (Workers & Pages → workrate-report → Metrics). Cloudflare adds its script to the pages on the next deployment, so it isn’t in this repo. The Privacy page covers it.
 - **Red behind text:** use `--red-plate` with `--canvas` text. The contrast guard darkens it per theme and the audit checks it.
 
