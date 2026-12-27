@@ -27,7 +27,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
       <div>
         <Block id="sources" title="Sources"><ul class="n-links">{n.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}</ul></Block>
         <Block id="related" title="On this site"><ul class="n-links">{n.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></Block>
-        <Happening part="soon" />
+        <Happening part="soon" limit={10} />
       </div>
     </div>
   </Board>

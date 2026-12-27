@@ -4,17 +4,18 @@
 import Block from './Block.astro';
 import PromoLogo from './PromoLogo.astro';
 import data from '../data/happening.json';
+import { getShows } from '../lib/shows';
 import { getCollection } from 'astro:content';
 import { fmtFactDate, pictureFor } from '../lib/facts';
 import { PROMO_COLOR } from '../lib/site';
 import '../styles/portal.css';
 interface Source { name: string; url: string }
 interface News { id: string; date: string; promotion: string; who?: string; faces?: string[]; headline: string; teaser?: string; text: string; story: string[]; links: string[][]; sources: Source[] }
-interface Show { id: string; date: string; promotion: string; name: string; place: string; main?: string; watch?: string; big?: boolean; faces?: string[]; intro?: string; source: string }
 interface Result { id: string; date: string; promotion: string; name: string; place: string; lines: string[]; source: string }
-interface Props { part: 'next' | 'front' | 'news' | 'headlines' | 'soon' | 'done'; skip?: string }
-const { part, skip } = Astro.props; // skip: the story you're already reading
-const { news, shows, results } = data as { news: News[]; shows: Show[]; results: Result[] };
+interface Props { part: 'next' | 'front' | 'news' | 'headlines' | 'soon' | 'done'; skip?: string; limit?: number }
+const { part, skip, limit = Infinity } = Astro.props; // skip: the story you're already reading; limit: dates in 'soon'
+const { news, results } = data as { news: News[]; results: Result[] };
+const shows = getShows();
 const shorts = new Map((await getCollection('promotions')).map((p) => [p.id, p.data.short]));
 const short = (id: string) => shorts.get(id) ?? id.toUpperCase();
 const pic = (id?: string) => (id ? pictureFor(id) : undefined);
@@ -50,5 +51,5 @@ const long = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US
 {part === 'headlines' && <><table class="b-table n-news n-small"><thead><tr><th scope="col" colspan="2"><h2 id="headlines">Latest news</h2></th></tr></thead><tbody>{news.filter((n) => n.id !== skip).slice(0, 3).map((n) => { const p = pic(n.who); return (<tr>
   <td class="b-icon">{p ? <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" /> : <PromoLogo slug={n.promotion} short={short(n.promotion)} size="xs" />}</td>
   <td class="b-main"><h3><a href={`/now/${n.id}/`}>{n.teaser ?? n.headline}</a></h3><p class="n-meta"><time datetime={n.date}>{fmtFactDate(n.date)}</time>, {short(n.promotion)}</p></td></tr>); })}</tbody></table><Fragment set:html="<!--/block-->" /><p class="p-more"><a href="/now/">Everything that’s happening</a></p></>}
-{part === 'soon' && <Block id="soon" title="Coming up"><ul class="n-soon">{shows.map((s) => <li data-until={s.date}><time class="n-date" datetime={s.date}><b>{Number(s.date.slice(8))}</b>{month(s.date)}</time><div><a href={s.source} rel="noopener" target="_blank">{s.name}</a><small>{short(s.promotion)}, {s.place}</small><small>{s.main ?? 'Card not announced yet'}</small>{s.watch && <small>Watch: {s.watch}</small>}</div></li>)}</ul><p data-soon-empty hidden>New dates are on the way.</p></Block>}
+{part === 'soon' && <Block id="soon" title="Coming up"><ul class="n-soon">{shows.slice(0, limit).map((s) => <li data-until={s.date}><time class="n-date" datetime={s.date}><b>{Number(s.date.slice(8))}</b>{month(s.date)}</time><div><a href={s.source} rel="noopener" target="_blank">{s.name}</a><small>{short(s.promotion)}, {s.place}</small><small>{s.main ?? 'See the official page for the card'}</small>{s.watch && <small>Watch: {s.watch}</small>}</div></li>)}</ul><p data-soon-empty hidden>New dates are on the way.</p>{shows.length > limit && <p class="p-more"><a href="/now/#soon">Every date</a></p>}</Block>}
 {part === 'done' && <Block id="done" title="Just happened"><ul class="n-done">{results.map((r) => <li><b>{r.name}</b><small>{short(r.promotion)}, {fmtFactDate(r.date)}</small><small>{r.place}</small><details><summary>Results (spoilers)</summary><ul>{r.lines.map((l) => <li>{l}</li>)}</ul><a href={r.source} rel="noopener" target="_blank">Full results</a></details><a class="btn ghost" href="/forum/r/live/">Rate and discuss</a></li>)}</ul></Block>}
