@@ -28,7 +28,9 @@ html[data-board=blue] .board {
 
 .b-banner { display: grid; grid-template-columns: 96px minmax(0, 1fr) 170px; gap: 18px; align-items: center; padding: 12px 22px; background: repeating-linear-gradient(90deg, #ffffff09 0 1px, transparent 1px 32px), repeating-linear-gradient(#ffffff07 0 1px, transparent 1px 32px), var(--b-hero); color: #d5d2cc; }
 .b-banner img { width: 100%; height: auto; }
-.b-banner p { margin: 0; font-size: 14px; }
+.b-banner p { margin: 0; }
+.b-banner .tagline { margin-top: 7px; }
+.is-index .b-banner .tagline { margin-top: 10px; font-size: clamp(17px, 2vw, 24px); }
 .b-banner h1, .b-banner .b-name { margin: 0; color: #f6f1e6; font: 400 clamp(22px, 2.6vw, 30px)/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; }
 .b-banner .b-belt { filter: drop-shadow(0 12px 16px #000a); }
 .is-index .b-banner { grid-template-columns: 180px minmax(0, 1fr) minmax(0, 390px); padding: 20px 26px; }
@@ -248,6 +250,7 @@ html[data-board=blue] .board .f-rate button:hover ~ button { color: #8b979e; }
   .b-banner, .is-index .b-banner { grid-template-columns: 88px minmax(0, 1fr); padding: 12px 14px; }
   .is-index .b-banner { grid-template-columns: 112px minmax(0, 1fr); }
   .b-banner .b-belt { display: none; }
+  .b-banner .tagline, .is-index .b-banner .tagline { flex-wrap: nowrap; gap: 8px; font-size: clamp(12px, 3.8vw, 17px); letter-spacing: .04em; white-space: nowrap; }
   .b-page { padding: 14px 10px 20px; }
   .b-table .b-num:not(.b-ranks *) { display: none; }
   .b-belts { grid-template-columns: minmax(0, 1fr); }
