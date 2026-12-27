@@ -19,7 +19,7 @@ const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Cha
     <img class="b-belt" src="/board/belts/wrw.webp" alt="" width="760" height="352" />
   </div>
   <div class="b-bar" data-pagefind-ignore>
-    <nav aria-label={site ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : section === href ? 'true' : undefined}>{label}</a>)}{!site && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>
+    <nav aria-label={site ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : section === href || (href === '/forum/titles/' && here.startsWith(href)) ? 'true' : undefined}>{label}</a>)}{!site && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>
     <div class="b-style" role="group" aria-label="Style"><span>Style</span><button type="button" data-board-style="night" aria-pressed="true">WRW night</button><button type="button" data-board-style="blue" aria-pressed="false">2003 blue</button></div>
   </div>
   {menu && menu.sub.length > 0 && <nav class="b-sub" data-pagefind-ignore aria-label={`${menu.label} menu`}>{menu.sub.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : here.startsWith(href) ? 'true' : undefined}>{label}</a>)}</nav>}

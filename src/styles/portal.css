@@ -44,8 +44,11 @@
 .p-dna > div { display: grid; grid-template-columns: 78px 78px minmax(0, 1fr); gap: 10px; align-items: center; }
 .p-dna img { width: 78px; height: 100px; object-fit: cover; object-position: 50% 14%; border: 1px solid var(--line); }
 .p-dna p a { display: block; font-weight: 700; }
-.p-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
-.p-numbers b { font-size: 18px; }
+.p-numbers > div { padding: 0; }
+.p-numbers ul { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); }
+.p-numbers li { flex: 1 1 150px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 12px; background: var(--b-row); font-size: 14px; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.p-numbers li[hidden] { display: none; }
+.p-numbers b { color: var(--gold); font: 400 40px/1 var(--display); }
 .board .b-table.p-matches td.b-icon { width: 112px; padding: 6px; }
 .p-faces { display: flex; justify-content: center; gap: 3px; }
 .p-faces img { width: 47px; height: 58px; object-fit: cover; object-position: 50% 12%; border: 1px solid var(--line); }

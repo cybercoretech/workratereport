@@ -1,5 +1,6 @@
 {
   "contest": { "ratings": 5, "raters": 3 },
+  "crowd": { "members": 25, "posts": 100, "online": 5 },
   "titles": [
     { "slug": "wrw", "name": "WRW Champion", "kind": "owner", "note": "Darkstar only. Founder and master admin." },
     { "slug": "united-states", "name": "WRW United States Champion", "kind": "fan", "note": "The best rated posts anywhere in the forum." },

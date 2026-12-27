@@ -55,9 +55,9 @@ export async function mayPost(env: Env, me: Member, body: string, { thread = fal
 }
 
 /** The Ref's own posts: only the ones his line in the staff log names. */
-export const BY_REF = "EXISTS(SELECT 1 FROM staff_log g WHERE g.post = p.id AND g.action = 'ref-draw')";
+export const BY_REF = "EXISTS(SELECT 1 FROM staff_log g WHERE g.post = p.id AND g.action IN ('ref-draw', 'ref-belts'))";
 export const THE_REF = { name: 'The Ref', avatar: 'preset:the-ref', bot: true };
-const isDraw = (id: string | null) => Boolean(id?.startsWith('draw-'));
+const byRef = (id: string | null) => /^(draw|belts)-/.test(id ?? '');
 export const THREAD_SQL = `SELECT t.id, t.room, t.match_id, t.title, t.spoiler, t.pinned, t.locked, t.hidden, t.posts, t.views, t.created, t.last_post,
     m.handle, m.display_name, m.avatar,
     (SELECT COALESCE(NULLIF(l.display_name, ''), l.handle, 'The Ref') FROM forum_posts p LEFT JOIN members l ON l.id = p.author WHERE p.thread = t.id AND p.state = 'ok' AND (l.id IS NOT NULL OR ${BY_REF}) ORDER BY p.id DESC LIMIT 1) AS last_by
@@ -65,8 +65,8 @@ export const THREAD_SQL = `SELECT t.id, t.room, t.match_id, t.title, t.spoiler, 
 interface ThreadRow { id: number; room: string; match_id: string | null; title: string; spoiler: number; pinned: number; locked: number; hidden: number; posts: number; views: number; created: number; last_post: number; handle: string | null; display_name: string | null; avatar: string | null; last_by: string | null; seen?: number | null }
 const person = (r: { handle: string | null; display_name: string | null; avatar: string | null; player?: string | null }) => (r.handle ? { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar, ...(r.player && { player: r.player }) } : null);
 export const threadOut = (t: ThreadRow) => ({
-  id: t.id, room: t.room, match: isDraw(t.match_id) ? null : t.match_id, title: t.title, spoiler: !!t.spoiler, pinned: !!t.pinned, locked: !!t.locked, hidden: !!t.hidden,
-  posts: t.posts, views: t.views, created: t.created, last_post: t.last_post, last_by: t.last_by, author: isDraw(t.match_id) ? THE_REF : person(t),
+  id: t.id, room: t.room, match: byRef(t.match_id) ? null : t.match_id, title: t.title, spoiler: !!t.spoiler, pinned: !!t.pinned, locked: !!t.locked, hidden: !!t.hidden,
+  posts: t.posts, views: t.views, created: t.created, last_post: t.last_post, last_by: t.last_by, author: byRef(t.match_id) ? THE_REF : person(t),
   ...(t.seen === undefined || t.seen === null ? {} : { unread: Math.max(0, t.posts - t.seen) }),
 });
 export async function threads(env: Env, where: string, args: unknown[], limit: number, offset = 0) {
