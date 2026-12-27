@@ -123,7 +123,8 @@ Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides 
 - `news`: our own words, with `sources` (the promotion's own page, or two others). Add `teaser` when the headline gives away a result.
 - `shows`: date, place and card from the promotion's own page. `big` ones take the top spot in turn. `public/js/happening.js` takes a show down the day after its date.
 - `results`: only after the show has aired, always behind the spoiler button.
-- Set `checked` to the day you checked. No rumors, no taped results.
+- Set `checked` to the day you checked. No rumors here, no taped results.
+- **Rumor mill** (on `/now/` only): `src/data/rumors.json`. Each one names who reported it, how firm it is (`Well sourced`, `Reporters disagree`, `One report`) and what nobody knows yet. Repeats of the same report don't count as a second source, nothing from unaired tapings goes in, and the owner approves every one by merging. When it is settled, delete it here and write a news story.
 - **Coming up bot:** adds verified dates by itself (WWE, AEW, AAA, ROH, New Japan, House of Glory), to `src/data/shows-auto.json`, and asks about the rest in an issue. Its rules: [docs/coming-up-bot.md](docs/coming-up-bot.md). Try it with `node scripts/update-shows.mjs` (changes nothing).
 
 ## Title history (`/titles/`)

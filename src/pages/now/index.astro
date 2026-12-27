@@ -5,6 +5,7 @@ import Board from '../../components/Board.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ForumScripts from '../../components/ForumScripts.astro';
 import Happening from '../../components/Happening.astro';
+import Rumors from '../../components/Rumors.astro';
 import data from '../../data/happening.json';
 import { fmtFactDate } from '../../lib/facts';
 ---
@@ -13,10 +14,10 @@ import { fmtFactDate } from '../../lib/facts';
   <Board section="/current/">
     <SectionHero pic="now" title="What’s happening" text="The news, the next big shows and the latest results." />
     <div class="n-two">
-      <div><Happening part="next" /><Happening part="news" /></div>
+      <div><Happening part="next" /><Happening part="news" /><Rumors /></div>
       <div><Happening part="soon" /><Happening part="done" /></div>
     </div>
-    <p class="t-note">Every item is checked against the promotion’s own site or two other sources. No rumors. Last checked {fmtFactDate(data.checked)}. Cards can change. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
+    <p class="t-note">Every item is checked against the promotion’s own site or two other sources. Rumors are kept apart, in the <a href="#rumors">Rumor mill</a>. Last checked {fmtFactDate(data.checked)}. Cards can change. Spotted a mistake? <a href="/contact/">Tell us</a>.</p>
   </Board>
   <ForumScripts slot="scripts" also={['happening.js']} />
 </Base>
