@@ -23,7 +23,7 @@ While you wait, come argue about star ratings in the forum: https://workraterepo
 
 Thanks for being a fan,
 The Workrate Report
-Since 1980 / Released 2027
+Est. 1980
 `;
 
 /** Senders that are programs, and our own addresses. */

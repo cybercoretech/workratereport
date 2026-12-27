@@ -1,6 +1,6 @@
 # The Workrate Report — Site Blueprint
 
-> **Since 1980 / Released 2027**
+> **Est. 1980**
 > Modern classics up front, with an NWA/WCW vault behind them, all rated by a fan who has watched since 1980.
 
 Status: **Blueprint v1.1** (2026-10-16). Phase 0 (brand) merged; Phase 1 (Astro site skeleton) built. See the README for how to run it.
@@ -13,7 +13,7 @@ Status: **Blueprint v1.1** (2026-10-16). Phase 0 (brand) merged; Phase 1 (Astro 
 |---|---|
 | Name | **The Workrate Report** |
 | Short mark | **WRW** (Workrate Report Wrestling) metal logo, chosen 2026-12-23. The site keeps the name The Workrate Report. |
-| Tagline | *Since 1980 / Released 2027* (owner's pick, 2026-12-27) |
+| Tagline | *Est. 1980 / Live: date and time* (owner's pick, 2026-12-27) |
 | Home | `workratereport.com` (Cloudflare Pages; `workrate-report.pages.dev` is the old address) |
 | Domain (later) | `workratereport.com`: unregistered as of 2026-10-16 (whois "No match"). `theworkratereport.com` is also free. |
 | Name checks | Web search found no wrestling site, podcast or newsletter named "The Workrate Report", and no trademark hits. A formal USPTO search is still worth doing before buying the domain. |

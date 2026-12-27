@@ -250,7 +250,8 @@ html[data-board=blue] .board .f-rate button:hover ~ button { color: #8b979e; }
   .b-banner, .is-index .b-banner { grid-template-columns: 88px minmax(0, 1fr); padding: 12px 14px; }
   .is-index .b-banner { grid-template-columns: 112px minmax(0, 1fr); }
   .b-banner .b-belt { display: none; }
-  .b-banner .tagline, .is-index .b-banner .tagline { flex-wrap: nowrap; gap: 8px; font-size: clamp(12px, 3.8vw, 17px); letter-spacing: .04em; white-space: nowrap; }
+  .b-banner .tagline, .is-index .b-banner .tagline { flex-direction: column; align-items: flex-start; gap: 5px; min-height: 2.6em; font-size: clamp(12px, 3.8vw, 17px); letter-spacing: .04em; }
+  .b-banner .tagline time::before { display: none; }
   .b-page { padding: 14px 10px 20px; }
   .b-table .b-num:not(.b-ranks *) { display: none; }
   .b-belts { grid-template-columns: minmax(0, 1fr); }
