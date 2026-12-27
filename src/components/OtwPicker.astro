@@ -1,0 +1,8 @@
+---
+// The leather and color buttons for the Outlaw Territory belts (public/js/outlaw.js).
+import OTW from '../data/otw.json';
+---
+<div class="o-pick" data-pagefind-ignore>
+  <div role="group" aria-label="Leather">{OTW.leathers.map(([id, name], i) => <button type="button" data-otw-leather={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
+  <div role="group" aria-label="Color">{OTW.colors.map(([id, name, dot], i) => <button type="button" data-otw-color={id} aria-pressed={i === 0 ? 'true' : 'false'}><i style={`--dot:${dot}`} aria-hidden="true"></i>{name}</button>)}</div>
+</div>
