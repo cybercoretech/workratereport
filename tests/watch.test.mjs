@@ -68,3 +68,29 @@ test('a broken phone service never breaks a post', async (t) => {
   const id = await start(); phone(t, true); hold(true);
   assert.equal((await reply('bob', id, 'Hello')).status, 202);
 });
+
+/* ---------- the owner's test button ---------- */
+const testAlert = (who = 'boss') => call(who, 'control', 'POST', { body: { action: 'phone' } });
+/** ntfy answering in a certain way. */
+const ntfy = (t, status, body = {}) => { const to = []; t.mock.method(globalThis, 'fetch', async (u) => { to.push(String(u)); return new Response(JSON.stringify(body), { status }); }); return to; };
+test('the test button says when the alert went through, and only the owner has it', async (t) => {
+  env.OWNER_PUSH_URL = 'https://push.test/secret-channel'; const to = ntfy(t, 200);
+  assert.equal((await testAlert('deputy')).status, 403); assert.equal(to.length, 0);
+  const r = await testAlert(); assert.equal(r.sent, true); assert.equal(to.length, 1);
+});
+test('it says why an alert failed, without the address', async (t) => {
+  env.OWNER_PUSH_URL = 'https://push.test/secret-channel'; ntfy(t, 429, { error: 'limit reached: secret-channel' });
+  const r = await testAlert(); assert.equal(r.sent, false); assert.match(r.why, /429/); assert.doesNotMatch(JSON.stringify(r), /secret-channel/);
+});
+test('it says when no address is set', async () => {
+  delete env.OWNER_PUSH_URL; const r = await testAlert(); assert.equal(r.sent, false); assert.match(r.why, /address/i);
+});
+test('a pasted address with spaces, quotes or only the channel name still works', async (t) => {
+  const to = ntfy(t, 200);
+  for (const v of [' https://ntfy.sh/abc-123\n', '"https://ntfy.sh/abc-123"', 'abc-123', 'ntfy.sh/abc-123']) { env.OWNER_PUSH_URL = v; assert.equal((await testAlert()).sent, true, v); }
+  assert.deepEqual([...new Set(to)], ['https://ntfy.sh/abc-123']);
+});
+test('testing doesn’t use up the real alert', async (t) => {
+  const id = await start(); env.OWNER_PUSH_URL = 'https://push.test/c'; const to = ntfy(t, 200);
+  await testAlert(); ai.say = 'unsafe\nS10'; await reply('ann', id, 'Bad one'); assert.equal(to.length, 2);
+});
