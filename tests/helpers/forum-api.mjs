@@ -11,7 +11,7 @@ const load = async (file) => {
   const out = await build({ entryPoints: [`functions/${file}`], bundle: true, format: 'esm', platform: 'neutral', mainFields: ['browser', 'module', 'main'], write: false, logLevel: 'error' });
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
 };
-const names = { me: 'api/me', early: 'early/[[path]]', membership: 'api/membership', stripe: 'api/stripe', supporters: 'api/supporters', dream: 'api/dream', ratings: 'api/ratings/[match]', switch: 'api/staff/switch', google: 'api/auth/google', tryout: 'api/tryout', tryouts: 'api/staff/tryouts', crew: 'api/team', help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
+const names = { me: 'api/me', early: 'early/[[path]]', membership: 'api/membership', stripe: 'api/stripe', supporters: 'api/supporters', dream: 'api/dream', ratings: 'api/ratings/[match]', switch: 'api/staff/switch', google: 'api/auth/google', tryout: 'api/tryout', tryouts: 'api/staff/tryouts', crew: 'api/team', help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', control: 'api/staff/control', find: 'api/staff/find', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
 const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k, f]) => [k, await load(`${f}.ts`)])));
 
 class Statement {
@@ -50,6 +50,7 @@ beforeEach(() => {
     DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },
     ASSETS: { fetch: async (u) => String(u).endsWith('/dream.json') ? Response.json(pool) : Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
   };
+  hold(false); // most tests are about something else; control.test.mjs turns it on
   join('ann'); join('bob'); join('mod', 'moderator'); join('deputy', 'supermod'); join('boss', 'admin'); join('newbie', 'member', 60);
 });
 /** Adds a member with a live session. Staff start with their tools unlocked; see lock(). */
@@ -57,6 +58,8 @@ export function join(handle, role = 'member', age = 30 * DAY) {
   db.prepare('INSERT INTO members (id, google_sub, email, handle, role, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)').run(`id-${handle}`, `sub-${handle}`, `${handle}@private.test`, handle, role, now() - age, now());
   db.prepare('INSERT INTO member_sessions (token_hash, member, created, expires, staff_until) VALUES (?, ?, ?, ?, ?)').run(createHash('sha256').update(`token-${handle}`).digest('base64url'), `id-${handle}`, now(), now() + DAY, role === 'member' ? 0 : now() + 3600);
 }
+/** Whether a new member's first post waits for the staff. */
+export const hold = (on) => db.prepare("INSERT INTO site_switches (name, is_on, updated) VALUES ('hold_first', ?1, 0) ON CONFLICT(name) DO UPDATE SET is_on = ?1").run(Number(on));
 /** Staff who signed in with Google but haven't passed the second step. */
 export const lock = (handle) => db.prepare('UPDATE member_sessions SET staff_until = 0 WHERE member = ?').run(`id-${handle}`);
 /** call('ann', 'thread', 'POST', { id: 1, body: {…} }) → { status, …json } */

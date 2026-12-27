@@ -3,6 +3,7 @@
 // account, then find or create the member and start a session.
 import type { Env } from '../../_lib/env';
 import { cookie, createMemberSession, now, randomToken, sha256 } from '../../_lib/members';
+import { switches } from '../../_lib/switches';
 
 const page = (msg: string, status = 400) => new Response(
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign-in problem</title><body style="font:16px system-ui;background:#111014;color:#f3eee3;padding:40px"><h1>Sign-in didn't work</h1><p>${msg}</p><p><a style="color:#d4a537" href="/account/">Try again</a></p>`,
@@ -42,6 +43,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     return page(`The staff suspended this account${member.banned_until ? ` until ${new Date(member.banned_until * 1000).toUTCString().slice(5, 16)}` : ''}.${why ? ` Reason: ${why}` : ''}</p><p>Think we got it wrong? The <a style="color:#d4a537" href="/forum/rules/">house rules</a> say how to reach us.`, 403);
   }
   if (!member) {
+    if (!(await switches(env)).signups && !(env.ADMIN_GOOGLE_SUB && info.sub === env.ADMIN_GOOGLE_SUB)) return page('New sign-ups are paused right now. Please try again later.', 503);
     const id = randomToken(12), t = now();
     let handle = '';
     for (let i = 0; i < 5 && !handle; i++) {

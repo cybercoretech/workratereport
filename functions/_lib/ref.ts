@@ -8,7 +8,8 @@
 import type { Env } from './env';
 import { b64 } from './crypto';
 import { allow, now, type Member } from './members';
-import { isMod, notice } from './staff';
+import { isMod, level, notice } from './staff';
+import { switches } from './switches';
 
 export const REF = '[ref] ';
 const MODEL = '@cf/meta/llama-guard-3-8b';
@@ -16,8 +17,11 @@ const WAIT = 4000;
 /** Checks one member can use in a day, so nobody can burn through the free allowance. */
 const DAILY = 80;
 
-export interface Call { do: 'ok' | 'flag' | 'hide'; why: string; care?: boolean }
+/** hold: a new member's first post, which waits for a person. */
+export interface Call { do: 'ok' | 'flag' | 'hide' | 'hold'; why: string; care?: boolean }
 const OK: Call = { do: 'ok', why: '' };
+/** Whether nobody but the staff can see the post for now. */
+export const off = (call: Call) => call.do === 'hide' || call.do === 'hold';
 const hide = (why: string): Call => ({ do: 'hide', why }), flag = (why: string): Call => ({ do: 'flag', why });
 
 /* ---------- our own rules ---------- */
@@ -99,8 +103,20 @@ export async function judgePost(env: Env, me: Member, body: string, held = false
     if ((same?.n ?? 0) >= 2) return hide('posting the same thing again and again');
   }
   const call = await judge(env, me, topic ? `${topic.title}\n\n${body}` : body);
-  return withPictures(call.do === 'ok' && topic && !topic.spoiler && spoils(topic.title, topic.room) ? flag('Possible spoiler in the title') : call, held);
+  const last = withPictures(call.do === 'ok' && topic && !topic.spoiler && spoils(topic.title, topic.room) ? flag('Possible spoiler in the title') : call, held);
+  return last.do !== 'hide' && await isFirst(env, me) ? { ...last, do: 'hold' } : last;
 }
+
+/* ---------- first posts ---------- */
+export const FIRST = 'First post';
+/** A member whose posts still wait: none of them has been up yet, and the owner's switch is on. */
+async function isFirst(env: Env, me: Member) {
+  if (level(me.role) || me.played_by || !(await switches(env)).hold_first) return false;
+  return !(await env.DB.prepare("SELECT 1 FROM forum_posts WHERE author = ?1 AND state = 'ok' UNION ALL SELECT 1 FROM staff_log WHERE about = ?1 AND action = 'restore' LIMIT 1").bind(me.id).first());
+}
+/** Whether a first post of theirs is on the staff's list right now. */
+export const waiting = async (env: Env, me: Member) => await isFirst(env, me) && Boolean(await env.DB.prepare(
+  `SELECT 1 FROM forum_reports r JOIN forum_posts p ON p.id = r.post WHERE r.about = ?1 AND r.resolved IS NULL AND r.reporter IS NULL AND r.reason LIKE '${REF}${FIRST}%' AND p.state = 'hidden'`).bind(me.id).first());
 
 /* ---------- pictures ---------- */
 const EYES = '@cf/meta/llama-4-scout-17b-16e-instruct';
@@ -140,20 +156,20 @@ export const closed = (env: Env, post: number | null, about: string) => env.DB.p
 const report = (env: Env, post: number | null, about: string, reason: string) => env.DB.prepare(
   'INSERT INTO forum_reports (post, about, reporter, reason, created) VALUES (?1, ?2, NULL, ?3, ?4)').bind(post, about, REF + reason, now());
 
-const CARE = 'It sounds like things may be hard right now. You don’t have to handle it alone. In the US you can call or text 988 at any hour, and findahelpline.com lists free help in other countries. You’re not in trouble, and your post is still up.';
-export const heldText = (call: Call) => `The Ref hid this post for ${call.why}. The staff will look at it, and they’ll put it back if that was a mistake.`;
+const CARE = 'It sounds like things may be hard right now. You don’t have to handle it alone. In the US you can call or text 988 at any hour, and findahelpline.com lists free help in other countries. You’re not in trouble.';
+export const heldText = (call: Call) => call.do === 'hold' ? 'Thanks! A new member’s first post waits for the staff to look at it. Once it’s approved, you can post freely.' : `The Ref hid this post for ${call.why}. The staff will look at it, and they’ll put it back if that was a mistake.`;
 
 /** Acts on a call about a post that has been stored. `opening` hides the whole topic with it. */
 export async function enforce(env: Env, me: Member, call: Call, post: number, thread: number, opening = false) {
   if (call.do === 'ok') return;
-  const hidden = call.do === 'hide', reason = hidden ? `Hidden for ${call.why}` : call.why;
+  const hidden = off(call), hold = call.do === 'hold', reason = hold ? `${FIRST}${call.why && `: ${call.why}`}` : hidden ? `Hidden for ${call.why}` : call.why;
   await env.DB.batch([
     ...(hidden ? [env.DB.prepare("UPDATE forum_posts SET state = 'hidden' WHERE id = ?1").bind(post)] : []),
     ...(hidden && opening ? [env.DB.prepare('UPDATE forum_threads SET hidden = 1 WHERE id = ?1').bind(thread)] : []),
     closed(env, post, me.id),
     report(env, post, me.id, reason),
-    log(env, hidden ? 'ref-hide' : 'ref-flag', me.id, reason, post, thread),
-    ...(hidden ? [notice(env, me.id, 'ref', heldText(call))] : call.care ? [notice(env, me.id, 'care', CARE)] : []),
+    log(env, hold ? 'ref-hold' : hidden ? 'ref-hide' : 'ref-flag', me.id, reason, post, thread),
+    ...(call.do === 'hide' ? [notice(env, me.id, 'ref', heldText(call))] : call.care ? [notice(env, me.id, 'care', CARE)] : []),
   ]);
 }
 /** Acts on a call about a profile. Returns the refusal to show, or null when it may be saved. */
@@ -164,6 +180,6 @@ export async function enforceProfile(env: Env, me: Member, call: Call) {
   }
   return null;
 }
-/** Whether The Ref, not a person, hid this post. */
-export const hidByRef = async (env: Env, post: number) => (await env.DB.prepare(
-  "SELECT action FROM staff_log WHERE post = ?1 AND action IN ('ref-hide', 'hide', 'restore') ORDER BY id DESC LIMIT 1").bind(post).first<{ action: string }>())?.action === 'ref-hide';
+/** How The Ref took this post down, or null when a person did. */
+export const hidByRef = async (env: Env, post: number) => { const a = (await env.DB.prepare(
+  "SELECT action FROM staff_log WHERE post = ?1 AND action IN ('ref-hide', 'ref-hold', 'hide', 'restore') ORDER BY id DESC LIMIT 1").bind(post).first<{ action: string }>())?.action; return a?.startsWith('ref-') ? a : null; };
