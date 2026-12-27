@@ -4,13 +4,13 @@
 
 ## Published without asking
 
-Only **WWE and AEW**, and only when all of this is true:
+**WWE, AEW, AAA, ROH, New Japan and House of Glory**, and only when all of this is true:
 
-1. **Official source.** The show is on the promotion's own events page (`wwe.com/events`, `allelitewrestling.com/events`), and the link goes to the show's own page there.
-2. **Checked twice.** The show's own page gives the same day and the same place as the list.
-3. **A big show.** A pay-per-view or a named TV special. No weekly TV, house shows, meet and greets or ticket offers.
+1. **Official source.** The show is on the promotion's own events page, and the link goes to the show's own page there. AAA's shows are on wwe.com (WWE owns AAA) and ROH's on allelitewrestling.com (AEW owns ROH). House of Glory's come from its official ticket shop, which its site links to.
+2. **Checked twice.** A second page or record on the official site, usually the show's own page, gives the same day and place. WWE's list has no day for AAA, so that day comes from the show's own page alone.
+3. **A big show.** A pay-per-view or a named TV special. No weekly TV, tapings, tour stops, house shows, meet and greets or ticket offers.
 4. **Nothing odd.** A normal name and place, a date in the next 13 months, and no "cancelled", "postponed" or "TBA".
-5. **A normal day.** More than six new shows at once means something is wrong, so none of them go up.
+5. **A normal day.** More than six new shows at once from one promotion means something is wrong, so none of them go up.
 6. **The site still works.** It builds and passes every test with the new dates.
 
 It publishes the name, the day and the place, with a link. If the official page later gives a new day or place, and both pages agree, the bot updates its own entry.
@@ -19,7 +19,7 @@ It publishes the name, the day and the place, with a link. If the official page 
 
 Everything else becomes one GitHub issue, "Coming up dates to check", and the owner gets a phone notification that opens it. **Tick the box next to a date and the bot checks it again, tests the site and publishes it**, usually within a few minutes. The same question is never asked twice, so leaving a box empty or closing the issue means no.
 
-- Dates from MLW, NWA, House of Glory, New Japan and TNA.
+- Dates from MLW, NWA and TNA, which often tape weeks ahead.
 - A date that differs from the one written by hand, or a show that has left the official list.
 - A page it could not read. Nothing changes for that promotion.
 
@@ -37,6 +37,4 @@ The bot sends a pop-up through the [ntfy](https://ntfy.sh) app when there are da
 
 ## Still by hand
 
-- **ROH:** the official events page lists no shows.
 - **STARDOM:** the official calendar is in Japanese and mixes shows with fan events.
-- **AAA:** its bigger US shows are on wwe.com, but they are not on the bot's list of big shows.
