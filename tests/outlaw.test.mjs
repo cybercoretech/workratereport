@@ -58,3 +58,33 @@ test('the last choice comes back, and a broken one is ignored', () => {
   assert.equal(browser('color-purple').big.src, '/outlaw/belts/texas-color-purple.webp');
   assert.equal(browser('../../x').big.src, '');
 });
+
+/* the roster */
+const roster = JSON.parse(readFileSync('src/data/otw-roster.json', 'utf8')), cast = roster.flatMap((g) => g.people);
+test('the whole Season One cast is on the roster page, each with a poster and a reason', () => {
+  const html = page('/outlaw/roster/'), text = words(html);
+  assert.equal(cast.length, 37); assert.equal(new Set(cast.map((p) => p.slug)).size, 37); assert.equal(new Set(cast.map((p) => p.why)).size, 37);
+  for (const g of roster) assert.match(html, new RegExp(`id="${g.id}"`));
+  for (const p of cast) {
+    assert.ok(html.includes(`href="/outlaw/roster/${p.slug}/"`), p.slug); assert.ok(text.includes(p.why), p.slug);
+    assert.ok(existsSync(`public/outlaw/roster/${p.slug}.webp`), p.slug); assert.ok(existsSync(`public/outlaw/roster/${p.slug}-share.jpg`), p.slug);
+  }
+  assert.match(text, /made up/); assert.match(text, /hasn’t opened yet/);
+});
+test('each of them has a wanted poster page with its own share picture', () => {
+  for (const p of cast) {
+    const html = page(`/outlaw/roster/${p.slug}/`), text = words(html);
+    assert.ok(html.match(/<h1[^>]*>(.*?)<\/h1>/)[1] === p.name, p.slug); assert.ok(text.includes(p.why) && text.includes(p.line), p.slug); assert.match(text, /made up/);
+    assert.match(html, new RegExp(`property="og:image" content="[^"]*/outlaw/roster/${p.slug}-share.jpg"`));
+  }
+});
+test('every stable has one manager, first on the list', () => {
+  for (const g of roster.filter((g) => g.stable)) { assert.equal(g.people[0].role, 'Manager', g.id); assert.equal(g.people.filter((p) => p.role === 'Manager').length, 1, g.id); }
+});
+test('the roster keeps the league’s name whole, and the menus lead to it', () => {
+  for (const u of ['/outlaw/roster/', ...cast.map((p) => `/outlaw/roster/${p.slug}/`)]) assert.doesNotMatch(words(page(u).match(/<div class="b-page">.*<\/main>/s)[0]), /\bOutlaw (?!Territory)|WRW [\w’ ]*Title/, u);
+  assert.match(page('/'), /href="\/outlaw\/roster\/"/); assert.match(page('/outlaw/'), /href="\/outlaw\/roster\/"/);
+});
+test('league wrestlers stay out of the real wrestler list and the member avatars', () => {
+  const all = page('/wrestlers/all/'); for (const p of cast) { assert.ok(!all.includes(`>${p.name}<`), p.slug); assert.ok(!existsSync(`public/avatars/${p.slug}.webp`), p.slug); }
+});

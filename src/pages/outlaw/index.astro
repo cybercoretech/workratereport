@@ -3,14 +3,20 @@
 import BoardPage from '../../components/BoardPage.astro';
 import OtwPicker from '../../components/OtwPicker.astro';
 import OTW from '../../data/otw.json';
+import ROSTER from '../../data/otw-roster.json';
 import '../../styles/outlaw.css';
+const ALL = ROSTER.flatMap((g) => g.people);
+const FACES = ['ace-sterling', 'lexi-lavish', 'silas-crowe', 'carter-kingsley', 'hyperion', 'jade-phoenix'].map((s) => ALL.find((p) => p.slug === s)!);
 const groups = [['titles', 'The titles', OTW.titles.filter((t) => !t.territory)], ['territories', 'The territories', OTW.titles.filter((t) => t.territory)]] as const;
 ---
 <BoardPage title="Outlaw Territory Wrestling" seo="Outlaw Territory Wrestling: our own fantasy league" h1={false} section="/outlaw/" scripts={['outlaw.js']} trail={[['Outlaw Territory']]}
   description="Outlaw Territory Wrestling is The Workrate Report’s own fantasy league, set in 1985. See all eight titles and pick the leather and color you like.">
   <header class="o-head"><h1>Outlaw Territory Wrestling</h1><p class="o-line">Every territory needs an outlaw</p>
     <p>It’s 1985. The Office runs professional wrestling, and everyone on our roster has been blackballed. So they went out and started their own.</p></header>
-  <p class="o-soon"><b>The league hasn’t opened yet.</b> The wrestlers come next. Outlaw Territory, The Office and everyone in them are made up by The Workrate Report.</p>
+  <p class="o-soon"><b>The league hasn’t opened yet.</b> You can <a href="/outlaw/roster/">meet the roster</a> now. Outlaw Territory, The Office and everyone in them are made up by The Workrate Report.</p>
+  <section aria-labelledby="roster"><h2 id="roster">The most wanted</h2>
+    <ul class="o-faces">{FACES.map((p) => <li><a href={`/outlaw/roster/${p.slug}/`}><img src={`/outlaw/roster/${p.slug}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" /><b>{p.name}</b></a></li>)}</ul>
+    <p class="o-all"><a href="/outlaw/roster/">See all {ALL.length} wanted posters</a></p></section>
   <OtwPicker />
   {groups.map(([id, name, list]) => <section aria-labelledby={id}><h2 id={id}>{name}</h2><ul class="o-belts">{list.map((t) => <li><a href={`/outlaw/${t.slug}/`}><img src={`/outlaw/belts/${t.slug}-black-blue-small.webp`} data-otw-belt={t.slug} data-otw-small alt="" width="560" height="278" decoding="async" /><h3>{t.name}</h3></a><p>{t.note}</p><p class="o-vacant">Vacant</p></li>)}</ul></section>)}
 </BoardPage>

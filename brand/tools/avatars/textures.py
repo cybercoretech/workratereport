@@ -73,3 +73,12 @@ for k, (t, y) in enumerate((('> WHOAMI', 60), ('DARKSTAR', 250))): d.text((70, y
 d.rectangle((70, 470, 150, 585), fill=(170, 90, 255))
 for y in range(0, 640, 16): d.line((0, y, S, y), fill=(4, 1, 9), width=4)
 co.save(W / 'code.png')
+
+# Silas Crowe's royal flush, and the chart on Carter Kingsley's phone.
+for i, t in enumerate(('10', 'J', 'Q', 'K', 'A')):
+    cd = Image.new('RGBA', (400, 584), (244, 240, 230, 255)); d = ImageDraw.Draw(cd); red = (170, 8, 20)
+    f = ImageFont.truetype(str(ROOT / 'brand/fonts/Anton-Regular.ttf'), 120); d.text((26, 10), t, font=f, fill=red)
+    def heart(x, y, r): d.ellipse((x - r, y - r, x, y), fill=red); d.ellipse((x, y - r, x + r, y), fill=red); d.polygon([(x - r * .97, y - r * .34), (x + r * .97, y - r * .34), (x, y + r)], fill=red)
+    heart(72, 220, 42); heart(230, 380, 120); cd.save(W / f'card{i}.png')
+ch = Image.new('RGBA', (400, 880), (4, 20, 14, 255)); d = ImageDraw.Draw(ch); y = [700, 640, 670, 540, 560, 420, 440, 260, 180]
+d.line([(20 + 45 * i, v) for i, v in enumerate(y)], fill=(40, 255, 130), width=26, joint='curve'); d.polygon([(400, 120), (300, 170), (385, 240)], fill=(40, 255, 130)); ch.save(W / 'chart.png')

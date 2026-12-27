@@ -1,0 +1,325 @@
+[
+ {
+  "id": "last-line",
+  "name": "The Last Line",
+  "stable": false,
+  "note": "The last line of defense. Six wrestlers The Office couldn’t buy, scare or explain.",
+  "people": [
+   {
+    "slug": "ace-sterling",
+    "name": "Ace Sterling",
+    "role": "Wrestler",
+    "line": "Every kid’s favorite, and he shakes every hand on the way to the ring.",
+    "why": "Wouldn’t lose to the boss’s nephew. Twice."
+   },
+   {
+    "slug": "hank-maddox",
+    "name": "Hank Maddox",
+    "role": "Wrestler",
+    "line": "Worked a double shift, drove four hours and still made the bell.",
+    "why": "Asked where the gate money went."
+   },
+   {
+    "slug": "colt-rivers",
+    "name": "Colt Rivers",
+    "role": "Wrestler",
+    "line": "Says “ma’am,” holds the door, then throws you over the top rope.",
+    "why": "Said “no, sir” to a man who had never heard it."
+   },
+   {
+    "slug": "dominic-cross",
+    "name": "Dominic Cross",
+    "role": "Wrestler",
+    "line": "Two-time state champion. He will tell you which state.",
+    "why": "Won a match he was told to lose, then showed his work."
+   },
+   {
+    "slug": "miles-maverick",
+    "name": "Miles Maverick",
+    "role": "Wrestler",
+    "line": "Ninety-eight wins short of a hundred, and he has never once stayed down.",
+    "why": "Kept getting up after the show was over."
+   },
+   {
+    "slug": "zane-carter",
+    "name": "Zane Carter",
+    "role": "Wrestler",
+    "line": "The entrance is longer than the match. Nobody has ever complained.",
+    "why": "His entrance ran eleven minutes. The TV slot was ten."
+   }
+  ]
+ },
+ {
+  "id": "lavish-life",
+  "name": "The Lavish Life",
+  "stable": true,
+  "note": "Spray paint, big hair and no apologies. The crowd loves them for it.",
+  "people": [
+   {
+    "slug": "lexi-lavish",
+    "name": "Lexi Lavish",
+    "role": "Manager",
+    "line": "Bubble gum, big blonde hair and a sharper mind than anyone expects.",
+    "why": "Read the whole contract out loud on live television."
+   },
+   {
+    "slug": "trixie-vandal",
+    "name": "Trixie Vandal",
+    "role": "Wrestler",
+    "line": "Spray paint, pigtails and no respect for private property.",
+    "why": "Painted the chairman’s car. He was in it."
+   },
+   {
+    "slug": "roxie-reign",
+    "name": "Roxie Reign",
+    "role": "Wrestler",
+    "line": "The voice, the volume and the crown she gave herself.",
+    "why": "Told to turn it down. Bought a second amplifier."
+   }
+  ]
+ },
+ {
+  "id": "royal-flush",
+  "name": "The Royal Flush",
+  "stable": true,
+  "note": "Five cards, one hand, and it was never a fair game.",
+  "people": [
+   {
+    "slug": "silas-crowe",
+    "name": "Silas Crowe",
+    "role": "Manager",
+    "line": "He already knows how this ends, and he’s holding the cards.",
+    "why": "Won The Office in a card game. They asked for it back."
+   },
+   {
+    "slug": "lucky-malone",
+    "name": "Lucky Malone",
+    "role": "The Ace",
+    "line": "He has never lost a bet he told you about.",
+    "why": "Bet against himself, then won by accident."
+   },
+   {
+    "slug": "solomon-graves",
+    "name": "Solomon Graves",
+    "role": "The King",
+    "line": "Digs the hole first and asks questions later.",
+    "why": "Sent the chairman a bill for a plot he hadn’t ordered."
+   },
+   {
+    "slug": "ava-storm",
+    "name": "Ava Storm",
+    "role": "The Queen",
+    "line": "The Atomic Blonde. Nobody invited her, and nobody can get rid of her.",
+    "why": "Evacuated the building. There was no drill."
+   },
+   {
+    "slug": "victor-sly",
+    "name": "Victor Sly",
+    "role": "The Jack",
+    "line": "He already has your wallet.",
+    "why": "The chairman’s watch. And his other watch."
+   },
+   {
+    "slug": "jett-black",
+    "name": "Jett Black",
+    "role": "The Ten",
+    "line": "Vivienne’s little brother. He says it’s not a family thing.",
+    "why": "Borrowed the promoter’s car. Sold it."
+   }
+  ]
+ },
+ {
+  "id": "growth-fund",
+  "name": "The Growth Fund",
+  "stable": true,
+  "note": "They don’t want to beat you. They want to own the building you lose in.",
+  "people": [
+   {
+    "slug": "carter-kingsley",
+    "name": "Carter Kingsley",
+    "role": "Manager",
+    "line": "Young, rich, and he’d like to talk to you about your future.",
+    "why": "Tried to buy The Office. Made the offer in the parking lot."
+   },
+   {
+    "slug": "alana-dolor",
+    "name": "Alana Dolor",
+    "role": "Executive assistant",
+    "line": "The Ukrainian Bombshell. She runs the company, and she’d like you to know it.",
+    "why": "Corrected the chairman’s math. In front of the bank."
+   },
+   {
+    "slug": "sterling-vance",
+    "name": "Sterling Vance",
+    "role": "Wrestler",
+    "line": "Old money’s youngest silver fox.",
+    "why": "Tipped the referee. During the count."
+   },
+   {
+    "slug": "preston-vale",
+    "name": "Preston Vale",
+    "role": "Wrestler",
+    "line": "Captain of the sailing team, and he’ll tell you about it.",
+    "why": "Missed a title match. The wind was good."
+   },
+   {
+    "slug": "jason-ellingson",
+    "name": "Jason Ellingson",
+    "role": "Wrestler",
+    "line": "The closer. Always on a call, never off the clock.",
+    "why": "Took a call during the ten bells."
+   },
+   {
+    "slug": "evan-edwards",
+    "name": "Evan Edwards, Esquire",
+    "role": "Wrestler",
+    "line": "He’ll see you in court.",
+    "why": "Sued the ring. Settled out of court."
+   },
+   {
+    "slug": "jaxon-steele-davenport",
+    "name": "Jaxon Steele-Davenport",
+    "role": "Wrestler",
+    "line": "Two last names, zero undershirts.",
+    "why": "His name wouldn’t fit on the marquee. He made them buy a new marquee."
+   },
+   {
+    "slug": "thad-worthington",
+    "name": "Thad Worthington",
+    "role": "Wrestler",
+    "line": "Call him Thad and he’ll buy your house.",
+    "why": "Bought the arena at intermission and raised the rent."
+   }
+  ]
+ },
+ {
+  "id": "primordials",
+  "name": "The Primordials",
+  "stable": true,
+  "note": "Older than the business. On nobody’s side.",
+  "people": [
+   {
+    "slug": "mortimer-pike",
+    "name": "Mortimer Pike",
+    "role": "Manager",
+    "line": "Their mouthpiece: a loud jacket, a louder mouth and very large friends.",
+    "why": "Promised The Office four giants. Delivered."
+   },
+   {
+    "slug": "cronus",
+    "name": "Cronus",
+    "role": "Wrestler",
+    "line": "The oldest. Mountains are named after him, and he remembers them as gravel.",
+    "why": "Asked to leave the building. The building left first."
+   },
+   {
+    "slug": "hyperion",
+    "name": "Hyperion",
+    "role": "Wrestler",
+    "line": "The one who burns. The ring crew keeps a bucket of sand.",
+    "why": "Fire code."
+   },
+   {
+    "slug": "erebus",
+    "name": "Erebus",
+    "role": "Wrestler",
+    "line": "The dark between the lights. If you can see him, it’s too late.",
+    "why": "Never signed a contract. Keeps showing up on the card."
+   },
+   {
+    "slug": "tartarus",
+    "name": "Tartarus",
+    "role": "Wrestler",
+    "line": "The gate. Nobody has seen under the iron, and nobody has asked twice.",
+    "why": "Locked The Office in its own office."
+   }
+  ]
+ },
+ {
+  "id": "on-their-own",
+  "name": "On their own",
+  "stable": false,
+  "note": "No stable, no manager, no problem.",
+  "people": [
+   {
+    "slug": "riley-hart",
+    "name": "Riley Hart",
+    "role": "Wrestler",
+    "line": "Runs on orange soda. Hits like a school bus.",
+    "why": "They gave her four minutes. She won in forty seconds and complained for the rest."
+   },
+   {
+    "slug": "jade-phoenix",
+    "name": "Jade Phoenix",
+    "role": "Wrestler",
+    "line": "Burned out of three territories. Came back every time.",
+    "why": "Fired three times. The paperwork burned each time."
+   },
+   {
+    "slug": "tessa-morgan",
+    "name": "Tessa Morgan",
+    "role": "Wrestler",
+    "line": "Fixes her own truck, builds her own ring and closes her own fights.",
+    "why": "Fixed the ring herself, then sent The Office the bill."
+   },
+   {
+    "slug": "vivienne-black",
+    "name": "Vivienne Black",
+    "role": "Wrestler",
+    "line": "She sends flowers after. Always after.",
+    "why": "Nobody will say. They just cross the street."
+   }
+  ]
+ },
+ {
+  "id": "unexplained",
+  "name": "Nobody can explain these three",
+  "stable": false,
+  "note": "We asked. We were sorry we asked.",
+  "people": [
+   {
+    "slug": "the-conductor",
+    "name": "The Conductor",
+    "role": "Wrestler",
+    "line": "He hears music when bones break, and he would like it louder.",
+    "why": "Stopped a main event because the crowd was flat."
+   },
+   {
+    "slug": "the-clockmaker",
+    "name": "The Clockmaker",
+    "role": "Wrestler",
+    "line": "He knows exactly how long you have left in this match.",
+    "why": "Set every clock in the building ahead. The champion missed his own match."
+   },
+   {
+    "slug": "the-collector",
+    "name": "The Collector",
+    "role": "Wrestler",
+    "line": "Every match, he takes something home. It isn’t always yours.",
+    "why": "Took the belt home. And the bell. And the ring steps."
+   }
+  ]
+ },
+ {
+  "id": "announcers",
+  "name": "The announce table",
+  "stable": false,
+  "note": "Two chairs, two headsets, no agreement on anything.",
+  "people": [
+   {
+    "slug": "jonathan-pierce",
+    "name": "Jonathan Pierce",
+    "role": "Play-by-play",
+    "line": "The voice of Outlaw Territory. He has seen everything, and he still can’t believe it.",
+    "why": "Told the truth on live television."
+   },
+   {
+    "slug": "tommy-raines",
+    "name": "Tommy Raines",
+    "role": "Color commentary",
+    "line": "Twenty-two years in the ring, four working fingers and an opinion about everything.",
+    "why": "Hit an executive with a chair, then again for asking why."
+   }
+  ]
+ }
+]
