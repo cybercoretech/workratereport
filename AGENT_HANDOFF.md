@@ -351,4 +351,14 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - **The roster (feat/otw-roster):** `/outlaw/roster/` = 37 wanted posters in eight groups, `/outlaw/roster/<slug>/` = one character. Words live in `src/data/otw-roster.json`, pictures in `public/outlaw/roster/<slug>.webp`, and `<slug>-share.jpg` is the poster shown when the link is shared (`src/lib/share.ts`). Everyone is made up: keep them out of `/wrestlers/` and the member avatars, and keep the 1985 props.
 - The clay models are `brand/tools/avatars/roster.py` (first sixteen) and `roster_two.py` (the rest). Render one with `textures.py <tex folder>`, then `blender -b -P roster_two.py -- <tex folder> <out folder> 640 48 <slug>`.
 - **The forum room** "Fantasy League" keeps its old id and address (`booking`, `/forum/r/booking/`), so old links work. Its icon is `public/avatars/otw.webp`, cropped from the Territory Crown.
-- Still to come: pick'em, then the test season.
+- Still to come: the test season (the pick'em is built, see below).
+
+## Pick'em (/pickem/)
+
+- `src/pages/pickem.astro` + `public/js/pickem.js` + `src/styles/pickem.css` (names start with `pk-`). API: `functions/api/pickem.ts`, rules in `functions/_lib/pickem.ts`, tests in `tests/pickem.test.mjs`. Tables: migration 0014.
+- **Adding a show:** add a card to `src/data/pickem.json` in a PR; the owner approves it by merging. `closes` is the opening bell with its time zone. `pics` are file names in `public/wrestlers/`; an empty list shows initials. Check the card against the promotion's own site. Live shows only: taped results leak.
+- Keep ids the same once people can pick. If an opponent changes, give the new one a new id, and picks for the old one stop counting.
+- One point a right pick, two for the lock. The closest guess at the main event's length breaks a tie. A match with no winner counts for nobody.
+- **Results:** the owner enters them on the page after the bell (staff tools unlocked). Saving again scores everyone from scratch, so mistakes can be fixed. "Final" puts the show on the season board.
+- Seasons are the four quarters, taken from the show's `date`. A finished season's winner goes on the wall of champions. **Still to build: the winner's badge**, before the first season ends on March 31, 2027.
+- Results stay behind a button for three days after the bell. Nobody's picks are ever sent to anybody else.

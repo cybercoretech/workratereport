@@ -1,0 +1,23 @@
+---
+// The pick'em. public/js/pickem.js draws it from /api/pickem; the cards are in src/data/pickem.json.
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
+import '../styles/pickem.css';
+---
+<BoardPage title="Pick’em" seo="Free wrestling pick’em: call the winners before the bell" h1={false} section="/matches/" scripts={['pickem.js']} trail={[['Matches', '/matches/'], ['Pick’em']]}
+  description="Pick who wins every match on the big shows before the bell. One point each, one lock worth double, and a new season every three months. Free to play.">
+  <header class="pk-head"><h1>Pick’em</h1><p>Call the winners before the bell. Then see how you did against everybody else.</p></header>
+  <div data-pickem><p class="pk-state">Loading the card<noscript>: this page needs JavaScript</noscript></p></div>
+  <Block id="how" title="How it works" class="i-text">
+    <ul class="pk-how">
+      <li><b>Pick a winner in every match.</b> You can change your mind until the opening bell.</li>
+      <li><b>One point for each right pick.</b> Your lock is worth two, so save it for the one you’re sure about.</li>
+      <li><b>The tiebreaker</b> is how long the main event goes, bell to bell. The closest guess wins a tie.</li>
+      <li><b>No winner?</b> If a match is called off or ends without a winner, it counts for nobody.</li>
+      <li><b>Miss a show?</b> There’s no penalty. You just don’t score that night.</li>
+      <li><b>A new season every three months.</b> The winner’s name goes on the wall of champions for good.</li>
+      <li><b>Your picks stay private.</b> Your name and your score go on the boards.</li>
+      <li><b>It’s free, and just for fun.</b> No money and no prizes.</li>
+    </ul>
+  </Block>
+</BoardPage>
