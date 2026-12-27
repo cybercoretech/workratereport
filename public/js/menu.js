@@ -45,6 +45,32 @@
     }
   }
 
+  /* ---------- forum rooms ---------- */
+  // Rooms can be added from the forum, so the menus ask for today's list the first time they're opened.
+  let asked = false;
+  async function freshRooms() {
+    if (asked) return;
+    asked = true;
+    const r = await fetch('/api/forum/rooms').then((x) => x.json(), () => null);
+    if (!r?.ok) { asked = false; return; }
+    const ROOM = 'a[href^="/forum/r/"]';
+    for (const ul of new Set([...document.querySelectorAll(`#menu-forum ${ROOM}, #siteDrawer ${ROOM}`)].map((a) => a.closest('ul')))) {
+      const old = [...ul.querySelectorAll(ROOM)].map((a) => a.closest('li')), had = document.activeElement, after = document.createComment('');
+      old[0].before(after);
+      const made = r.rooms.map((room, i) => {
+        const li = old.find((x) => x.querySelector('a').getAttribute('href') === `/forum/r/${room.id}/`) ?? old[0].cloneNode(true), a = li.querySelector('a'), b = a.querySelector('b');
+        a.href = `/forum/r/${room.id}/`;
+        if (location.pathname === `/forum/r/${room.id}/`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        if (b) { b.textContent = room.name; a.querySelector('.mega-note').textContent = room.note; li.style.setProperty('--n', i + 2); } else a.textContent = room.name;
+        return li;
+      });
+      if (made.length !== old.length || made.some((li, i) => li !== old[i])) { old.forEach((li) => li.remove()); after.after(...made); if (made.some((li) => li.contains(had))) had.focus(); }
+      after.remove();
+    }
+    menus.forEach((m) => { m.links = [...m.el.querySelectorAll('.mega a')]; });
+  }
+  document.querySelector('.menu-toggle')?.addEventListener('click', freshRooms);
+
   /* ---------- drop-down panels ---------- */
   const menus = [...document.querySelectorAll('.inline-nav .mi')].map((el) => ({
     el, button: el.querySelector('button'), links: [...el.querySelectorAll('.mega a')], pinned: false, timer: 0,
@@ -56,6 +82,7 @@
     if (open) menus.forEach((other) => { if (other !== m) setOpen(other, false); });
     m.el.classList.toggle('open', open);
     m.button.setAttribute('aria-expanded', String(open));
+    if (open && m.button.getAttribute('aria-controls') === 'menu-forum') freshRooms();
     if (open) { const r = m.button.getBoundingClientRect(); sparks(r.left + r.width / 2, r.bottom, 10); }
   }
   const closeAll = () => menus.forEach((m) => setOpen(m, false));

@@ -353,6 +353,16 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - **The forum room** "Fantasy League" keeps its old id and address (`booking`, `/forum/r/booking/`), so old links work. Its icon is `public/avatars/otw.webp`, cropped from the Territory Crown.
 - Still to come: the test season (the pick'em is built, see below).
 
+## Forum rooms
+
+- Rooms live in the `forum_rooms` table (migration 0015). `functions/_lib/rooms.json` is only the first eight, which the pages and menus are built with. The database wins.
+- Rules in `functions/_lib/rooms.ts`, API `functions/api/forum/rooms.ts`, browser code `public/js/rooms.js`, tests `tests/rooms.test.mjs`.
+- **Who:** the owner does everything. The SuperMod opens rooms right away and answers suggestions. Moderators and members with 400 posts (Main Eventer) suggest one at a time. Characters can't.
+- **Where:** "Add a room" at the bottom of the New topic list, and the Rooms tab on the control page. Suggestions show under "Needs you".
+- Closing a room takes it off every list. It never deletes a topic. `main-event` and `matches` can't close, because the site opens topics there itself.
+- A room's id is its address and never changes, even when the room is renamed.
+- `functions/forum/r/[[path]].ts` gives added or renamed rooms a page with the right title. `public/js/menu.js` asks for today's rooms the first time a menu is opened.
+
 ## Pick'em (/pickem/)
 
 - `src/pages/pickem.astro` + `public/js/pickem.js` + `src/styles/pickem.css` (names start with `pk-`). API: `functions/api/pickem.ts`, rules in `functions/_lib/pickem.ts`, tests in `tests/pickem.test.mjs`. Tables: migration 0014.
