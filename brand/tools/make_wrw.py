@@ -1,6 +1,6 @@
 """Draws the WRW brand set (Workrate Report Wrestling) in one metal finish.
 
-    python brand/tools/make_wrw.py [logo] [icons] [og] [belt]
+    python brand/tools/make_wrw.py [logo] [name] [icons] [og] [belt]
 
 Needs numpy, opencv-python and Pillow. No arguments = everything.
 Masters go to brand/wrw/, site files to public/. Every shape is drawn here;
@@ -19,6 +19,7 @@ OUT, PUB = ROOT / 'brand/wrw', ROOT / 'public'
 LETTERS = str(ROOT / 'brand/fonts/SquadaOne-Regular.ttf')
 SMALL = str(ROOT / 'brand/fonts/SairaExtraCondensed-Black.ttf')
 NAVY = '#060816'
+SIDE, FAR, EDGE, BEAM = '#6d1fd6', '#14042f', '#e9a83a', ('#a03cff', '#efd9ff')  # the letters' sides, gold edge and glowing cut
 
 rgb = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
 mix = lambda a, b, t: a * (1 - t[..., None]) + b * t[..., None]
@@ -34,6 +35,8 @@ METAL = {
     'silver': ('#f4f5fd', '#a4abd2', '#6f79b3', '#ffffff', '#747bb0', '#ffffff'),
     'red': ('#ff4a55', '#b80d28', '#5e0416', '#ff9a94', '#4a0211', '#ffc0b8'),
     'gold': ('#ffe08a', '#d08a26', '#8d4d10', '#fff3c4', '#6e3a08', '#fff3c9'),
+    'chrome': ('#ffffff', '#8d97c4', '#39426f', '#ffffff', '#2b335f', '#ffffff'),
+    'violet': ('#b06bff', '#6a22cf', '#2c0a6b', '#dcb8ff', '#1a0547', '#ead6ff'),
     'dark': ('#3b4168', '#191c36', '#0c0e1f', '#7780b8', '#060713', '#9aa4e0'),
 }
 
@@ -245,53 +248,116 @@ fit = lambda im, size: im.resize(size, Image.LANCZOS)
 
 # ---- the logo -------------------------------------------------------------
 def logo():
-    """Tall ends, deep red sides, a red R and one glowing cut."""
-    A = Art(1600, 1000, 2)
-    box = [A.glyph('W', 130, 0, 590, 100), A.glyph('R', 614, 0, 986, 100), A.glyph('W', 1010, 0, 1470, 100)]
-    u = np.clip(np.abs(A.x - 800) / 670, 0, 1.1)
+    """Purple Ws, a chrome R, deep purple sides, a gold edge and one glowing cut."""
+    A = Art(1700, 1000, 2)
+    glyphs = [A.glyph('W', 130, 0, 590, 100), A.glyph('R', 614, 0, 986, 100), A.glyph('W', 1010, 0, 1470, 100)]
+    X = A.x - 50
+    u = np.clip(np.abs(X - 800) / 670, 0, 1.1)
     top, bot = 300 - 190 * u ** 1.7, 640 + 130 * u ** 1.7
-    warp = lambda m: cv2.remap(m, (A.x * A.s).astype(np.float32), ((A.y - top) / (bot - top) * 100 * A.s).astype(np.float32), cv2.INTER_LINEAR)
-    w1, r, w2 = (warp(m) for m in box)
+    warp = lambda m: cv2.remap(m, (X * A.s).astype(np.float32), ((A.y - top) / (bot - top) * 100 * A.s).astype(np.float32), cv2.INTER_LINEAR)
+    w1, r, w2 = (warp(m) for m in glyphs)
     allm = np.maximum.reduce([w1, r, w2])
-    cut = A.poly([(60, 600), (1540, 392), (1540, 408), (60, 618)])
-    A.halo(allm, 14, NAVY)
-    A.extrude(cv2.dilate(allm, np.ones((13, 13), np.uint8)), .17, (800, 1250), '#c01030', '#2a0512', 150)
-    A.halo(allm, 7, NAVY)
-    gold = lambda X, Y: smooth(430, 700, Y)
-    w1, r, w2 = (np.minimum(m, 255 - cut) for m in (w1, r, w2))
-    A.metal(w1, gold=gold)
-    A.metal(r, 'red', 13)
-    A.metal(w2, gold=gold)
-    A.glow(A.poly([(10, 616), (800, 496), (1590, 390), (800, 511)]), k=.8)
-    return fit(A.image(), (1600, 1000))
+    at = lambda *pts: A.poly([(x + 50, y) for x, y in pts])
+    for grow, col in ((24, '#05060f'), (20, EDGE), (15, '#8d4d10'), (13, NAVY)):
+        A.halo(allm, grow, col)
+    A.extrude(cv2.dilate(allm, np.ones((13, 13), np.uint8)), .17, (850, 1250), SIDE, FAR, 110)
+    A.halo(allm, 12, EDGE)
+    A.halo(allm, 8, '#05060f')
+    cut = at((60, 600), (1540, 392), (1540, 410), (60, 620))
+    gold = lambda X, Y: smooth(440, 690, Y)
+    for m, kind, bw in ((w1, 'violet', 14), (r, 'chrome', 15), (w2, 'violet', 14)):
+        A.metal(np.minimum(m, 255 - cut), kind, bw, gold=gold)
+    A.glow(at((-10, 618), (800, 494), (1610, 388), (800, 512)), *BEAM, k=1.15)
+    return fit(A.image(), (1700, 1000))
 
 
 def make_logo():
-    mark = logo()
-
-    def named(col):
-        T = Art(1600, 1000, 2)
-        T.text('WORKRATE REPORT WRESTLING', 800, 935, 44, col, .6)
-        im = mark.copy()
-        im.alpha_composite(fit(T.image(), im.size))
-        return im
-    full, light = named('#ffffff'), named('#14162a')
+    full = logo()
     full.save(OUT / 'wrw-logo.png', optimize=True)
-    light.save(OUT / 'wrw-logo-for-light.png', optimize=True)
-    mark = mark.crop((90, 80, 1510, 890))
+    full = full.crop(full.getchannel('A').point(lambda a: 255 * (a > 10)).getbbox())
+    fit(full, (740, round(740 * full.height / full.width))).save(PUB / 'brand/wrw-logo.webp', quality=86, method=6)
+    # The mark for small places: the ends of the cut are trimmed so the letters fill it.
+    mark = full.crop((round(full.width * .065), 0, round(full.width * .935), full.height))
     mark.save(OUT / 'wrw-mark.png', optimize=True)
-    fit(mark, (420, 240)).save(PUB / 'brand/wrw-mark.webp', quality=88, method=6)
-    full.crop((60, 70, 1540, 990)).resize((740, 460), Image.LANCZOS).save(PUB / 'brand/wrw-logo.webp', quality=86, method=6)
+    fit(mark, (420, round(420 * mark.height / mark.width))).save(PUB / 'brand/wrw-mark.webp', quality=88, method=6)
+
+
+# ---- the name -------------------------------------------------------------
+def word(A, t, x0, y0, h, track=.05, wide=1.0):
+    """A word with capitals `h` tall, its top left at x0, y0. Returns its mask and its right edge."""
+    f = ImageFont.truetype(LETTERS, 600)
+    im = Image.new('L', (int(sum(f.getlength(c) + 600 * track for c in t)) + 200, 1000))
+    d, x = ImageDraw.Draw(im), 60
+    for c in t:
+        d.text((x, 100), c, font=f, fill=255)
+        x += f.getlength(c) + 600 * track
+    _, top, _, bot = d.textbbox((60, 100), 'E', font=f)
+    k, bx = h / (bot - top), im.getbbox()
+    m = np.float32([[k * A.s * wide, 0, (x0 - bx[0] * k * wide) * A.s], [0, k * A.s, (y0 - top * k) * A.s]])
+    return cv2.warpAffine(np.array(im), m, (A.W, A.H), flags=cv2.INTER_AREA), x0 + (bx[2] - bx[0]) * k * wide
+
+
+def nameplate(A, x0, y0, x1, y1, c):
+    """A dark steel plate with a gold edge, like the ones on our belts."""
+    m = A.poly([(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)])
+    A.shadow(m, 8, 8, .7)
+    A.halo(m, 3, NAVY)
+    A.metal(m, 'gold', 7)
+    face = A.inset(m, 10)
+    A.halo(face, 2, '#3a1d05')
+    A.metal(face, 'dark', 5)
+    grain = cv2.GaussianBlur(np.random.default_rng(3).normal(0, 1, (A.H, A.W)).astype(np.float32), (0, 0), sigmaX=26, sigmaY=.7)
+    A.rgb += (grain * .088 * A.inset(m, 17) / 255.)[..., None]
+    A.over(rgb('#c98b30'), (A.inset(m, 19).astype(int) - A.inset(m, 21)).clip(0, 255) / 255 * .8)
+
+
+def make_name():
+    """THE WORKRATE REPORT on a belt nameplate: one line for wide screens, stacked for phones."""
+    def raised(A, m, kind):
+        A.shadow(m, 4, 3, .8)
+        A.halo(m, 3, NAVY)
+        A.metal(m, kind, 5)
+
+    def save(A, name, width):
+        im = A.image()
+        b = im.getchannel('A').point(lambda a: 255 * (a > 10)).getbbox()
+        im = im.crop((b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6))
+        im.save(OUT / f'{name}.png', optimize=True)
+        fit(im, (width, round(width * im.height / im.width))).save(PUB / f'brand/{name}.webp', quality=88, method=6)
+
+    A, x, parts = Art(2000, 290, 2), 112, []
+    for t, kind in (('THE', 'gold'), ('WORKRATE', 'silver'), ('REPORT', 'gold')):
+        m, end = word(A, t, x, 80, 118, .06)
+        parts.append((m, kind))
+        x = end + 40
+    nameplate(A, 24, 30, end + 88, 248, 26)
+    for m, kind in parts:
+        raised(A, m, kind)
+    for px in (62, end + 50):
+        rivet = A.oval(px, 139, 10)
+        A.halo(rivet, 2.5, NAVY)
+        A.metal(rivet, 'gold', 10, dome=True)
+    save(A, 'name-line', 1200)
+
+    A = Art(1300, 680, 2)
+    the, tx = word(A, 'THE', 92, 72, 62, .12)
+    work, right = word(A, 'WORKRATE', 88, 164, 170)
+    _, w = word(A, 'REPORT', 0, 0, 170)
+    report, _ = word(A, 'REPORT', 88, 372, 170, wide=(right - 88) / w)
+    nameplate(A, 24, 24, right + 64, 600, 34)
+    for m, kind in ((the, 'gold'), (work, 'silver'), (report, 'gold'), (A.box(tx + 26, 99, right, 106), 'gold')):
+        raised(A, m, kind)
+    save(A, 'name-stack', 620)
 
 
 # ---- square art -----------------------------------------------------------
 def tile(s=1):
-    """Dark arena square with a red light behind the subject."""
+    """Dark arena square with a purple light behind the subject."""
     A = Art(1000, 1000, s)
     r = np.hypot((A.x - 500) / 620, (A.y - 470) / 620)
-    A.over(mix(np.broadcast_to(rgb('#4a0d22'), A.x.shape + (3,)), rgb('#080a17'), smooth(0, .95, r)), np.ones_like(A.x))
+    A.over(mix(np.broadcast_to(rgb('#2c1058'), A.x.shape + (3,)), rgb('#080a17'), smooth(0, .95, r)), np.ones_like(A.x))
     beam = np.clip(1 - np.abs((A.x - 500) - (A.y + 200) * .42) / (40 + A.y * .13), 0, 1) + np.clip(1 - np.abs((A.x - 500) + (A.y + 200) * .42) / (40 + A.y * .13), 0, 1)
-    A.add += (beam * smooth(900, 0, A.y) * .13)[..., None] * rgb('#ff5a6a')
+    A.add += (beam * smooth(900, 0, A.y) * .13)[..., None] * rgb('#a873ff')
     return A
 
 
@@ -301,14 +367,15 @@ def big_w(A, x0=110, y0=190, x1=890, y1=800, cut=True):
     h = y1 - y0
     top, bot = y0 + h * .17 * (1 - u ** 1.6), y1 - h * .1 * (1 - u ** 1.6)
     w = cv2.remap(w, (A.x * A.s).astype(np.float32), ((A.y - top) / (bot - top) * 100 * A.s).astype(np.float32), cv2.INTER_LINEAR)
-    A.halo(w, 24, NAVY)
-    A.extrude(cv2.dilate(w, np.ones((9, 9), np.uint8)), .13, (500, 1150), '#d01436', '#2a0512', 80)
+    A.halo(w, 36, EDGE)
+    A.halo(w, 26, NAVY)
+    A.extrude(cv2.dilate(w, np.ones((9, 9), np.uint8)), .13, (500, 1150), SIDE, FAR, 80)
     A.halo(w, 10, NAVY)
     if cut:
         w = np.minimum(w, 255 - A.poly([(0, 600), (1000, 430), (1000, 462), (0, 632)]))
-    A.metal(w, bw=22, gold=lambda X, Y: smooth(y0 + h * .5, y1, Y))
+    A.metal(w, 'violet', 22, gold=lambda X, Y: smooth(y0 + h * .5, y1, Y))
     if cut:
-        A.glow(A.poly([(0, 618), (500, 519), (1000, 446), (500, 543)]), k=.9)
+        A.glow(A.poly([(0, 618), (500, 519), (1000, 446), (500, 543)]), *BEAM, k=.9)
 
 
 def make_icons():
@@ -327,17 +394,18 @@ def make_icons():
 def make_og():
     A = Art(1200, 630, 2)
     r = np.hypot((A.x - 600) / 640, (A.y - 270) / 420)
-    A.over(mix(np.broadcast_to(rgb('#560f28'), A.x.shape + (3,)), rgb('#070914'), smooth(0, 1, r)), np.ones_like(A.x))
+    A.over(mix(np.broadcast_to(rgb('#35126b'), A.x.shape + (3,)), rgb('#070914'), smooth(0, 1, r)), np.ones_like(A.x))
     for cx, lean in ((140, .5), (420, .2), (780, -.2), (1060, -.5)):
         b = np.clip(1 - np.abs(A.x - cx - A.y * lean) / (14 + A.y * .13), 0, 1) * smooth(560, 0, A.y)
-        A.add += (b * .16)[..., None] * rgb('#ff7a86')
+        A.add += (b * .16)[..., None] * rgb('#b78aff')
     im = A.image()
-    mark = Image.open(OUT / 'wrw-mark.png')
-    mark = fit(mark, (1520, 868))
-    im.alpha_composite(mark, (440, 40))
+    for name, wide, top in (('wrw-logo', 1560, 40), ('name-line', 1760, 800)):
+        art = Image.open(OUT / f'{name}.png')
+        art = art.crop(art.getbbox())
+        art = fit(art, (wide, round(wide * art.height / art.width)))
+        im.alpha_composite(art, ((im.width - wide) // 2, top))
     B = Art(1200, 630, 2)
-    B.text('WORKRATE REPORT WRESTLING', 600, 497, 38, '#ffffff', .46)
-    B.text('EST. 1980  /  WORKRATEREPORT.COM', 600, 563, 25, '#ffcf6b', .34)
+    B.text('EST. 1980  /  WORKRATEREPORT.COM', 600, 572, 25, '#ffcf6b', .34)
     im.alpha_composite(B.image())
     fit(im, (1200, 630)).convert('RGB').save(PUB / 'brand/og-card.png', optimize=True)
 
@@ -376,6 +444,6 @@ def make_belt():
 if __name__ == '__main__':
     cv2.setNumThreads(3)
     OUT.mkdir(parents=True, exist_ok=True)
-    want = sys.argv[1:] or ['logo', 'icons', 'og', 'belt']
+    want = sys.argv[1:] or ['logo', 'name', 'icons', 'og', 'belt']
     for w in want:
-        {'logo': make_logo, 'icons': make_icons, 'og': make_og, 'belt': make_belt}[w]()
+        {'logo': make_logo, 'name': make_name, 'icons': make_icons, 'og': make_og, 'belt': make_belt}[w]()

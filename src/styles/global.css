@@ -96,7 +96,7 @@ p { margin: 0 0 1em; }
 .brand-mark { position: relative; display: block; flex: none; }
 .brand-mark img { display: block; height: 50px; width: auto; }
 /* A light runs along the cut: once on load, again on hover. */
-.pyro .brand-mark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, #fff 50%, transparent 58%) 130% 0 / 300% 100% no-repeat; mix-blend-mode: overlay; -webkit-mask: url(/brand/wrw-mark.webp) center / 100% 100%; mask: url(/brand/wrw-mark.webp) center / 100% 100%; pointer-events: none; animation: mark-glint 1.1s ease-out .5s backwards; }
+.pyro .brand-mark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, #fff 50%, transparent 58%) 130% 0 / 300% 100% no-repeat; mix-blend-mode: overlay; -webkit-mask: url(/brand/wrw-mark.webp?v=purple) center / 100% 100%; mask: url(/brand/wrw-mark.webp?v=purple) center / 100% 100%; pointer-events: none; animation: mark-glint 1.1s ease-out .5s backwards; }
 .pyro .brand:hover .brand-mark::after { animation-name: mark-glint-again; animation-delay: 0s; }
 @keyframes mark-glint { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 @keyframes mark-glint-again { from { background-position: 130% 0; } to { background-position: -30% 0; } }
@@ -538,6 +538,7 @@ p { margin: 0 0 1em; }
 /* ---------- footer ---------- */
 .site-footer { margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); background: color-mix(in oklab, var(--ink), black 25%); padding: 46px 0 30px; font-size: 14px; color: var(--muted); }
 .footer-grid { display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+@media (min-width: 821px) { .footer-grid { grid-template-columns: minmax(220px, 1.3fr) repeat(auto-fit, minmax(150px, 1fr)); } }
 .footer-brand img { width: min(250px, 100%); height: auto; margin: -8px 0 12px -8px; }
 .site-footer h4 { font-size: 16px; color: var(--gold); margin-bottom: 12px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -861,14 +862,16 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 @media (min-width: 760px) { .title-list li { grid-template-columns: 1.2fr 1.4fr auto; align-items: baseline; } }
 .title-list small { display: block; font-size: 13px; color: var(--muted); }
 
-/* The tagline: two facts, a slanted gold bar between them */
-.tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font: 400 17px/1.1 var(--display); letter-spacing: .07em; text-transform: uppercase; }
-.tagline time:not([hidden]) { display: flex; align-items: center; white-space: pre; }
-.tagline time::before { content: ''; width: 4px; height: 1em; margin-right: 12px; background: #f0b23c; transform: skewX(-18deg); }
+/* The line under the name: a steel label and a running clock in one box, set in the code font. */
+.tagline { display: flex; width: fit-content; max-width: 100%; overflow: hidden; border: 1px solid #5d668f; border-radius: 3px; background: #07070be6; color: #e8e4dc; font: 400 14px/1 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap; }
+.tagline span { padding: 9px 11px; background: linear-gradient(#363c56, #151929); box-shadow: inset 0 1px #ffffff2e; color: #ffd98c; font-weight: 700; }
+.tagline time { padding: 9px 12px; }
+.tagline time:not([hidden]) { display: flex; white-space: pre; }
 .tagline i { color: #ff8d8d; font-style: normal; }
-.tagline b { display: inline-block; width: 1.12em; font-weight: 400; text-align: center; }
-.footer-brand .tagline { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 15px; letter-spacing: .03em; }
-.footer-brand .tagline time::before { display: none; }
+.tagline b { display: inline-block; width: 2ch; font-weight: 400; }
+.footer-brand .tagline { flex-direction: column; font-size: 12px; }
+.footer-brand .tagline :is(span, time) { padding-inline: 8px; }
+@media (max-width: 379px) { .b-banner .tagline { flex-direction: column; text-align: center; } }
 
 /* The last line of every page, like a comment in code */
 .inspired { margin: 22px 0 0; color: #a9d8a5; font: 400 14px/1.5 'JetBrains Mono', ui-monospace, monospace; }

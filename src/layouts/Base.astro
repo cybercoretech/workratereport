@@ -34,7 +34,7 @@ const description = short(Astro.props.description);
 const pageTitle = title === 'Home' ? 'The Workrate Report: a pro wrestling fan site, Est. 1980' : `${seo} · The Workrate Report`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const share = sharePicture(Astro.url.pathname);
-const og = new URL(share?.src ?? '/brand/og-card.png?v=est', Astro.site);
+const og = new URL(share?.src ?? '/brand/og-card.png?v=purple', Astro.site);
 
 const latest = (await matches()).slice(0, 6);
 const isActive = (href: string) => (section ? section === href : Astro.url.pathname.startsWith(href));
@@ -66,8 +66,8 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={share?.alt ?? 'WRW: Workrate Report Wrestling'} />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/favicon-32.png?v=purple" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-192.png?v=purple" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -187,7 +187,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="/brand/wrw-logo.webp" alt="WRW: Workrate Report Wrestling" width="740" height="460" loading="lazy" />
+          <img src="/brand/wrw-logo.webp?v=purple" alt="WRW: Workrate Report Wrestling" width="740" height="342" loading="lazy" />
           <Tagline />
         </div>
         {SECTIONS.filter((s) => ['/matches/', '/wrestlers/', '/vault/'].includes(s.href)).map((s) => (

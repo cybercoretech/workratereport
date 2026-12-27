@@ -67,7 +67,7 @@ test('the main page has the headlines and dates, without giving results away', (
 test('links and pictures on the page exist, and it is in the menus', () => {
   const h = page('/now/'), all = readFileSync('dist/index.html', 'utf8');
   for (const [, l] of h.matchAll(/href="(\/[^"#?]*)/g)) assert.ok(existsSync(`dist${l}${l.endsWith('/') ? 'index.html' : ''}`), l);
-  for (const [, src] of h.matchAll(/<img[^>]*src="(\/[^"]+)"/g)) assert.ok(existsSync(`dist${src}`), src);
+  for (const [, src] of h.matchAll(/<img[^>]*src="(\/[^"]+)"/g)) assert.ok(existsSync(`dist${src.split("?")[0]}`), src);
   const menu = all.indexOf('id="menu-current"');
   assert.ok(all.slice(menu, all.indexOf('<!--/menu-->', menu)).includes('href="/now/"'), 'menu');
   assert.ok(all.slice(all.indexOf('id="siteDrawer"')).split('</aside>')[0].includes('href="/now/"'), 'drawer');

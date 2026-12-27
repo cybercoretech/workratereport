@@ -46,7 +46,7 @@ test('matches show newest first, and no picture is missing', () => {
   const dates = [...block('latest').matchAll(/datetime="([\d-]+)"/g)].map((m) => m[1]);
   assert.equal(dates.length, 6);
   assert.deepEqual(dates, [...dates].sort().reverse());
-  for (const [, src] of main.matchAll(/<img[^>]*src="(\/[^"]+)"/g)) assert.ok(existsSync(`dist${src}`), src);
+  for (const [, src] of main.matchAll(/<img[^>]*src="(\/[^"]+)"/g)) assert.ok(existsSync(`dist${src.split("?")[0]}`), src);
 });
 
 test('forum rooms on the main page fill in from the live forum', () => {
