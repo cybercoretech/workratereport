@@ -1,0 +1,19 @@
+---
+// The Grand Opening party, January 1, 2027. Hidden until public/js/opening.js says it is time.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import '../styles/opening.css';
+const v = createHash('sha256').update(readFileSync('public/js/opening.js')).digest('hex').slice(0, 10);
+---
+<section class="go" data-opening data-pagefind-ignore aria-labelledby="go-title" hidden>
+  <i class="go-beam" aria-hidden="true"></i><i class="go-beam" aria-hidden="true"></i><i class="go-beam" aria-hidden="true"></i><i class="go-beam" aria-hidden="true"></i>
+  <p class="go-day">New Year’s Day, 2027</p>
+  <h2 id="go-title">Grand Opening</h2>
+  <p>The Workrate Report is open. Come in, look around, and tell us about the first match you remember.</p>
+  <div class="go-btns">
+    <button type="button" data-opening-pyro>Set off the pyro</button>
+    <button type="button" data-opening-bell>Ring the bell</button>
+    <a href="/forum/">Join the forum</a>
+  </div>
+</section>
+<script is:inline src={`/js/opening.js?v=${v}`} defer></script>
