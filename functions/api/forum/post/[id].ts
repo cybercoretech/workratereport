@@ -5,7 +5,7 @@ import { allow, now } from '../../../_lib/members';
 import { logged, notice, outranks, staffOnly } from '../../../_lib/staff';
 import { idOf, isMod, mayPost, text, writer } from '../../../_lib/forum';
 import { keepPictures, readyPictures } from '../../../_lib/pictures';
-import { closed, enforce, heldText, hidByRef, judge, withPictures } from '../../../_lib/ref';
+import { FIRST, REF, closed, enforce, heldText, hidByRef, judge, withPictures } from '../../../_lib/ref';
 
 interface Row { id: number; thread: number; author: string | null; player: string | null; role: string | null; body: string; state: string; moderated: number; first: number; posts: number; locked: number; hidden: number }
 const load = (env: Env, id: number) => env.DB.prepare(`SELECT p.id, p.thread, m.played_by AS player, p.author, p.body, p.state, p.moderated, m.role, t.posts, t.locked, t.hidden,
@@ -23,9 +23,15 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
     if (p.author !== w.me.id && !outranks(w.me, p.role)) return fail(403, 'You can only do that to people below you on the staff');
     if (!['ok', 'hidden'].includes(String(w.body.state)) || p.state === 'deleted') return fail(422, 'That can’t be done');
     // Putting back what The Ref hid brings its topic back too, and tells the writer.
-    const back = w.body.state === 'ok' && p.author && await hidByRef(env, p.id) ? [
+    const how = w.body.state === 'ok' && p.author ? await hidByRef(env, p.id) : null, first = how === 'ref-hold';
+    const back = how && p.author ? [
       ...(p.first ? [env.DB.prepare('UPDATE forum_threads SET hidden = 0 WHERE id = ?1').bind(p.thread)] : []),
-      closed(env, p.id, p.author), notice(env, p.author, 'ref-back', 'The staff looked at a post The Ref had hidden and put it back. Sorry about that.'),
+      closed(env, p.id, p.author),
+      ...(first ? [
+        env.DB.prepare('UPDATE forum_threads SET last_post = ?2 WHERE id = ?1').bind(p.thread, now()),
+        env.DB.prepare("UPDATE forum_pictures SET state = 'ok' WHERE post = ?1").bind(p.id),
+        notice(env, p.author, 'first', 'The staff approved your first post, and everybody can see it. From now on your posts go up right away.'),
+      ] : [notice(env, p.author, 'ref-back', 'The staff looked at a post The Ref had hidden and put it back. Sorry about that.')]),
     ] : [];
     await env.DB.batch([
       ...back,
@@ -62,7 +68,8 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env, params
   if (!p || p.state === 'deleted') return fail(404, 'No such post');
   if (p.author !== w.me.id) return fail(403, 'You can only delete your own posts');
   // The words are really erased. A thread nobody answered goes with its first post.
-  const jobs = [env.DB.prepare("UPDATE forum_posts SET state = 'deleted', body = '' WHERE id = ?1").bind(p.id), env.DB.prepare("UPDATE staff_log SET detail = '' WHERE post = ?1").bind(p.id)];
+  const jobs = [env.DB.prepare("UPDATE forum_posts SET state = 'deleted', body = '' WHERE id = ?1").bind(p.id), env.DB.prepare("UPDATE staff_log SET detail = '' WHERE post = ?1").bind(p.id),
+    env.DB.prepare(`UPDATE forum_reports SET resolved = ?2 WHERE post = ?1 AND resolved IS NULL AND reporter IS NULL AND reason LIKE '${REF}${FIRST}%'`).bind(p.id, now())];
   const whole = Boolean(p.first) && p.posts === 1;
   if (whole) jobs.push(env.DB.prepare('UPDATE forum_threads SET hidden = 1 WHERE id = ?1').bind(p.thread));
   await env.DB.batch(jobs);

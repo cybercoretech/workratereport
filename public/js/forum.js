@@ -319,7 +319,7 @@
   /* ---------- posts ---------- */
   function postHtml(p, s) {
     if (p.state === 'deleted') return `<li class="f-post is-gone" id="p${p.id}"><p>This post was deleted by its writer.</p></li>`;
-    if (p.state === 'hidden' && !s.mod) return `<li class="f-post is-gone" id="p${p.id}"><p>This post was removed.</p></li>`;
+    if (p.state === 'hidden' && !s.mod) return `<li class="f-post is-gone" id="p${p.id}"><p>This post was removed, or it’s waiting for the staff.</p></li>`;
     const btn = (act, word) => `<button type="button" class="b-btn" data-act="${act}">${word}</button>`, act = [], mod = [];
     if (s.signedIn && p.state === 'ok') {
       if (!s.closed) act.push(btn('quote', 'Quote'));
@@ -478,7 +478,7 @@
       if (feet) feet.innerHTML = `<p>${count(n.posts, 'post')} in ${count(n.topics, 'topic')}. ${count(n.members, 'member')} signed up.${n.newest ? ` Newest member: <b>${person(n.newest)}</b>.` : ''}</p>
         <p>${count(n.online, 'member')} online in the last 15 minutes${n.names.length ? `: ${n.names.map((m) => `<span class="${role[m.role] ?? ''}">${person(m)}</span>`).join(', ')}${others > 0 ? ` and ${others} more` : ''}` : ''}.</p>
         <p class="b-key">Key: <span class="is-founder">Founder</span>, <span class="is-super">SuperMod</span>, <span class="is-mod">Moderator</span></p>`;
-      if (r.reports) document.querySelectorAll('.b-bar [data-staff-link]').forEach((a) => { a.textContent = `Staff desk (${r.reports})`; });
+      if (r.reports) document.querySelectorAll('.b-bar [data-staff-link]').forEach((a) => { a.textContent = `${M.me?.role === 'admin' ? 'Control page' : 'Staff desk'} (${r.reports})`; });
     },
     async titles(el) {
       const r = await api('/titles');

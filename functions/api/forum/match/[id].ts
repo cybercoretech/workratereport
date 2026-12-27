@@ -5,7 +5,7 @@ import { currentMember, now } from '../../../_lib/members';
 import { MATCH_ROOM, PAGE, addPost, isMod, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
 import { topicTitle } from '../../../_lib/dream';
 import { keepPictures, readyPictures } from '../../../_lib/pictures';
-import { enforce, heldText, judgePost } from '../../../_lib/ref';
+import { enforce, heldText, judgePost, off } from '../../../_lib/ref';
 
 async function title(env: Env, request: Request, id: string) {
   if (!/^[a-z0-9-]{3,100}$/.test(id)) return null;
@@ -39,7 +39,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }
   if (no) return no;
   const pics = await readyPictures(env, w.me.id, body);
   if (pics.no) return pics.no;
-  const call = await judgePost(env, w.me, body, pics.held), hidden = call.do === 'hide', at = now();
+  const call = await judgePost(env, w.me, body, pics.held), hidden = off(call), at = now();
   await env.DB.prepare('INSERT OR IGNORE INTO forum_threads (room, match_id, title, created, last_post) VALUES (?1, ?2, ?3, ?4, ?4)').bind(MATCH_ROOM, id, name, at).run();
   const t = await load(env, id);
   const post = await addPost(env, t.id, w.me, body, hidden);

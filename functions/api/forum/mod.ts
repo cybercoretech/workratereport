@@ -6,7 +6,7 @@ import { allow, currentMember, now } from '../../_lib/members';
 import { idOf, line, writer } from '../../_lib/forum';
 import { level, logged, longest, notice, outranks, staffOnly } from '../../_lib/staff';
 import { MONTH } from '../../_lib/pictures';
-import { REF, closed } from '../../_lib/ref';
+import { FIRST, REF, closed } from '../../_lib/ref';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const me = await currentMember(env, request), no = staffOnly(me);
@@ -17,9 +17,13 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       .bind(handle).first<{ id: string; role: string; banned: number; banned_until: number }>();
     if (!m) return fail(404, 'No member with that handle');
     const { results } = await env.DB.prepare(`SELECT l.action, l.detail, l.created, a.handle AS actor FROM staff_log l LEFT JOIN members a ON a.id = l.actor
-      WHERE l.about = ?1 AND l.action IN ('warn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide', 'ref-hide', 'ref-refuse', 'ref-picture', 'media', 'media-off') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
+      WHERE l.about = ?1 AND l.action IN ('warn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide', 'ref-hide', 'ref-hold', 'ref-refuse', 'ref-picture', 'media', 'media-off') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
+    // Strikes: warnings, mutes and suspensions from the last year that nobody lifted. The third one is for good.
+    const s = await env.DB.prepare(`SELECT COUNT(*) AS n FROM staff_log l WHERE l.about = ?1 AND l.created > ?2 AND l.action IN ('warn', 'mute', 'ban') AND COALESCE((SELECT x.action FROM staff_log x
+      WHERE x.about = l.about AND x.id > l.id AND x.action IN (l.action, 'un' || l.action) ORDER BY x.id LIMIT 1), '') <> 'un' || l.action`).bind(m.id, t - 365 * 86400).first<{ n: number }>();
+    const strikes = s?.n ?? 0, next = { strikes, action: strikes ? 'ban' : 'warn', days: strikes === 1 ? 7 : strikes > 1 && me!.role !== 'admin' ? longest(me!.role) : 0 };
     const { id, ...member } = m;
-    return json({ ok: true, member: { ...member, banned: Boolean(m.banned) && (!m.banned_until || m.banned_until > t) }, history: results.map((h) => (h.action === 'edit' ? { ...h, detail: '' } : h)), manage: outranks(me, m.role), longest: longest(me!.role), forGood: me!.role === 'admin' });
+    return json({ ok: true, next, member: { ...member, banned: Boolean(m.banned) && (!m.banned_until || m.banned_until > t) }, history: results.map((h) => (h.action === 'edit' ? { ...h, detail: '' } : h)), manage: outranks(me, m.role), longest: longest(me!.role), forGood: me!.role === 'admin' });
   }
   const [reports, banned, muted] = await env.DB.batch([
     env.DB.prepare(`SELECT r.id, r.reason, r.created, r.post, p.body, p.state, p.thread, t.title, a.handle, a.display_name, a.avatar, a.banned, a.role, b.handle AS reporter, (SELECT COUNT(*) FROM forum_pictures c WHERE c.post = r.post AND c.state = 'held') AS held
@@ -31,7 +35,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const at = level(me!.role);
   return json({ ok: true, role: me!.role, reports: (reports.results as { role: string; reason: string; reporter: string | null }[]).map((r) => {
     const ref = !r.reporter && r.reason.startsWith(REF);
-    return { ...r, ref, reason: ref ? r.reason.slice(REF.length) : r.reason, manage: level(r.role) < at };
+    return { ...r, ref, first: ref && r.reason.startsWith(REF + FIRST), reason: ref ? r.reason.slice(REF.length) : r.reason, manage: level(r.role) < at };
   }), banned: banned.results, muted: muted.results });
 };
 
@@ -43,7 +47,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const { action } = w.body, { me } = w, t = now();
   if (me.role !== 'admin' && !(await allow(env, `mod:${me.id}`, 120, 3600))) return fail(429, 'That’s a lot of staff actions in an hour. Take a break.');
   if (action === 'resolve') {
-    await env.DB.batch([env.DB.prepare('UPDATE forum_reports SET resolved = ?2 WHERE id = ?1').bind(idOf(w.body.report), t), logged(env, me, 'resolve', { detail: `Report ${idOf(w.body.report)}` })]);
+    const id = idOf(w.body.report), r = await env.DB.prepare('SELECT r.about, r.reason, r.reporter, p.state FROM forum_reports r LEFT JOIN forum_posts p ON p.id = r.post WHERE r.id = ?1 AND r.resolved IS NULL').bind(id).first<{ about: string | null; reason: string; reporter: string | null; state: string | null }>();
+    const turned = r?.about && !r.reporter && r.state === 'hidden' && r.reason.startsWith(REF + FIRST);
+    await env.DB.batch([...(turned ? [notice(env, r.about!, 'first-no', 'The staff didn’t put up your first post. Have a look at the house rules, then try again.')] : []), env.DB.prepare('UPDATE forum_reports SET resolved = ?2 WHERE id = ?1').bind(id, t), logged(env, me, 'resolve', { detail: `Report ${id}` })]);
     return json({ ok: true });
   }
   if (action === 'pictures') {

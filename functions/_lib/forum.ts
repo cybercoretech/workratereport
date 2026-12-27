@@ -6,6 +6,8 @@ import { champions } from './belts';
 import { rankOf } from './board';
 import { allow, currentMember, now, type Member, signedIn } from './members';
 import { overLimit } from './pictures';
+import { waiting } from './ref';
+import { switches } from './switches';
 import { isMod, outranks } from './staff';
 import ROOMS from './rooms.json';
 
@@ -44,6 +46,8 @@ export async function writer(env: Env, request: Request): Promise<{ me: Member; 
 /** Slows spam down: lower limits while an account is new, links and pictures by rank. `had` is the text before an edit. */
 export async function mayPost(env: Env, me: Member, body: string, { thread = false, had = '' } = {}) {
   if (me.muted_until > now()) return fail(403, `The staff muted you until ${new Date(me.muted_until * 1000).toUTCString().slice(5, 16)}. You can still read.`);
+  if (!isMod(me) && !(await switches(env)).posting) return fail(503, 'Posting is paused for a little while. You can still read everything.');
+  if (!had && await waiting(env, me)) return fail(409, 'Your first post is still waiting for the staff. Once it’s approved, you can post freely.');
   const over = await overLimit(env, me, body, had);
   if (over) return over;
   if (isMod(me)) return null;

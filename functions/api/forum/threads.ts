@@ -3,7 +3,7 @@ import { fail, json, type Env } from '../../_lib/env';
 import { now } from '../../_lib/members';
 import { MATCH_ROOM, PAGE, addPost, isRoom, line, mayPost, pageOf, text, threads, writer } from '../../_lib/forum';
 import { keepPictures, readyPictures } from '../../_lib/pictures';
-import { enforce, heldText, judgePost } from '../../_lib/ref';
+import { enforce, heldText, judgePost, off } from '../../_lib/ref';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const q = new URL(request.url).searchParams, page = pageOf(request.url), room = q.get('room'), find = line(q.get('q'), 2, 60);
@@ -32,7 +32,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (no) return no;
   const pics = await readyPictures(env, w.me.id, body);
   if (pics.no) return pics.no;
-  const t = now(), spoiler = w.body.spoiler === true, call = await judgePost(env, w.me, body, pics.held, { title, room: w.body.room, spoiler }), hidden = call.do === 'hide';
+  const t = now(), spoiler = w.body.spoiler === true, call = await judgePost(env, w.me, body, pics.held, { title, room: w.body.room, spoiler }), hidden = off(call);
   const row = await env.DB.prepare('INSERT INTO forum_threads (room, title, author, spoiler, created, last_post, hidden) VALUES (?1, ?2, ?3, ?4, ?5, ?5, ?6) RETURNING id')
     .bind(w.body.room, title, w.me.id, spoiler ? 1 : 0, t, hidden ? 1 : 0).first<{ id: number }>();
   const post = await addPost(env, row!.id, w.me, body, hidden);

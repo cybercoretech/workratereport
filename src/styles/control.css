@@ -1,0 +1,35 @@
+/* The control page: numbers, slanted tabs, one list per tab. */
+.k-nums { list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.k-nums li { display: grid; gap: 4px; padding: 13px 14px; background: var(--b-row); }
+.k-nums b { font: 400 32px/1 var(--display); color: var(--gold); }
+.k-nums span { font-weight: 700; font-size: 14px; }
+.k-nums small { color: var(--soft); font-size: 12px; }
+.k-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px 10px 0; background: var(--b-line) top / 100% 3px no-repeat, var(--b-bar); border: 1px solid var(--line); }
+.k-tabs button { position: relative; isolation: isolate; min-height: 48px; padding: 0 17px; border: 0; background: none; color: var(--soft); font: 400 18px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.k-tabs button::before { content: ''; position: absolute; inset: 5px 2px; z-index: -1; background: var(--b-tab); border-bottom: 2px solid var(--b-tab-edge); transform: skewX(-12deg) scaleX(0); transform-origin: left; }
+.k-tabs button:is(:hover, [aria-selected=true])::before { transform: skewX(-12deg); }
+.k-tabs button:is(:hover, [aria-selected=true]) { color: #fff; }
+.k-tabs em { display: inline-block; margin-left: 5px; padding: 3px 7px; background: var(--gold); color: var(--ink); font: 700 13px/1 var(--ui); }
+.k-tabs em[hidden], .k-panel[hidden], .k-done[hidden] { display: none; }
+.k-panel { padding-top: 16px; }
+.k-panel h2 { margin: 26px 0 10px; }
+.k-panel > h2:first-child, .k-panel > section:first-child > h2 { margin-top: 0; }
+.k-kind { display: inline-block; margin-right: 10px; padding: 4px 9px; background: var(--red-plate); color: #fff; font: 400 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; transform: skewX(-12deg); }
+.k-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.k-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; padding: 14px 16px; background: var(--b-row); }
+.k-list li > div:not(.f-send) { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.k-list p { margin: 4px 0 2px; font-size: 14px; color: var(--soft); }
+.k-list .f-send { margin: 0; }
+.k-find { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 18px; }
+.k-find .field { flex: 1 1 280px; font: inherit; font-weight: 700; color: var(--text); text-transform: none; letter-spacing: 0; }
+.k-panel :is(.k-find input, .k-list select) { min-height: 44px; padding: 0 11px; border: 1px solid var(--line); border-radius: 0; background: var(--b-row); color: var(--text); font: 400 16px/1.4 var(--ui); }
+.k-sw { display: flex; align-items: center; gap: 12px; min-height: 44px; border: 0; background: none; color: var(--text); font: 700 14px/1 var(--ui); cursor: pointer; }
+.k-sw span { width: 24px; text-align: left; }
+.k-sw i { position: relative; width: 54px; height: 26px; border: 1px solid var(--soft); background: var(--b-cat); transform: skewX(-12deg); }
+.k-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 18px; background: var(--soft); transition: left .18s; }
+.k-sw[aria-checked=true] i { border-color: var(--gold); }
+.k-sw[aria-checked=true] i::after { left: 29px; background: var(--gold); }
+.k-done { margin: 0 0 18px; padding: 34px; text-align: center; background: var(--b-row); border: 1px solid var(--line); }
+@media (max-width: 860px) { .k-nums { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 480px) { .k-nums { grid-template-columns: repeat(2, 1fr); } .k-tabs button { padding: 0 11px; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .k-sw i::after { transition: none; } }
