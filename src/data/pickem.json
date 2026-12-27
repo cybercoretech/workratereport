@@ -1,0 +1,87 @@
+[
+  {
+    "id": "wrestle-kingdom-21",
+    "name": "Wrestle Kingdom 21",
+    "promotion": "NJPW",
+    "date": "2027-01-04",
+    "place": "Tokyo Dome, Tokyo",
+    "closes": "2027-01-04T16:30:00+09:00",
+    "main": "Tsuji vs. Omega",
+    "source": "https://wrestlekingdom.njpw.co.jp/en/",
+    "matches": [
+      {
+        "id": "iwgp",
+        "title": "IWGP Heavyweight title",
+        "sides": [
+          { "id": "tsuji", "name": "Yota Tsuji", "champ": true, "pics": ["yota-tsuji"] },
+          { "id": "omega", "name": "Kenny Omega", "pics": ["kenny-omega"] }
+        ]
+      },
+      {
+        "id": "global",
+        "title": "IWGP Global Heavyweight title",
+        "sides": [
+          { "id": "kidd", "name": "Gabe Kidd", "champ": true, "pics": ["gabe-kidd"] },
+          { "id": "uemura", "name": "Yuya Uemura", "pics": ["yuya-uemura"] }
+        ]
+      },
+      {
+        "id": "oiwa-mjf",
+        "title": "Special singles match",
+        "sides": [
+          { "id": "oiwa", "name": "Ryohei Oiwa", "pics": ["ryohei-oiwa"] },
+          { "id": "mjf", "name": "MJF", "pics": ["mjf"] }
+        ]
+      },
+      {
+        "id": "unbound",
+        "title": "Unbound death match",
+        "sides": [
+          { "id": "takagi", "name": "Shingo Takagi", "pics": [] },
+          { "id": "moxley", "name": "Jon Moxley", "pics": ["jon-moxley"] }
+        ]
+      },
+      {
+        "id": "cmll",
+        "title": "CMLL World Heavyweight title",
+        "sides": [
+          { "id": "sabre", "name": "Zack Sabre Jr.", "champ": true, "pics": ["zack-sabre-jr"] },
+          { "id": "hechicero", "name": "Hechicero", "pics": [] }
+        ]
+      },
+      {
+        "id": "junior",
+        "title": "IWGP Junior Heavyweight title",
+        "sides": [
+          { "id": "yoh", "name": "YOH", "champ": true, "pics": [] },
+          { "id": "sho", "name": "SHO", "pics": [] }
+        ]
+      },
+      {
+        "id": "henare-newman",
+        "title": "Special singles match",
+        "sides": [
+          { "id": "henare", "name": "HENARE", "pics": [] },
+          { "id": "newman", "name": "Callum Newman", "pics": [] }
+        ]
+      },
+      {
+        "id": "junior-tag",
+        "title": "Vacant IWGP Junior Tag Team titles, three-way",
+        "sides": [
+          { "id": "mistico-dorada", "name": "Místico & Máscara Dorada", "pics": ["mistico"] },
+          { "id": "robbie-x-ishimori", "name": "Robbie X & Taiji Ishimori", "pics": [] },
+          { "id": "fujita-eagles", "name": "Kosei Fujita & Robbie Eagles", "pics": [] }
+        ]
+      },
+      {
+        "id": "double-title",
+        "title": "NEVER and STRONG Openweight titles",
+        "sides": [
+          { "id": "wolf", "name": "Aaron Wolf", "champ": true, "pics": [] },
+          { "id": "oleg", "name": "Boltin Oleg", "champ": true, "pics": [] }
+        ]
+      }
+    ]
+  }
+]

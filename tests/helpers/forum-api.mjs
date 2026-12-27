@@ -11,7 +11,7 @@ const load = async (file) => {
   const out = await build({ entryPoints: [`functions/${file}`], bundle: true, format: 'esm', platform: 'neutral', mainFields: ['browser', 'module', 'main'], write: false, logLevel: 'error' });
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
 };
-const names = { me: 'api/me', early: 'early/[[path]]', membership: 'api/membership', stripe: 'api/stripe', supporters: 'api/supporters', dream: 'api/dream', ratings: 'api/ratings/[match]', switch: 'api/staff/switch', google: 'api/auth/google', tryout: 'api/tryout', tryouts: 'api/staff/tryouts', crew: 'api/team', help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', control: 'api/staff/control', find: 'api/staff/find', watch: 'api/staff/watch', alerts: 'api/staff/alerts', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
+const names = { me: 'api/me', early: 'early/[[path]]', membership: 'api/membership', stripe: 'api/stripe', supporters: 'api/supporters', dream: 'api/dream', pickem: 'api/pickem', ratings: 'api/ratings/[match]', switch: 'api/staff/switch', google: 'api/auth/google', tryout: 'api/tryout', tryouts: 'api/staff/tryouts', crew: 'api/team', help: 'api/help', forumMap: 'sitemap-forum.xml', pictures: 'api/forum/pictures', pic: 'media/pic/[token]', front: 'api/forum/index', threads: 'api/forum/threads', thread: 'api/forum/thread/[id]', match: 'api/forum/match/[id]', post: 'api/forum/post/[id]', report: 'api/forum/report', titles: 'api/forum/titles', mod: 'api/forum/mod', avatar: 'api/avatar', picture: 'media/avatar/[token]', me: 'api/me', notices: 'api/forum/notices', staff: 'api/staff/index', team: 'api/staff/team', control: 'api/staff/control', find: 'api/staff/find', watch: 'api/staff/watch', alerts: 'api/staff/alerts', log: 'api/staff/log', member: 'api/members/[handle]', callback: 'api/auth/callback' };
 const api = Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k, f]) => [k, await load(`${f}.ts`)])));
 
 class Statement {
@@ -27,6 +27,10 @@ class Statement {
 export const ai = { say: 'safe', look: 'OK', asked: [], vector: null, matched: [] };
 /** Who can be in a dream match bracket: 30 a side, one of them on both. */
 export const pool = [...Array.from({ length: 30 }, (_, i) => ({ id: `new-${i}`, name: `New ${i}`, sides: ['modern'], draw: i < 29 })), ...Array.from({ length: 30 }, (_, i) => ({ id: `old-${i}`, name: `Old ${i}`, sides: ['classic'], draw: true })), { id: 'both', name: 'Both', sides: ['modern', 'classic'], draw: true }];
+/** The pick'em cards. Tests move `closes` to ring the bell. */
+export const cards = [];
+const CARD = (id, name, date) => ({ id, name, promotion: 'AEW', date, place: 'Somewhere', closes: '', main: 'Ann vs. Bo', source: 'https://x.test/', matches: [
+  { id: 'world', title: 'World title', sides: [{ id: 'ann', name: 'Ann', champ: true }, { id: 'bo', name: 'Bo' }] }, { id: 'tag', title: 'Tag match', sides: [{ id: 'cy', name: 'Cy' }, { id: 'di', name: 'Di' }, { id: 'ed', name: 'Ed' }] }, { id: 'opener', title: 'Opener', sides: [{ id: 'flo', name: 'Flo' }, { id: 'gus', name: 'Gus' }] }] });
 /** The picture store. */
 export const bucket = new Map();
 export let db, env;
@@ -35,6 +39,8 @@ beforeEach(() => {
   db = new DatabaseSync(':memory:');
   for (const f of readdirSync('migrations').sort()) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
   ai.say = 'safe'; ai.look = 'OK'; ai.asked = []; ai.vector = null; ai.matched = []; bucket.clear();
+  cards.splice(0, 9, CARD('one', 'Show One', '2027-01-04'), CARD('two', 'Show Two', '2027-02-07'), CARD('spring', 'Spring Show', '2027-04-10'));
+  cards.forEach((c, i) => { c.closes = new Date((now() + (i + 1) * DAY) * 1000).toISOString(); });
   env = {
     AI: { run: async (model, { messages, text: words }) => {
       if (words) { ai.matched.push({ model, words }); if (ai.vector instanceof Error) throw ai.vector; return { data: [ai.vector] }; }
@@ -48,7 +54,7 @@ beforeEach(() => {
     SESSION_SECRET: 'test-secret',
     PICTURES: { put: async (k, v) => { bucket.set(k, new Uint8Array(v)); }, get: async (k) => (bucket.has(k) ? { body: bucket.get(k) } : null), delete: async (k) => { for (const x of [k].flat()) bucket.delete(x); } },
     DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },
-    ASSETS: { fetch: async (u) => String(u).endsWith('/dream.json') ? Response.json(pool) : Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
+    ASSETS: { fetch: async (u) => String(u).endsWith('/dream.json') ? Response.json(pool) : String(u).endsWith('/pickem.json') ? Response.json(cards) : Response.json({ matches: [{ id: 'flair-steamboat', data: { title: 'Ric Flair vs. Ricky Steamboat', event: 'WrestleWar' } }] }) },
   };
   hold(false); // most tests are about something else; control.test.mjs turns it on
   join('ann'); join('bob'); join('mod', 'moderator'); join('deputy', 'supermod'); join('boss', 'admin'); join('newbie', 'member', 60);
