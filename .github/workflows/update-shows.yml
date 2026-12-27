@@ -1,0 +1,90 @@
+name: Coming up bot
+
+# Once a day: verified WWE and AEW dates go on the site by themselves, anything else becomes an issue
+# with a box to tick for each date.
+# The rules are in docs/coming-up-bot.md.
+on:
+  schedule:
+    - cron: '35 15 * * *'
+  workflow_dispatch:
+  # The owner ticks a date in the bot's issue. Only people who can write to the repository can.
+  issues:
+    types: [edited]
+  # Changes to the bot itself: a look that publishes nothing.
+  pull_request:
+    paths: [scripts/update-shows.mjs, .github/workflows/update-shows.yml]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: coming-up-bot
+
+jobs:
+  look:
+    if: github.event_name != 'issues' || (github.event.issue.user.login == 'github-actions[bot]' && github.event.issue.title == 'Coming up dates to check' && github.event.sender.type == 'User')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TITLE: Coming up dates to check
+      OWNER: darkstardevx # gets GitHub's email or phone notification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: What was already asked
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue list -R "$GITHUB_REPOSITORY" --state all --author "app/github-actions" --search "\"$TITLE\" in:title" --limit 100 --json body > "$RUNNER_TEMP/earlier.json"
+      - id: look
+        shell: bash
+        env:
+          EARLIER: ${{ runner.temp }}/earlier.json
+        run: node scripts/update-shows.mjs --write | tee "$RUNNER_TEMP/report.md"
+      - id: ask
+        name: Ask the owner
+        if: steps.look.outputs.ask == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "url=$(gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --assignee "$OWNER" --body-file "$RUNNER_TEMP/report.md")" >> "$GITHUB_OUTPUT"
+      # The site has to build and pass every test with the new dates before they go out.
+      - name: Test the site
+        if: steps.look.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run check
+          npm run build
+          npm test
+          node scripts/contrast-audit.mjs
+      - id: publish
+        name: Publish
+        if: steps.look.outputs.changed == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/shows-auto.json
+          git commit -m 'chore: update the Coming up dates'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+      # A pop-up on the phone, through the ntfy app. The address is a repository secret.
+      - name: Tell the owner’s phone
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        env:
+          PHONE: ${{ secrets.OWNER_PUSH_URL }}
+          ISSUE: ${{ steps.ask.outputs.url }}
+          COUNT: ${{ steps.look.outputs.count }}
+          ADDED: ${{ steps.look.outputs.added }}
+          PUBLISHED: ${{ steps.publish.outcome }}
+          FAILED: ${{ job.status == 'failure' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$PHONE" ]; then echo 'No phone address set.'; exit 0; fi
+          push() { curl -fsS -m 20 --retry 2 -H "Title: $1" -H "Click: $3" -d "$2" "$PHONE" > /dev/null || echo 'The notification did not go through.'; }
+          [ -z "$ISSUE" ] || push 'WRW: new dates to approve' "$COUNT to look at. Tap to open the list and tick the ones you want." "$ISSUE"
+          [ "$PUBLISHED" != success ] || [ -z "$ADDED" ] || push 'WRW: new dates on the site' "$ADDED" 'https://workratereport.com/now/'
+          [ "$FAILED" != true ] || push 'WRW: the Coming up bot stopped' 'Nothing was published. Tap to see why.' "$RUN"

@@ -72,7 +72,7 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
       </div>
       <div class="p-right">
         <Block id="dream" title="Dream matches" class="p-dream"><a class="dm-strip" href="/dream/" tabindex="-1" aria-hidden="true">{dream.map((w) => <img src={w.src} alt="" loading="lazy" width="360" height="480" />)}</a><p><b>Modern vs. Classic.</b> Today’s best against the legends, one round a week, and you decide who wins.</p><p class="p-btns"><a class="btn" href="/dream/">See the bracket</a></p></Block>
-        <Happening part="soon" />
+        <Happening part="soon" limit={10} />
         <Block id="champions" title="Current champions">
           <ul class="p-champs">{champs.map((c) => (
             <li data-title={c.title} data-champ={c.slug}><img src={c.photo.src} width={c.photo.width} height={c.photo.height} alt="" loading="lazy" /><div><a href={`/wrestlers/${c.slug}/`}>{c.name}</a><span>{c.title.startsWith(c.short) || c.title.includes('WWE') ? c.title : `${c.short} ${c.title}`}</span>{c.belt && <img class="p-belt" src={c.belt} width="720" height="380" alt="" loading="lazy" />}</div></li>

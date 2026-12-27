@@ -439,6 +439,15 @@
    "source": "https://www.allelitewrestling.com/events/37"
   },
   {
+   "id": "new-year-dream-2027",
+   "date": "2027-01-03",
+   "promotion": "stardom",
+   "name": "New Year Dream",
+   "place": "Yokohama Budokan, Yokohama",
+   "main": "Natsupoi’s last match",
+   "source": "https://wwr-stardom.com/schedule/20270103_yokohama/"
+  },
+  {
    "id": "wk21",
    "date": "2027-01-04",
    "promotion": "njpw",
@@ -455,6 +464,14 @@
    "source": "https://wrestlekingdom.njpw.co.jp/en/"
   },
   {
+   "id": "new-year-dash-2027",
+   "date": "2027-01-05",
+   "promotion": "njpw",
+   "name": "New Year Dash",
+   "place": "Ota City General Gymnasium, Tokyo",
+   "source": "https://www.njpw1972.com/tornament/676981"
+  },
+  {
    "id": "raw-jan-11",
    "date": "2027-01-11",
    "promotion": "wwe",
@@ -462,6 +479,14 @@
    "place": "United Center, Chicago",
    "main": "John Cena, Oba Femi and the Women’s Intercontinental ladder match",
    "source": "https://www.wwe.com/shows/raw"
+  },
+  {
+   "id": "hog-repentance-2027",
+   "date": "2027-01-15",
+   "promotion": "hog",
+   "name": "Repentance",
+   "place": "Logan Square Auditorium, Chicago",
+   "source": "https://www.tickettailor.com/events/houseofglorywrestling/2485046"
   },
   {
    "id": "genesis-2027",
@@ -502,6 +527,22 @@
    "source": "https://www.allelitewrestling.com/news/aew-grand-slam-london-the-o2-february-10"
   },
   {
+   "id": "new-beginning-osaka-2027",
+   "date": "2027-02-13",
+   "promotion": "njpw",
+   "name": "The New Beginning in Osaka",
+   "place": "EDION Arena, Osaka",
+   "source": "https://www.njpw1972.com/tornament/680010"
+  },
+  {
+   "id": "mlw-atlanta-2027",
+   "date": "2027-02-20",
+   "promotion": "mlw",
+   "name": "MLW in Atlanta",
+   "place": "Center Stage, Atlanta",
+   "source": "https://mlw.com/category/upcoming-events/"
+  },
+  {
    "id": "elimination-chamber-2027",
    "date": "2027-02-27",
    "promotion": "wwe",
@@ -512,6 +553,22 @@
    "source": "https://www.wwe.com/events"
   },
   {
+   "id": "nwa-powerrr-live-2027",
+   "date": "2027-02-27",
+   "promotion": "nwa",
+   "name": "NWA Powerrr Live",
+   "place": "Tampa, Florida",
+   "source": "https://www.nationalwrestlingalliance.com/post/nwa-returns-to-tampa-fl-for-nwa-powerrr-live-february-27th-2027"
+  },
+  {
+   "id": "hog-culture-clash-2027",
+   "date": "2027-04-09",
+   "promotion": "hog",
+   "name": "Culture Clash",
+   "place": "The Globe Theatre, Los Angeles",
+   "source": "https://www.tickettailor.com/events/houseofglorywrestling/2593733"
+  },
+  {
    "id": "revolution-2027",
    "date": "2027-04-10",
    "promotion": "aew",
@@ -520,6 +577,22 @@
    "big": true,
    "intro": "AEW runs a stadium in Los Angeles. The card has not been announced yet.",
    "source": "https://www.allelitewrestling.com/events"
+  },
+  {
+   "id": "mlw-charleston-2027",
+   "date": "2027-04-10",
+   "promotion": "mlw",
+   "name": "MLW in Charleston",
+   "place": "Festival Hall, Charleston, South Carolina",
+   "source": "https://mlw.com/2026/09/14/mlw-returns-home-to-charleston-april-10-tickets-on-sale-this-wednesday/"
+  },
+  {
+   "id": "mlw-chicago-2027",
+   "date": "2027-05-15",
+   "promotion": "mlw",
+   "name": "MLW in Chicago",
+   "place": "Cicero Stadium, Chicago area",
+   "source": "https://mlw.com/2026/11/11/tickets-now-on-sale-for-mlws-chicago-return-may-15/"
   }
  ],
  "results": [
