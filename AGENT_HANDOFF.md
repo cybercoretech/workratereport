@@ -186,7 +186,7 @@ The owner chose **A: Portal** from three mockups. One PR per step:
 `/now/` plus the news and dates on the main page: `src/components/Happening.astro`, data in `src/data/happening.json`, tests in `tests/happening.test.mjs`. Rules are in the README. Next: the owner's Highlight and Spotlight posts for the forum, posted only after the owner approves the text.
 
 ### News stories (2026-12-25)
-Every news item has its own page, `/now/<id>/` (`src/pages/now/[id].astro`). In `happening.json` each item needs `story` (paragraphs in our own words, 80 words or more, only facts from the sources), `links` (pages here, `[address, label]`) and `sources`. Headlines on the main page and `/now/` open the story. A spoiler goes in `headline`, with a safe `teaser` for the main page.
+Every news item has its own page, `/now/<id>/` (`src/pages/now/[id].astro`). In `happening.json` each item needs `story` (paragraphs in our own words, 80 words or more, only facts from the sources), `links` (pages here, `[address, label]`) and `sources`. Headlines on the main page and `/now/` open the story. A spoiler goes in `headline`, with a safe `teaser` for the main page. The first item in the file is the main page's top story (`faces`: one or two wrestlers for its big picture) and the next six are the boxes under it (`part="front"`). A story with a `teaser` shows the promotion's logo there, because a photo would give it away.
 
 ## The Vault in the forum's style (2026-12-25)
 
