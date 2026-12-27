@@ -17,7 +17,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       .bind(handle).first<{ id: string; role: string; banned: number; banned_until: number }>();
     if (!m) return fail(404, 'No member with that handle');
     const { results } = await env.DB.prepare(`SELECT l.action, l.detail, l.created, a.handle AS actor FROM staff_log l LEFT JOIN members a ON a.id = l.actor
-      WHERE l.about = ?1 AND l.action IN ('warn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide', 'ref-hide', 'ref-hold', 'ref-refuse', 'ref-picture', 'media', 'media-off') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
+      WHERE l.about = ?1 AND l.action IN ('warn', 'unwarn', 'mute', 'unmute', 'ban', 'unban', 'edit', 'hide', 'ref-hide', 'ref-hold', 'ref-refuse', 'ref-picture', 'media', 'media-off') ORDER BY l.id DESC LIMIT 20`).bind(m.id).all<{ action: string; detail: string }>();
     // Strikes: warnings, mutes and suspensions from the last year that nobody lifted. The third one is for good.
     const s = await env.DB.prepare(`SELECT COUNT(*) AS n FROM staff_log l WHERE l.about = ?1 AND l.created > ?2 AND l.action IN ('warn', 'mute', 'ban') AND COALESCE((SELECT x.action FROM staff_log x
       WHERE x.about = l.about AND x.id > l.id AND x.action IN (l.action, 'un' || l.action) ORDER BY x.id LIMIT 1), '') <> 'un' || l.action`).bind(m.id, t - 365 * 86400).first<{ n: number }>();
@@ -68,6 +68,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (action === 'avatar') return done(env.DB.prepare("UPDATE members SET avatar = 'preset:belt' WHERE id = ?1").bind(m.id), env.DB.prepare('DELETE FROM member_avatars WHERE member = ?1').bind(m.id), log());
   if (action === 'signature') return done(env.DB.prepare("UPDATE members SET signature = '' WHERE id = ?1").bind(m.id), log());
   if (action === 'unmute') return done(env.DB.prepare('UPDATE members SET muted_until = 0, media_off_until = 0 WHERE id = ?1').bind(m.id), log());
+  if (action === 'unwarn') return done(env.DB.prepare("DELETE FROM member_notices WHERE id = (SELECT MAX(id) FROM member_notices WHERE member = ?1 AND kind = 'warn')").bind(m.id), log());
   if (action === 'media') return done(env.DB.prepare('UPDATE members SET media_ok = 1, media_off_until = 0 WHERE id = ?1').bind(m.id), log());
   if (action === 'media-off') return done(env.DB.prepare('UPDATE members SET media_ok = 0, media_off_until = ?2 WHERE id = ?1').bind(m.id, t + MONTH), log());
   // A ban for good is the owner's call, so nobody else can lift or shorten it.

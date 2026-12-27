@@ -7,7 +7,7 @@ import { staffOnly } from '../../_lib/staff';
 const SIZE = 50;
 /** What takes an action back, while nothing newer has already changed the same thing. */
 const LATER = (by: string, ...actions: string[]) => `NOT EXISTS (SELECT 1 FROM staff_log x WHERE x.${by} = l.${by} AND x.id > l.id AND x.action IN (${actions.map((a) => `'${a}'`).join(', ')}))`;
-const UNDO = `CASE WHEN l.action = 'mute' AND ${LATER('about', 'mute', 'unmute')} THEN 'unmute' WHEN l.action = 'ban' AND ${LATER('about', 'ban', 'unban')} THEN 'unban'
+const UNDO = `CASE WHEN l.action = 'warn' AND ${LATER('about', 'warn', 'unwarn')} THEN 'unwarn' WHEN l.action = 'mute' AND ${LATER('about', 'mute', 'unmute')} THEN 'unmute' WHEN l.action = 'ban' AND ${LATER('about', 'ban', 'unban')} THEN 'unban'
   WHEN l.action = 'media-off' AND ${LATER('about', 'media', 'media-off')} THEN 'media' WHEN l.action IN ('hide', 'ref-hide') AND ${LATER('post', 'hide', 'ref-hide', 'restore')}
   AND EXISTS (SELECT 1 FROM forum_posts p WHERE p.id = l.post AND p.state = 'hidden') THEN 'restore' END`;
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
