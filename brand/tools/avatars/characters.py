@@ -227,5 +227,47 @@ def the_legend_killer():
     sc=clay((.60,.22,.17),.4,.1); roll([(-.38,-.50,Z+.48),(-.33,-.56,Z+.30)],.018,sc,(.4,1)); roll([(-.36,-.53,Z-.10),(-.40,-.47,Z-.30)],.018,sc,(1,.3))
 
 
+def darkstar():
+    """The owner: a hacker in a black hoodie with violet neon, a terminal glowing in the shades. Members can't pick this one."""
+    studio((-1.0,-7.9,.25),(0,0,-.10),97,key=.55,cards=.75,sky=.45); sk=clay((.36,.21,.17)); head(sk,jaw=.50,chin=.05,cheek=.0,neck=.36,wide=.96)
+    hd=clay((.013,.011,.020),.62,.40,.0); hd.b.inputs['Sheen Weight'].default_value=.35
+    def glow(k,c=(.30,.035,1.)): m=Mat(c,0,.4); m.b.inputs['Emission Color'].default_value=(*c,1); m.b.inputs['Emission Strength'].default_value=k; return m
+    neon=glow(1.15,(.16,.004,.95))
+    lamp((0,-2.3,-1.35),(.9,.9),34,(.42,.10,1.),(0,-.4,Z)); [lamp((s*.62,-1.25,Z+.55),(.35,.35),5,(.40,.10,1.),(0,-.4,Z+.1)) for s in(-1,1)]
+    blob([((0,.20,-1.50),(1.02,.52,.68))]+[((s*.84,.17,-1.32),(.46,.42,.46)) for s in(-1,1)]+[((s*.46,.16,-.94),(.50,.38,.24),(0,s*.38,0)) for s in(-1,1)]+[((0,-.12,-1.30),(.52,.36,.60))],hd,.03)
+    # the hood stands open around the face, with a neon edge
+    na,nt=48,18; cx=lambda a,t:(.86*math.sqrt(max(0,1-t*t*.99))*math.sin(a),-.46+1.24*t-.10*math.cos(a)*(1-t),Z-.03+1.02*math.sqrt(max(0,1-t*t*.99))*math.cos(a)*(1.03 if math.cos(a)>0 else .92))
+    A=np.linspace(-2.72,2.72,na); v=[cx(a,t) for t in np.linspace(0,1,nt) for a in A]
+    f=[(j*na+i,j*na+i+1,(j+1)*na+i+1,(j+1)*na+i) for j in range(nt-1) for i in range(na-1)]
+    o=mesh(v,f,hd); mod(o,'SOLIDIFY',thickness=.12); roll([cx(a,0) for a in A[::3]],.085,hd); tube([tuple(Vector(cx(a,0))+Vector((0,-.080,0))) for a in A[::3]],.022,neon)
+    # zip, drawstrings and a neon seam down each side
+    ch=Mat((.45,.44,.50),1,.28); rod((0,-.47,-1.02),(0,-.52,-1.9),.020,ch); b=box(.07,.03,.14,ch,.012); b.location=(0,-.53,-1.10)
+    for s in(-1,1):
+        roll([(s*.24,-.52,-.80),(s*.27,-.60,-1.02),(s*.24,-.60,-1.34)],.034,clay((.55,.53,.62),.7,.2,.0)); rod((s*.24,-.60,-1.34),(s*.235,-.60,-1.46),.040,ch)
+        tube([(s*.52,-.33,-.92),(s*.56,-.40,-1.16),(s*.50,-.42,-1.8)],.016,neon)
+    # shades: two dark slabs with green-screen text in violet
+    fr=clay((.010,.010,.013),.22,.12,.0); T=decal('code',.25)
+    T.b.inputs['Emission Strength'].default_value=2.6
+    for n in list(T.N):
+        if n.type=='TEX_IMAGE': T.K.new(n.outputs[0],T.b.inputs['Emission Color'])
+    for s in(-1,1):
+        q=(.02,0,s*.20); b=box(.47,.07,.31,fr,.045); b.location=(s*.262,-.640,Z+.075); b.rotation_euler=q
+        L=plane(.43,.268,T); L.location=(s*.262+s*.0075,-.681,Z+.075); L.rotation_euler=q
+        rod((s*.49,-.59,Z+.12),(s*.60,-.05,Z+.13),.030,fr)
+    rod((-.07,-.675,Z+.10),(.07,-.675,Z+.10),.032,fr)
+    bk=clay((.020,.013,.012),.5,.6)
+    for s in(-1,1): roll([(s*.07,-.665,Z+.285),(s*.24,-.665,Z+.385),(s*.43,-.53,Z+.405)],.058,bk,(1.1,1.2,.5))
+    blob([((0,-.62,Z-.11),(.115,.18,.105)),((0,-.57,Z+.05),(.065,.10,.16))],sk,.02)
+    # short beard and a crooked grin that knows your password
+    rng=np.random.default_rng(9)
+    for i in range(240):
+        a=rng.uniform(-1,1)*1.35; h=rng.uniform(0,1); z=Z-.30-.50*h; w=.50-.20*h; x=math.sin(a)*w; y=-math.cos(a)*(.50-.02*h)-.045
+        if abs(x-.02)<.27 and Z-.56<z: continue
+        ball((x,y,z),(.052,.040,.062),(0,rng.uniform(-.4,.4),0),bk,14)
+    for s in(-1,1): roll([(s*.02,-.625,Z-.262),(s*.16,-.615,Z-.275),(s*.29,-.53,Z-.35),(s*.315,-.49,Z-.46)],.040,bk,(.9,1,.9,.7))
+    dk=Mat((.05,.004,.006),0,.5); roll([(-.17,-.555,Z-.43),(0,-.590,Z-.435),(.14,-.570,Z-.395),(.235,-.515,Z-.325)],.050,dk,(.3,1,1.1,.4)); tm=Mat((.86,.83,.75),0,.2,.5)
+    for i in range(5): b=box(.058,.05,.058,tm,.012); b.location=(-.09+i*.061,-.604+.014*abs(i-1.5),Z-.430+.013*i)
+
+
 if __name__ == '__main__':
     render(globals())

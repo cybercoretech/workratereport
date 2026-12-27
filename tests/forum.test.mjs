@@ -323,3 +323,10 @@ test('every belt has its pictures and a place on the titles page', () => {
   for (const r of ranks) assert.ok(page.includes(r.name), r.name);
   for (const p of ['', 't/', 'new/', 'mod/', 'rules/', 'titles/', 'r/vault/']) assert.match(readFileSync(`dist/forum/${p}index.html`, 'utf8'), /data-board-style="blue"/, p);
 });
+
+test('the WRW titles page is in the Forum dropdown, the slide-out menu and on the champions page', () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  const links = [...home.matchAll(/<a[^>]*href="\/forum\/titles\/"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, ' '));
+  assert.equal(links.filter((t) => t.includes('WRW titles')).length, 2);
+  assert.match(readFileSync('dist/titles/index.html', 'utf8'), /href="\/forum\/titles\/"[^>]*>WRW titles/);
+});
