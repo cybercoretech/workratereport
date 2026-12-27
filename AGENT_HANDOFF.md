@@ -363,3 +363,10 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - Seasons are the four quarters, taken from the show's `date`. A finished season's winner goes on the wall of champions. **Still to build: the winner's badge**, before the first season ends on March 31, 2027.
 - Results stay behind a button for three days after the bell. Nobody's picks are ever sent to anybody else.
 - **Your card (the stats board):** saving opens it, and it's what people who played see from then on, with their score once results are in. The fan split (`crowd` in the API) is percentages only. A match needs five people's picks before its split shows, or you could work out who picked whom. Before the bell it's sent only to people who saved, and only for matches they picked. The Privacy page says so; keep the two in step.
+
+## Fonts
+
+Headlines are Anton, reading text is Barlow (owner's pick, 2026-12-27; the site's colors stay as they are). Barlow is
+served from `src/fonts/` (SIL Open Font License, in `OFL.txt`) through `--read` in `src/styles/global.css`, sized up 108%
+to match the Verdana it replaced. Use `var(--read)` or `var(--ui)`, never a font name. `--prose` (Source Serif 4) is for
+long text on the few pages outside the board, such as the tributes. Checked by `tests/fonts.test.mjs`.
