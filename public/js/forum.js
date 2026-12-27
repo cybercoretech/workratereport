@@ -129,8 +129,8 @@
   const face = (a, size) => `<img class="f-face" src="${a ? M.avatar(a.avatar) : '/avatars/belt.webp'}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
   const problem = (r) => `<p class="placeholder">${esc(r.error || 'The forum didn’t answer. Reload the page to try again.')}</p>`;
   const tag = (word) => `<span class="f-tag">${word}</span>`;
-  const rooms = JSON.parse(document.getElementById('forumRooms')?.textContent || '[]');
-  const roomName = (id) => rooms.find((r) => r.id === id)?.name ?? '';
+  let rooms = JSON.parse(document.getElementById('forumRooms')?.textContent || '[]'); // as built; pages that need today's list ask for it
+  const roomOf = (t) => t.room_name || rooms.find((r) => r.id === t.room)?.name || '';
 
   /** What this browser has already read: { t<topic>: posts seen, r<room>: newest post seen }. */
   const read = {
@@ -147,7 +147,7 @@
     const state = `${t.locked ? 'Locked' : fresh ? 'New posts' : 'No new posts'}`;
     return `<tr class="${fresh ? 'is-unread' : ''}"><td class="b-icon"><span class="b-dot${t.locked ? ' is-locked' : fresh ? ' is-new' : ''}">${face(t.author, 44)}<span class="visually-hidden">${state}</span></span></td>
       <td class="b-main"><h3>${t.pinned ? '<b class="b-kind">Sticky:</b> ' : ''}<a href="/forum/t/${t.id}/">${esc(t.title)}</a></h3>
-        <p>${t.locked ? tag('Locked') : ''}${t.spoiler ? tag('Spoilers') : ''}${t.unread ? tag(`${t.unread} new`) : ''}${t.author ? `By ${person(t.author)}` : t.match?.startsWith('dream-') ? 'Dream match' : 'Review topic'}${showRoom && roomName(t.room) ? ` in <a href="/forum/r/${t.room}/">${esc(roomName(t.room))}</a>` : ''}
+        <p>${t.locked ? tag('Locked') : ''}${t.spoiler ? tag('Spoilers') : ''}${t.unread ? tag(`${t.unread} new`) : ''}${t.author ? `By ${person(t.author)}` : t.match?.startsWith('dream-') ? 'Dream match' : 'Review topic'}${showRoom && roomOf(t) ? ` in <a href="/forum/r/${t.room}/">${esc(roomOf(t))}</a>` : ''}
         <span class="b-small">${count(t.match ? t.posts : Math.max(0, t.posts - 1), 'reply', 'replies')}, last post ${when(t.last_post)}</span></p></td>
       <td class="b-num">${(t.match ? t.posts : Math.max(0, t.posts - 1)).toLocaleString()}</td><td class="b-num b-views">${(t.views ?? 0).toLocaleString()}</td>
       <td class="b-last">${when(t.last_post)}${t.last_by ? `<br>by ${esc(t.last_by)}` : ''}</td></tr>`;
@@ -447,6 +447,16 @@
     ul.querySelectorAll('[data-crowd]').forEach((li) => { const x = n[li.dataset.crowd]; if (x >= Number(li.dataset.from)) { li.querySelector('b').textContent = x.toLocaleString(); li.hidden = false; } });
   }
 
+  /** The rooms as they are today. The page is built with the first eight, so it's only redrawn when something changed. */
+  function drawRooms(table, list) {
+    const now = [...table.querySelectorAll('[data-room]')].map((tr) => [tr.dataset.room, tr.querySelector('h2').textContent, tr.querySelector('.b-main p').textContent.trim(), tr.querySelector('img').getAttribute('src')]);
+    const want = list.map((r) => [r.id, r.name, `${r.note}.`, `/avatars/${r.icon}.webp`]);
+    if (JSON.stringify(now) === JSON.stringify(want)) return;
+    table.querySelectorAll('tbody').forEach((b) => b.remove());
+    table.insertAdjacentHTML('beforeend', [...new Set(list.map((r) => r.group))].map((g) => `<tbody><tr class="b-group"><th scope="colgroup" colspan="5">${esc(g)}</th></tr>${list.filter((r) => r.group === g).map((r) => `<tr data-room="${esc(r.id)}"><td class="b-icon"><span class="b-dot"><img src="/avatars/${esc(r.icon)}.webp" alt="" width="60" height="60"><span class="visually-hidden" data-state></span></span></td>
+      <td class="b-main"><h2><a href="/forum/r/${esc(r.id)}/">${esc(r.name)}</a></h2><p>${esc(r.note)}.</p></td><td class="b-num" data-topics></td><td class="b-num" data-posts></td><td class="b-last"></td></tr>`).join('')}</tbody>`).join(''));
+  }
+
   /* ---------- pages ---------- */
   const pages = {
     async front(el) {
@@ -455,10 +465,12 @@
       const feet = el.querySelector('[data-stats]');
       numbers(el.querySelector('[data-numbers]'), r.stats);
       if (!r.ok) { if (feet) feet.innerHTML = problem(r); return; }
-      const seen = read.all();
+      const seen = read.all(), all = el.querySelector('[data-all-rooms]');
+      if (all) drawRooms(all, r.rooms);
       for (const room of r.rooms) {
         const tr = el.querySelector(`[data-room="${room.id}"]`), t = room.last;
         if (!tr) continue;
+        tr.querySelector('.b-main a').textContent = room.name; tr.querySelector('.b-main p').textContent = `${room.note}.`;
         const fresh = Boolean(room.threads) && room.last_post > (seen[`r${room.id}`] ?? 0);
         tr.querySelector('.b-dot').classList.toggle('is-new', fresh);
         tr.querySelector('[data-state]').textContent = fresh ? 'New posts' : 'No new posts';
@@ -466,6 +478,7 @@
         tr.querySelector('[data-posts]').textContent = room.posts.toLocaleString();
         tr.querySelector('.b-last').innerHTML = t ? `<a href="/forum/t/${t.id}/">${esc(t.title)}</a><br>${t.last_by ? `by ${esc(t.last_by)}, ` : ''}${when(t.last_post)}` : 'No posts yet';
       }
+      el.querySelectorAll('[data-room]').forEach((tr) => { if (!r.rooms.some((x) => x.id === tr.dataset.room)) tr.remove(); });
       const box = el.querySelector('[data-found]'); // the main page has no search box
       if (hits && box) {
         if (find) el.querySelector('input[name=q]').value = find;
@@ -514,6 +527,12 @@
     async room(el) {
       const r = await api(`/threads?room=${el.dataset.room}&page=${Number(params.get('page')) || 1}`), out = el.querySelector('[data-latest]');
       out.innerHTML = r.ok ? list(r.threads, false, el.dataset.empty) + pager(r.page, r.pages) : problem(r);
+      if (r.ok) {
+        const top = el.querySelector('.f-top'), { name, note, min, closed } = r.room;
+        top.querySelector('h1').textContent = name; top.querySelector('p').textContent = `${note}.`;
+        if (closed) { top.querySelector('.btn')?.remove(); top.insertAdjacentHTML('afterend', '<p class="b-lede">This room is closed. You can still read everything in it.</p>'); if (!r.threads.length) out.innerHTML = '<p class="placeholder">No topics.</p>'; }
+        else if (min) top.insertAdjacentHTML('afterend', `<p class="b-lede">You need ${min.toLocaleString()} posts to start a topic here. Anyone can reply.</p>`);
+      }
       if (r.ok && r.threads.length) read.mark(`r${el.dataset.room}`, Math.max(read.all()[`r${el.dataset.room}`] ?? 0, ...r.threads.map((t) => t.last_post)));
     },
     async new(el) {
@@ -522,8 +541,7 @@
       form.hidden = false; el.querySelector('[data-gate]').hidden = true;
       form.querySelector('[data-editor]').innerHTML = editor('Your post', 10);
       const { sent } = wire(form, '/new');
-      const want = params.get('room');
-      if (want && [...form.elements.room.options].some((o) => o.value === want)) form.elements.room.value = want;
+      await window.WRRooms.choose(form.elements.room, params.get('room'));
       onSend(form, async () => {
         const f = form.elements, r = await api('/threads', 'POST', { room: f.room.value, title: f.title.value, body: f.body.value, spoiler: f.spoiler.checked });
         if (r.ok) sent();
@@ -539,13 +557,14 @@
         const t = r.thread;
         document.title = `${t.title} · The Workrate Report forum`;
         r.closed = t.locked && !r.mod;
+        if (r.mod) { const now = await api('/rooms'); if (now.ok) rooms = now.rooms; }
         read.mark(`t${id}`, Math.max(read.all()[`t${id}`] ?? 0, Math.min(t.posts, r.page * 25)));
-        el.innerHTML = `<nav class="f-crumbs" aria-label="Forum"><a href="/forum/">Forum index</a> <span aria-hidden="true">»</span> <a href="/forum/r/${t.room}/">${esc(roomName(t.room))}</a></nav>
+        el.innerHTML = `<nav class="f-crumbs" aria-label="Forum"><a href="/forum/">Forum index</a> <span aria-hidden="true">»</span> <a href="/forum/r/${t.room}/">${esc(roomOf(t))}</a></nav>
           <div class="f-top"><h1>${esc(t.title)}</h1><p>${t.pinned ? tag('Pinned') : ''}${t.locked ? tag('Locked') : ''}${t.hidden ? tag('Removed') : ''}${t.spoiler ? tag('Spoilers') : ''}
             ${t.match ? (t.match.startsWith('dream-') ? '<a class="btn ghost" href="/dream/">See the bracket</a>' : `<a class="btn ghost" href="/matches/${esc(t.match)}/">Read the review</a>`) : ''}
             ${r.signedIn ? `<button type="button" class="btn ghost" data-follow aria-pressed="${r.following}">${r.following ? 'Following' : 'Follow'}</button>` : ''}</p></div>
           ${r.mod ? `<div class="f-mod" role="group" aria-label="Moderator tools"><b>Moderator</b>${[['pinned', 'Pin', 'Unpin'], ['locked', 'Lock', 'Unlock'], ['spoiler', 'Mark spoilers', 'Clear spoilers'], ['hidden', 'Remove topic', 'Restore topic']].map(([k, on, off]) => `<button type="button" class="linkish" data-set="${k}">${t[k] ? off : on}</button>`).join('')}
-            ${t.match ? '' : `<label>Move to <select data-move>${rooms.filter((x) => x.id !== 'matches').map((x) => `<option value="${x.id}"${x.id === t.room ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`}<span class="desk-msg" role="status"></span></div>` : ''}
+            ${t.match ? '' : `<label>Move to <select data-move>${rooms.some((x) => x.id === t.room) ? '' : `<option value="" selected>${esc(roomOf(t))} (closed)</option>`}${rooms.filter((x) => x.id !== 'matches').map((x) => `<option value="${esc(x.id)}"${x.id === t.room ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`}<span class="desk-msg" role="status"></span></div>` : ''}
           ${t.spoiler && !jump && sessionStorage.getItem(`wr-spoil-${id}`) !== '1' ? '<div class="f-cover"><p>This topic gives away results.</p><button type="button" class="btn" data-uncover>Show the topic</button></div>' : ''}
           <div class="f-thread"><p class="f-heads" aria-hidden="true"><span>Author</span><span>Message</span></p><ol class="f-posts"></ol>${pager(r.page, r.pages)}<div class="f-reply"></div></div>`;
         posts(el.querySelector('.f-posts'), r, () => draw(r.page, true));

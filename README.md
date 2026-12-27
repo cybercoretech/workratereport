@@ -183,7 +183,7 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 
 ## 💬 Forum
 
-`/forum/` has eight rooms, and every review has its own "Discuss this match" thread underneath it. Anyone can read; members post. Rooms live in one file, `functions/_lib/rooms.json`, used by the menu, the pages and the server.
+`/forum/` starts with eight rooms, and every review has its own "Discuss this match" thread underneath it. Anyone can read; members post. Rooms live in the database, so the owner and SuperMod can add them from the site, and long-time members can suggest them.
 
 - **Members** can start threads, reply, quote, hide spoilers (`||like this||`), thank, follow, edit, delete and report.
 - **Moderators** (role `moderator` or `admin` in `members`) can remove or restore posts and threads, pin, lock, move, reset avatars and suspend members, from the thread itself or `/forum/mod/`.

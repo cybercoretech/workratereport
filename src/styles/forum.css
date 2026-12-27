@@ -409,3 +409,8 @@ html[data-board=blue] .board :is(.is-super, .is-super a) { color: #00614a !impor
 .f-staffer { white-space: nowrap; }
 .f-online { display: flex; align-items: center; gap: 7px; font-size: 13px; }
 .f-online::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #37b98a; box-shadow: 0 0 6px #37b98a; }
+
+/* The room form: pick a picture. */
+.r-icons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; } .r-icons legend { padding: 0 0 6px; font-weight: 700; }
+.r-icons label { position: relative; cursor: pointer; } .r-icons input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.r-icons img { display: block; border: 3px solid var(--line); opacity: .72; } .r-icons input:checked + img { border-color: var(--gold); opacity: 1; } .r-icons input:focus-visible + img { outline: 2px solid var(--text); outline-offset: 2px; }

@@ -99,7 +99,7 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
         <thead><tr><th scope="col" colspan="2"><h2 id="rooms">Forum</h2></th><th scope="col" class="b-num">Topics</th><th scope="col" class="b-num">Posts</th><th scope="col" class="b-last">Last post</th></tr></thead>
         <tbody>{rooms.map((r) => <RoomRow room={r} level="h3" />)}</tbody>
       </table><Fragment set:html="<!--/block-->" />
-      <p class="p-more"><a href="/forum/">All {ROOMS.length} rooms</a></p>
+      <p class="p-more"><a href="/forum/">All the rooms</a></p>
       <Block id="numbers" title="WRW by the numbers" class="p-numbers"><ul data-numbers>
         {numbers.map(([n, what, href]) => <li><b>{n}</b><span><a href={href}>{what}</a></span></li>)}
         {bigShows.map((s) => <li data-show={s.date} hidden><b></b><span><span data-unit></span> <a href="/now/">{s.name}</a></span></li>)}

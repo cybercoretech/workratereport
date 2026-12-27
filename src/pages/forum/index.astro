@@ -18,7 +18,7 @@ const groups = [...new Set(ROOMS.map((r) => r.group))];
       </div>
       <section data-found hidden aria-live="polite"><h2>Topics</h2><div></div></section>
       <section data-following-box hidden><h2>Topics you follow</h2><div data-following></div></section>
-      <table class="b-table b-rooms">
+      <table class="b-table b-rooms" data-all-rooms>
         <thead><tr><th scope="col" colspan="2">Forum</th><th scope="col" class="b-num">Topics</th><th scope="col" class="b-num">Posts</th><th scope="col" class="b-last">Last post</th></tr></thead>
         {groups.map((g) => (
           <tbody>

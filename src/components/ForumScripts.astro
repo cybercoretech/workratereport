@@ -1,5 +1,5 @@
 ---
-// Room names plus forum.js and staff.js, for any page that shows forum posts.
+// Room names plus forum.js, rooms.js and staff.js, for any page that shows forum posts.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { ROOMS } from '../lib/site';
@@ -9,5 +9,6 @@ const src = (f: string) => `/js/${f}?v=${createHash('sha256').update(readFileSyn
 ---
 <script is:inline type="application/json" id="forumRooms" set:html={JSON.stringify(ROOMS)}></script>
 <script is:inline src={src('forum.js')} defer></script>
+<script is:inline src={src('rooms.js')} defer></script>
 <script is:inline src={src('staff.js')} defer></script>
 {also.map((f) => <script is:inline src={src(f)} defer></script>)}

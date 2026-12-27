@@ -4,7 +4,8 @@ import { fail, json, type Env } from '../../../_lib/env';
 import { currentMember } from '../../../_lib/members';
 import { here } from '../../../_lib/board';
 import { logged, outranks, staffOnly } from '../../../_lib/staff';
-import { MATCH_ROOM, PAGE, addPost, idOf, isMod, isRoom, line, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
+import { PAGE, addPost, idOf, isMod, line, markSeen, mayPost, pageOf, postsOf, text, threads, writer } from '../../../_lib/forum';
+import { MATCH_ROOM, openRoom } from '../../../_lib/rooms';
 import { keepPictures, readyPictures } from '../../../_lib/pictures';
 import { enforce, heldText, judgePost, off } from '../../../_lib/ref';
 
@@ -59,7 +60,7 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
   const set: Record<string, unknown> = {};
   for (const k of ['pinned', 'locked', 'hidden', 'spoiler'] as const) if (typeof w.body[k] === 'boolean') set[k] = w.body[k] ? 1 : 0;
   if (w.body.room !== undefined) {
-    if (!isRoom(w.body.room) || t.match || w.body.room === MATCH_ROOM) return fail(422, 'It can’t move there');
+    if (!(await openRoom(env, w.body.room)) || t.match || w.body.room === MATCH_ROOM) return fail(422, 'It can’t move there');
     set.room = w.body.room;
   }
   if (w.body.title !== undefined) {

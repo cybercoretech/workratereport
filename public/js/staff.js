@@ -147,7 +147,7 @@
   }
 
   /* ---------- the desk ---------- */
-  const WHAT = { 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', dream: 'ran the dream matches:', pickem: 'entered pick’em results:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', unwarn: 'took back the warning to', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
+  const WHAT = { 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', room: 'worked on the rooms:', dream: 'ran the dream matches:', pickem: 'entered pick’em results:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', unwarn: 'took back the warning to', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
     avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-hold': 'held the first post of', setting: 'changed a switch:', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   const KIND = (x) => (x.first ? 'First post' : x.ref && x.state === 'hidden' ? 'Held post' : x.ref ? 'Check this' : 'Report');
@@ -228,7 +228,7 @@
   const people = (list, owner) => (list.length ? `<ul class="k-list">${list.map((m) => `<li data-handle="${esc(m.handle)}">${face({ avatar: m.avatar }, 44)}<div><b>${esc(m.name)}</b> ${at(m.handle)}<p>${ROLE[m.role] ?? 'Member'}. ${m.posts} ${m.posts === 1 ? 'post' : 'posts'}, joined ${when(m.created)}.${m.banned ? ' Suspended.' : m.muted_until > Date.now() / 1000 ? ' Muted.' : ''}</p></div><div class="f-send"><button type="button" class="btn ghost" data-do="member">Member tools</button>${owner && m.role === 'member' && !m.banned ? '<button type="button" class="btn ghost" data-do="promote">Promote</button>' : ''}</div></li>`).join('')}</ul>` : '<p class="placeholder">Nobody by that name.</p>');
   const memberTools = (list, owner) => `<form class="k-find" data-people><label class="field">Find a member<input type="search" name="q" maxlength="60" placeholder="Name or handle" autocapitalize="none"></label><button class="btn" type="submit">Find</button></form><h2>Members, newest first</h2><div data-found>${people(list, owner)}</div>`;
   const topicTools = () => `<form class="k-find" data-topics><label class="field">Find a topic<input type="search" name="q" maxlength="200" placeholder="Words from the title, or its link"></label><button class="btn" type="submit">Find</button><a class="btn ghost" href="/forum/new/">New topic</a></form><div data-topiclist><p class="placeholder">Find a topic to pin, lock, move or remove it.</p></div>`;
-  const ROOMS = JSON.parse(document.getElementById('forumRooms')?.textContent || '[]');
+  let ROOMS = JSON.parse(document.getElementById('forumRooms')?.textContent || '[]');
   const topicRow = (t) => `<li data-thread="${t.id}"><div><b><a href="/forum/t/${t.id}/">${esc(t.title)}</a></b><p>${esc(ROOMS.find((x) => x.id === t.room)?.name ?? t.room)}. ${t.posts} ${t.posts === 1 ? 'post' : 'posts'}.${['pinned', 'locked', 'hidden'].filter((k) => t[k]).map((k) => ` ${tag({ pinned: 'Pinned', locked: 'Locked', hidden: 'Removed' }[k])}`).join('')}</p>
     ${t.match ? '' : `<label>Move to <select data-move><option value="">Pick a room</option>${ROOMS.filter((x) => x.id !== t.room && x.id !== 'matches').map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label>`}<span class="desk-msg" role="status"></span></div>
     <div class="f-send">${[['pinned', 'Pin', 'Unpin'], ['locked', 'Lock', 'Unlock'], ['hidden', 'Remove', 'Put back']].map(([k, on, off]) => `<button type="button" class="btn ghost" data-set="${k}" data-to="${!t[k]}">${t[k] ? off : on}</button>`).join('')}</div></li>`;
@@ -265,7 +265,7 @@
           <div role="status">${r.warnings.map((w) => `<p class="k-warn"><b>Heads up.</b> ${WARN[w.kind](w)}</p>`).join('')}</div>
           <p>${r.online ? `Here now: ${r.here.map((m) => at(m.handle)).join(', ')}${others ? `${r.here.length ? ' and ' : ''}${others} with a private profile` : ''}.` : 'No members here right now.'}</p>
           <h2>Newest posts</h2>${r.posts.length ? `<ul class="k-list k-live">${r.posts.map(row).join('')}</ul>` : '<p class="placeholder">No posts yet.</p>'}`;
-        const n = r.waiting + el.querySelectorAll('#k-needs [data-tryout-do=offer]').length;
+        const n = r.waiting + el.querySelectorAll('#k-needs :is([data-tryout-do=offer], [data-room-do=yes])').length;
         if (badge && Number(badge.textContent) !== n) { badge.textContent = n; badge.hidden = !n; el.dataset.stale = '1'; }
       }
     }
@@ -282,12 +282,14 @@
     const r = await api('/mod');
     if (r.locked || !M.me) { el.innerHTML = `<p>${M.me ? 'Your staff tools are locked.' : 'This page is for the staff.'}</p><button type="button" class="btn" data-staff-link>Staff login</button>`; login(); return; }
     if (!r.ok) { el.innerHTML = problem(r); return; }
-    const owner = r.role === 'admin', [t, l, s, tr, c, found] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, M.json('/api/staff/find?members=')]), again = () => desk(el);
-    const rep = reports(r), tries = tr?.ok ? tryouts(tr) : { cards: '', team: '' }, count = r.reports.length + (tr?.waiting?.length ?? 0);
+    const owner = r.role === 'admin', [t, l, s, tr, c, rm, found] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, api('/rooms?manage=1'), M.json('/api/staff/find?members=')]), again = () => desk(el);
+    if (rm.ok) ROOMS = rm.rooms;
+    const rep = reports(r), tries = tr?.ok ? tryouts(tr) : { cards: '', team: '' }, count = r.reports.length + (tr?.waiting?.length ?? 0) + (rm.asked?.length ?? 0);
     const tabs = [
-      ['needs', `Needs you <em${count ? '' : ' hidden'}>${count}</em>`, `<ul class="f-reports">${rep.cards}${tries.cards}</ul><p class="k-done"${count ? ' hidden' : ''}>All caught up. Nothing needs you.</p>${owner ? '<div data-updates></div>' : ''}`],
+      ['needs', `Needs you <em${count ? '' : ' hidden'}>${count}</em>`, `<ul class="f-reports">${rep.cards}${window.WRRooms.asked(rm)}${tries.cards}</ul><p class="k-done"${count ? ' hidden' : ''}>All caught up. Nothing needs you.</p>${owner ? '<div data-updates></div>' : ''}`],
       ['live', 'Live', '<div data-live><p class="placeholder">Looking…</p></div>'],
       ['forum', 'Forum', topicTools()],
+      ...(rm.asked ? [['rooms', 'Rooms', window.WRRooms.panel(rm)]] : []),
       ['members', 'Members', `${memberTools(found?.members ?? [], owner)}${rep.held}${t?.ok ? team(t) : ''}${tries.team}`],
       ...(c?.ok ? [['site', 'Site switches', siteTools(c.switches)]] : []),
       ...(l?.ok ? [['history', 'History', `${l.entries.length ? `<ul class="s-log">${l.entries.map(entry).join('')}</ul>${l.more ? '<button type="button" class="btn ghost" data-more>Show older</button>' : ''}` : '<p class="placeholder">Nothing yet.</p>'}${MSG}`]] : []),
@@ -314,6 +316,12 @@
       const sure = (word) => { if (d.sure) return true; d.sure = '1'; b.textContent = word; return false; };
       const run = async (job) => { b.disabled = true; const x = await job(); if (x.ok) return x; b.disabled = false; if (msg) { msg.className = 'desk-msg warn'; msg.textContent = x.error || 'Try again'; } return null; };
       if (d.alert) { b.disabled = true; alertAct(el, d.alert); return; }
+      if (d.roomDo) {
+        if (d.roomDo === 'add' || d.roomDo === 'edit') { window.WRRooms.form(rm, rm.rooms.find((x) => x.id === li?.dataset.room), again); return; }
+        if ((d.roomDo === 'close' && !sure('Really close it?')) || (d.roomDo === 'no' && !sure('Really say no?'))) return;
+        if (await run(() => api('/rooms', 'POST', { action: d.roomDo, id: li.dataset.room }))) again();
+        return;
+      }
       if (d.do === 'member') member(li.dataset.handle, again);
       else if (d.do === 'promote') { const f = el.querySelector('[data-add]'); f.elements.handle.value = li.dataset.handle; f.scrollIntoView({ block: 'center' }); f.elements.role.focus(); }
       else if (d.do === 'greet') { const go = li.querySelector('.f-about p a[href*="/forum/t/"]').href; if (await run(() => api(`/post/${li.dataset.post}`, 'PATCH', { state: 'ok' }))) location.href = go; }
@@ -361,7 +369,7 @@
     const box = me.notices ?? [];
     if (!box.length && !me.muted_until) return;
     page.insertAdjacentHTML('afterbegin', `<section class="s-notices" aria-label="Messages from the staff">${me.muted_until ? `<p><b>You’re muted until ${day(me.muted_until)}.</b> You can read, but not post.</p>` : ''}
-      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', first: 'Your first post is up', 'first-no': 'Your first post wasn’t approved', care: 'Are you OK?', tryout: 'News from the tryouts' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}${n.kind === 'tryout' ? ` <a href="${me.role === 'admin' ? '/forum/mod/#tryouts' : '/join/'}">See it</a>` : ''}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
+      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', first: 'Your first post is up', 'first-no': 'Your first post wasn’t approved', care: 'Are you OK?', tryout: 'News from the tryouts', room: 'About the room you suggested' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}${n.kind === 'tryout' ? ` <a href="${me.role === 'admin' ? '/forum/mod/#tryouts' : '/join/'}">See it</a>` : ''}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
     page.querySelector('.s-notices').addEventListener('click', async (ev) => {
       const d = ev.target.closest('button')?.closest('[data-notice]');
       if (!d) return;

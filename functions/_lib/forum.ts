@@ -10,12 +10,10 @@ import { overLimit } from './pictures';
 import { waiting } from './ref';
 import { switches } from './switches';
 import { isMod, outranks } from './staff';
-import ROOMS from './rooms.json';
 
-export { ROOMS, isMod };
-export const MATCH_ROOM = 'matches';
+export { isMod };
+export { MATCH_ROOM } from './rooms';
 export const PAGE = 25;
-export const isRoom = (id: unknown): id is string => ROOMS.some((r) => r.id === id);
 
 /** One line of plain text, or null when it's too short or too long. */
 export function line(v: unknown, min: number, max: number) {
@@ -63,18 +61,18 @@ export async function mayPost(env: Env, me: Member, body: string, { thread = fal
 export const BY_REF = "EXISTS(SELECT 1 FROM staff_log g WHERE g.post = p.id AND g.action IN ('ref-draw', 'ref-belts'))";
 export const THE_REF = { name: 'The Ref', avatar: 'preset:the-ref', bot: true };
 const byRef = (id: string | null) => /^(draw|belts)-/.test(id ?? '');
-export const THREAD_SQL = `SELECT t.id, t.room, t.match_id, t.title, t.spoiler, t.pinned, t.locked, t.hidden, t.posts, t.views, t.created, t.last_post,
+export const THREAD_SQL = `SELECT t.id, t.room, (SELECT r.name FROM forum_rooms r WHERE r.id = t.room) AS room_name, t.match_id, t.title, t.spoiler, t.pinned, t.locked, t.hidden, t.posts, t.views, t.created, t.last_post,
     m.handle, m.display_name, m.avatar, m.role, m.played_by AS player,
     (SELECT COALESCE(NULLIF(l.display_name, ''), l.handle, 'The Ref') FROM forum_posts p LEFT JOIN members l ON l.id = p.author WHERE p.thread = t.id AND p.state = 'ok' AND (l.id IS NOT NULL OR ${BY_REF}) ORDER BY p.id DESC LIMIT 1) AS last_by
   FROM forum_threads t LEFT JOIN members m ON m.id = t.author`;
-interface ThreadRow { id: number; room: string; match_id: string | null; title: string; spoiler: number; pinned: number; locked: number; hidden: number; posts: number; views: number; created: number; last_post: number; handle: string | null; display_name: string | null; avatar: string | null; last_by: string | null; role?: string | null; player?: string | null; seen?: number | null }
+interface ThreadRow { id: number; room: string; room_name: string | null; match_id: string | null; title: string; spoiler: number; pinned: number; locked: number; hidden: number; posts: number; views: number; created: number; last_post: number; handle: string | null; display_name: string | null; avatar: string | null; last_by: string | null; role?: string | null; player?: string | null; seen?: number | null }
 const person = (r: { handle: string | null; display_name: string | null; avatar: string | null; role?: string | null; player?: string | null; online?: number }) => {
   if (!r.handle) return null;
   const staff = staffTag(r.role, r.player);
   return { handle: r.handle, name: r.display_name || r.handle, avatar: r.avatar, ...(staff && { staff }), ...(r.online && { online: true }) };
 };
 export const threadOut = (t: ThreadRow) => ({
-  id: t.id, room: t.room, match: byRef(t.match_id) ? null : t.match_id, title: t.title, spoiler: !!t.spoiler, pinned: !!t.pinned, locked: !!t.locked, hidden: !!t.hidden,
+  id: t.id, room: t.room, room_name: t.room_name, match: byRef(t.match_id) ? null : t.match_id, title: t.title, spoiler: !!t.spoiler, pinned: !!t.pinned, locked: !!t.locked, hidden: !!t.hidden,
   posts: t.posts, views: t.views, created: t.created, last_post: t.last_post, last_by: t.last_by, author: byRef(t.match_id) ? THE_REF : person(t),
   ...(t.seen === undefined || t.seen === null ? {} : { unread: Math.max(0, t.posts - t.seen) }),
 });
