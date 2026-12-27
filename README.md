@@ -125,7 +125,7 @@ Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides 
 - `results`: only after the show has aired, always behind the spoiler button.
 - Set `checked` to the day you checked. No rumors here, no taped results.
 - **Rumor mill** (on `/now/` only): `src/data/rumors.json`. Each one names who reported it, how firm it is (`Well sourced`, `Reporters disagree`, `One report`) and what nobody knows yet. Repeats of the same report don't count as a second source, nothing from unaired tapings goes in, and the owner approves every one by merging. When it is settled, delete it here and write a news story.
-- **Coming up bot:** adds verified WWE and AEW dates by itself, to `src/data/shows-auto.json`, and asks about the rest in an issue. Its rules: [docs/coming-up-bot.md](docs/coming-up-bot.md). Try it with `node scripts/update-shows.mjs` (changes nothing).
+- **Coming up bot:** adds verified dates by itself (WWE, AEW, AAA, ROH, New Japan, House of Glory), to `src/data/shows-auto.json`, and asks about the rest in an issue. Its rules: [docs/coming-up-bot.md](docs/coming-up-bot.md). Try it with `node scripts/update-shows.mjs` (changes nothing).
 
 ## Title history (`/titles/`)
 
@@ -136,7 +136,7 @@ Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides 
 - `FIX` in the script corrects a date Wikipedia has wrong, once checked on the promotion's own site.
 - **No spoilers:** the script leaves out future dates and any change from the last 45 days that `champions.json` does not confirm. Only add a taped change to `champions.json` once it has aired.
 - Belts are pictures of the real ones (owner's decision, 2026-12-24), mostly from Wikipedia under **fair use**: one small picture per title, credited to the promotion, background changed, never used in the logo, share images or anything for sale. `src/data/title-belts.json` holds the owner and source; only set `license` when the picture is really free. Tools: `scripts/fetch_title_belts.py`, then `brand/tools/cut_title_belts.py [title-id ...]` (needs OpenCV: `uv run --no-project --with opencv-python-headless --with pillow --with numpy python ...`). If an owner asks, delete the entry and its `public/titles/<id>.webp`; the page then shows the title's name.
-- The WRW belt on `/titles/` is our own design: `brand/tools/wrw_belt/` (sculpt, then a Blender render).
+- The eleven WRW belts (`public/board/belts/`) are our own designs, picked by the owner on 2026-12-26. `brand/tools/wrw_belt/` holds the first set's builder; the final builder and every mockup are in `brand/title-belts/`, which stays out of git.
 - Photos of champions: add to `src/data/title-photo-picks.json`, run `node scripts/fetch-title-photos.mjs`, and look at every photo.
 - Names link to a profile only on an exact match (`ALIAS` in `src/lib/titles.ts` holds old ring names). Every reign on record is listed, including those of people we do not profile.
 

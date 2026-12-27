@@ -2,7 +2,7 @@
 // The "Coming up" bot. The rules it follows are in docs/coming-up-bot.md.
 //
 //   node scripts/update-shows.mjs            # look, report, change nothing
-//   node scripts/update-shows.mjs --write    # also save verified WWE and AEW shows
+//   node scripts/update-shows.mjs --write    # also save the verified shows
 //
 // It only ever writes src/data/shows-auto.json. Dates written by hand
 // (src/data/happening.json) win, and anything it is unsure about goes to the owner.
@@ -15,15 +15,21 @@ const WWE = 'https://www.wwe.com';
 const HOG = 'https://www.tickettailor.com';
 const NJPW = 'https://app.njpw1972.com/series';
 const DAY = 86_400_000;
-const MAX_NEW = 6; // more new shows than this in one day is not normal
+const MAX_NEW = 6; // more new shows than this from one promotion in one day is not normal
 const MAX_AHEAD = 400; // days
 
 /** Promotions the bot may publish without asking, and the only addresses it accepts for them. */
-const TRUSTED = { aew: /^https:\/\/www\.allelitewrestling\.com\/events\/\d+$/, wwe: /^https:\/\/www\.wwe\.com\/event\/[a-z0-9-]+$/ };
-/** Promotions whose dates need the owner's tick, and where their pages live. */
-const ON_REQUEST = { mlw: 'https://mlw.com/', nwa: 'https://www.nationalwrestlingalliance.com/', hog: `${HOG}/events/houseofglorywrestling/`, tna: 'https://tnawrestling.com/events/', njpw: 'https://www.njpw1972.com/' };
+const AEW_PAGE = /^https:\/\/www\.allelitewrestling\.com\/events\/\d+$/, WWE_PAGE = /^https:\/\/www\.wwe\.com\/event\/[a-z0-9-]+$/;
+const TRUSTED = {
+  aew: AEW_PAGE, roh: AEW_PAGE, // AEW owns ROH and lists its shows
+  wwe: WWE_PAGE, aaa: WWE_PAGE, // WWE owns AAA and lists its shows
+  njpw: /^https:\/\/www\.njpw1972\.com\/tornament\/\d+$/,
+  hog: /^https:\/\/www\.tickettailor\.com\/events\/houseofglorywrestling\/\d+$/,
+};
+/** Promotions whose dates need the owner's tick (they tape weeks ahead), and where their pages live. */
+const ON_REQUEST = { mlw: 'https://mlw.com/', nwa: 'https://www.nationalwrestlingalliance.com/', tna: 'https://tnawrestling.com/events/' };
 const WWE_BIG = /^(WrestleMania|Royal Rumble|Elimination Chamber|Backlash|SummerSlam|Survivor Series|Money in the Bank|Saturday Night’s Main Event|Clash in |Night of Champions|Wrestlepalooza|Crown Jewel|Bad Blood|King (and Queen )?of the Ring|Evolution|Worlds Collide|(NXT )?(Stand & Deliver|Deadline|Vengeance Day|Battleground|No Mercy|The Great American Bash|Halloween Havoc))\b/;
-const NOT_A_SHOW = /ticket|package|presale|pre-sale|meet (&|and) greet|signing|fan ?fest|experience|live tour|road to|on location|watch party|press conference/i;
+const NOT_A_SHOW = /ticket|package|presale|pre-sale|meet (&|and) greet|signing|fan ?fest|experience|live tour|road to|on location|watch party|press conference|\btapings?\b/i;
 const OFF = /cancel|postpon|reschedul|moved|\bTB[AD]\b/i;
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -54,17 +60,26 @@ const nextDate = (s, today) => {
 };
 const enough = (shows, url) => { if (!shows.length) throw new Error(`No shows found on ${url}. The page has probably changed.`); return shows; };
 
+/** ROH shows are on AEW's own events page. */
+const company = (name) => (/^(ROH|Ring of Honor)\b/i.test(name) ? { promotion: 'roh', name: name.replace(/^(ROH|Ring of Honor):? /i, '') } : { promotion: 'aew', name: name.replace(/^AEW:? /, '') });
+
 export function aewList(html) {
   return enough([...html.matchAll(/class="events-card__date"[^>]*>([^<]+)<\/time>.*?<a href="(\/events\/\d+)" class="events-card__title-link"[^>]*>([^<]+)<\/a>.*?class="events-location__venue"[^>]*>([^<]*)<\/span>([^<]*)</gs)]
-    .map(([, date, path, name, venue, city]) => ({ promotion: 'aew', name: text(name).replace(/^AEW:? /, ''), date: printed(date), place: `${text(venue)}, ${text(city)}`, source: AEW + path })), `${AEW}/events`);
+    .map(([, date, path, name, venue, city]) => ({ ...company(text(name)), date: printed(date), place: `${text(venue)}, ${text(city)}`, source: AEW + path })), `${AEW}/events`);
 }
 export function aewPage(html) {
   const m = /class="[^"]*event__title[^"]*"[^>]*>(.*?)<\/h1>.*?class="event__date"[^>]*>([^<]+)<.*?class="events-location__venue"[^>]*>([^<]*)<\/span>([^<]*)</s.exec(html);
-  return m ? { name: text(m[1]).replace(/^AEW:? /, ''), date: printed(m[2]), place: `${text(m[3])}, ${text(m[4])}` } : undefined;
+  return m ? { name: company(text(m[1])).name, date: printed(m[2]), place: `${text(m[3])}, ${text(m[4])}` } : undefined;
 }
 export function wweList(html, today) {
   return enough([...html.matchAll(/<a href="(\/event\/[^"]+)" class="event-link">.*?le-card-meta-title">([^<]+)<.*?le-card-meta-date">([^<]+)<.*?le-card-meta-venue">([^<]+)</gs)]
     .map(([, path, name, date, place]) => ({ promotion: 'wwe', name: text(name), date: nextDate(text(date), today), place: text(place), source: WWE + path })), `${WWE}/events`);
+}
+/** AAA's arena shows, from the full list on WWE's page. The day comes from each show's own page. */
+export function aaaList(html) {
+  const rows = new Map([...html.matchAll(/events-search-results--title"><a href="(\/event\/[^"]+)"[^>]*>([^<]*\bAAA\b[^<]*)<.*?<p>([^<]+)<\/p>.*?<time [^>]*>[^<]*<\/time>\s*\|\s*([^<]+)</gs)]
+    .map(([, path, name, city, venue]) => [path, { promotion: 'aaa', name: text(name).replace(/^AAA /, ''), place: `${text(venue)}, ${text(city)}`, source: WWE + path }]));
+  return [...rows.values()].filter((s) => !/live tour/i.test(s.name));
 }
 export function wwePage(html, today) {
   const m = /content--date--day">.*?>([^<]+)<\/time>.*?content--date--venue">([^<]+)<.*?content--date--location">([^<]+)</s.exec(html);
@@ -86,6 +101,10 @@ export function hogList(html) {
   return [...html.matchAll(/href="([^"]+)" class="event__link">([^<]+)<.*?event-meta__date">(.*?)<span class="event-meta__location">(.*?)<\/span>/gs)]
     .map(([, path, name, when, place]) => ({ promotion: 'hog', name: text(name), date: printed(text(when).replace(/^\w+ /, '').replace(/ ,/, '')), place: text(place).replace(/, \d{5}$/, ''), source: HOG + text(path) }));
 }
+export function hogPage(html, show) {
+  const words = text(html), date = printed(words.replace(/ ,/g, ',').replace(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) /g, ''));
+  return date === show.date && words.includes(show.place) ? { date, place: show.place } : undefined;
+}
 export function tnaList(html) {
   const slugs = new Set([...html.matchAll(/https:\/\/tnawrestling\.com\/events\/([a-z0-9-]+-[a-z]+-\d{1,2}-20\d\d)"/gi)].map((m) => m[1]));
   return [...slugs].filter((s) => !/impact/i.test(s)).map((s) => {
@@ -95,13 +114,16 @@ export function tnaList(html) {
 }
 export function njpwShow(schedule, post) {
   const t = schedule.tournaments[0];
-  return { promotion: 'njpw', name: text(post.series_title), date: t.event_start_date.slice(0, 10), place: text(t.venue?.stadium_name ?? ''), source: `https://www.njpw1972.com/tornament/${t.post_id}` };
+  const place = text((t.venue?.stadium_name ?? '').normalize('NFKC').replace(/(\S)\(/g, '$1 (')), second = String(post.event_start_date).replace(/^(\d{4})(\d\d)(\d\d)$/, '$1-$2-$3');
+  // The show and its series are two records; both have to give the same day.
+  return { promotion: 'njpw', name: text(post.series_title), date: t.event_start_date.slice(0, 10), place, source: `https://www.njpw1972.com/tornament/${t.post_id}`, page: { date: second, place } };
 }
 
 /** Pay-per-views and named specials. Weekly TV is named after its city; house shows and ticket offers are left out. */
 export function isBigShow({ promotion, name, place }) {
   if (NOT_A_SHOW.test(name)) return false;
   if (promotion === 'wwe') return WWE_BIG.test(name);
+  if (promotion !== 'aew') return true;
   const weekly = /^(?:Dynamite|Collision|Rampage)(?:\/\w+)?(?:: (.+))?$/.exec(name);
   return !weekly || Boolean(weekly[1] && !place.toLowerCase().includes(weekly[1].toLowerCase()));
 }
@@ -146,15 +168,16 @@ export function decide({ found, auto, hand, today, skipped = [], approved = new 
       if (known) shows.push(show); else fresh.push(show);
     }
   }
-  if (fresh.length > MAX_NEW) ask.push(...fresh.map((s) => ({ ...s, why: `${fresh.length} new shows in one day is not normal` })));
-  else shows.push(...fresh);
+  const from = (s) => fresh.filter((f) => f.promotion === s.promotion).length, added = fresh.filter((s) => from(s) <= MAX_NEW);
+  shows.push(...added);
+  ask.push(...fresh.filter((s) => from(s) > MAX_NEW).map((s) => ({ ...s, why: `${from(s)} new shows in one day is not normal` })));
   for (const k of keep.filter((s) => !shows.some((x) => x.source === s.source))) {
     if (hand.some((h) => h.promotion === k.promotion && h.date === k.date)) continue; // now written by hand
     shows.push(k);
     if (!found.some((f) => f.source === k.source) && !skipped.includes(k.promotion) && time(k.date) > time(today) + DAY) ask.push({ ...k, why: 'it is on our site, but no longer on the official list' });
   }
   shows.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-  return { shows, ask, added: fresh.length > MAX_NEW ? [] : fresh.map((s) => s.name), changed: JSON.stringify(shows) !== JSON.stringify(auto) };
+  return { shows, ask, added: added.map((s) => s.name), changed: JSON.stringify(shows) !== JSON.stringify(auto) };
 }
 
 /** One line per question, leaving out the ones already in an earlier issue. */
@@ -178,27 +201,32 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const hand = JSON.parse(readFileSync('src/data/happening.json', 'utf8')).shows, { shows: auto } = JSON.parse(readFileSync(AUTO, 'utf8'));
   const found = [], skipped = [], broken = [];
-  const look = async (id, find) => {
+  const look = async (id, find, also = []) => {
     try { found.push(...await find()); }
-    catch (error) { skipped.push(id); broken.push({ promotion: id, date: today.slice(0, 7), name: 'Schedule page', place: 'whole page', why: 'it could not be read, so nothing was changed', source: '' }); console.error(`${id}: ${error.message}`); }
+    catch (error) { skipped.push(id, ...also); broken.push({ promotion: id, date: today.slice(0, 7), name: 'Schedule page', place: 'whole page', why: 'it could not be read, so nothing was changed', source: '' }); console.error(`${id}: ${error.message}`); }
   };
   // Big shows get a second look on their own page, unless they are already written by hand.
   const checked = async (list, read) => {
-    for (const s of list) if (!hand.some((h) => h.promotion === s.promotion && h.date === s.date)) s.page = read(await get(s.source).catch(() => ''));
+    for (const s of list) if (!hand.some((h) => h.promotion === s.promotion && h.date === s.date)) s.page = read(await get(s.source).catch(() => ''), s);
     return list;
   };
-  await look('aew', async () => checked(aewList(await get(`${AEW}/events`)).filter(isBigShow), aewPage));
-  await look('wwe', async () => checked(wweList(await get(`${WWE}/events`), today).filter(isBigShow), (html) => wwePage(html, today)));
+  await look('aew', async () => checked(aewList(await get(`${AEW}/events`)).filter(isBigShow), aewPage), ['roh']);
+  await look('wwe', async () => {
+    const html = await get(`${WWE}/events`), read = (page) => wwePage(page, today);
+    const aaa = await checked(aaaList(html), read);
+    for (const s of aaa) s.date = s.page?.date;
+    return [...await checked(wweList(html, today).filter(isBigShow), read), ...aaa.filter((s) => s.date)];
+  }, ['aaa']);
   await look('mlw', async () => mlwList(await get('https://mlw.com/category/upcoming-events/')));
   await look('nwa', async () => nwaList(await get('https://www.nationalwrestlingalliance.com/blog-feed.xml')));
-  await look('hog', async () => hogList(await get(`${HOG}/events/houseofglorywrestling`)));
+  await look('hog', async () => checked(hogList(await get(`${HOG}/events/houseofglorywrestling`)), hogPage));
   await look('tna', async () => tnaList(await get('https://tnawrestling.com/events')));
   await look('njpw', async () => {
     const list = [], first = JSON.parse(await get(`${NJPW}/tournaments/schedule/pagination/1.json`));
     const posts = [...first.posts];
     for (let page = 2; page <= Math.min(first.AllCount, 4); page += 1) posts.push(...JSON.parse(await get(`${NJPW}/tournaments/schedule/pagination/${page}.json`)).posts);
     for (const { post_id: id } of posts) list.push(njpwShow(JSON.parse(await get(`${NJPW}/tournaments/schedule/list/${Number(id)}.json`)), JSON.parse(await get(`${NJPW}/posts/${Number(id)}.json`))));
-    return list.filter((s) => !NOT_A_SHOW.test(s.name)); // tour stops and press conferences
+    return list.filter(isBigShow); // no tour stops or press conferences
   });
 
   const issues = process.env.EARLIER && existsSync(process.env.EARLIER) ? JSON.parse(readFileSync(process.env.EARLIER, 'utf8')) : [];

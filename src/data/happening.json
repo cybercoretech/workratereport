@@ -439,6 +439,14 @@
    "source": "https://www.allelitewrestling.com/events/37"
   },
   {
+   "id": "guerra-de-titanes-2027",
+   "date": "2027-01-02",
+   "promotion": "aaa",
+   "name": "Guerra de Titanes",
+   "place": "Arena GNP Seguros, Acapulco, Mexico",
+   "source": "https://www.wwe.com/event/aaa-lucha-libre-worldwide-6"
+  },
+  {
    "id": "new-year-dream-2027",
    "date": "2027-01-03",
    "promotion": "stardom",
@@ -496,6 +504,14 @@
    "place": "Curtis Culwell Center, Dallas area",
    "watch": "TNA+ and AMC",
    "source": "https://tnawrestling.com/events/"
+  },
+  {
+   "id": "smackdown-x-aaa-2027",
+   "date": "2027-02-05",
+   "promotion": "aaa",
+   "name": "SmackDown x AAA: Road to Rey de Reyes",
+   "place": "Desert Diamond Arena, Glendale, Arizona",
+   "source": "https://www.wwe.com/event/smackdown-x-aaa-road-to-rey-de-reyes"
   },
   {
    "id": "royal-rumble-2027",

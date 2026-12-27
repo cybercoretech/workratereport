@@ -39,6 +39,7 @@ test('a match reads like a topic: tape, ratings, review by Darkstar, then the re
     const order = ['id="tape"', 'id="ratings"', 'id="review"', 'id="discuss"'].map(at);
     assert.deepEqual(order, [...order].sort((a, b) => a - b), p);
     assert.match(h.slice(at('class="f-post m-review"'), at('id="discuss"')), /Darkstar/, p);
+    assert.match(h.slice(at('class="f-post m-review"'), at('id="discuss"')), /src="\/avatars\/darkstar\.webp"/, p);
     at('data-fan-rating'); at('data-match-thread'); at('class="facts"');
   }
 });

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { aewList, aewPage, approvals, decide, hogList, isBigShow, mlwList, njpwShow, nwaList, questions, tnaList, wweList, wwePage } from '../scripts/update-shows.mjs';
+import { aaaList, aewList, aewPage, approvals, decide, hogList, hogPage, isBigShow, mlwList, njpwShow, nwaList, questions, tnaList, wweList, wwePage } from '../scripts/update-shows.mjs';
 
 const TODAY = '2026-12-26';
 const read = (f) => readFileSync(f, 'utf8');
@@ -82,7 +82,7 @@ test('anything that does not check out waits for the owner', () => {
   }
 });
 
-test('too many new shows at once publishes none of them', () => {
+test('too many new shows at once from one promotion publishes none of them', () => {
   const found = Array.from({ length: 7 }, (_, i) => ({ ...dynasty, name: `Special ${i}`, date: `2027-03-0${i + 1}`, source: `https://www.allelitewrestling.com/events/${50 + i}`, page: { date: `2027-03-0${i + 1}`, place: dynasty.place } }));
   const { shows, ask } = run({ found });
   assert.deepEqual(shows, []);
@@ -122,7 +122,7 @@ test('nothing new means nothing to publish', () => {
   assert.equal(run({ auto }).changed, false);
 });
 
-test('MLW, NWA and House of Glory dates are found, for the owner to approve', () => {
+test('MLW, NWA and House of Glory dates are found', () => {
   const mlw = mlwList('<article id="post-1"><a href="https://mlw.com/2026/09/30/atlanta-february-20/" rel="bookmark">Atlanta</a><p>Date: February 20, 2027 Venue: Center Stage City: Atlanta, GA Bell Time: 7:00pm ET</p></article>');
   assert.deepEqual(mlw, [{ promotion: 'mlw', name: 'MLW in Atlanta', date: '2027-02-20', place: 'Center Stage, Atlanta, GA', source: 'https://mlw.com/2026/09/30/atlanta-february-20/' }]);
   const nwa = nwaList('<item><title><![CDATA[NWA POWERRR December 19th Recap!]]></title><link>https://www.nationalwrestlingalliance.com/post/recap</link></item><item><title><![CDATA[NWA Returns to Tampa, FL for NWA POWERRR LIVE! February 27th, 2027!]]></title><link>https://www.nationalwrestlingalliance.com/post/tampa</link></item>');
@@ -131,9 +131,33 @@ test('MLW, NWA and House of Glory dates are found, for the owner to approve', ()
   assert.deepEqual(hog, [{ promotion: 'hog', name: 'Repentance - Chicago', date: '2027-01-15', place: 'Logan Square Auditorium', source: 'https://www.tickettailor.com/events/houseofglorywrestling/2485046' }]);
 });
 
-test('New Japan and TNA dates are found, for the owner to approve', () => {
-  const njpw = njpwShow({ tournaments: [{ post_id: 676981, event_start_date: '2027-01-05T00:00:00+09:00', venue: { stadium_name: 'EBARA WAVE ARENA Ota ' } }] }, { series_title: 'NEW YEAR DASH!!' });
-  assert.deepEqual(njpw, { promotion: 'njpw', name: 'NEW YEAR DASH!!', date: '2027-01-05', place: 'EBARA WAVE ARENA Ota', source: 'https://www.njpw1972.com/tornament/676981' });
+test('New Japan and House of Glory publish by themselves, checked twice like the rest', () => {
+  const njpw = njpwShow({ tournaments: [{ post_id: 676981, event_start_date: '2027-01-05T00:00:00+09:00', venue: { stadium_name: 'EBARA WAVE ARENA Ota（City Gym） ' } }] }, { series_title: 'NEW YEAR DASH!!', event_start_date: '20270105' });
+  assert.deepEqual(njpw, { promotion: 'njpw', name: 'NEW YEAR DASH!!', date: '2027-01-05', place: 'EBARA WAVE ARENA Ota (City Gym)', source: 'https://www.njpw1972.com/tornament/676981', page: { date: '2027-01-05', place: 'EBARA WAVE ARENA Ota (City Gym)' } });
+  assert.deepEqual(run({ found: [njpw] }).added, ['NEW YEAR DASH!!']);
+  assert.deepEqual(run({ found: [{ ...njpw, page: { ...njpw.page, date: '2027-01-06' } }] }).shows, []);
+  assert.ok(!isBigShow({ ...njpw, name: 'Road to THE NEW BEGINNING' }) && !isBigShow({ ...njpw, name: '『WRESTLE KINGDOM 21』press conference' }));
+  const hog = { promotion: 'hog', name: 'Repentance - Chicago', date: '2027-01-15', place: 'Logan Square Auditorium', source: 'https://www.tickettailor.com/events/houseofglorywrestling/2485046' };
+  const page = hogPage('<h1>Repentance</h1><span>Fri</span> <span>Jan</span> <var>15</var>, <var>2027</var> <var>8:00 PM</var> CST <p> Logan Square Auditorium, 60647 </p>', hog);
+  assert.deepEqual(run({ found: [{ ...hog, page }] }).added, ['Repentance - Chicago']);
+  assert.equal(hogPage('<p>Sat Jan 16, 2027 Logan Square Auditorium</p>', hog), undefined);
+});
+
+test('ROH shows on AEW’s site are ROH shows, and its tapings stay out', () => {
+  const [show, tv] = aewList(aewCard(90, 'ROH Supercard of Honor', 'April 9, 2027', '', 'Some Arena', 'Los Angeles, CA') + aewCard(79, 'ROH HonorClub Taping', 'January 13, 2027', '', 'WJCT Studios', 'Jacksonville, FL'));
+  assert.deepEqual([show.promotion, show.name, isBigShow(show)], ['roh', 'Supercard of Honor', true]);
+  assert.deepEqual([tv.promotion, isBigShow(tv)], ['roh', false]);
+  assert.deepEqual(run({ found: [{ ...show, page: { date: show.date, place: show.place } }] }).added, ['Supercard of Honor']);
+});
+
+test('AAA’s arena shows come from WWE’s site, without the live tour', () => {
+  const row = (slug, name, city, day, venue) => `<h2 class="events-search-results--title"><a href="/event/${slug}" hreflang="en">${name}</a></h2><p>${city}</p><p><time datetime="2027-01-17T00:00:00+00:00" class="datetime">${day}</time> | ${venue}</p>`;
+  const all = aaaList(row('aaa-lucha-libre-worldwide-7', 'AAA Lucha Libre Worldwide', 'Mexico City, MEX', '7:00 PM', 'Arena CDMX') + row('aaa-live-tour-3', 'AAA Live Tour', 'Lakeland, FL', '7:00 PM', 'RP Funding Center') + row('smackdown-x-aaa-road-to-rey-de-reyes', 'SmackDown x AAA Road to Rey de Reyes', 'Glendale, AZ', '4:30 PM', 'Desert Diamond Arena') + row('monday-night-raw-1', 'Monday Night RAW', 'Atlanta, GA', '7:30 PM', 'State Farm Arena'));
+  assert.deepEqual(all.map((s) => [s.promotion, s.name, s.place]), [['aaa', 'Lucha Libre Worldwide', 'Arena CDMX, Mexico City, MEX'], ['aaa', 'SmackDown x AAA Road to Rey de Reyes', 'Desert Diamond Arena, Glendale, AZ']]);
+  assert.equal(all[0].source, 'https://www.wwe.com/event/aaa-lucha-libre-worldwide-7');
+});
+
+test('TNA dates are found, for the owner to approve', () => {
   const link = (slug) => `<a href="https://tnawrestling.com/events/${slug}">VIEW EVENT</a>`;
   const tna = tnaList(link('genesis-2027-February-4-2027') + link('genesis-2027-February-4-2027') + link('thursday-night-impact-on-amc-february-6-2027'));
   assert.deepEqual(tna.map((s) => [s.name, s.date]), [['Genesis 2027', '2027-02-04']]);

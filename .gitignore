@@ -6,3 +6,6 @@
 .wrangler/
 dist/
 node_modules/
+
+# Title belt mockups: kept on this computer only
+brand/title-belts/
