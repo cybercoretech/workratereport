@@ -66,3 +66,10 @@ for ax in (0, 1):
     for at, wide, col, k in ((40, 120, (8, 40, 52), .62), (200, 26, (240, 120, 24), .72), (250, 26, (240, 120, 24), .72), (380, 12, (250, 214, 120), .8)):
         s_ = [slice(None)] * 2; s_[ax] = slice(at, at + wide); pl[tuple(s_)] = pl[tuple(s_)] * (1 - k) + np.array(col) * k
 Image.fromarray(pl.astype('uint8')).save(W / 'plaid.png')
+
+# What Darkstar is typing, for the lenses.
+co = Image.new('RGB', (S, 640), (7, 2, 16)); d = ImageDraw.Draw(co); f = ImageFont.truetype(str(ROOT / 'brand/fonts/Anton-Regular.ttf'), 150)
+for k, (t, y) in enumerate((('> WHOAMI', 60), ('DARKSTAR', 250))): d.text((70, y), t, font=f, fill=((150, 90, 255), (225, 200, 255))[k])
+d.rectangle((70, 470, 150, 585), fill=(170, 90, 255))
+for y in range(0, 640, 16): d.line((0, y, S, y), fill=(4, 1, 9), width=4)
+co.save(W / 'code.png')

@@ -40,7 +40,7 @@ const sides = [{ id: 'newest', title: 'Newest champions', list: held.slice(-5).r
           <div><b><Champion name={r.champion} date={r.date} /></b><a href={`/titles/${t.id}/`}>{t.name}</a><small>{s.id === 'newest' ? fmtFactDate(r.date) : `${r.days!.toLocaleString('en-US')} days`}</small></div>
         </li>)}</ul></Block>)}
         <Block id="count" title="In the books"><ul class="p-counts"><li><a href="#active">Current titles <b>{current.length}</b></a></li><li><a href="#retired">Retired titles <b>{old.length}</b></a></li></ul><p class="w-note">Champions checked {fmtFactDate(checked)}.</p></Block>
-        <Block id="more" title="See also"><ul class="p-counts"><li><a href="/current/">Current champions</a></li><li><a href="/promotions/">Promotions</a></li><li><a href="/wrestlers/">The roster</a></li><li><a href="/forum/titles/">Forum belts</a></li></ul></Block>
+        <Block id="more" title="See also"><ul class="p-counts"><li><a href="/current/">Current champions</a></li><li><a href="/promotions/">Promotions</a></li><li><a href="/wrestlers/">The roster</a></li><li><a href="/forum/titles/">WRW titles</a></li></ul></Block>
       </div>
     </div>
   </Board>

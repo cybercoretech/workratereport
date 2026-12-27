@@ -135,7 +135,7 @@ Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides 
 - `FIX` in the script corrects a date Wikipedia has wrong, once checked on the promotion's own site.
 - **No spoilers:** the script leaves out future dates and any change from the last 45 days that `champions.json` does not confirm. Only add a taped change to `champions.json` once it has aired.
 - Belts are pictures of the real ones (owner's decision, 2026-12-24), mostly from Wikipedia under **fair use**: one small picture per title, credited to the promotion, background changed, never used in the logo, share images or anything for sale. `src/data/title-belts.json` holds the owner and source; only set `license` when the picture is really free. Tools: `scripts/fetch_title_belts.py`, then `brand/tools/cut_title_belts.py [title-id ...]` (needs OpenCV: `uv run --no-project --with opencv-python-headless --with pillow --with numpy python ...`). If an owner asks, delete the entry and its `public/titles/<id>.webp`; the page then shows the title's name.
-- The WRW belt on `/titles/` is our own design: `brand/tools/wrw_belt/` (sculpt, then a Blender render).
+- The eleven WRW belts (`public/board/belts/`) are our own designs, picked by the owner on 2026-12-26. `brand/tools/wrw_belt/` holds the first set's builder; the final builder and every mockup are in `brand/title-belts/`, which stays out of git.
 - Photos of champions: add to `src/data/title-photo-picks.json`, run `node scripts/fetch-title-photos.mjs`, and look at every photo.
 - Names link to a profile only on an exact match (`ALIAS` in `src/lib/titles.ts` holds old ring names). Every reign on record is listed, including those of people we do not profile.
 
