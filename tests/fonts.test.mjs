@@ -17,5 +17,5 @@ test('no style names an old reading font on its own', () => {
 });
 test('the main weight loads early, and Inter isn’t downloaded for nothing', () => {
   const html = readFileSync('dist/index.html', 'utf8'), early = html.match(/<link rel="preload" href="(\/_astro\/barlow-500[^"]+)" as="font" type="font\/woff2" crossorigin/)?.[1];
-  assert.ok(early && existsSync(`dist${early}`)); assert.doesNotMatch(html, /family=Inter|&amp;family=Inter/); assert.match(html, /family=Anton/);
+  assert.ok(early && existsSync(`dist${early}`)); assert.doesNotMatch(html, /family=Inter|&amp;family=Inter/); assert.match(html, /<link rel="preload" href="\/_astro\/anton\.[^"]+" as="font"/);
 });

@@ -1,13 +1,15 @@
 import { fail, json, type Env } from '../../_lib/env';
 import { verifyPassword } from '../../_lib/crypto';
 import { createSession } from '../../_lib/session';
+import { sha256 } from '../../_lib/members';
 
 const WINDOW = 15 * 60;      // seconds
 const PER_IP = 5;            // failures per IP per window
 const GLOBAL = 50;           // failures from everyone per window
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  // Scrambled, so the address itself is never stored.
+  const ip = await sha256(`desk:${env.SESSION_SECRET}:${request.headers.get('cf-connecting-ip') ?? ''}`);
   const now = Math.floor(Date.now() / 1000);
   const since = now - WINDOW;
   const { mine, all } = (await env.DB.prepare(

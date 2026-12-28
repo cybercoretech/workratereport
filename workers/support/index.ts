@@ -1,5 +1,5 @@
 // Answers support@workratereport.com: passes each message to the owner's inbox, then sends one
-// automatic reply. Nothing is stored. Set up and deploy: see "Support email" in AGENT_HANDOFF.md.
+// automatic reply. Nothing is stored. Set up and deploy: see "Email Workers" in README.md.
 import { replySubject, wantsReply } from '../reply.ts';
 
 interface Env {

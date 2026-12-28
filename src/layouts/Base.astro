@@ -1,5 +1,6 @@
 ---
 import barlow from '../fonts/barlow-500.woff2?url';
+import anton from '../fonts/anton.woff2?url';
 import Clock from '../components/Clock.astro';
 import Tagline from '../components/Tagline.astro';
 import '../styles/global.css';
@@ -75,10 +76,8 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
   <link rel="icon" href="/favicon-192.png?v=purple" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href={barlow} as="font" type="font/woff2" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href={anton} as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://cybercoretech.github.io" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" />
   <style is:inline data-look set:html={css} />
   <script is:inline set:html={`window.WRLook=${picker}`} />
   <script is:inline>
@@ -232,6 +231,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
             <li><a href="/copyright/">Copyright &amp; takedowns</a></li>
             <li><a href="/credits/">Photo credits</a></li>
             <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/security/">Report a security problem</a></li>
           </ul>
         </div>
       </div>
