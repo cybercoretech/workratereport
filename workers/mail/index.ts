@@ -2,7 +2,7 @@
 //   mods@      saved in the staff's Mail tab. If that fails, forwarded to the owner instead
 //   security@  forwarded, a phone alert, and one "we got it" reply
 //   alerts@    forwarded and a phone alert. Never a reply: two machines could answer each other forever
-// Anything else pointed here is forwarded. Set up and deploy: see "Mail Worker" in AGENT_HANDOFF.md.
+// Anything else pointed here is forwarded. Set up and deploy: see "Email Workers" in README.md.
 import PostalMime from 'postal-mime';
 import type { Env as SiteEnv } from '../../functions/_lib/env';
 import { line, text } from '../../functions/_lib/forum';

@@ -178,7 +178,7 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 
 1. In [Google Cloud](https://console.cloud.google.com/auth/overview), create a project, set up the consent screen (External, app name The Workrate Report), and create an **OAuth client → Web application** with the redirect URI `https://workratereport.com/api/auth/callback`.
 2. Download its JSON and run `node scripts/configure-google.mjs <file>`. Then delete the file.
-3. Optional: make the owner admin — `echo -n '<their google sub>' | npx wrangler pages secret put ADMIN_GOOGLE_SUB --project-name workrate-report`. **It has to be a secret**: plain-text vars that `wrangler.toml`'s `[vars]` doesn't declare are dropped after the next deploy (see AGENT_HANDOFF). The role applies on the owner's next sign-in (promotion runs in the callback).
+3. Optional: make the owner admin — `echo -n '<their google sub>' | npx wrangler pages secret put ADMIN_GOOGLE_SUB --project-name workrate-report`. **It has to be a secret**: plain-text vars that `wrangler.toml`'s `[vars]` doesn't declare are dropped after the next deploy. The role applies on the owner's next sign-in (promotion runs in the callback).
 4. Redeploy.
 
 **Member pages:** each member has a banner, a top five, a Mount Rushmore, a pinned post, their belts and recent posts on `/u/<handle>/`, set up on `/account/#page`. Ranks open more of it as they post; the levels are in `functions/_lib/banners.json` and `functions/_lib/profile.ts`.
@@ -301,6 +301,31 @@ Cloudflare Pages project `workrate-report`, connected to this repo (live since 2
 | Environment | `NODE_VERSION=22` |
 
 Pushes to `main` deploy, and PRs get preview URLs. `public/_headers` sets security headers and long caching for hashed assets.
+
+### Email Workers
+
+Cloudflare doesn't deploy these two with the site.
+
+| Worker | Addresses | Secret |
+|---|---|---|
+| `workers/support` | `support@`: forward, then one reply | `SUPPORT_INBOX` |
+| `workers/mail` | `mods@` into the staff's Mail tab, `security@` forward and reply, `alerts@` forward only | `INBOX` |
+
+From the Worker's folder: `npx wrangler deploy`, then `npx wrangler secret put <SECRET>` with an address verified in Email Routing, then point the routing rules at the Worker. `workers/mail` shares code with `functions/_lib`, so deploy it again after changing `phone`, `push`, `members` or `forum` there.
+
+## 🔒 Security
+
+Found a hole? Please tell us privately: [workratereport.com/security](https://workratereport.com/security/).
+
+## ⚖️ License
+
+The **code** is [MIT](LICENSE): copy it, change it, use it in your own project. The license does not cover:
+
+- the Workrate Report and WRW name and logo
+- the title belts, characters, avatars and other artwork
+- the reviews and other writing
+- photos, which belong to the people credited beside them
+- the fonts, which have their own open licenses in `src/fonts`
 
 ## ⚖️ Content policy
 
