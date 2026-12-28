@@ -1,0 +1,23 @@
+/* The contact page */
+.c-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 20px; border: 0; }
+.c-cards label { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--b-row-2); cursor: pointer; }
+.c-cards input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.c-cards img { flex: none; border-radius: 6px; }
+.c-cards :is(b, small) { display: block; }
+.c-cards b { font: 400 19px/1.15 var(--display); letter-spacing: .02em; }
+.c-cards small { margin-top: 5px; color: var(--soft); font-size: 14px; line-height: 1.35; }
+.c-cards label:hover { border-color: var(--accent); }
+.c-cards label:has(:checked) { border-color: var(--accent-hi); background: color-mix(in oklab, var(--accent), var(--b-row-2) 78%); box-shadow: 0 0 22px color-mix(in srgb, var(--accent), transparent 70%); }
+.c-cards label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.c-form { padding: 20px; }
+.c-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.c-form .field { margin: 0 0 16px; }
+.c-form .field label { display: block; margin-bottom: 6px; font-weight: 600; }
+.c-form .field :is(input, textarea) { width: 100%; padding: 11px 12px; border: 1px solid var(--line); background: var(--b-row-2); color: var(--text); }
+.c-trap { position: absolute; left: -9999px; }
+.c-send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.c-send small, .c-note { color: var(--soft); font-size: 15px; }
+.c-send b { overflow-wrap: anywhere; }
+.c-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; margin: 0; padding: 20px; list-style: none; }
+.c-list :is(b, a) { display: block; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .c-cards { grid-template-columns: 1fr 1fr; padding: 14px; } .c-cards label { flex-direction: column; align-items: flex-start; } .c-two, .c-list { grid-template-columns: minmax(0, 1fr); } }

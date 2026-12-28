@@ -1,16 +1,39 @@
 ---
-import InfoPage from '../components/InfoPage.astro';
-import { MAIL } from '../lib/site';
-const WHO = [
-  ['Corrections, match suggestions, anything else', MAIL.contact],
-  ['Sign-in trouble or deleting your account', MAIL.support],
-  ['Forum decisions you disagree with', MAIL.mods],
-  ['A photo or video you own', MAIL.copyright],
-  ['Press, interviews and promotions', MAIL.press],
-];
+// Pick a card, write a message. The topics and their addresses are in functions/_lib/topics.json.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
+import topics from '../../functions/_lib/topics.json';
+import '../styles/contact.css';
+const list = Object.entries(topics), at = (name: string) => `${name}@workratereport.com`;
+const people = [['Darkstar, site admin and developer', 'darkstar'], ['Site accounts and admin', 'admin'], ['Questions about the site', 'about']];
+const v = createHash('sha256').update(readFileSync('public/js/contact.js')).digest('hex').slice(0, 10);
 ---
-<InfoPage title="Contact" box="Get in touch" description="How to reach The Workrate Report about a correction, a photo, a match we missed or anything else.">
-  <p>Pick the address that fits, and it gets to the right place faster. For a quick answer, try <a href="/help/">Help</a> first.</p>
-  {WHO.map(([what, mail]) => <p><strong>{what}</strong><br /><a href={`mailto:${mail}`}>{mail}</a></p>)}
-  <p><strong>Want to help build the site?</strong><br /><a href="/join/">Try out for the team</a></p>
-</InfoPage>
+<BoardPage title="Contact" description="How to reach The Workrate Report about a correction, a photo, your account, a security problem or anything else." section="/about/" trail={[['Contact']]}>
+  <form data-contact>
+    <Block id="topic" title="What is it about?">
+      <fieldset class="c-cards"><legend class="visually-hidden">Pick a topic</legend>
+        {list.map(([id, t], i) => <label><input type="radio" name="topic" value={id} data-label={t.label} data-mail={at(t.mail)} checked={!i} /><img src={`/avatars/${t.icon}.webp`} alt="" width="64" height="64" /><span><b>{t.label}</b><small>{t.note}</small></span></label>)}
+      </fieldset>
+    </Block>
+    <Block id="write" title="Say something">
+      <div class="c-form">
+        <noscript><p>The form needs JavaScript. You can use any of the email addresses below instead.</p></noscript>
+        <div class="c-two">
+          <p class="field"><label for="c-name">Your name</label><input id="c-name" name="name" required maxlength="80" autocomplete="nickname" placeholder="Name or handle" /></p>
+          <p class="field"><label for="c-email">Your email, so we can answer</label><input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" /></p>
+        </div>
+        <p class="field"><label for="c-text">Your message</label><textarea id="c-text" name="text" rows="7" required minlength="5" maxlength="5000"></textarea></p>
+        <p class="c-trap" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="website" tabindex="-1" autocomplete="off" /></p>
+        <div class="c-send"><button class="btn" type="submit">Send message</button><small>Goes to the same place as <b data-to>{at('contact')}</b></small></div>
+        <p class="desk-msg" role="status"></p>
+        <p class="c-note">We use your email only to answer you. For a quick answer, try <a href="/help/">Help</a> first.</p>
+      </div>
+    </Block>
+  </form>
+  <Block id="direct" title="Rather send an email?">
+    <ul class="c-list">{[...list.map(([, t]) => [t.label, t.mail]), ...people].map(([who, mail]) => <li><b>{who}</b><a href={`mailto:${at(mail)}`}>{at(mail)}</a></li>)}</ul>
+  </Block>
+</BoardPage>
+<script is:inline src={`/js/contact.js?v=${v}`} defer></script>

@@ -147,7 +147,7 @@
   }
 
   /* ---------- the desk ---------- */
-  const WHAT = { 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', room: 'worked on the rooms:', dream: 'ran the dream matches:', pickem: 'entered pick’em results:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', unwarn: 'took back the warning to', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
+  const WHAT = { 'mail-reply': 'answered mail about', 'mail-done': 'finished mail about', 'mail-pass': 'passed on mail about', 'mail-delete': 'deleted mail about', 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', room: 'worked on the rooms:', dream: 'ran the dream matches:', pickem: 'entered pick’em results:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', unwarn: 'took back the warning to', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
     avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-hold': 'held the first post of', setting: 'changed a switch:', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   const KIND = (x) => (x.first ? 'First post' : x.ref && x.state === 'hidden' ? 'Held post' : x.ref ? 'Check this' : 'Report');
@@ -243,6 +243,11 @@
       if (y?.ok) findTopics(el);
     }));
   }
+  /* The contact form's messages. Moderators get the forum's, the owner gets all of them. */
+  const letter = (m, owner) => `<li data-mail="${m.id}"><div class="k-letter"><b>${esc(m.label)}</b> <span class="muted">from ${m.handle ? at(m.handle) : `${esc(m.name)}, not signed in`}, ${when(m.created)}</span>${m.email ? `<p><a href="mailto:${esc(encodeURIComponent(m.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your message to The Workrate Report')}">${esc(m.email)}</a></p>` : ''}<p class="k-words">${esc(m.text)}</p>${m.reply ? `<p class="k-words"><b>Our answer:</b> ${esc(m.reply)}</p>` : ''}
+    ${m.state === 'done' ? '' : m.handle ? '<label class="field">Your answer, sent to their page on the site<textarea rows="3" maxlength="2000" data-answer></textarea></label>' : owner ? '' : '<p>They weren’t signed in, so this needs an email. Pass it to Darkstar.</p>'}<span class="desk-msg" role="status"></span></div>
+    <div class="f-send">${m.state === 'done' ? '<button type="button" class="btn ghost" data-mail-do="open">Put it back</button>' : `${m.handle ? '<button type="button" class="btn" data-mail-do="reply">Send answer</button>' : ''}<button type="button" class="btn ghost" data-mail-do="done">Done</button>${owner ? '' : '<button type="button" class="btn ghost" data-mail-do="pass">Pass to Darkstar</button>'}`}${owner ? '<button type="button" class="btn ghost" data-mail-do="delete">Delete</button>' : ''}</div></li>`;
+  const mailbox = (list, owner) => `<div data-letters>${list.length ? `<ul class="k-list">${list.map((m) => letter(m, owner)).join('')}</ul>` : '<p class="placeholder">No new mail.</p>'}</div><button type="button" class="btn ghost" data-mail-old>Show finished mail</button>`;
   /* The Live tab asks again every 20 seconds, only while it's open and the page is in front. */
   const WARN = { flood: (w) => `${at(w.handle)} wrote ${w.n} posts in ten minutes.`, rush: (w) => `${w.n} posts in the last ten minutes.`, signups: (w) => `${w.n} people signed up in the last hour.`, hidden: (w) => `The Ref hid ${w.n} posts in the last hour.` };
   let ticking;
@@ -282,11 +287,12 @@
     const r = await api('/mod');
     if (r.locked || !M.me) { el.innerHTML = `<p>${M.me ? 'Your staff tools are locked.' : 'This page is for the staff.'}</p><button type="button" class="btn" data-staff-link>Staff login</button>`; login(); return; }
     if (!r.ok) { el.innerHTML = problem(r); return; }
-    const owner = r.role === 'admin', [t, l, s, tr, c, rm, found] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, api('/rooms?manage=1'), M.json('/api/staff/find?members=')]), again = () => desk(el);
+    const owner = r.role === 'admin', [t, l, s, tr, c, rm, found, ml] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, api('/rooms?manage=1'), M.json('/api/staff/find?members='), M.json('/api/staff/mail')]), again = () => desk(el);
     if (rm.ok) ROOMS = rm.rooms;
     const rep = reports(r), tries = tr?.ok ? tryouts(tr) : { cards: '', team: '' }, count = r.reports.length + (tr?.waiting?.length ?? 0) + (rm.asked?.length ?? 0);
     const tabs = [
       ['needs', `Needs you <em${count ? '' : ' hidden'}>${count}</em>`, `<ul class="f-reports">${rep.cards}${window.WRRooms.asked(rm)}${tries.cards}</ul><p class="k-done"${count ? ' hidden' : ''}>All caught up. Nothing needs you.</p>${owner ? '<div data-updates></div>' : ''}`],
+      ...(ml?.ok ? [['mail', `Mail <em${ml.mail.length ? '' : ' hidden'}>${ml.mail.length}</em>`, mailbox(ml.mail, owner)]] : []),
       ['live', 'Live', '<div data-live><p class="placeholder">Looking…</p></div>'],
       ['forum', 'Forum', topicTools()],
       ...(rm.asked ? [['rooms', 'Rooms', window.WRRooms.panel(rm)]] : []),
@@ -316,6 +322,12 @@
       const sure = (word) => { if (d.sure) return true; d.sure = '1'; b.textContent = word; return false; };
       const run = async (job) => { b.disabled = true; const x = await job(); if (x.ok) return x; b.disabled = false; if (msg) { msg.className = 'desk-msg warn'; msg.textContent = x.error || 'Try again'; } return null; };
       if (d.alert) { b.disabled = true; alertAct(el, d.alert); return; }
+      if ('mailOld' in d) { const x = await M.json('/api/staff/mail?done=1'); if (x.ok) { b.remove(); el.querySelector('[data-letters]').insertAdjacentHTML('beforeend', `<h2>Finished</h2>${x.mail.length ? `<ul class="k-list">${x.mail.map((m) => letter(m, owner)).join('')}</ul>` : '<p class="placeholder">Nothing yet.</p>'}`); } return; }
+      if (d.mailDo) {
+        if (d.mailDo === 'delete' && !sure('Really delete it?')) return;
+        if (await run(() => M.json('/api/staff/mail', { method: 'POST', body: JSON.stringify({ action: d.mailDo, id: Number(li.dataset.mail), text: li.querySelector('[data-answer]')?.value }) }))) again();
+        return;
+      }
       if (d.roomDo) {
         if (d.roomDo === 'add' || d.roomDo === 'edit') { window.WRRooms.form(rm, rm.rooms.find((x) => x.id === li?.dataset.room), again); return; }
         if ((d.roomDo === 'close' && !sure('Really close it?')) || (d.roomDo === 'no' && !sure('Really say no?'))) return;
@@ -369,7 +381,7 @@
     const box = me.notices ?? [];
     if (!box.length && !me.muted_until) return;
     page.insertAdjacentHTML('afterbegin', `<section class="s-notices" aria-label="Messages from the staff">${me.muted_until ? `<p><b>You’re muted until ${day(me.muted_until)}.</b> You can read, but not post.</p>` : ''}
-      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', first: 'Your first post is up', 'first-no': 'Your first post wasn’t approved', care: 'Are you OK?', tryout: 'News from the tryouts', room: 'About the room you suggested' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}${n.kind === 'tryout' ? ` <a href="${me.role === 'admin' ? '/forum/mod/#tryouts' : '/join/'}">See it</a>` : ''}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
+      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', mail: 'An answer to your message', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', first: 'Your first post is up', 'first-no': 'Your first post wasn’t approved', care: 'Are you OK?', tryout: 'News from the tryouts', room: 'About the room you suggested' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}${n.kind === 'tryout' ? ` <a href="${me.role === 'admin' ? '/forum/mod/#tryouts' : '/join/'}">See it</a>` : ''}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
     page.querySelector('.s-notices').addEventListener('click', async (ev) => {
       const d = ev.target.closest('button')?.closest('[data-notice]');
       if (!d) return;

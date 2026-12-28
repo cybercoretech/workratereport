@@ -1,0 +1,10 @@
+{
+  "contact": { "label": "Say something", "note": "Corrections, match ideas, anything else", "icon": "mic", "mail": "contact" },
+  "support": { "label": "Account help", "note": "Sign-in trouble or deleting your account", "icon": "fan", "mail": "support" },
+  "mods": { "label": "Forum and mods", "note": "A decision you disagree with, or a problem", "icon": "ref", "mail": "mods" },
+  "security": { "label": "Security", "note": "Found a hole? Tell us privately", "icon": "mask", "mail": "security" },
+  "privacy": { "label": "Privacy", "note": "What we have on you, and your choices", "icon": "emblem", "mail": "privacy" },
+  "copyright": { "label": "Photos and video", "note": "You own something shown here", "icon": "belt", "mail": "copyright" },
+  "press": { "label": "Press", "note": "Interviews and promotions", "icon": "announcer", "mail": "press" },
+  "development": { "label": "Join the dev team", "note": "Want to help build the site?", "icon": "turnbuckle", "mail": "development" }
+}
