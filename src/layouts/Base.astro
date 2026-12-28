@@ -4,6 +4,7 @@ import anton from '../fonts/anton.woff2?url';
 import Clock from '../components/Clock.astro';
 import Tagline from '../components/Tagline.astro';
 import '../styles/global.css';
+import BoardStyle from '../components/BoardStyle.astro';
 import BrandMark from '../components/BrandMark.astro';
 import HeaderMenu from '../components/HeaderMenu.astro';
 import { SECTIONS, MAIL, matches } from '../lib/site';
@@ -43,6 +44,13 @@ const share = sharePicture(Astro.url.pathname);
 const og = new URL(share?.src ?? '/brand/og-card.png?v=purple', Astro.site);
 
 const latest = (await matches()).slice(0, 6);
+type Group = { label: string; href?: string; links: readonly (readonly [string, string])[]; live?: string };
+const FOOT: Group[] = [
+  ...SECTIONS.filter((s) => ['/matches/', '/wrestlers/', '/vault/'].includes(s.href)).map((s) => ({ label: s.label, href: s.href, links: s.sub })),
+  { label: 'Latest matches', href: '/matches/all/', live: '', links: latest.map((m) => [`/matches/${m.id}/`, m.data.title] as const) },
+  { label: 'The Report', links: [['/titles/', 'Title history'], ['/dna/', 'Territory DNA'], ['/lists/', 'Lists'], ['/columns/', 'Columns'], ['/search/', 'Search'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate']] },
+  { label: 'This site', links: [['/about/', 'About'], ['/built-with/', 'Built with'], ['/join/', 'Join the team'], ['/membership/', 'Membership'], ['/support/', 'Support the site'], ['/help/', 'Help'], ['/contact/', 'Contact']] },
+];
 const isActive = (href: string) => (section ? section === href : Astro.url.pathname.startsWith(href));
 ---
 <!doctype html>
@@ -167,6 +175,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
       </ul>
     </nav>
     <div class="drawer-tools">
+      {!quiet && <BoardStyle />}
       <div class="theme-picker" data-theme-picker>
         <span class="tool-label">Theme · <span data-theme-count>…</span></span>
         <button class="theme-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="themeMenuDrawer">
@@ -203,40 +212,12 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
           <img src="/brand/wrw-logo.webp?v=purple" alt="WRW: Workrate Report Wrestling" width="740" height="342" loading="lazy" />
           <Tagline />
         </div>
-        {SECTIONS.filter((s) => ['/matches/', '/wrestlers/', '/vault/'].includes(s.href)).map((s) => (
-          <div>
-            <h4><a href={s.href}>{s.label}</a></h4>
-            <ul>{s.sub.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        {FOOT.map(({ label, href, links, live }, i) => (
+          <div class="foot-group">
+            <h4>{href ? <a href={href}>{label}</a> : label}<button class="foot-open" type="button" aria-expanded="false" aria-controls={`foot-${i}`} aria-label={`${label} links`}></button></h4>
+            <ul data-latest={live} id={`foot-${i}`}>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
           </div>
         ))}
-        <div>
-          <h4><a href="/matches/all/">Latest matches</a></h4>
-          <ul data-latest>{latest.map((m) => <li><a href={`/matches/${m.id}/`}>{m.data.title}</a></li>)}</ul>
-        </div>
-        <div>
-          <h4>The Report</h4>
-          <ul>
-            <li><a href="/titles/">Title history</a></li>
-            <li><a href="/dna/">Territory DNA</a></li>
-            <li><a href="/lists/">Lists</a></li>
-            <li><a href="/columns/">Columns</a></li>
-            <li><a href="/search/">Search</a></li>
-            <li><a href="/me-vs-meltzer/">Me vs. Meltzer</a></li>
-            <li><a href="/ratings/">How we rate</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>This site</h4>
-          <ul>
-            <li><a href="/about/">About</a></li>
-            <li><a href="/built-with/">Built with</a></li>
-            <li><a href="/join/">Join the team</a></li>
-            <li><a href="/membership/">Membership</a></li>
-            <li><a href="/support/">Support the site</a></li>
-            <li><a href="/help/">Help</a></li>
-            <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
       </div>
       <div class="footer-bar">
         <a class="footer-safe" href="/privacy/#proof"><img src="/badges/security-small.webp" width="96" height="130" alt="" loading="lazy" /><span><b>Secure and private</b>HTTPS, no ads, no tracking. See the proof.</span></a>

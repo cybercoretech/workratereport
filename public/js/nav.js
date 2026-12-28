@@ -49,5 +49,20 @@
     });
   });
 
+  // The footer's groups of links, folded on phones.
+  document.querySelectorAll('.foot-open').forEach((btn) => btn.addEventListener('click', () => {
+    btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+  }));
+
+  // Menus that run off the side of a phone: show the page you are on, and fade the edge while there is more.
+  document.querySelectorAll('.b-bar nav, .b-sub').forEach((row) => {
+    const edge = () => row.toggleAttribute('data-more', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+    const on = row.querySelector('[aria-current]');
+    if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 40;
+    row.addEventListener('scroll', edge, { passive: true });
+    new ResizeObserver(edge).observe(row);
+    edge();
+  });
+
   matchMedia("(min-width: 1180px)").addEventListener('change', () => setOpen(false));
 })();
