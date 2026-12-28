@@ -15,7 +15,7 @@
 .t-opts label:hover { border-color: var(--soft); }
 .t-opts label:has(:checked) { border-color: var(--hot); background: color-mix(in oklab, var(--panel), var(--hot) 24%); font-weight: 700; }
 .t-opts label:has(:focus-visible) { outline: 2px solid var(--hot); outline-offset: 2px; }
-.t-score { display: flex; align-items: center; gap: 20px; } .t-score > b { font: 400 92px/1 var(--display); color: var(--gold); }
+.t-score { display: flex; align-items: center; gap: 20px; } .t-score > b { font: 400 92px/1 var(--display); color: var(--accent); }
 .t-score p { margin: 0; font-size: 15px; } .t-score strong { display: block; margin-bottom: 6px; font: 400 30px/1.1 var(--display); text-transform: uppercase; }
 .t-area { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--b-row); color: var(--text); font: 16px/1.5 var(--ui); } input.t-area { min-height: 46px; }
 /* Paper stays paper in every theme, so its colors are fixed. */

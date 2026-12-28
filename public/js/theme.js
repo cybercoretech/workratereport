@@ -4,20 +4,24 @@
  *   cybergrid.json                     families → theme names
  *   themes/<family>/<name>.json        11-slot palettes
  * Signature mashups = surfaces from `base` + neons from `accent`.
- * TEN POUNDS OF GOLD is built in, so the site works with the registry offline.
+ * Our own look (src/look.json) is built in, so the site works with the registry offline.
  */
 (() => {
   const root = document.documentElement;
   const DATA = 'https://cybercoretech.github.io/data';
   const STORE = 'cybercore-theme';
-  const CACHE = 'wr-theme-palette';
-  const DEFAULT = 'ten-pounds-of-gold';
+  const CACHE = 'wr-theme-colors';
+  // Our own look comes from src/look.json, by way of the page.
+  const LOOK = window.WRLook;
+  const DEFAULT = LOOK.id;
   const BUILTIN = {
-    'ten-pounds-of-gold': { bg: '111014', white: 'f3eee3', panel: '1b1a20', line: '34313b', muted: 'a59f97',
+    [LOOK.id]: LOOK.palette,
+    'gold-classic': { bg: '111014', white: 'f3eee3', panel: '1b1a20', line: '34313b', muted: 'a59f97',
       orange: 'd4a537', red: 'c8102e', cyan: '3f7fd9', hot_pink: 'f2d27a', acid_green: '7ccf4f', purple: '8a6ad6' },
   };
   const MASHUPS = [
-    { id: 'ten-pounds-of-gold', label: 'TEN POUNDS OF GOLD', recipe: 'BRAND PALETTE' },
+    { id: LOOK.id, label: LOOK.label, recipe: LOOK.recipe },
+    { id: 'gold-classic', label: 'TEN POUNDS OF GOLD', recipe: 'THE FIRST LOOK' },
     { id: 'starrcade-neon', label: 'STARRCADE NEON', base: 'cyberdyne-steel', accent: 'synthwave-sunset' },
     { id: 'wargames-steel', label: 'WARGAMES STEEL', base: 'blackbox-industrial', accent: 'cyberdyne-t800' },
     { id: 'nitro-nights', label: 'NITRO NIGHTS', base: 'neosynth-core', accent: 'cyberpunk-neon' },
@@ -27,9 +31,7 @@
     { id: 'attitude', label: 'ATTITUDE', base: 'demon', accent: 'cyberdyne-judgment' },
   ];
   // Registry slot → site variable (BLUEPRINT §12.3)
-  const VARS = { bg: '--ink', white: '--canvas', panel: '--panel', line: '--line', muted: '--muted',
-    orange: '--gold', red: '--red', cyan: '--blue', hot_pink: '--hot', acid_green: '--acid', purple: '--purple',
-    red_text: '--red-text', cyan_text: '--blue-text', red_plate: '--red-plate' };
+  const VARS = LOOK.vars;
   const SURFACE = ['bg', 'white', 'panel', 'line', 'muted'];
   const LABELS = { mashup: 'SIGNATURE MASHUPS', 'cybercore-tech': 'CYBERCORE TECH / MASTER MIX', cyberdyne: 'CYBERDYNE',
     cyberpunk: 'CYBERPUNK', default: 'DEFAULT / CLASSICS', dystopian: 'DYSTOPIAN', neosynth: 'NEOSYNTH',

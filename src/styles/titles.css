@@ -1,5 +1,5 @@
 /* Title histories. Belts are cut-outs, lit from behind because most straps are black. */
-.belt-pic, .belt-big { background: radial-gradient(60% 66% at 50% 48%, #a97b2c 0, #5a3f1b 40%, #1d1613 80%, #141217 100%); }
+.belt-pic, .belt-big { background: radial-gradient(60% 66% at 50% 48%, #6a35c9 0, #2a1258 40%, #1d1613 80%, #141217 100%); }
 .belt-pic { border-radius: 8px; }
 .belt-none { display: grid; place-items: center; align-content: center; aspect-ratio: 720 / 380; color: #f4ead2; font: 400 26px/1.1 var(--display, Anton, sans-serif); text-align: center; text-transform: uppercase; }
 .belt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
@@ -8,8 +8,8 @@
 .belt-card span { display: grid; gap: 5px; font-family: var(--ui); }
 .belt-card b { font-size: 17px; line-height: 1.25; }
 .belt-card small { font-size: 14px; line-height: 1.4; color: var(--soft); }
-.belt-card:hover { border-color: var(--gold); }
-.belt-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.belt-card:hover { border-color: var(--accent); }
+.belt-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .pyro .belt-card img { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .pyro .belt-card:hover img { transform: scale(1.05) rotate(-1deg); }
 
@@ -17,7 +17,7 @@
 .belt-big::before { content: ''; position: absolute; inset: 0; z-index: -1; background: conic-gradient(from 155deg at 22% -12%, transparent 0 6deg, #fff3 14deg, transparent 24deg), conic-gradient(from 181deg at 78% -12%, transparent 0 6deg, #fff3 14deg, transparent 24deg); }
 .belt-big img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 14px #000b); }
 .belt-big figcaption, .belt-big small { font: 13px/1.5 var(--ui); color: #ece5d6; text-align: center; text-transform: none; }
-.belt-big a { color: #ffd98a; }
+.belt-big a { color: var(--neon-hi); }
 .belt-big.belt-none { font-size: clamp(34px, 5vw, 60px); gap: 14px; }
 .held { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 4px 34px; }
 .held a { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 10px 0; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); font-family: var(--ui); }

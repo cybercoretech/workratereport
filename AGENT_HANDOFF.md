@@ -95,7 +95,10 @@ The owner chose the **Titantron** look (arena video wall) and wants rankings to 
 - **Content collections** (`src/content.config.ts`): `matches`, `wrestlers`, `promotions` (group modern/vault/territory), `factions`, `dna`. References are checked at build time.
 - **`src/lib/site.ts`:** `SECTIONS` (drives header, drawer and footer), sort helpers, `pick()` for highlight blocks (featured first).
 - **`src/lib/ratings.ts`:** rating text/labels; `value()` for sorting (unrated = -Infinity, DUD = 0).
-- **Theme engine** `public/js/theme.js`: fetches `cybergrid.json` + palettes cross-origin, maps registry slots to site vars (orange→`--gold`, cyan→`--blue`...), caches the resolved palette in `localStorage` (`wr-theme-palette`) so the inline boot script in `Base.astro` paints it before first render.
+- **One look, one file (2026-12-27):** `src/look.json` holds the site's colors, fonts and background. `src/lib/look.ts` turns it into the `<style data-look>` block on every page, and hands the same colors to the theme picker (`window.WRLook`) and `scripts/contrast-audit.mjs`. The default theme is REST IN PURPLE (the owner's nod to '90s Undertaker). The first look is still a theme, `gold-classic`. Names: `--accent` = links and highlights, `--plate` = bars, `--neon*` = our purple on spots that stay dark in every style, `--gold*` = stars and metal only, `--live` = LIVE and warnings, `--night` = behind everything.
+- **One background:** `.stage` in `Base.astro` (`public/brand/stage.webp`, made by `brand/tools/stage.py`), with `public/js/lights.js` on top. Pages never paint their own. `quiet` on `<Base>` dims it and turns the lights off (tributes).
+- **Guard:** `tests/look.test.mjs` fails when a file has more typed-in colors than `tests/look-allowed.json` allows. Lower those numbers as files get cleaned up; don't raise them.
+- **Theme engine** `public/js/theme.js`: fetches `cybergrid.json` + palettes cross-origin, maps registry slots to site vars (orange→`--accent`, cyan→`--blue`...), caches the resolved palette in `localStorage` (`wr-theme-colors`) so the inline boot script in `Base.astro` paints it before first render.
 - **Desk backend** `functions/api/desk/*`: `_middleware.ts` (config check, Origin + JSON for writes, session) → `login` (PBKDF2 verify, D1 rate limit), `logout`, `session`, `match` (PUT: validate via `_lib/content.ts`, which mirrors the schema, then commit), `wrestler` (POST), `log`. The catalog of valid ids comes from the deployed `/data/catalog.json` (built by `src/pages/data/catalog.json.ts`), plus a GitHub lookup for wrestlers added since the last build.
 - **Effects** `public/js/pyro.js`: `html.pyro` gates everything; toggle key `wr-pyro`; reduced-motion removes the class; canvas only on 5-star reveal; tilt/spotlight need a fine pointer.
 - **Graphics:** inline SVGs in `src/components/brand/` are *generated* by `brand/tools/themeable.py` (fixed colors → CSS vars). Don't hand-edit them.
@@ -230,7 +233,7 @@ Picture credit: the House rules, the note after adding a picture and the formatt
 
 ## The neon board (owner's pick 2026-12-25)
 The forum look with the navbar's parts, from three mockups (A neon board, B terminal, C chrome). Shared styles only, so every page inside `Board.astro` gets it.
-- **Tokens** in `forum.css`, one set per style: `--b-line` (red/gold/blue light line), `--b-tab`, `--b-tab-text`, `--b-tab-edge`, `--b-bar`, `--b-glow`, and `--cut` (cut corners). "2003 blue" has the same shapes in its own colors.
+- **Tokens** in `forum.css`, one set per style: `--b-line` (purple and red light line), `--b-tab`, `--b-tab-text`, `--b-tab-edge`, `--b-bar`, `--b-glow`, and `--cut` (cut corners). "2003 blue" has the same shapes in its own colors.
 - Menus are slanted tabs, title bars and buttons use the display font, `.p-block` has cut corners. Buttons take their fill from `--btn` (the slanted plate is `::before`). Nothing moves by itself.
 - `tests/neon.test.mjs` holds the rules.
 - **Known, older:** the closed navbar menu (`.mega`) sticks out 3px for a moment while a window is resized to 1280px. It was there before this work.

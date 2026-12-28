@@ -1,0 +1,21 @@
+{
+  "about": "The look of the whole site. Change it here and it changes on every page. Colors are six letters and numbers, without the #.",
+  "theme": { "id": "rest-in-purple", "label": "REST IN PURPLE", "recipe": "OUR OWN COLORS" },
+  "palette": {
+    "bg": "111014", "white": "f3eee3", "panel": "1b1a20", "line": "34313b", "muted": "a59f97",
+    "orange": "a873ff", "red": "c8102e", "cyan": "3f7fd9", "hot_pink": "cfaeff", "acid_green": "7ccf4f", "purple": "8a45f5",
+    "plate": "5a1fc0"
+  },
+  "fixed": {
+    "night": "07050b", "live": "c8102e",
+    "gold": "d4a537", "gold-hi": "ffd46b", "gold-lo": "b87a10",
+    "neon": "a873ff", "neon-hi": "cfaeff", "neon-lo": "4c12ab"
+  },
+  "fonts": {
+    "display": "'Anton', 'Impact', 'Arial Narrow', sans-serif",
+    "read": "'WRW Barlow', Verdana, 'DejaVu Sans', sans-serif",
+    "prose": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+    "code": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "background": { "picture": "/brand/stage.webp", "strength": 0.62, "quiet": 0.2 }
+}
