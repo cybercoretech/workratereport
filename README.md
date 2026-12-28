@@ -121,6 +121,7 @@ Wikidata's photos are often years old, so `src/data/photo-picks.json` overrides 
 
 `/now/` and the news and dates on the main page come from `src/data/happening.json`. The owner approves every item by merging it.
 
+- `shows`: `date` is the first day. Add `ends` when a show runs longer than one day, and it stays listed through that day.
 - `news`: our own words, with `sources` (the promotion's own page, or two others). Add `teaser` when the headline gives away a result.
 - `shows`: date, place and card from the promotion's own page. `big` ones take the top spot in turn. `public/js/happening.js` takes a show down the day after its date.
 - `results`: only after the show has aired, always behind the spoiler button.

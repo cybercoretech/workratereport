@@ -28,7 +28,7 @@ test('the page shows all three parts with sources', () => {
   const h = page('/now/');
   assert.equal((h.match(/<h1/g) ?? []).length, 1);
   for (const n of data.news) { const b = block(h, 'news'); assert.ok(b.includes(n.sources[0].url), n.id); assert.ok(plain(b).includes(n.text), n.id); }
-  for (const s of data.shows) assert.ok(block(h, 'soon').includes(`data-until="${s.date}"`), s.id);
+  for (const s of data.shows) assert.ok(block(h, 'soon').includes(`data-until="${s.ends ?? s.date}"`), s.id);
   assert.match(plain(h), /Every item is checked/);
 });
 
@@ -43,6 +43,28 @@ test('shows are in date order and carry the date that takes them down', () => {
   assert.deepEqual(dates, [...dates].sort());
   const next = page('/now/').match(/data-next/g) ?? [];
   assert.equal(next.length, data.shows.filter((s) => s.big).length);
+});
+
+test('a show with more than one day stays up through its last day', () => {
+  const soon = block(page('/now/'), 'soon'), days = { 'the-collective-2027': '2027-04-10', 'wrestlemania-43': '2027-04-11', 'fantastica-mania-2027': '2027-02-27' };
+  for (const [id, last] of Object.entries(days)) {
+    const s = data.shows.find((x) => x.id === id);
+    assert.equal(s?.ends, last, id);
+    assert.ok(soon.includes(`<li data-until="${last}"><time class="n-date" datetime="${s.date}">`), `${id}: list`);
+  }
+  for (const s of data.shows.filter((x) => x.ends)) assert.ok(s.ends > s.date, s.id);
+  assert.ok(page('/now/').includes('data-next data-until="2027-04-11"'), 'next big show');
+  assert.equal((soon.match(/FANTASTICA|Fantastica/g) ?? []).length, 1, 'listed once');
+});
+
+test('the list comes down the day after the last day, and not before', () => {
+  const run = (day) => {
+    const el = { dataset: { until: '2027-04-11' }, hidden: false }, RealDate = Date;
+    const document = { querySelectorAll: (q) => (q.startsWith('li') ? [el] : []), querySelector: () => null };
+    new Function('document', 'Date', readFileSync('public/js/happening.js', 'utf8'))(document, class extends RealDate { constructor() { super(`${day}T12:00:00`); } });
+    return el.hidden;
+  };
+  assert.deepEqual(['2027-04-10', '2027-04-11', '2027-04-12'].map(run), [false, false, true]);
 });
 
 // The main page's news: the top story, then the next headlines.

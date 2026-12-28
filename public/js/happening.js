@@ -1,4 +1,4 @@
-// Takes shows down the day after they happen, and shows the next big one.
+// Takes shows down the day after their last day, and shows the next big one.
 (() => {
   const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const past = (el) => el.dataset.until < today;

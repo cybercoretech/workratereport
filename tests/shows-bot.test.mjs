@@ -225,7 +225,7 @@ test('the bot’s shows are on the page in date order, and the rules are written
   const { shows } = JSON.parse(read('src/data/shows-auto.json'));
   const h = read('dist/now/index.html'), soon = h.slice(h.indexOf('id="soon"')).split('<!--/block-->')[0];
   for (const s of shows) assert.ok(soon.includes(`href="${s.source}"`), s.id);
-  const dates = [...soon.matchAll(/data-until="([^"]+)"/g)].map((m) => m[1]);
+  const dates = [...soon.matchAll(/class="n-date" datetime="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(dates, [...dates].sort());
   assert.ok(existsSync('docs/coming-up-bot.md'));
 });

@@ -622,6 +622,16 @@
    "source": "https://www.njpw1972.com/tornament/680010"
   },
   {
+   "id": "fantastica-mania-2027",
+   "date": "2027-02-17",
+   "ends": "2027-02-27",
+   "promotion": "njpw",
+   "name": "Fantastica Mania",
+   "place": "Sendai Sunplaza Hall first, then on tour in Japan through February 27",
+   "main": "New Japan and CMLL together, ending with three nights at Korakuen Hall",
+   "source": "https://www.njpw1972.com/tornament/676536"
+  },
+  {
    "id": "mlw-atlanta-2027",
    "date": "2027-02-20",
    "promotion": "mlw",
@@ -650,6 +660,7 @@
   {
    "id": "the-collective-2027",
    "date": "2027-04-08",
+   "ends": "2027-04-10",
    "promotion": "gcw",
    "name": "The Collective",
    "place": "Ukrainian Cultural Center, Los Angeles, through April 10",
@@ -677,6 +688,7 @@
   {
    "id": "wrestlemania-43",
    "date": "2027-04-10",
+   "ends": "2027-04-11",
    "promotion": "wwe",
    "name": "WrestleMania 43",
    "place": "Riyadh, Saudi Arabia, April 10 and 11, 5 p.m. ET",
