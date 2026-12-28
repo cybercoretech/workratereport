@@ -9,8 +9,8 @@ const words = (p) => read(p).split('<main')[1].split('</main>')[0].replace(/<[^>
 
 test('the privacy page names every outside company a page load reaches', () => {
   const hosts = [...new Set([...read('about').matchAll(/<link rel="(?:preconnect|stylesheet)" href="https:\/\/([^/"]+)/g)].map((m) => m[1]))].sort();
-  assert.deepEqual(hosts, ['cybercoretech.github.io'], 'a new one? add it to the privacy page');
-  assert.match(words('privacy'), /fonts come from our own site\. Color themes load from GitHub/);
+  assert.deepEqual(hosts, [], 'a new one? add it to the privacy page');
+  assert.match(words('privacy'), /fonts and color themes come from our own site/); assert.doesNotMatch(words('privacy'), /themes load from GitHub/);
 });
 test('the sign-in counter never keeps a network address, and old counts go away', async () => {
   Object.assign(env, { GOOGLE_CLIENT_ID: 'x', GOOGLE_CLIENT_SECRET: 'y' });

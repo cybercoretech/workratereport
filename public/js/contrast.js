@@ -1,5 +1,5 @@
 /* The Workrate Report: contrast guard (WCAG 2.x).
- * Every theme (registry palettes and mashups) passes through guard()
+ * Every theme (src/look.json and src/themes.json) passes through guard()
  * before it's painted. Any text colour that's too faint on its background
  * is pushed away from the background (lighter on dark themes, darker on
  * light ones) until it meets the target ratio. Shared by /js/theme.js and
