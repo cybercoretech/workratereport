@@ -1,0 +1,61 @@
+---
+// The tools the site is made with. The story is the owner's own, word for word; don't edit it without them.
+// Company names in plain text only: Cloudflare's logo needs written permission, and nobody here sponsors or endorses us.
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
+import SiteMenu from '../components/SiteMenu.astro';
+import '../styles/trust.css';
+
+// [name, link, what it does here, why we picked it]
+const DRAWERS: [string, string, [string, string, string, string][]][] = [
+  ['Keeping it running', 'online', [
+    ['Cloudflare', 'https://www.cloudflare.com/', 'Delivers the site over HTTPS, renews its SSL certificate, handles our email and counts visits without cookies.', 'It’s fast all over the world, and it stands between us and junk traffic.'],
+    ['GitHub', 'https://github.com/cybercoretech/workratereport', 'Keeps the site’s code and runs our bots, like the one that adds upcoming shows.', 'Every change gets tested there, on Ubuntu Linux, before it goes live. Anybody can read the code.'],
+    ['Cloudflare Workers', 'https://developers.cloudflare.com/workers/', 'Runs our own code: the forum, votes, picks and sign-in. The records are in a database called D1, the pictures in R2.', 'There’s no server of ours to look after or break into. Cloudflare runs the machines, on Linux, and <a href="https://blog.cloudflare.com/porting-our-software-to-arm64/" target="_blank" rel="noopener">has said it uses Debian</a>. No Apache, no WordPress.'],
+    ['Astro', 'https://astro.build/', 'Turns our match files, bios and lists into pages.', 'The pages come out plain and light, so they open quickly on an old phone.'],
+    ['Pagefind', 'https://pagefind.app/', 'Powers the search page.', 'It searches inside your own browser, so nobody records what you look for.'],
+  ]],
+  ['Keeping it safe', 'safe', [
+    ['Google sign-in', 'https://developers.google.com/identity', 'Signs members in.', 'You already know how to use it, and we never have to hold a password.'],
+    ['SimpleWebAuthn', 'https://simplewebauthn.dev/', 'Checks the staff’s passkeys, the second step in their sign-in.', 'A passkey can’t be guessed or typed into a fake page.'],
+    ['Cloudflare Workers AI', 'https://developers.cloudflare.com/workers-ai/', 'Gives The Ref and The Manager their brains.', 'The Ref uses AI to check posts, and a person can always overrule it. The Manager only picks from answers we wrote.'],
+  ]],
+  ['Paying the bills', 'bills', [
+    ['Stripe', 'https://stripe.com/', 'Takes the money for memberships, on its own page.', 'It’s certified at the top level for card security, and there’s no setup or monthly fee. It keeps 2.9% plus 30¢ of a normal US card payment.'],
+    ['Buy Me a Coffee', 'https://buymeacoffee.com/', 'Takes tips from anybody who feels like chipping in.', 'No account needed here, and no strings.'],
+  ]],
+  ['Making it look good', 'look', [
+    ['Blender', 'https://www.blender.org/', 'Makes our belts, clay wrestlers, avatars and big pictures, in 3D.', 'It’s free, and it means our art is really ours.'],
+    ['Anton, Barlow and Source Serif 4', 'https://fonts.google.com/', 'The lettering: headlines, everyday reading, and the quiet pages.', 'They’re free to use, and we keep our own copies, so nobody else sees your visit.'],
+    ['Wikimedia Commons', 'https://commons.wikimedia.org/', 'Where most of our photos come from.', 'Photographers share their work there. We <a href="/credits/">credit every one by name</a>.'],
+    ['YouTube', 'https://www.youtube.com/', 'Plays the matches and clips.', 'The promotions upload there themselves, so we only show official video.'],
+  ]],
+  ['The assistant', 'assistant', [
+    ['Claude', 'https://claude.com/', 'Claude helped write a lot of the code and the words, and helps check facts.', 'It finds problems I hadn’t considered. Darkstar decides what goes on the site.'],
+  ]],
+];
+---
+<BoardPage title="Built with" h1={false} description="The tools behind The Workrate Report, what each one does, why we picked it, and why Darkstar uses AI." section="/about/" trail={[['Built with']]}>
+  <header class="tr-top">
+    <div><h1>Built with</h1><p class="tr-line">Every job has variables. AI helps me find them.</p><p>One fan, one toolbox. Here’s what’s in it, what each tool does and why it earned its place.</p>
+      <p class="p-btns"><a class="btn" href="#toolbox">Open the toolbox</a> <a class="btn ghost" href="/about/">About Darkstar</a></p></div>
+    <img src="/brand/wrenches.webp" width="511" height="560" alt="" fetchpriority="high" />
+  </header>
+  <Block id="why-ai" title="The right tool for the job" class="tr-story"><img src="/avatars/darkstar.webp" width="512" height="512" alt="Darkstar" loading="lazy" /><div>
+    <p>I’ve been an automotive technician my entire life. I started at 9, helping my dad change the oil on our car. I’ve been a Master Tech, and I’ve worked at chain shops, a dealership and independents.</p>
+    <p>One thing never changed: use the right tool for the job. What’s the right tool? Only you can determine that. Every situation has variables, whether you’re diagnosing a driveability issue or writing Rust code.</p>
+    <p>For me, AI is the right tool. It saves me time, finds problems I hadn’t considered, checks my code and my ideas, and helps me make better decisions. It’s an assistant. It doesn’t make my decisions, it helps me make them.</p>
+    <p class="tr-sign">Darkstar created The Workrate Report. Claude, an AI assistant made by Anthropic, helped build it.</p>
+  </div></Block>
+  <div class="i-cols">
+    <div>
+      <section class="tr-chest" aria-labelledby="toolbox">
+        <div class="tr-lid"><h2 id="toolbox">The toolbox</h2><p>Pull a drawer.</p></div>
+        {DRAWERS.map(([name, id, tools], i) => <details id={`drawer-${id}`} open={i === 0}><summary><b>{name}</b><span>{tools.length === 1 ? '1 tool' : `${tools.length} tools`}</span></summary>
+          <ul class={tools.length % 3 ? 'is-pairs' : undefined}>{tools.map(([tool, url, what, why]) => <li class="tr-tool"><h4><a href={url} target="_blank" rel="noopener">{tool}</a></h4><p>{what}</p><p set:html={why} /></li>)}</ul></details>)}
+      </section>
+      <p class="tr-small">These names belong to their owners. None of these companies sponsors or endorses this site. Darkstar’s software projects live at <a href="https://cybercoretech.net/" target="_blank" rel="noopener">Cybercore Tech</a>.</p>
+    </div>
+    <SiteMenu />
+  </div>
+</BoardPage>

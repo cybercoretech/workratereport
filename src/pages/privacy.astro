@@ -1,29 +1,123 @@
 ---
-import InfoPage from '../components/InfoPage.astro';
+// Privacy & security. Every line here must be true of the code: tests/privacy.test.mjs and tests/security.test.mjs check what they can.
+import Block from '../components/Block.astro';
+import BoardPage from '../components/BoardPage.astro';
+import SiteMenu from '../components/SiteMenu.astro';
+import '../styles/trust.css';
 import { MAIL } from '../lib/site';
+
+// Only badges for things the site really has: scripts/check-connection.mjs tests the live site every week.
+const BADGES: [string, string, string][] = [
+  ['https', 'HTTPS, always on', 'Type http:// and you’re moved to the locked address before anything loads.'],
+  ['ssl', 'SSL secured', 'Our certificate is valid, and browsers connect with TLS 1.3, the newest version. TLS 1.0 and 1.1 are refused.'],
+  ['encrypted', 'Encrypted where it’s kept', 'Cloudflare stores our records and pictures with AES-256 encryption.'],
+  ['no-tracking', 'No tracking, no ads', 'Not on any page. We only use cookies to sign you in. No tracking cookies.'],
+  ['no-passwords', 'No passwords', 'You sign in with Google. It checks your password, and we never see it.'],
+  ['no-cards', 'No card numbers', 'You pay on Stripe’s own page. We never see your card.'],
+];
+const CHECKS: [string, string, string][] = [
+  ['HTTPS', 'Every http:// address we tried sends you to https://', '<a href="http://workratereport.com/privacy/" target="_blank" rel="noopener">Try the unlocked address</a>'],
+  ['SSL certificate', 'Valid, made out to workratereport.com by Google Trust Services', '<a href="https://www.ssllabs.com/ssltest/analyze.html?d=workratereport.com" target="_blank" rel="noopener">Test it at SSL Labs</a>'],
+  ['Encryption on the way', 'TLS 1.3 and 1.2 work. TLS 1.1 and 1.0 are refused', '<a href="https://www.ssllabs.com/ssltest/analyze.html?d=workratereport.com" target="_blank" rel="noopener">Same test</a>'],
+  ['Encryption where it’s kept', 'AES-256 for our records and pictures', 'Cloudflare on <a href="https://developers.cloudflare.com/d1/reference/data-security/" target="_blank" rel="noopener">records</a> and <a href="https://developers.cloudflare.com/r2/reference/data-security/" target="_blank" rel="noopener">pictures</a>'],
+  ['Card payments', 'Stripe is audited every year at PCI Service Provider Level 1', '<a href="https://docs.stripe.com/security" target="_blank" rel="noopener">Stripe on security</a>'],
+];
+const STEPS: { id: string; title: string; steps: [string, string][]; note: string }[] = [
+  { id: 'signing-in', title: 'When you sign in', steps: [
+    ['You go to Google', 'The button takes you to Google’s own page.'],
+    ['Google checks it’s you', 'Your password stays with Google, along with any second step you use there.'],
+    ['Google tells us two things', 'Your Google account ID and your email address. That’s all we ask for.'],
+  ], note: 'So there’s no password here for anybody to steal.' },
+  { id: 'paying', title: 'When you buy a seat', steps: [
+    ['You go to Stripe', 'You pay on Stripe’s own page, not ours.'],
+    ['Stripe takes the card', 'It keeps your card number and sends your receipt.'],
+    ['Stripe tells us it’s paid', 'We get the seat, the price, the dates and Stripe’s reference numbers.'],
+  ], note: 'Stripe is audited and certified as a <a href="https://docs.stripe.com/security" target="_blank" rel="noopener">PCI Service Provider Level 1</a>, the top level in the card business.' },
+];
+const GUARDS: [string, string][] = [
+  ['No server to break into', 'We don’t run a server of our own. Our code runs inside Cloudflare’s network, and Cloudflare looks after the machines and blocks floods of junk traffic.'],
+  ['Scrambled logins', 'We store only a scrambled version of your sign-in cookie. A copy of our records wouldn’t let anybody in as you.'],
+  ['Two keys for the staff', 'The staff’s tools stay locked until a second step, like a passkey or an authenticator app.'],
+  ['Guessing gets shut out', 'Too many sign-in attempts and the door closes for a while.'],
+  ['Pictures lose their location', 'Your browser strips the camera and location details from a picture before it reaches us.'],
+  ['Somebody’s watching the door', 'The Ref checks posts and pictures as they come in, and a person can always overrule it.'],
+  ['Nothing up our sleeve', '<a href="https://github.com/cybercoretech/workratereport" target="_blank" rel="noopener">The site’s code is public</a>. Anybody can read how it works.'],
+  ['A direct line', 'Found a hole? <a href="/security/">Tell us privately</a> and Darkstar reads it.'],
+];
+const COMPANIES: [string, string, string][] = [
+  ['Cloudflare', 'Runs the site and keeps its records', 'Everything the site stores, plus your visit as it passes through'],
+  ['Google', 'Signs you in', 'That you signed in here'],
+  ['Stripe', 'Takes membership payments', 'Your card, your email address, your seat'],
+  ['YouTube', 'Plays the videos', 'Your visit, when a preview picture or video loads'],
+  ['Buy Me a Coffee', 'Takes tips', 'Only what you give them, if you follow the link'],
+];
+// [name, the short answer, the whole answer]
+const DETAILS: [string, string, [string, string, string][]][] = [
+  ['visiting', 'Just visiting', [
+    ['Browsing', 'Your settings stay in your browser', 'The site has no ads or trackers. Your theme, effects and bell settings are saved only in your own browser. Our fonts and color themes come from our own site.'],
+    ['Counting visits', 'Totals only, with no cookies', 'We use Cloudflare Web Analytics to see how many people stop by, which pages they read, which site sent them, and their country and type of device or browser. It uses no cookies, and Cloudflare says it doesn’t follow individual people. We see totals, not who you are.'],
+    ['YouTube', 'Videos load only when you press play', 'A video’s preview picture comes from YouTube. The video itself loads only when you press play, from YouTube’s privacy-enhanced player.'],
+  ]],
+  ['account', 'Your account', [
+    ['Signing in', 'An ID and an email address', 'Signing in with Google gives us your Google account ID and email address, nothing else. We never see your password. Your email stays private: it’s never shown on the site and never shared or sold. Everything public about you is what you choose: your handle, display name, avatar, bio, favorites, the ratings you give and what you post in <a href="/forum/">the forum</a>.'],
+    ['Sign-in cookie', 'It keeps you signed in, up to 90 days', 'We set one secure cookie to keep you signed in for up to 90 days. We store only a scrambled version of it, and signing out deletes it. While you’re over at Google, a second cookie holds your place. It lasts ten minutes at most. To stop break-ins, we count sign-in attempts against a scrambled version of your network address for about a day, not the address itself.'],
+    ['Your page', 'What you put on it, plus your record here', 'Your profile page shows what you put on it, plus your rank, forum titles, ratings, how many posts you’ve made and your latest forum topics. If you have a paid seat, it shows your ticket stub: the seat, its number and when you joined, never what you paid. When you look at somebody else’s page, you see your answers next to theirs. Nobody else sees that.'],
+    ['Profile visibility', 'Public, members only or private', 'You can make your profile public, members-only or private at any time from <a href="/account/">your account</a>. While it’s public, “Online now” shows beside your posts when you’re in the forum.'],
+    ['Leaving', 'One email and it’s all deleted', `To delete your account and everything attached to it, posts included, email <a href="mailto:${MAIL.support}">${MAIL.support}</a> from the address you signed in with.`],
+  ]],
+  ['forum', 'The forum', [
+    ['Forum posts and avatars', 'Anyone can read them', 'Anyone can read the forum. Your handle, name, avatar, rank and forum signature show beside your posts even if your profile is private. We note when you were last in the forum, to within five minutes, and members with a public profile are named under “Who is online”. Your browser remembers which topics you’ve read, which board style you like, and a post you haven’t finished until you send or clear it; that never leaves your device. When you delete a post, its words are erased. If you upload an avatar, your browser crops it to a small square first, and only that small copy reaches us; choosing another avatar deletes it. Pictures you add to posts are shrunk in your browser first, which drops the camera and location details. Taking a picture out of a post, or deleting the post, deletes it, and one you never post is cleared after about two days. Reports go to the moderators only, with your handle. When a post or report needs a person, an alert goes to the staff’s phones through their own browsers. It never says who wrote it or what it said.'],
+    ['Post ratings and belts', 'Totals, never who voted', 'When you rate or thank a post we keep who did it, so it counts once, but we show only the totals. Winning a forum belt is public: your name and the dates stay in that belt’s history.'],
+    ['Automatic checks', 'The Ref reads the words, not your account', 'The Ref checks the words in posts, topic titles and profiles when they’re saved, and the pictures you add to posts. It runs on Cloudflare, which also hosts this site. We send only the words you wrote or the picture itself, without your account details, and Cloudflare says it doesn’t keep them or train AI on them. What The Ref decides is kept in the staff records, and a person can always overrule it.'],
+    ['Staff records', 'What the staff did, and why', 'If the staff warn, mute or suspend you, or change one of your posts, we keep a record of what was done, when, why and by whom. If they edit a post we also keep the earlier words, until you delete that post. Only the staff can see these records.'],
+  ]],
+  ['games', 'Votes, picks and tryouts', [
+    ['Dream match votes', 'Nobody sees who you picked', 'We keep who voted so each vote counts once. Only the totals are shown, never who picked whom.'],
+    ['Pick’em picks', 'Your score is public, your picks aren’t', 'We keep your picks so we can score them. Nobody else sees who you picked. We show how each match splits, in percentages with no names, once at least five people have picked it. Your name, avatar and score show on the boards, even if your profile is private. Deleting your account takes them off.'],
+    ['Tryouts', 'Only Darkstar reads them', 'If you try out for the team, we save your score, how many times you tried and what you wrote about yourself. Only Darkstar can read it. If you’re turned down, we delete what you wrote right away and keep only the score and the date. Withdraw or leave the team and we delete all of it. Team members’ names and jobs are public on <a href="/team/">the Team page</a>.'],
+  ]],
+  ['money', 'Money', [
+    ['Memberships', 'Stripe keeps the card, we keep the seat', 'You pay on Stripe’s own page, and Stripe keeps your card, your receipts and the email address you give it. We never see your card number. We send Stripe your member number here, the seat you picked and when you agreed to the renewal. We keep Stripe’s reference numbers, your seat, its price, its status and the dates. Your badge shows next to your posts; your name goes on the <a href="/supporters/">Supporters page</a> only if you turn that on.'],
+    ['Buy Me a Coffee', 'A plain link, nothing loads here', 'The button on the <a href="/support/">support page</a> is a plain link. Nothing loads from Buy Me a Coffee until you follow it; after that, their site and their privacy policy apply. They handle the payment, and we may see the name, email address and message you give them.'],
+  ]],
+  ['writing', 'Writing to us', [
+    ['Contact form', 'Deleted after 180 days', 'We keep what you write, the name and email address you give and, if you’re signed in, your account, so we can answer. Messages about the forum are read by the moderators, who never see your email address. Darkstar reads the rest. Finished messages are deleted after 180 days, and deleting your account deletes yours. To stop floods we count messages against a scrambled version of your network address, not the address itself.'],
+    ['Emails to support', 'Straight to our own inbox', 'Mail to support@workratereport.com passes through Cloudflare to our own inbox, and an automatic reply goes back to you. The site itself keeps no copy.'],
+    ['Emails to the staff', 'Moderators aren’t shown your address', 'Mail to mods@workratereport.com is saved in the same mailbox as the contact form, with the same rules: the moderators read what you wrote but aren’t shown your address, and finished messages are deleted after 180 days. If you sign with your address, they will see that part. Mail to security@workratereport.com goes to Darkstar’s inbox, and an automatic reply tells you it arrived.'],
+    ['The Manager', 'We don’t save your questions', 'The help page’s bot runs on Cloudflare too. We send only the question you typed, to find the written answer that fits it best. We don’t save your questions. To stop one visitor using up the day’s allowance, we count questions against a scrambled version of your network address, not the address itself.'],
+  ]],
+  ['staff', 'For the staff', [
+    ['Staff logins', 'A second step, and no fingerprints kept', 'Staff accounts have a second sign-in step. For a passkey we keep only its public key, never your fingerprint or face. Failed logins to the staff’s writing desk are counted against a scrambled version of the network address, not the address itself. An authenticator app’s key is stored encrypted, and backup codes are stored scrambled so we can’t read them. Fans don’t need any of this.'],
+  ]],
+];
 ---
-<InfoPage title="Privacy" box="What we keep, and why" description="What The Workrate Report stores about members and visitors.">
-  <p><strong>Visitors.</strong> The site has no ads or trackers. Your theme, effects and bell settings are saved only in your own browser. Our fonts and color themes come from our own site.</p>
-  <p><strong>Members.</strong> Signing in with Google gives us your Google account ID and email address, nothing else. We never see your password. Your email stays private: it's never shown on the site and never shared or sold. Everything public about you is what you choose: your handle, display name, avatar, bio, favorites, the ratings you give and what you post in <a href="/forum/">the forum</a>.</p>
-  <p><strong>Forum posts and avatars.</strong> Anyone can read the forum. Your handle, name, avatar, rank and forum signature show beside your posts even if your profile is private. We note when you were last in the forum, to within five minutes, and members with a public profile are named under “Who is online”. Your browser remembers which topics you’ve read, which board style you like, and a post you haven’t finished until you send or clear it; that never leaves your device. When you delete a post, its words are erased. If you upload an avatar, your browser crops it to a small square first, and only that small copy reaches us; choosing another avatar deletes it. Pictures you add to posts are shrunk in your browser first, which drops the camera and location details. Taking a picture out of a post, or deleting the post, deletes it, and one you never post is cleared after about two days. Reports go to the moderators only, with your handle. When a post or report needs a person, an alert goes to the staff’s phones through their own browsers. It never says who wrote it or what it said.</p>
-  <p><strong>Post ratings and belts.</strong> When you rate or thank a post we keep who did it, so it counts once, but we show only the totals. Winning a forum belt is public: your name and the dates stay in that belt’s history.</p>
-  <p><strong>Dream match votes.</strong> We keep who voted so each vote counts once. Only the totals are shown, never who picked whom.</p>
-  <p><strong>Pick’em picks.</strong> We keep your picks so we can score them. Nobody else sees who you picked. We show how each match splits, in percentages with no names, once at least five people have picked it. Your name, avatar and score show on the boards, even if your profile is private. Deleting your account takes them off.</p>
-  <p><strong>Staff records.</strong> If the staff warn, mute or suspend you, or change one of your posts, we keep a record of what was done, when, why and by whom. If they edit a post we also keep the earlier words, until you delete that post. Only the staff can see these records.</p>
-  <p><strong>Automatic checks.</strong> The Ref checks the words in posts, topic titles and profiles when they’re saved, and the pictures you add to posts. It runs on Cloudflare, which also hosts this site. We send only the words you wrote or the picture itself, without your account details, and Cloudflare says it doesn’t keep them or train AI on them. What The Ref decides is kept in the staff records, and a person can always overrule it.</p>
-  <p><strong>YouTube.</strong> A video’s preview picture comes from YouTube. The video itself loads only when you press play, from YouTube’s privacy-enhanced player.</p>
-  <p><strong>Buy Me a Coffee.</strong> The button on the <a href="/support/">support page</a> is a plain link. Nothing loads from Buy Me a Coffee until you follow it; after that, their site and their privacy policy apply. They handle the payment, and we may see the name, email address and message you give them.</p>
-  <p><strong>Memberships.</strong> You pay on Stripe’s own page, and Stripe keeps your card, your receipts and the email address you give it. We never see your card number. We send Stripe your member number here, the seat you picked and when you agreed to the renewal. We keep Stripe’s reference numbers, your seat, its price, its status and the dates. Your badge shows next to your posts; your name goes on the <a href="/supporters/">Supporters page</a> only if you turn that on.</p>
-  <p><strong>Staff logins.</strong> Staff accounts have a second sign-in step. For a passkey we keep only its public key, never your fingerprint or face. Failed logins to the staff’s writing desk are counted against a scrambled version of the network address, not the address itself. An authenticator app’s key is stored encrypted, and backup codes are stored scrambled so we can’t read them. Fans don’t need any of this.</p>
-  <p><strong>Sign-in cookie.</strong> We set one secure cookie to keep you signed in for up to 90 days. We store only a scrambled version of it, and signing out deletes it. To stop break-ins, we count sign-in attempts against a scrambled version of your network address for about a day, not the address itself.</p>
-  <p><strong>Counting visits.</strong> We use Cloudflare Web Analytics to see how many people stop by, which pages they read, which site sent them, and their country and type of device or browser. It uses no cookies, and Cloudflare says it doesn’t follow individual people. We see totals, not who you are.</p>
-  <p><strong>Your page.</strong> Your profile page shows what you put on it, plus your rank, forum titles, ratings, how many posts you’ve made and your latest forum topics. If you have a paid seat, it shows your ticket stub: the seat, its number and when you joined, never what you paid. When you look at somebody else’s page, you see your answers next to theirs. Nobody else sees that.</p>
-  <p><strong>Profile visibility.</strong> You can make your profile public, members-only or private at any time from <a href="/account/">your account</a>. While it’s public, “Online now” shows beside your posts when you’re in the forum.</p>
-  <p><strong>The Manager.</strong> The help page’s bot runs on Cloudflare too. We send only the question you typed, to find the written answer that fits it best. We don’t save your questions. To stop one visitor using up the day’s allowance, we count questions against a scrambled version of your network address, not the address itself.</p>
-  <p><strong>Tryouts.</strong> If you try out for the team, we save your score, how many times you tried and what you wrote about yourself. Only Darkstar can read it. If you’re turned down, we delete what you wrote right away and keep only the score and the date. Withdraw or leave the team and we delete all of it. Team members’ names and jobs are public on <a href="/team/">the Team page</a>.</p>
-  <p><strong>Contact form.</strong> We keep what you write, the name and email address you give and, if you’re signed in, your account, so we can answer. Messages about the forum are read by the moderators, who never see your email address. Darkstar reads the rest. Finished messages are deleted after 180 days, and deleting your account deletes yours. To stop floods we count messages against a scrambled version of your network address, not the address itself.</p>
-  <p><strong>Emails to support.</strong> Mail to support@workratereport.com passes through Cloudflare to our own inbox, and an automatic reply goes back to you. The site itself keeps no copy.</p>
-  <p><strong>Emails to the staff.</strong> Mail to mods@workratereport.com is saved in the same mailbox as the contact form, with the same rules: the moderators read what you wrote but aren’t shown your address, and finished messages are deleted after 180 days. If you sign with your address, they will see that part. Mail to security@workratereport.com goes to Darkstar’s inbox, and an automatic reply tells you it arrived.</p>
-  <p><strong>Leaving.</strong> To delete your account and everything attached to it, posts included, email <a href={`mailto:${MAIL.support}`}>{MAIL.support}</a> from the address you signed in with.</p>
-  <p class="muted">Members must be 13 or older. Last updated December 27, 2026.</p>
-</InfoPage>
+<BoardPage title="Privacy & security" h1={false} description="What The Workrate Report keeps about you, who can see it, how we protect it, and how to delete it." section="/about/" trail={[['Privacy & security']]} scripts={['proof.js']}>
+  <header class="tr-top">
+    <div><h1>Privacy &amp; security</h1><p>You came here to talk wrestling, not to be followed around. We keep as little as we can, we say what it is, and you can have it deleted.</p>
+      <p class="p-btns"><a class="btn" href="#proof">See the proof</a> <a class="btn ghost" href="#details">Every detail</a> <a class="btn ghost" href="/security/">Report a security problem</a></p></div>
+    <img src="/badges/security.webp" width="464" height="626" alt="Our security badge" fetchpriority="high" />
+  </header>
+  <ul class="tr-badges">{BADGES.map(([id, head, text]) => <li><img src={`/badges/${id}.webp`} width="326" height="440" alt="" loading="lazy" /><div><b>{head}</b><span>{text}</span></div></li>)}</ul>
+  <ul class="tr-promises"><li><b>Never sold</b><span>We don’t sell or share your email address. Not to anybody.</span></li><li><b>Leave any time</b><span>Ask, and your account goes, posts included.</span></li></ul>
+  <Block id="proof" title="See the proof" class="tr-proof">
+    <div class="tr-live" data-proof hidden><h3>Your connection right now</h3><dl><div><dt>Address</dt><dd data-p="scheme"></dd></div><div><dt>Encryption</dt><dd data-p="tls"></dd></div><div><dt>Delivery</dt><dd data-p="http"></dd></div></dl><p>Cloudflare just told your browser this. We don’t save it.</p></div>
+    <table><thead><tr><th scope="col">What</th><th scope="col">What our test found</th><th scope="col">Check it yourself</th></tr></thead><tbody>{CHECKS.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-h="Found">{b}</td><td data-h="Check" set:html={c} /></tr>)}</tbody></table>
+    <p class="tr-note">Tested December 27, 2026. A robot runs the connection test again every week and tells Darkstar if anything fails. What the site runs on is on <a href="/built-with/">Built with</a>.</p>
+  </Block>
+  <div class="tr-two">{STEPS.map((s) => <Block id={s.id} title={s.title} class="tr-steps"><ol>{s.steps.map(([h, t]) => <li><b>{h}</b><span>{t}</span></li>)}</ol><p class="tr-note" set:html={s.note} /></Block>)}</div>
+  <Block id="protect" title="How we protect the site" class="tr-guard"><ul>{GUARDS.map(([h, t]) => <li><h3>{h}</h3><p set:html={t} /></li>)}</ul><p class="tr-note">No honest site can promise it will never be broken into. Keeping less means there’s less to take.</p></Block>
+  <div class="i-cols">
+    <div>
+      <Block id="details" title="Every detail" class="tr-details">
+        <p>Press a line to read the whole answer.</p>
+        {DETAILS.map(([id, head, rows]) => <><h3 id={`d-${id}`}>{head}</h3>{rows.map(([name, brief, text]) => <details><summary><b>{name}</b><span>{brief}</span></summary><p set:html={text} /></details>)}</>)}
+      </Block>
+      <Block id="companies" title="Who else is involved" class="tr-who">
+        <table><thead><tr><th scope="col">Company</th><th scope="col">What it does here</th><th scope="col">What it sees</th></tr></thead><tbody>{COMPANIES.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-h="What it does here">{b}</td><td data-h="What it sees">{c}</td></tr>)}</tbody></table>
+        <p class="tr-note">Why we picked each one is on <a href="/built-with/">Built with</a>.</p>
+      </Block>
+      <p class="tr-small">Members must be 13 or older. Last updated December 27, 2026.</p>
+    </div>
+    <SiteMenu />
+  </div>
+</BoardPage>

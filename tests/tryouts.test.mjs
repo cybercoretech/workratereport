@@ -166,7 +166,7 @@ test('the join and team pages are built, linked and honest', () => {
   for (const w of ['The Tryout', '18 or older', 'volunteer', 'Fact checker', 'Video scout', '/js/tryout.js', '/avatars/the-ref.webp']) assert.ok(join.includes(w), w);
   assert.match(page('/team/'), /data-crew/);
   for (const p of ['/', '/help/', '/about/']) assert.match(page(p), /href="\/join\/"/, p);
-  assert.match(page('/privacy/'), /Tryouts\./);
+  assert.match(page('/privacy/'), /Tryouts<[\s\S]*Only Darkstar can read it/);
   assert.match(page('/forum/mod/'), /\/js\/staff\.js/);
 });
 test('no quiz question is written in this public project', () => {

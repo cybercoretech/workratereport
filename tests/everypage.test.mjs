@@ -24,7 +24,7 @@ test('no two parts of a page share an id', () => {
   for (const [f, h] of pages) { const ids = [...h.replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), [], f); }
 });
 test('links on the converted pages lead somewhere', () => {
-  for (const f of ['about', 'contact', 'privacy', 'copyright', 'credits', 'ratings', 'current', 'promotions', 'promotions/aew', 'dna', 'dna/mjf-ric-flair', 'watch', 'watch/services', 'watch/then-and-now', 'watch/starter-paths', 'lists', 'columns', 'on-this-day', 'me-vs-meltzer'])
+  for (const f of ['about', 'contact', 'privacy', 'built-with', 'copyright', 'credits', 'ratings', 'current', 'promotions', 'promotions/aew', 'dna', 'dna/mjf-ric-flair', 'watch', 'watch/services', 'watch/then-and-now', 'watch/starter-paths', 'lists', 'columns', 'on-this-day', 'me-vs-meltzer'])
     for (const [, l] of main(`${f}/index.html`).matchAll(/href="(\/[^"#?]*)/g)) if (!/^\/forum\/r\//.test(l)) assert.ok(existsSync(`dist${l}${l.endsWith('/') ? 'index.html' : ''}`), `${f}: ${l}`);
 });
 test('On this day draws ratings as they are written, and one table', async () => {

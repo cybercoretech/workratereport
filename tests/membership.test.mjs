@@ -228,7 +228,7 @@ test('the pages say what it costs, that it renews and that nothing earned is for
   const page = html('/membership/').split('<main')[1];
   for (const words of [/\$3/, /\$5/, /\$45 a year/, /\$10/, /renews/, /Cancel/, /never sold/, /Stripe/, /Opens soon/]) assert.match(page, words);
   assert.match(html('/membership/join/'), /noindex/); assert.match(html('/membership/yours/'), /noindex/);
-  assert.match(html('/privacy/'), /Memberships\./); assert.match(html('/support/').split('<main')[1], /href="\/membership\/"/);
+  assert.match(html('/privacy/'), /Memberships<[\s\S]*Stripe’s own page/); assert.match(html('/support/').split('<main')[1], /href="\/membership\/"/);
   assert.ok(existsSync('dist/supporters/index.html'));
   // Only art we made ourselves goes on anything paid.
   const own = /^\/(avatars|sections|brand|board)\//;

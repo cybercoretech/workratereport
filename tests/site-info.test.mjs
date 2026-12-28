@@ -33,7 +33,7 @@ test('the contact page points helpers to the tryout', () => assert.match(read('c
 
 test('the privacy page says how visits are counted', () => {
   const html = readFileSync('dist/privacy/index.html', 'utf8');
-  assert.match(html, /Counting visits\./);
+  assert.match(html, /Counting visits</);
   assert.match(html, /Cloudflare Web Analytics/);
   assert.match(html, /no cookies/);
 });

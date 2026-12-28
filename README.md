@@ -272,6 +272,13 @@ cd .. && python3 -I brand/tools/themeable.py brand/svg src/components/brand
 
 Needs Python 3 with `fontTools`, plus `rsvg-convert` (librsvg).
 
+## 🔒 Privacy, security and Built with
+
+- `/privacy/` holds the promises, the badges, the proof and every detail. `/built-with/` lists the tools. Company names are plain text; their logos stay out unless their rules allow it.
+- **Badges** (`public/badges/`) are struck in 3D by `brand/tools/avatars/make_badges.py`. Only make one for something the site really has, and never copy a certification company's seal.
+- **The proof is tested.** `node scripts/check-connection.mjs` checks the live site's HTTPS redirect, certificate and TLS versions. `check-connection.yml` runs it every Monday and tells the owner's phone if anything fails.
+- The bottom bar and the fine-print pop-up are on every page, in `src/layouts/Base.astro`.
+
 ## 🎨 Themes
 
 The chooser is our own: **REST IN PURPLE** (`src/look.json`) plus the 20 themes in `src/themes.json`. They ship with the site, so nothing loads from anywhere else.
