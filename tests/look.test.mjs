@@ -38,12 +38,12 @@ test('our own look is the default, and Ten Pounds of Gold is still on the list',
   assert.equal(theme.label, 'REST IN PURPLE');
   assert.match(js, /window\.WRLook/);
   assert.ok(!js.includes(palette.orange), 'the theme picker has its own copy of our colors');
-  assert.match(js, /TEN POUNDS OF GOLD/);
+  assert.equal(JSON.parse(read('src/themes.json')).themes[0].label, 'TEN POUNDS OF GOLD');
   assert.ok(!js.includes(theme.id), 'the name lives in the settings file');
 });
 
 test('someone who still has the old default saved gets the new look', () => {
-  assert.match(read('dist/index.html'), /'ten-pounds-of-gold'[^;]*\)[^}]*removeItem/s);
+  assert.match(read('dist/index.html'), /old !== 'ten-pounds-of-gold'/);
 });
 
 test('stars stay gold, so the purple star stands out', () => {

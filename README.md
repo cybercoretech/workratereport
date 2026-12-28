@@ -28,7 +28,7 @@ A pro wrestling fan site: current champions, wrestler profiles, promotions, hist
 - 🥊 **Dream matches:** a monthly 16-wrestler bracket, Modern against Classic. Members vote, the winners go into a random draw every Sunday, and ties go to the owner.
 - 🎆 **Grand Opening party:** on the main page for 24 hours on January 1, 2027 (Pacific), then gone by itself. See it early with `/?party=1`.
 - 🔥 **Pyro effects:** entrance spotlights, pyro bursts on 5-star matches, filling stars, holo-foil cards, a tale-of-the-tape VS intro, camera flashes, a rope scroll bar, VHS scanlines in the Vault. All of it can be switched off and respects reduced-motion.
-- 🎨 **Cybercore theme picker:** 82 shared Cybercore palettes plus 8 wrestling mashups (default **Ten Pounds of Gold**).
+- 🎨 **Our own theme chooser:** 21 themes, twelve of them named for great nights in wrestling, from Shea Stadium in 1980 to Las Vegas in 1997.
 
 ## 🛠️ Run it locally
 
@@ -274,20 +274,11 @@ Needs Python 3 with `fontTools`, plus `rsvg-convert` (librsvg).
 
 ## 🎨 Themes
 
-The picker loads the shared registry from `https://cybercoretech.github.io/data` (it allows cross-origin requests). If the registry is unreachable, the built-in **Ten Pounds of Gold** palette is used. Signature mashups:
+The chooser is our own: **REST IN PURPLE** (`src/look.json`) plus the 20 themes in `src/themes.json`. They ship with the site, so nothing loads from anywhere else.
 
-| Mashup | Base × Accent |
-|---|---|
-| 🥇 Ten Pounds of Gold | built-in brand palette |
-| 🎄 Starrcade Neon | cyberdyne-steel × synthwave-sunset |
-| ⛓️ WarGames Steel | blackbox-industrial × cyberdyne-t800 |
-| 📺 Nitro Nights | neosynth-core × cyberpunk-neon |
-| 🗼 Dome Show | tokyo-night × neosynth-plasma |
-| 🤠 Bunkhouse | gruvbox-dark × dystopian-ash |
-| 💛 Red & Yellow | dystopian-ash × cyberdyne-t800 |
-| 🖤 Attitude | demon × cyberdyne-judgment |
+**To add one,** copy a block in `src/themes.json`, give it a new `id`, `label`, `note`, `group` and eleven colors, then run `node scripts/contrast-audit.mjs`. Colors that would be too faint to read are adjusted by `public/js/contrast.js`.
 
-Links like `/?theme=attitude` open the site in that theme.
+Links like `/?theme=budokan-94` open the site in that theme.
 
 ## 🚀 Deploying
 

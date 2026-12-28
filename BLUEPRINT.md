@@ -393,7 +393,7 @@ The site itself renders ratings with a CSS star component (one gold star row cli
 
 ## 12. Navigation, effects & themes
 
-Added 2026-10-16 at the user's request: a hamburger menu, lots of strong CSS/JS effects, and the Cybercore theme picker. The reference implementations are the user's own sites:
+Added 2026-10-16 at the user's request: a hamburger menu, lots of strong CSS/JS effects, and a theme picker (first from Cybercore, our own since December 27, 2026). The reference implementations are the user's own sites:
 
 | Reference | Path | What we take |
 |---|---|---|
@@ -441,17 +441,16 @@ Every effect is a wrestling moment, built with the techniques from the NCV sites
 - Performance budget: a Lighthouse performance score of 90+ on mobile. Effects scripts load deferred and stay under ~25 KB total. No animation libraries. The only vendored script allowed is a tiny particle helper, if canvas code gets large.
 - Content must never depend on an effect: everything is readable with JS off.
 
-### 12.3 Theme picker
+### 12.3 Theme chooser
 
-The same engine as the Cybercore project sites, so the wrestling site gets every registry palette plus its own mashups.
+Our own since December 27, 2026, separate from Cybercore. Nothing loads from another site.
 
-- **Registry:** `https://cybercoretech.github.io/data` (`cybergrid.json` + `themes/<family>/<name>.json`, 11-slot palettes). It's served with `access-control-allow-origin: *`, so a Cloudflare Pages site can fetch it. `SITE.dataRoot` points there.
-- **Menu:** a "THEME" button in the header and in the drawer opens a dark categorized listbox: **Signature Mashups** first, then the families (Cybercore Tech, Cyberdyne, Cyberpunk, Default/Classics, Dystopian, Neosynth, Omarchy Live, Synthwave). Today that's 82 registry themes plus the site mashups.
-- **Persistence:** `localStorage` key `cybercore-theme`, and shareable links with `?theme=<id>`. (The key is the same as the kit's, but storage is per site, so the choice doesn't carry over from github.io.)
-- **Offline fallback:** if the registry can't be reached, the built-in **TEN POUNDS OF GOLD** palette is used and the menu shows only the local mashup.
-- **Slot → site role mapping:**
+- **Our look:** REST IN PURPLE, in `src/look.json`.
+- **The others:** 20 themes in `src/themes.json`: "The originals" (8) and "Nights to remember" (12, named for real nights and places). The build serves them as `/js/themes.js`.
+- **To add one:** copy a block in `src/themes.json`, change the id, name, note, group and eleven colors, then run the contrast check.
+- **Saved choice:** `localStorage` key `wr-theme`, and links with `?theme=<id>`. A choice saved under the old key moves over; a theme we no longer have falls back to our look.
 
-| Registry slot | Site variable | Used for |
+| Theme slot | Site variable | Used for |
 |---|---|---|
 | `bg` | `--ink` | Page background |
 | `white` | `--canvas` | Main text |
@@ -464,20 +463,7 @@ The same engine as the Cybercore project sites, so the wrestling site gets every
 
 - **Graphics follow the theme.** The stars, badges and ropes use `var(--gold)` and the other variables, so they recolor with every theme. The WRW logo, belt and avatars keep their own colors on every theme. `brand/tools/themeable.py` writes the theme-following copies to `src/components/brand/`.
 
-**Signature mashups.** Names approved by the user on 2026-10-16 (base = surfaces/text, accent = neons). The two WWF-era mashups avoid trademarked phrases:
-
-| ID | Name | Base × Accent | Idea |
-|---|---|---|---|
-| `ten-pounds-of-gold` | **TEN POUNDS OF GOLD** | *built-in brand palette* (§7) | Default: arena black, canvas, championship gold |
-| `starrcade-neon` | **STARRCADE NEON** | `cyberdyne-steel` × `synthwave-sunset` | Thanksgiving-night Starrcade glow |
-| `wargames-steel` | **WARGAMES STEEL** | `blackbox-industrial` × `cyberdyne-t800` | Two rings, one cage, red steel |
-| `nitro-nights` | **NITRO NIGHTS** | `neosynth-core` × `cyberpunk-neon` | Monday Nitro, mid-90s neon |
-| `dome-show` | **DOME SHOW** | `tokyo-night` × `neosynth-plasma` | Wrestle Kingdom at the Tokyo Dome |
-| `bunkhouse` | **BUNKHOUSE** | `gruvbox-dark` × `dystopian-ash` | Denim, boots and dust; the Bunkhouse Stampede |
-| `red-and-yellow` | **RED & YELLOW** | `dystopian-ash` × `cyberdyne-t800` | The 1980s WWF: yellow and red under the arena lights |
-| `attitude` | **ATTITUDE** | `demon` × `cyberdyne-judgment` | Late-90s WWF: black with scratched-in red |
-
-Before launch, each mashup gets a contrast check (WCAG AA for body text) in both the hub and the match-page layout.
+Every theme must pass `node scripts/contrast-audit.mjs` (WCAG AA after the guard in `public/js/contrast.js`). GitHub runs it on every pull request.
 
 ---
 

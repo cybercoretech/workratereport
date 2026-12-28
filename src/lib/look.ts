@@ -1,6 +1,7 @@
 // Turns src/look.json into the settings every page starts with.
 import { readFileSync } from 'node:fs';
 import look from '../look.json';
+import list from '../themes.json';
 
 type Palette = Record<string, string>;
 const box = { exports: {} as { guard: (p: Palette) => { palette: Palette } } };
@@ -16,6 +17,8 @@ const { picture, strength, quiet } = look.background;
 export const theme = look.theme;
 export const ink = `#${look.palette.bg}`;
 export const picker = JSON.stringify({ ...look.theme, palette: look.palette, vars: VARS });
+/** The other themes in the chooser. */
+export const themeScript = `window.WRThemes=${JSON.stringify({ groups: list.groups, themes: list.themes })};`;
 export const css = `:root{${[
   ...Object.entries(VARS).filter(([k]) => colors[k]).map(([k, v]) => `${v}:#${colors[k]}`),
   ...Object.entries(look.fixed).map(([k, v]) => `--${k}:#${v}`),
