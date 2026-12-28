@@ -2,6 +2,7 @@
 //   node scripts/post-poster.mjs            shows this week's poster and the next one, posts nothing
 //   node scripts/post-poster.mjs test       posts a short test line
 //   node scripts/post-poster.mjs poster     posts this week's poster
+//   node scripts/post-poster.mjs welcome    posts the welcome message, to pin at the top of the channel
 // The webhook's address works like a password: it lives in the GitHub secret OTW_DISCORD_WEBHOOK and is never printed.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -21,9 +22,10 @@ sterling-vance tartarus evan-edwards jonathan-pierce jaxon-steele-davenport`.tri
 
 export const posterFor = (now) => roster.find((p) => p.slug === ORDER[Math.floor((now - Date.parse(START)) / WEEK)]);
 
+const AS = { username: 'Outlaw Territory', avatar_url: `${SITE}/outlaw/channel-icon.jpg`, allowed_mentions: { parse: [] } };
+
 export const message = (p) => ({
-  username: 'Outlaw Territory',
-  allowed_mentions: { parse: [] },
+  ...AS,
   embeds: [{
     title: `WANTED: ${p.name}`,
     url: `${SITE}/outlaw/roster/${p.slug}/`,
@@ -33,6 +35,31 @@ export const message = (p) => ({
     footer: { text: 'Outlaw Territory Wrestling is our own made-up league. It hasn’t opened yet.' },
   }],
 });
+
+export const WELCOME = {
+  ...AS,
+  embeds: [
+    {
+      title: 'Every territory needs an outlaw',
+      url: `${SITE}/outlaw/`,
+      description: 'It’s 1985. The Office runs professional wrestling, and everyone on our roster has been blackballed. So they went out and started their own.',
+      color: PURPLE,
+      image: { url: `${SITE}/outlaw/channel-banner.jpg` },
+    },
+    {
+      title: 'What goes up here',
+      description: [
+        '**Wanted posters:** a new one every Friday, starting January 1.',
+        `**The roster:** [meet all ${roster.length} outlaws](${SITE}/outlaw/roster/)`,
+        `**The belts:** [see all eight titles](${SITE}/outlaw/)`,
+        `**Talk about it:** [pull up a chair in the forum](${SITE}/forum/)`,
+        '',
+        'The league hasn’t opened yet. Outlaw Territory, The Office and everyone in them are made up by The Workrate Report.',
+      ].join('\n'),
+      color: PURPLE,
+    },
+  ],
+};
 
 export async function send(hook, body, get = fetch) {
   if (!/^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(hook ?? '')) throw new Error('OTW_DISCORD_WEBHOOK is missing or is not a Discord webhook address.');
@@ -45,7 +72,8 @@ export async function send(hook, body, get = fetch) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const what = process.argv[2] ?? 'preview', now = Date.now(), p = posterFor(now), hook = process.env.OTW_DISCORD_WEBHOOK?.trim();
   try {
-    if (what === 'test') { await send(hook, { username: 'Outlaw Territory', allowed_mentions: { parse: [] }, content: 'Mic check. The wanted posters go up here every Friday.' }); console.log('Test line posted.'); }
+    if (what === 'test') { await send(hook, { ...AS, content: 'Mic check. The wanted posters go up here every Friday.' }); console.log('Test line posted.'); }
+    else if (what === 'welcome') { await send(hook, WELCOME); console.log('Welcome posted. Pin it in Discord.'); }
     else if (what === 'poster') {
       if (p) { await send(hook, message(p)); console.log(`Posted ${p.name}.`); } else console.log('No poster this week.');
     } else console.log(`This week: ${p?.name ?? 'nobody'}. Next week: ${posterFor(now + WEEK)?.name ?? 'nobody'}. Nothing was posted.`);

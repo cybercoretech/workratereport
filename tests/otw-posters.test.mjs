@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { ORDER, START, message, posterFor, send } from '../scripts/post-poster.mjs';
+import { ORDER, START, WELCOME, message, posterFor, send } from '../scripts/post-poster.mjs';
 
 const roster = JSON.parse(readFileSync('src/data/otw-roster.json', 'utf8')).flatMap((g) => g.people);
 const WEEK = 7 * 864e5, at = (weeks, extra = 0) => new Date(Date.parse(START) + weeks * WEEK + extra);
@@ -51,4 +51,14 @@ test('the workflow: Fridays, and a pull request can only preview', () => {
   assert.match(y, /github\.event_name == 'schedule' && 'poster' \|\| inputs\.what \|\| 'preview'/);
   assert.match(y, /secrets\.OTW_DISCORD_WEBHOOK/);
   assert.doesNotMatch(y, /discord\.com/);
+});
+
+test('the welcome post for the top of the channel: our own art, real links, and it says what is made up', () => {
+  const text = WELCOME.embeds.map((e) => `${e.title} ${e.description}`).join(' ');
+  assert.match(text, /made up/); assert.match(text, /hasn’t opened yet/); assert.match(text, /January 1/);
+  assert.deepEqual(WELCOME.allowed_mentions, { parse: [] });
+  for (const u of [WELCOME.avatar_url, WELCOME.embeds[0].image.url]) assert.ok(existsSync(`public${new URL(u).pathname}`), u);
+  for (const [, path] of text.matchAll(/\(https:\/\/workratereport\.com(\/[^)]*)\)/g)) assert.ok(existsSync(`dist${path}index.html`), path);
+  assert.equal(message(roster[0]).avatar_url, WELCOME.avatar_url);
+  assert.match(readFileSync('.github/workflows/otw-poster.yml', 'utf8'), /options: \[preview, test, poster, welcome\]/);
 });

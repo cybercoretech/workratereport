@@ -9,7 +9,7 @@ on:
       what:
         description: What to do
         type: choice
-        options: [preview, test, poster]
+        options: [preview, test, poster, welcome]
         default: preview
   # Changes to the bot itself: a preview that posts nothing.
   pull_request:

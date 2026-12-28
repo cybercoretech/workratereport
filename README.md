@@ -315,7 +315,7 @@ From the Worker's folder: `npx wrangler deploy`, then `npx wrangler secret put <
 
 ### Outlaw Territory posters in Discord
 
-`.github/workflows/otw-poster.yml` posts one wanted poster every Friday, starting January 1, 2027, in the order listed in `scripts/post-poster.mjs`. New characters go at the end of that list. The channel's webhook address is the GitHub secret `OTW_DISCORD_WEBHOOK`; never put it in a file, an issue or a log. **Run workflow** can preview, send a test line, or post this week's poster again.
+`.github/workflows/otw-poster.yml` posts one wanted poster every Friday, starting January 1, 2027, in the order listed in `scripts/post-poster.mjs`. New characters go at the end of that list. The channel's webhook address is the GitHub secret `OTW_DISCORD_WEBHOOK`; never put it in a file, an issue or a log. **Run workflow** can preview, send a test line, post this week's poster again, or post the welcome message to pin.
 
 ## 🔒 Security
 
