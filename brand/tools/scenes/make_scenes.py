@@ -36,6 +36,7 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         shutil.copy(HERE.parents[1] / 'fonts/Anton-Regular.ttf', work)
+        shutil.copy(HERE.parents[1] / 'wrw/wrw-mark.png', work)
         for kind in sys.argv[1:] or ['towers', 'towers-page', 'stadium']:
             scene = kind.removesuffix('-page')
             if scene == 'towers' and not (work / 'moon.png').exists():

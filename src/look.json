@@ -24,7 +24,7 @@
     "strength": 0.62, "quiet": 0.2, "start": "stadium",
     "scenes": {
       "stadium": { "page": "/brand/stage.webp", "header": "/scenes/stadium.webp", "at": "50% 50%", "phone": "82% 50%" },
-      "towers": { "page": "/scenes/towers-page.webp", "header": "/scenes/towers.webp", "at": "50% 25%", "phone": "83% 0" }
+      "towers": { "page": "/scenes/towers-page.webp", "header": "/scenes/towers.webp", "at": "50% 25%", "phone": "80% 0" }
     },
     "sections": {
       "/outlaw/": "towers", "/forum/": "towers", "/about/": "towers", "/membership/": "towers", "/account/": "towers",
