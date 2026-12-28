@@ -10,7 +10,8 @@
   "fixed": {
     "night": "07050b", "live": "c8102e",
     "gold": "d4a537", "gold-hi": "ffd46b", "gold-lo": "b87a10",
-    "neon": "a873ff", "neon-hi": "cfaeff", "neon-lo": "4c12ab"
+    "neon": "a873ff", "neon-hi": "cfaeff", "neon-lo": "4c12ab",
+    "wood": "b98a5a", "vcr": "54ffb0"
   },
   "fonts": {
     "display": "'Anton', 'Impact', 'Arial Narrow', sans-serif",

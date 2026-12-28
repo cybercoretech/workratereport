@@ -10,7 +10,7 @@ const block = (id) => { const at = main.indexOf(`id="${id}"`); assert.ok(at > 0,
 
 test('the big screen comes first, then the quick buttons, news, forum and champions', () => {
   assert.match(main, /class="board wrap is-index is-home"/); assert.equal((main.match(/<h1/g) ?? []).length, 1);
-  const at = ['data-screen', 'data-quick', 'headlines', 'rooms', 'soon', 'champions', 'numbers', 'memory'].map((k) => main.indexOf(k.startsWith('data-') ? k : `id="${k}"`));
+  const at = ['data-screen', 'data-quick', 'headlines', 'tapes', 'rooms', 'soon', 'champions', 'numbers', 'memory'].map((k) => main.indexOf(k.startsWith('data-') ? k : `id="${k}"`));
   assert.ok(at.every((x) => x > 0), at.join()); assert.deepEqual(at, [...at].sort((x, y) => x - y));
   const quick = main.slice(main.indexOf('data-quick')).split('</nav>')[0];
   for (const href of ['/forum/', '/matches/', '/titles/', '/wrestlers/', '/vault/', '/outlaw/']) assert.ok(quick.includes(`href="${href}"`), href);

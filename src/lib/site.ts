@@ -34,7 +34,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
     ['/matches/', 'Match Guide', 'Start here'], ['/matches/all/', 'All matches', 'Newest first'],
     ['/matches/modern/', 'Modern era', 'WWE, AEW, NJPW and more'], ['/matches/classic/', 'Classic era', 'NWA, WCW, WWF and ECW'],
     ['/matches/promotion/', 'By promotion', 'Pick a company'], ['/matches/year/', 'By year', 'Pick a year'],
-    ['/dream/', 'Dream matches', 'You vote, someone goes home'], ['/pickem/', 'Pick’em', 'Call the winners before the bell'], ['/watch/', 'Watch', 'Official video and where to stream'] ] },
+    ['/tapes/', 'The Tape Wall', 'Put one in the VCR'], ['/dream/', 'Dream matches', 'You vote, someone goes home'], ['/pickem/', 'Pick’em', 'Call the winners before the bell'], ['/watch/', 'Watch', 'Official video and where to stream'] ] },
   { id: 'current', label: 'Current', items: [['/now/', 'What’s happening', 'News, dates and results'], ['/current/', 'All current promotions', 'Everyone on one page'], ['/titles/', 'Title history', 'Every champion, every belt']] },
   { id: 'rankings', label: 'Rankings', items: [
     ['/matches/top-rated/', 'Top rated matches', 'Best first'], ['/me-vs-meltzer/', 'Me vs. Meltzer', 'Where the ratings differ'],
@@ -59,7 +59,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
 /** Every section: drives the drawer, the jump list and the footer (BLUEPRINT §2). */
 export const SECTIONS = [
   { href: '/matches/', label: 'Matches', sub: [
-    ['/matches/all/', 'All matches'], ['/matches/top-rated/', 'Top rated'], ['/dream/', 'Dream matches'], ['/pickem/', 'Pick’em'],
+    ['/matches/all/', 'All matches'], ['/matches/top-rated/', 'Top rated'], ['/tapes/', 'The Tape Wall'], ['/dream/', 'Dream matches'], ['/pickem/', 'Pick’em'],
     ['/matches/modern/', 'Modern era'], ['/matches/classic/', 'Classic era'],
     ['/matches/promotion/', 'By promotion'], ['/matches/year/', 'By year'] ] },
   { href: '/current/', label: 'Current', sub: [

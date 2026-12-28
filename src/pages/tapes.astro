@@ -1,0 +1,9 @@
+---
+// The Tape Wall in full: six shelves, one for each stop on the timeline.
+import BoardPage from '../components/BoardPage.astro';
+import TapeWall from '../components/TapeWall.astro';
+---
+<BoardPage title="The Tape Wall" seo="The Tape Wall: great matches on tape, from 1983 to now" h1={false} section="/matches/" trail={[['Matches', '/matches/'], ['The Tape Wall']]} scripts={['tapes.js']}
+  description="Pick a tape and put it in the VCR. Six shelves of great wrestling matches, from Starrcade ’83 to this year, with ratings and the story behind each one.">
+  <TapeWall full />
+</BoardPage>
