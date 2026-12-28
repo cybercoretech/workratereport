@@ -89,4 +89,4 @@ test('every box has a label, and the page still helps without scripts', () => {
   for (const [, id] of h.matchAll(/<(?:input|textarea)[^>]*\bid="(c-[a-z]+)"/g)) assert.match(h, new RegExp(`<label[^>]*for="${id}"`), id);
   assert.match(h, /<noscript>[\s\S]*email/i); assert.match(h, /role="status"/);
 });
-test('the privacy page covers it', () => assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /Contact form\.[\s\S]*180 days/));
+test('the privacy page covers it', () => assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /Contact form[\s\S]*180 days/));

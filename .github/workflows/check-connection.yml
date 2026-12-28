@@ -1,0 +1,32 @@
+name: Secure connection check
+
+# Every Monday: are the promises behind the HTTPS and SSL badges still true on the live site?
+on:
+  schedule:
+    - cron: '20 16 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-connection.mjs
+      # A pop-up on the owner's phone, through the ntfy app. The address is a repository secret.
+      - name: Tell the owner’s phone
+        if: ${{ failure() && github.event_name != 'pull_request' }}
+        env:
+          PHONE: ${{ secrets.OWNER_PUSH_URL }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$PHONE" ] || exit 0
+          curl -fsS -m 20 --retry 2 -H 'Title: WRW: secure connection check failed' -H "Click: $RUN" -d 'Tap to see which part failed.' "$PHONE" > /dev/null || echo 'The notification did not go through.'

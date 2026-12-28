@@ -126,5 +126,5 @@ test('the match and face list only has things with a page on the site', () => {
   for (const id of Object.keys(d.faces)) assert.ok(existsSync(`dist/wrestlers/${id}/index.html`) && existsSync(`dist/wrestlers/${id}.jpg`), id);
   assert.ok(!Object.keys(d.faces).some((id) => /benoit|snuka/.test(id)));
 });
-test('the Privacy page says what a member page shows', () => assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /Your page\.[\s\S]*ticket stub[\s\S]*never what you paid/));
+test('the Privacy page says what a member page shows', () => assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /Your page<[\s\S]*ticket stub[\s\S]*never what you paid/));
 test('the shine on the rating stars can’t make a page wider than the phone', () => assert.match(readFileSync('src/styles/global.css', 'utf8'), /\.stars-row \{[^}]*overflow: clip/));
