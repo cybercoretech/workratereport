@@ -50,8 +50,8 @@ const isVault = d.group !== 'modern';
       {list.length > 0 && <a class="btn ghost" href={`/matches/promotion/${p.id}/`}>{list.length === 1 ? '1 match' : `All ${list.length} matches`}</a>}
     </p>
   </header>
-  <div class="w-cols">
-    <aside aria-label="Facts and more">
+  <div class="p-top">
+    <aside aria-label="Facts">
       <Block id="facts" title="At a glance">
         <table class="facts"><tbody><tr><th scope="row">Years</th><td>{d.years}</td></tr>{rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
           {website && <tr><th scope="row">Website</th><td><a href={website} rel="noopener" target="_blank">{prettyUrl(website)}</a></td></tr>}
@@ -59,24 +59,24 @@ const isVault = d.group !== 'modern';
         {f?.logo && <p class="photo-credit">Logo: {f.logo.credit} · {f.logo.license_url ? <a href={f.logo.license_url} rel="license noopener" target="_blank">{f.logo.license}</a> : f.logo.license} · <a href={f.logo.source} rel="noopener" target="_blank">{logoHost(f.logo)}</a></p>}
         {f?.qid && <p class="photo-credit">Facts checked against <a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a>.</p>}
       </Block>
-      {d.standouts.length > 0 && <Block id="stars" title="Who made it"><ul class="m-list">{d.standouts.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : n}</li>; })}</ul></Block>}
     </aside>
     <div>
       <Block id="story" title="History" class="w-career"><div class="prose"><Content /></div></Block>
-      {champs.length > 0 && <Block id="champions" title="Current champions"><TitleList promotion={p.id} /><p class="photo-credit">Checked {fmtFactDate(checked)}.</p></Block>}
-      {d.roster.length > 0 && <Block id="now" title="The roster right now">
-        <ul class="chips" data-roster>{d.roster.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
-        {d.roster_source && <p class="photo-credit">{d.roster_note ? <><a href={d.roster_source} rel="noopener" target="_blank">{d.roster_note}</a>.</> : <>From the <a href={d.roster_source} rel="noopener" target="_blank">official roster</a>, December 2026.</>} Guests come and go.</p>}
-      </Block>}
-      {belts.length > 0 && <TitleRows id="titles" title="Title history" groups={[{ id: 'belts', list: belts }]} />}
-      {d.tournaments.map((t, i) => <section class="p-block" data-tournament={t.name} aria-labelledby={`winners-${i}`}><h2 id={`winners-${i}`}>{t.name}</h2><div>
-        <p>{t.note}</p>
-        <table class="facts winners"><tbody>{t.winners.map(([year, n]) => <tr><th scope="row">{year}</th><td>{linkFor(n) ? <a href={`/wrestlers/${linkFor(n)}/`}>{n}</a> : n}</td></tr>)}</tbody></table>
-        <p class="photo-credit">Checked against {t.sources.map((s, n) => <>{n > 0 && ', '}<a href={s} rel="noopener" target="_blank">{prettyUrl(s).split('/')[0]}</a></>)}.</p>
-      </div></section>)}
-      {list.length > 0 && <MatchRows id="matches" title="Matches, best first" list={list.slice(0, 6)} ratings />}
-      {here.length > 0 && <RosterRows id="here" title={`With ${d.short} now`} list={here} />}
-      {past.length > 0 && <RosterRows id="past" title={here.length > 0 ? `Worked in ${d.short} before` : `${d.short} wrestlers`} list={past.slice(0, 12)} />}
+      {d.standouts.length > 0 && <Block id="stars" title="Who made it"><ul class="m-list">{d.standouts.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : n}</li>; })}</ul></Block>}
     </div>
-  </div>
+  </div><Fragment set:html="<!--/p-top-->" />
+  {champs.length > 0 && <Block id="champions" title="Current champions"><TitleList promotion={p.id} /><p class="photo-credit">Checked {fmtFactDate(checked)}.</p></Block>}
+  {d.roster.length > 0 && <Block id="now" title="The roster right now">
+    <ul class="chips" data-roster>{d.roster.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : <span class="chip-plain">{n}</span>}</li>; })}</ul>
+    {d.roster_source && <p class="photo-credit">{d.roster_note ? <><a href={d.roster_source} rel="noopener" target="_blank">{d.roster_note}</a>.</> : <>From the <a href={d.roster_source} rel="noopener" target="_blank">official roster</a>, December 2026.</>} Guests come and go.</p>}
+  </Block>}
+  {belts.length > 0 && <TitleRows id="titles" title="Title history" groups={[{ id: 'belts', list: belts }]} />}
+  {d.tournaments.map((t, i) => <section class="p-block" data-tournament={t.name} aria-labelledby={`winners-${i}`}><h2 id={`winners-${i}`}>{t.name}</h2><div>
+    <p>{t.note}</p>
+    <table class="facts winners"><tbody>{t.winners.map(([year, n]) => <tr><th scope="row">{year}</th><td>{linkFor(n) ? <a href={`/wrestlers/${linkFor(n)}/`}>{n}</a> : n}</td></tr>)}</tbody></table>
+    <p class="photo-credit">Checked against {t.sources.map((s, n) => <>{n > 0 && ', '}<a href={s} rel="noopener" target="_blank">{prettyUrl(s).split('/')[0]}</a></>)}.</p>
+  </div></section>)}
+  {list.length > 0 && <MatchRows id="matches" title="Matches, best first" list={list.slice(0, 6)} ratings />}
+  {here.length > 0 && <RosterRows id="here" title={`With ${d.short} now`} list={here} />}
+  {past.length > 0 && <RosterRows id="past" title={here.length > 0 ? `Worked in ${d.short} before` : `${d.short} wrestlers`} list={past.slice(0, 12)} />}
 </BoardPage>
