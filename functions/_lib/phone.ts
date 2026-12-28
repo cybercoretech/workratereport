@@ -14,11 +14,11 @@ export async function test(env: Env, member: string): Promise<{ sent: number; wh
   return { sent, why: sent ? '' : bad ? `The browser’s push service answered ${bad}.${bad === 404 || bad === 410 ? ' Turn alerts on again.' : ''}` : 'The browser’s push service didn’t answer.' };
 }
 
-/** Tells every staff device, at most once every ten minutes. Never stops what called it. */
-export async function buzz(env: Env, title: string) {
+/** Tells every staff device, or only the owner's, at most once every ten minutes. Never stops what called it. */
+export async function buzz(env: Env, title: string, owner = false) {
   try {
-    const { results } = await env.DB.prepare("SELECT d.endpoint, d.p256dh, d.auth FROM alert_devices d JOIN members m ON m.id = d.member WHERE m.role IN ('moderator', 'supermod', 'admin') AND m.banned = 0 LIMIT 40").all<Device>();
-    if (!results.length || !(await allow(env, 'phone', 1, 600))) return;
+    const { results } = await env.DB.prepare(`SELECT d.endpoint, d.p256dh, d.auth FROM alert_devices d JOIN members m ON m.id = d.member WHERE m.role IN (${owner ? "'admin'" : "'moderator', 'supermod', 'admin'"}) AND m.banned = 0 LIMIT 40`).all<Device>();
+    if (!results.length || !(await allow(env, owner ? 'phone-owner' : 'phone', 1, 600))) return;
     const answers = await Promise.all(results.map((d) => push(env, d, { title: `WRW: ${title}`, body }))), bad = answers.filter((s) => s < 200 || s >= 300);
     if (bad.length) console.error('Phone alerts that failed:', bad.join(', '));
   } catch (e) { console.error('Phone alerts failed.', (e as Error).message); }

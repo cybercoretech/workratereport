@@ -11,13 +11,13 @@ test('the old address is gone from every page', () => {
   assert.deepEqual(old, []);
 });
 test('each page points to the address for the job', () => {
-  assert.deepEqual(mails(main('contact/index.html')), ['contact', 'copyright', 'mods', 'press', 'support']);
+  assert.deepEqual(mails(main('contact/index.html')), ['about', 'admin', 'contact', 'copyright', 'darkstar', 'development', 'mods', 'press', 'privacy', 'security', 'support']);
   assert.deepEqual(mails(main('copyright/index.html')), ['copyright']);
   assert.deepEqual(mails(main('credits/index.html')), ['copyright']);
   assert.deepEqual(mails(main('privacy/index.html')), ['support']);
   assert.deepEqual(mails(main('forum/rules/index.html')), ['mods']);
   assert.deepEqual(mails(read('index.html').split('<footer')[1]), ['contact']);
 });
-test('the admin address stays off the site', () => {
-  for (const f of ['index.html', 'contact/index.html', 'privacy/index.html']) assert.doesNotMatch(read(f), /admin@workratereport/, f);
+test('the admin address is only on the contact page (owner’s decision, 2026-12-27)', () => {
+  for (const f of ['index.html', 'privacy/index.html', 'about/index.html']) assert.doesNotMatch(read(f), /admin@workratereport/, f);
 });

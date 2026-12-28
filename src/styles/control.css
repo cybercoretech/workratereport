@@ -38,3 +38,7 @@
 .k-pulse b { padding: 4px 9px; background: var(--plate); color: #fff; font: 400 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
 .k-warn { margin: 0 0 10px; padding: 12px 16px; border-left: 4px solid var(--live); background: var(--b-row); }
 .k-live .is-fresh { box-shadow: inset 4px 0 0 var(--accent); }
+
+.k-letter { flex: 1; min-width: 0; }
+.k-words { white-space: pre-wrap; overflow-wrap: anywhere; }
+.k-letter textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--b-row-2); color: var(--text); font: 400 16px/1.5 var(--read); }
