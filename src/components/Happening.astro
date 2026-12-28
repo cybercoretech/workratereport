@@ -1,6 +1,6 @@
 ---
 // News, the next shows and results, all from src/data/happening.json.
-// 'front' is the main page's six headline boxes; the top story is on its big screen. A show takes itself down the day after its date (public/js/happening.js).
+// 'front' is the main page's six headline boxes; the top story is on its big screen. A show takes itself down the day after its last day (public/js/happening.js).
 import Block from './Block.astro';
 import PromoLogo from './PromoLogo.astro';
 import data from '../data/happening.json';
@@ -21,7 +21,7 @@ const long = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US
     <div><p class="n-tag"><b>{short(n.promotion)}</b> <time datetime={n.date}>{month(n.date)} {Number(n.date.slice(8))}</time></p><h3><a href={`/now/${n.id}/`}>{n.teaser ?? n.headline}</a></h3></div>
   </li>)}</ul><Fragment set:html="<!--/block-->" /></>}
 {part === 'next' && shows.filter((s) => s.big).map((s, i) => (
-  <div data-next data-until={s.date} hidden={i > 0}><Block id={`next-${s.id}`} title="Next big show" class="p-main">
+  <div data-next data-until={s.ends ?? s.date} hidden={i > 0}><Block id={`next-${s.id}`} title="Next big show" class="p-main">
     <div class="p-versus">{s.faces ? s.faces.map((f, n) => <>{n > 0 && <b>vs.</b>}<img src={pic(f)!.src} width={pic(f)!.width} height={pic(f)!.height} alt="" /></>) : <PromoLogo slug={s.promotion} short={short(s.promotion)} size="lg" />}</div>
     <h3><a href={s.source} rel="noopener" target="_blank">{s.name}</a></h3>
     <p>{long(s.date)}, {s.place}</p>{s.intro && <p>{s.intro}</p>}{s.watch && <p>Watch: {s.watch}</p>}
@@ -34,5 +34,5 @@ const long = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US
 {part === 'headlines' && <><table class="b-table n-news n-small"><thead><tr><th scope="col" colspan="2"><h2 id="headlines">Latest news</h2></th></tr></thead><tbody>{news.filter((n) => n.id !== skip).slice(0, 3).map((n) => { const p = pic(n.who); return (<tr>
   <td class="b-icon">{p ? <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" /> : <PromoLogo slug={n.promotion} short={short(n.promotion)} size="xs" />}</td>
   <td class="b-main"><h3><a href={`/now/${n.id}/`}>{n.teaser ?? n.headline}</a></h3><p class="n-meta"><time datetime={n.date}>{fmtFactDate(n.date)}</time>, {short(n.promotion)}</p></td></tr>); })}</tbody></table><Fragment set:html="<!--/block-->" /><p class="p-more"><a href="/now/">Everything that’s happening</a></p></>}
-{part === 'soon' && <Block id="soon" title="Coming up"><ul class="n-soon">{shows.slice(0, limit).map((s) => <li data-until={s.date}><time class="n-date" datetime={s.date}><b>{Number(s.date.slice(8))}</b>{month(s.date)}</time><div><a href={s.source} rel="noopener" target="_blank">{s.name}</a><small>{short(s.promotion)}, {s.place}</small><small>{s.main ?? 'See the official page for the card'}</small>{s.watch && <small>Watch: {s.watch}</small>}</div></li>)}</ul><p data-soon-empty hidden>New dates are on the way.</p>{shows.length > limit && <p class="p-more"><a href="/now/#soon">Every date</a></p>}</Block>}
+{part === 'soon' && <Block id="soon" title="Coming up"><ul class="n-soon">{shows.slice(0, limit).map((s) => <li data-until={s.ends ?? s.date}><time class="n-date" datetime={s.date}><b>{Number(s.date.slice(8))}</b>{month(s.date)}</time><div><a href={s.source} rel="noopener" target="_blank">{s.name}</a><small>{short(s.promotion)}, {s.place}</small><small>{s.main ?? 'See the official page for the card'}</small>{s.watch && <small>Watch: {s.watch}</small>}</div></li>)}</ul><p data-soon-empty hidden>New dates are on the way.</p>{shows.length > limit && <p class="p-more"><a href="/now/#soon">Every date</a></p>}</Block>}
 {part === 'done' && <Block id="done" title="Just happened"><ul class="n-done">{results.map((r) => <li><b>{r.name}</b><small>{short(r.promotion)}, {fmtFactDate(r.date)}</small><small>{r.place}</small><details><summary>Results (spoilers)</summary><ul>{r.lines.map((l) => <li>{l}</li>)}</ul><a href={r.source} rel="noopener" target="_blank">Full results</a></details><a class="btn ghost" href="/forum/r/live/">Rate and discuss</a></li>)}</ul></Block>}
