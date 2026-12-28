@@ -1,0 +1,11 @@
+---
+// One part on the style page: its name, where it's used, the files that control it, and the part itself.
+import Block from './Block.astro';
+interface Props { id: string; title: string; files: string[]; about: string }
+const { id, title, files, about } = Astro.props;
+---
+<Block id={id} title={title} class="sp-part">
+  <p>{about}</p>
+  <p class="sp-from">Change it in {files.map((f, i) => <>{i > 0 && (i === files.length - 1 ? ' and ' : ', ')}<code>{f}</code></>)}</p>
+  <div class="sp-show"><slot /></div>
+</Block>

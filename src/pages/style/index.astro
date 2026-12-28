@@ -1,0 +1,125 @@
+---
+// The style page: every shared part of the site in one place, in the real styles.
+// Only the owner can open it (functions/style/[[path]].ts). Nothing here is copied:
+// each part is the same component or class the pages use, so a change shows here too.
+import { getCollection } from 'astro:content';
+import { readdirSync } from 'node:fs';
+import Block from '../../components/Block.astro';
+import BoardPage from '../../components/BoardPage.astro';
+import BoardStyle from '../../components/BoardStyle.astro';
+import EraCard from '../../components/EraCard.astro';
+import FindBox from '../../components/FindBox.astro';
+import LinkRows from '../../components/LinkRows.astro';
+import MatchRows from '../../components/MatchRows.astro';
+import PromoLogo from '../../components/PromoLogo.astro';
+import RosterRows from '../../components/RosterRows.astro';
+import SectionHero from '../../components/SectionHero.astro';
+import Sign from '../../components/Sign.astro';
+import Stars from '../../components/Stars.astro';
+import StylePart from '../../components/StylePart.astro';
+import Tagline from '../../components/Tagline.astro';
+import TitleRows from '../../components/TitleRows.astro';
+import board from '../../../functions/_lib/board.json';
+import look from '../../look.json';
+import otw from '../../data/otw.json';
+import { ERAS } from '../../lib/eras';
+import { byBest, currentPromotions, matches } from '../../lib/site';
+import { titlesIn } from '../../lib/titles';
+import '../../styles/style.css';
+const some = [...await matches()].sort(byBest).slice(0, 3), promos = await currentPromotions();
+const men = (await getCollection('wrestlers')).filter((w) => ['mjf', 'ric-flair', 'john-cena'].includes(w.id));
+const pictures = (dir: string) => readdirSync(`public/${dir}`).filter((f) => f.endsWith('.webp')).sort();
+const COLORS: [string, [string, string][]][] = [
+  ['Main colors', [['--accent', 'Links and highlights'], ['--accent-hi', 'Links under the mouse'], ['--plate', 'Buttons and lit tabs, in WRW night'], ['--red', 'LIVE and warnings'], ['--hot', 'The hot end of the lines'], ['--gold', 'Metal, belts and stars']]],
+  ['Words', [['--text', 'Normal text'], ['--canvas', 'Headings'], ['--soft', 'Quieter text'], ['--muted', 'Quietest text']]],
+  ['Boxes and rows', [['--b-back', 'Behind everything'], ['--b-row', 'A row'], ['--b-row-2', 'A row, second shade'], ['--b-row-3', 'A row under the mouse'], ['--b-head', 'The bar on a box'], ['--b-tab', 'The tab you’re on'], ['--b-cat', 'A letter or company row'], ['--b-line', 'The stripe on top'], ['--line', 'Thin lines']]],
+];
+const PARTS = [['colors', 'Colors'], ['words', 'Words'], ['buttons', 'Buttons'], ['signs', 'Signs'], ['scenes', 'Scenes'], ['boxes', 'Boxes'], ['rows', 'Tables'], ['stars', 'Stars'], ['forms', 'Forms'], ['wrw-belts', 'WRW belts'], ['otw-belts', 'OTW belts'], ['real-belts', 'Real belts'], ['logos', 'Logos'], ['tops', 'Page tops'], ['faces', 'Avatars'], ['phone', 'Phone view']];
+---
+<BoardPage title="Style page" noindex section="/about/" trail={[['Style page']]} scripts={['find.js', 'style.js']} description="Every shared part of the site in one place." lede="Every shared part of the site, in its real colors. Change a part once and it changes here and everywhere it’s used. Only you can open this page.">
+  <div class="sp-bar"><BoardStyle /><p>To try another theme, use the color button at the top of the page.</p></div>
+  <ul class="p-jump" aria-label="Jump to a part">{PARTS.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ul>
+
+  <StylePart id="colors" title="Colors" files={['src/look.json', 'src/themes.json', 'src/styles/forum.css']} about="Your own colors are in the first file, the other themes in the second, and 2003 blue in the third. The code beside each one is what you see right now.">
+    {COLORS.map(([group, list]) => <><h3>{group}</h3><ul class="sp-colors">{list.map(([v, name]) => <li><span class="sp-chip" style={`background:var(${v})`}></span><b>{name}</b><code data-swatch={v}>{v}</code></li>)}</ul></>)}
+  </StylePart>
+
+  <StylePart id="words" title="Words" files={['src/look.json', 'src/styles/forum.css']} about="The two main typefaces, plus the one we keep for tributes.">
+    <p class="sp-h1">A page’s big heading</p><p class="sp-h2">A heading inside a page</p>
+    <p class="b-lede">The line under a page’s heading. It says what the page is for.</p>
+    <p>Normal text, with <a href="#words">a link</a> and <b>a few bold words</b>. The best matches make you forget you’re watching one.</p>
+    <p class="t-note">Small print, never under 13 pixels.</p>
+    <p class="sp-prose">The tribute pages use this one, because they should feel quiet.</p>
+  </StylePart>
+
+  <StylePart id="buttons" title="Buttons and links" files={['src/styles/global.css', 'src/styles/forum.css']} about="One main button per box. The plain one is for the second choice.">
+    <p class="p-btns"><button class="btn" type="button">Main button</button><button class="btn ghost" type="button">Second choice</button><button class="btn" type="button" disabled>Can’t press yet</button></p>
+    <ul class="chips"><li><a href="#buttons">A chip</a></li><li><a href="#buttons">Another chip</a></li></ul>
+  </StylePart>
+
+  <StylePart id="signs" title="Signs, name and tagline" files={['src/look.json', 'src/components/Sign.astro', 'src/components/Tagline.astro']} about="The two lit signs hang at the top of every page. The tagline’s words are in the first file.">
+    <div class="sp-dark"><div class="sp-signs"><Sign kind="logo" /><Sign kind="belt" /></div>
+    <p><img src="/brand/name-line.webp" alt="The Workrate Report" width="1200" height="165" class="sp-name" /></p><Tagline /></div>
+  </StylePart>
+
+  <StylePart id="scenes" title="Scenes" files={['src/look.json', 'brand/tools/scenes/make_scenes.py']} about="The picture behind the name and the page. The first file says which part of the site gets which one.">
+    <ul class="sp-grid is-wide">{Object.entries(look.background.scenes).map(([name, s]) => <li><img src={s.header} alt="" loading="lazy" /><b>{name[0].toUpperCase() + name.slice(1)}</b></li>)}</ul>
+  </StylePart>
+
+  <StylePart id="boxes" title="Boxes" files={['src/components/Block.astro', 'src/components/LinkRows.astro', 'src/components/EraCard.astro', 'src/styles/portal.css']} about="Most of the site is made of these.">
+    <div class="w-pair"><Block id="demo-box" title="A box"><p>A title bar and whatever goes in it.</p></Block><Block id="demo-list" title="A box with a list"><ul class="m-list"><li><a href="#boxes">First</a></li><li><a href="#boxes">Second</a></li><li><a href="#boxes">Third</a></li></ul></Block></div>
+    <LinkRows id="demo-links" title="A list of pages" note="Note" list={[{ name: 'With a link', text: 'And a line about it.', href: '#boxes', note: 'Short' }, { name: 'Without one', text: 'For things with no page yet.', note: 'Short' }]} />
+    <div class="sp-era"><EraCard era={ERAS[0]} /></div>
+  </StylePart>
+
+  <StylePart id="rows" title="Tables" files={['src/components/MatchRows.astro', 'src/components/RosterRows.astro', 'src/components/TitleRows.astro', 'src/components/FindBox.astro']} about="Matches, wrestlers and titles, with the box for finding a name.">
+    <FindBox />
+    <MatchRows id="demo-matches" title="Matches" list={some} full />
+    <RosterRows id="demo-roster" title="Wrestlers" list={men} />
+    <TitleRows id="demo-titles" title="Titles" groups={[{ id: 'demo-aew', list: titlesIn('aew').slice(0, 3) }]} />
+  </StylePart>
+
+  <StylePart id="stars" title="Stars" files={['src/components/Stars.astro', 'src/lib/ratings.ts']} about="Yours can go past five, into the Purple Star. Meltzer’s show the way he gives them.">
+    <ul class="sp-stars">{([['Yours, 6.00', 6, true], ['Yours, 5.50', 5.5, true], ['Yours, 4.89', 4.89, true], ['Five stars', 5, false], ['Three and a half', 3.5, false], ['Not rated', null, false]] as [string, number | null, boolean][]).map(([name, rating, ours]) => <li><b>{name}</b><Stars rating={rating} size="lg" ours={ours} /></li>)}</ul>
+  </StylePart>
+
+  <StylePart id="forms" title="Forms and messages" files={['src/styles/global.css', 'src/styles/forum.css']} about="Contact, the forum, accounts and the control page all use these. Nothing here sends anything.">
+    <div class="sp-form"><p class="field"><label for="sp-name">A line of text</label><input id="sp-name" placeholder="Type here" autocomplete="off" /></p>
+      <p class="field"><label for="sp-pick">A choice</label><select id="sp-pick"><option>Ringside</option><option>Front Row</option></select></p>
+      <p class="field"><label for="sp-text">A longer message</label><textarea id="sp-text" rows="3"></textarea></p>
+      <label class="s-check"><input type="checkbox" checked /> A box to tick</label>
+      <p class="desk-msg ok">Saved.</p><p class="desk-msg warn">That didn’t save. Try again in a minute.</p><p class="placeholder">Nothing here yet.</p></div>
+  </StylePart>
+
+  <StylePart id="wrw-belts" title="WRW belts" files={['functions/_lib/board.json']} about="Our own belts, and who can hold each one.">
+    <ul class="sp-grid">{board.titles.map((t) => <li><img src={`/board/belts/${t.slug}.webp`} alt="" width="760" height="352" loading="lazy" /><b>{t.name}</b><small>{t.note}</small></li>)}</ul>
+  </StylePart>
+
+  <StylePart id="otw-belts" title="Outlaw Territory belts" files={['src/data/otw.json']} about="Shown in black leather with blue. The other leathers and colors are on each belt’s page.">
+    <ul class="sp-grid">{otw.titles.map((t) => <li><img src={`/outlaw/belts/${t.slug}-black-blue-small.webp`} alt="" width="560" height="278" loading="lazy" /><b>{t.name}</b><small>{t.note}</small></li>)}</ul>
+  </StylePart>
+
+  <StylePart id="real-belts" title="Real belts" files={['src/data/title-belts.json', 'src/styles/titles.css']} about="How the promotions’ own belts sit on their lit stage. All of them are on the Title history page.">
+    <ul class="sp-grid">{titlesIn('aew').slice(0, 4).map((t) => <li><img class="belt-pic" src={`/titles/${t.id}.webp`} alt="" loading="lazy" /><b>{t.name}</b></li>)}</ul>
+  </StylePart>
+
+  <StylePart id="logos" title="Promotion logos" files={['src/components/PromoLogo.astro', 'src/data/promotion-facts.json']} about="Three sizes. A promotion without a free logo gets our own plate with its name.">
+    {(['lg', 'sm', 'xs'] as const).map((size) => <div class="sp-logos">{promos.map((p) => <PromoLogo slug={p.id} short={p.data.short} size={size} />)}</div>)}
+  </StylePart>
+
+  <StylePart id="tops" title="Page tops" files={['src/components/SectionHero.astro', 'src/data/sections.json', 'brand/tools/avatars/make_sections.py']} about="The picture that opens each section, first with its heading on it, then all of them.">
+    <SectionHero as="div" pic="matches" title="A section’s heading" text="The line that says what’s in it." />
+    <ul class="sp-grid">{pictures('sections').map((f) => <li><img src={`/sections/${f}`} alt="" loading="lazy" /><b>{f.replace('.webp', '')}</b></li>)}</ul>
+  </StylePart>
+
+  <StylePart id="faces" title="Avatars" files={['functions/_lib/members.ts', 'brand/tools/avatars/make.py']} about="The clay crew. The first file says which ones members can pick.">
+    <ul class="sp-grid is-small">{pictures('avatars').map((f) => <li><img src={`/avatars/${f}`} alt="" width="120" height="120" loading="lazy" /><small>{f.replace('.webp', '').replaceAll('-', ' ')}</small></li>)}</ul>
+  </StylePart>
+
+  <StylePart id="phone" title="Phone view" files={['src/styles/forum.css', 'src/styles/portal.css']} about="Any page of the site at phone size, in the style you’re using now.">
+    <form class="sp-phone" data-phone><p class="field"><label for="sp-page">Page</label><select id="sp-page">{[['/', 'Main page'], ['/matches/all/', 'All matches'], [`/matches/${some[0].id}/`, 'A match'], ['/wrestlers/mjf/', 'A wrestler'], ['/promotions/aew/', 'A company'], ['/titles/', 'Title history'], ['/now/', 'What’s happening'], ['/vault/', 'The Vault'], ['/tributes/', 'In memory'], ['/outlaw/', 'Outlaw Territory'], ['/forum/', 'Forum'], ['/forum/titles/', 'Titles and ranks'], ['/about/', 'About'], ['/style/', 'This page']].map(([href, name]) => <option value={href}>{name}</option>)}</select></p>
+      <p class="field"><label for="sp-width">Size</label><select id="sp-width"><option value="390">Most phones</option><option value="320">The smallest phones</option><option value="820">A tablet</option></select></p>
+      <button class="btn" type="submit">Show it</button></form>
+    <div class="sp-screen" data-screen hidden></div>
+  </StylePart>
+</BoardPage>
