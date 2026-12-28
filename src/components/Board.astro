@@ -5,15 +5,19 @@
 import BoardStyle from './BoardStyle.astro';
 import Sign from './Sign.astro';
 import Tagline from './Tagline.astro';
-import { SECTIONS } from '../lib/site';
+import { MORE, SECTIONS } from '../lib/site';
 import '../styles/forum.css';
 interface Props { index?: boolean; home?: boolean; section?: string }
 const { section, home = false, index = home } = Astro.props;
-const site = home || Boolean(section), menu = SECTIONS.find((s) => s.href === section);
+const site = home || Boolean(section), own = SECTIONS.find((s) => s.href === section);
 const name = site ? 'The Workrate Report' : 'The Workrate Report forum';
 const Name = index ? 'h1' : 'p';
 const here = Astro.url.pathname.replace(/\/?$/, '/');
-const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Champions'], ['/wrestlers/', 'Wrestlers'], ['/vault/', 'Vault'], ['/forum/', 'Forum']] : [['/forum/', 'Forum index'], ['/forum/new/', 'New topic'], ['/forum/titles/', 'Titles and ranks'], ['/forum/rules/', 'House rules']];
+// Today's companies are in the Current row. Anything else without a tab of its own is under More.
+const current = section === '/promotions/' && SECTIONS.find((s) => s.href === '/current/' && s.sub.some(([href]) => href === here));
+const more = !current && MORE.some(([href]) => href === here || href === section);
+const rows = [current || (more && { label: 'More', sub: MORE }), !current && own].flatMap((m) => (m && m.sub.length ? [m] : []));
+const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Champions'], ['/wrestlers/', 'Wrestlers'], ['/vault/', 'Vault'], ['/forum/', 'Forum'], [MORE[0][0], 'More']] : [['/forum/', 'Forum index'], ['/forum/new/', 'New topic'], ['/forum/titles/', 'Titles and ranks'], ['/forum/rules/', 'House rules']];
 ---
 <script is:inline>try { if (localStorage.getItem('wr-board') === 'blue') document.documentElement.dataset.board = 'blue'; } catch {}</script>
 <div class:list={['board', 'wrap', index && 'is-index', home && 'is-home']}>
@@ -26,10 +30,10 @@ const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Cha
     <Sign kind="belt" />
   </div>
   {!home && <div class="b-bar" data-pagefind-ignore>
-    <nav aria-label={site ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : section === href || (href === '/forum/titles/' && here.startsWith(href)) ? 'true' : undefined}>{label}</a>)}{!site && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>
+    <nav aria-label={site ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={label === 'More' ? (more ? 'true' : undefined) : here === href ? 'page' : section === href || (href === '/forum/titles/' && here.startsWith(href)) ? 'true' : undefined}>{label}</a>)}{!site && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>
     <BoardStyle />
   </div>}
-  {menu && menu.sub.length > 0 && <nav class="b-sub" data-pagefind-ignore aria-label={`${menu.label} menu`}>{menu.sub.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : here.startsWith(href) ? 'true' : undefined}>{label}</a>)}</nav>}
+  {rows.map((menu) => <nav class="b-sub" data-pagefind-ignore aria-label={`${menu.label} menu`}>{menu.sub.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : here.startsWith(href) || (menu !== own && section === href) ? 'true' : undefined}>{label}</a>)}</nav>)}
   <div class="b-page"><slot /></div>
   {!site && <p class="b-foot"><a href="/forum/mod/" data-staff-link>Staff login</a></p>}
 </div>

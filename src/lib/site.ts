@@ -28,6 +28,21 @@ export async function currentPromotions() {
 /** Accent colours for the current promotions (glows and the video wall). */
 export const PROMO_COLOR: Record<string, string> = { wwe: '#b3122a', nxt: '#4b4b57', evolve: '#0f7a55', aaa: '#a01870', aew: '#5b5672', mlw: '#1d4fb8', hog: '#5a2aa0', nwa: '#a3400c', tna: '#1f5a8a', cmll: '#1b6b8f', roh: '#8c1c2c', njpw: '#a3202e', noah: '#1c7a4a' };
 
+/** Pages with nothing on them yet. They stay out of every menu, and come back by themselves with the first piece. */
+const columns = await getCollection('columns'), noSeries = (s: string) => !columns.some((c) => c.data.series === s);
+const EMPTY = new Set([
+  !columns.length && '/columns/', noSeries('i-was-there') && '/columns/i-was-there/', noSeries('analysis') && '/columns/analysis/',
+  !(await getCollection('paths')).length && '/watch/starter-paths/',
+]);
+/** Drops the links to empty pages from a menu. */
+export const ready = <T extends readonly [string, ...unknown[]]>(links: readonly T[]) => links.filter(([href]) => !EMPTY.has(href));
+
+/** The More tab on the board: the pages that belong to no other tab. */
+export const MORE = ready([
+  ['/promotions/', 'Promotions'], ['/ratings/', 'How we rate'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/dna/', 'Territory DNA'],
+  ['/lists/', 'Lists'], ['/columns/', 'Columns'], ['/watch/', 'Watch'], ['/on-this-day/', 'On this day'],
+]);
+
 /** Desktop header menus: [link, label, note]. CURRENT also lists its promotions. */
 export const MENUS: { id: string; label: string; items: [string, string, string][] }[] = [
   { id: 'matches', label: 'Matches', items: [
@@ -49,11 +64,11 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
     ['/vault/events/', 'Events', 'The big cards'], ['/vault/feuds/', 'Feuds', 'The great rivalries'] ] },
   { id: 'forum', label: 'Forum', items: [
     ['/forum/', 'All rooms', 'The forum index'], ['/forum/titles/', 'WRW titles', 'Our belts and who holds them'], ...ROOMS.map((r): [string, string, string] => [`/forum/r/${r.id}/`, r.name, r.note])] },
-  { id: 'more', label: 'More', items: [
+  { id: 'more', label: 'More', items: ready<[string, string, string]>([
     ['/outlaw/', 'Outlaw Territory', 'Our own league, coming later'], ['/outlaw/roster/', 'Outlaw Territory roster', 'Wanted posters for the whole cast'],
     ['/dna/', 'Territory DNA', 'Then meets now'], ['/on-this-day/', 'On this day', 'Matches from today’s date'],
     ['/promotions/', 'All promotions', 'Past and present'], ['/lists/', 'Lists', 'Ranked and themed'], ['/columns/', 'Columns', 'Longer reads'],
-    ['/about/', 'About', 'Who writes this'], ['/join/', 'Join the team', 'Try out with The Ref'], ['/help/', 'Help', 'Ask The Manager'], ['/membership/', 'Membership', 'A seat closer to the ring'], ['/support/', 'Support the site', 'Help keep it running'] ] },
+    ['/about/', 'About', 'Who writes this'], ['/join/', 'Join the team', 'Try out with The Ref'], ['/help/', 'Help', 'Ask The Manager'], ['/membership/', 'Membership', 'A seat closer to the ring'], ['/support/', 'Support the site', 'Help keep it running'] ]) },
 ];
 
 /** Every section: drives the drawer, the jump list and the footer (BLUEPRINT §2). */
@@ -81,9 +96,9 @@ export const SECTIONS = [
   { href: '/dna/', label: 'Territory DNA', sub: [] },
   { href: '/me-vs-meltzer/', label: 'Me vs. Meltzer', sub: [] },
   { href: '/on-this-day/', label: 'On this day', sub: [] },
-  { href: '/watch/', label: 'Watch', sub: [['/watch/starter-paths/', 'Starter paths'], ['/watch/then-and-now/', 'Then & Now'], ['/watch/services/', 'Where to watch']] },
+  { href: '/watch/', label: 'Watch', sub: ready([['/watch/starter-paths/', 'Starter paths'], ['/watch/then-and-now/', 'Then & Now'], ['/watch/services/', 'Where to watch']]) },
   { href: '/lists/', label: 'Lists', sub: [] },
-  { href: '/columns/', label: 'Columns', sub: [['/columns/i-was-there/', 'I Was There'], ['/columns/analysis/', 'Analysis']] },
+  ...(EMPTY.has('/columns/') ? [] : [{ href: '/columns/', label: 'Columns', sub: ready([['/columns/i-was-there/', 'I Was There'], ['/columns/analysis/', 'Analysis']]) }]),
 ] as const;
 
 export const byDateDesc = (a: Match, b: Match) => b.data.date.valueOf() - a.data.date.valueOf();
