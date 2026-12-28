@@ -17,7 +17,7 @@ const rooms = ROOMS.filter((r) => t.rooms?.includes(r.id));
     <div data-forum="belt" data-belt={t.slug} data-kind={t.kind}>
       <header class="w-hero"><img src={`/board/belts/${t.slug}.webp`} alt={`${t.name} belt`} width="760" height="352" decoding="async" /><h1>{name}</h1><p>{t.note}</p><div class="b-champ" data-champ><p>Checking who holds it…</p></div></header>
       <dl class="w-facts" data-facts></dl>
-      <div class:list={['w-cols', { 'is-one': !fan }]}>
+      <div class:list={['w-reigns', { 'is-one': !fan }]}>
         <section aria-labelledby="history"><h2 id="history">Title history</h2><div data-history><p class="placeholder">Loading every reign…</p></div></section>
         {fan && <section aria-labelledby="contenders"><h2 id="contenders">Contenders this month</h2><div data-race><p class="placeholder">Counting the votes…</p></div>
           <h2>How to win it</h2>

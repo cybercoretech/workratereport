@@ -124,8 +124,8 @@ html[data-board=blue] .board .f-stars { color: #a45a00; }
 .w-facts div { flex: 1 1 150px; padding: 12px; background: var(--b-row-2); text-align: center; overflow-wrap: anywhere; }
 .w-facts dt { color: var(--muted); font-size: 13px; }
 .w-facts dd { margin: 2px 0 0; font-weight: 700; }
-.w-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; margin-top: 28px; }
-.w-cols.is-one { grid-template-columns: minmax(0, 1fr); }
+.w-reigns { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; margin-top: 28px; }
+.w-reigns.is-one { grid-template-columns: minmax(0, 1fr); }
 .w-table td:nth-child(n + 3) { white-space: nowrap; }
 .w-table .is-now td { background: var(--b-row-3); font-weight: 700; }
 .w-table .is-now small { font-weight: 400; }
@@ -142,7 +142,7 @@ html[data-board=blue] .board .f-stars { color: #a45a00; }
 .w-next a:last-child { flex-direction: row-reverse; text-align: right; }
 .w-next img { width: 120px; height: auto; }
 @media (max-width: 860px) {
-  .w-cols, .w-books { grid-template-columns: minmax(0, 1fr); }
+  .w-reigns, .w-books { grid-template-columns: minmax(0, 1fr); }
   .w-next { grid-template-columns: 1fr 1fr; }
   .w-next a:first-child, .w-next a:last-child { flex-direction: column; align-items: center; justify-content: end; text-align: center; }
   .w-next a:last-child { order: -1; } .w-next a:first-child { order: -2; }
