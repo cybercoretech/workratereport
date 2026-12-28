@@ -1,8 +1,7 @@
 /* The Workrate Report: member features on every page.
  * - Header account button (Sign in, or your avatar and handle)
  * - Fan ratings on match pages ([data-fan-rating="<match id>"])
- * - Public profile pages (/u/<handle>/, [data-profile])
- * Talks to /api/me, /api/ratings/<id>, /api/members/<handle>.
+ * Talks to /api/me and /api/ratings/<id>. Member pages are profile.js.
  */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -73,35 +72,6 @@
     render(s);
   }
 
-  /* ---------- public profile ---------- */
-  async function profile(el) {
-    const handle = decodeURIComponent(location.pathname.replace(/^\/u\/?/, '').replace(/\/$/, ''));
-    if (!handle) { el.innerHTML = '<p class="placeholder">No member chosen. Try <a href="/account/">your account</a>.</p>'; return; }
-    const [r, titles] = await Promise.all([
-      json(`/api/members/${encodeURIComponent(handle)}`),
-      // Match titles for the ratings list (catalog.json is cached by the browser).
-      fetch('/data/catalog.json').then((x) => x.json()).then((c) => Object.fromEntries(c.matches.map((m) => [m.id, `${m.data.title} · ${m.data.event}`]))).catch(() => ({})),
-    ]);
-    if (!r.ok) { el.innerHTML = `<p class="placeholder">${esc(r.error || 'No member with that handle.')}</p>`; return; }
-    const m = r.member, days = (n) => `${n.toLocaleString()} ${n === 1 ? 'day' : 'days'}`;
-    const tag = { admin: 'Admin', supermod: 'SuperMod', moderator: 'Mod' }[m.role];
-    document.title = `${m.display_name} · The Workrate Report`;
-    const facts = [['Watching since', m.watching_since], ['Favorite era', m.favorite_era], ['Favorite promotion', m.favorite_promotion], ['Favorite wrestler', m.favorite_wrestler],
-      ['Member since', m.joined ? new Date(m.joined * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'long' }) : null]].filter(([, v]) => v);
-    el.innerHTML = `
-      <div class="member-head">
-        <img class="member-avatar" src="${avatar(m.avatar)}" alt="" width="128" height="128" />
-        <div><p class="muted">${{ admin: 'The Workrate Report', supermod: 'SuperMod', moderator: 'Moderator' }[m.role] ?? 'Member'}</p><h1>${esc(m.display_name)}${m.player || !tag ? '' : ` [${tag}]`}</h1><p class="muted">@${esc(m.handle)}</p>${m.player ? `<p class="f-player">WRW character, played by ${esc(m.player)}</p>` : ''}
-        ${r.self ? '<a class="btn ghost" href="/account/">Edit your profile</a>' : me ? '<button type="button" class="linkish" data-report-member>Report this member</button>' : ''}${!r.self && me?.unlocked ? ' <button type="button" class="linkish" data-member-tools>Member tools</button>' : ''}</div>
-      </div>
-      ${m.hidden ? '<p class="placeholder">This profile is private.</p>' : `
-        ${m.bio ? `<section class="p-block i-text"><h2>About</h2><div class="prose member-bio">${esc(m.bio).replace(/\n/g, '<br />')}</div></section>` : ''}
-        ${facts.length ? `<section class="p-block"><h2>At a glance</h2><div><table class="facts"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
-        ${(r.reigns || []).length ? `<section class="p-block"><h2>Forum titles</h2><div><p>${r.reigns.length.toLocaleString()} ${r.reigns.length === 1 ? 'title' : 'titles'} won, ${days(r.reigns.reduce((n, x) => n + x.days, 0))} as champion. Longest reign: ${days(Math.max(...r.reigns.map((x) => x.days)))}.</p><ul class="member-belts">${r.reigns.slice().reverse().map((x) => `<li><a href="/forum/titles/${esc(x.belt)}/"><img src="/board/belts/${esc(x.belt)}-small.webp" alt="${esc(x.belt.replace(/-/g, ' '))} belt" width="380" height="178" loading="lazy" /></a><span>${x.lost ? '' : '<b>Champion now</b><br>'}${new Date(x.won * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}, ${days(x.days)}</span></li>`).join('')}</ul></div></section>` : ''}
-        <section class="p-block"><h2>Recent ratings</h2><div>
-        ${(r.ratings || []).length ? `<ul class="member-ratings">${r.ratings.map((x) => `<li><a href="/matches/${esc(x.match_id)}/">${esc(titles[x.match_id] || x.match_id)}</a> <span class="fan-avg">${Number(x.rating).toFixed(2)}★</span></li>`).join('')}</ul>` : '<p class="muted">No ratings yet.</p>'}</div></section>`}`;
-  }
-
   document.addEventListener('click', (ev) => {
     if (ev.target.closest('[data-report-member]')) window.WRReport?.({ handle: decodeURIComponent(location.pathname.split('/')[2]) });
   });
@@ -110,7 +80,6 @@
   // missed the way an event could if it fired before they loaded).
   const ready = header().then(() => {
     document.querySelectorAll('[data-fan-rating]').forEach(fanRating);
-    document.querySelectorAll('[data-profile]').forEach(profile);
     document.dispatchEvent(new CustomEvent('wr:member', { detail: me }));
     return me;
   });

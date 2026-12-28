@@ -181,6 +181,8 @@ Logos appear only when Commons or Wikipedia lists the file as free of copyright;
 3. Optional: make the owner admin — `echo -n '<their google sub>' | npx wrangler pages secret put ADMIN_GOOGLE_SUB --project-name workrate-report`. **It has to be a secret**: plain-text vars that `wrangler.toml`'s `[vars]` doesn't declare are dropped after the next deploy (see AGENT_HANDOFF). The role applies on the owner's next sign-in (promotion runs in the callback).
 4. Redeploy.
 
+**Member pages:** each member has a banner, a top five, a Mount Rushmore, a pinned post, their belts and recent posts on `/u/<handle>/`, set up on `/account/#page`. Ranks open more of it as they post; the levels are in `functions/_lib/banners.json` and `functions/_lib/profile.ts`.
+
 ## 💬 Forum
 
 `/forum/` starts with eight rooms, and every review has its own "Discuss this match" thread underneath it. Anyone can read; members post. Rooms live in the database, so the owner and SuperMod can add them from the site, and long-time members can suggest them.

@@ -380,3 +380,11 @@ Headlines are Anton, reading text is Barlow (owner's pick, 2026-12-27; the site'
 served from `src/fonts/` (SIL Open Font License, in `OFL.txt`) through `--read` in `src/styles/global.css`, sized up 108%
 to match the Verdana it replaced. Use `var(--read)` or `var(--ui)`, never a font name. `--prose` (Source Serif 4) is for
 long text on the few pages outside the board, such as the tributes. Checked by `tests/fonts.test.mjs`.
+
+## Member pages (layout A, owner's pick 2026-12-27)
+
+- `/u/<handle>/` is drawn by `public/js/profile.js` from `/api/members/<handle>`; the editor is `public/js/mypage.js` on `/account/#page`, through `functions/api/profile.ts`. What members save is in `member_pages` (migration 0016), only ids, no text.
+- `functions/_lib/profile.ts` works out what's open on every visit from the rank, the paid seat and the belts held. A banner that came with a seat or a belt falls back to Turnbuckle when that ends. Staff have everything that's earned; Front Row extras still need a seat (the owner has them all).
+- Banners are `functions/_lib/banners.json`, own art only, never photos: 4 for everyone, 2 more at 10, 50, 150 and 400 posts, 2 for Front Row, and Champion for belt holders (never sold). Pin a post at 50, Mount Rushmore at 150, gold frame at 400.
+- `/data/profile.json` lists the matches and faces to pick from (faces need a picture). A saved id that later leaves the site is skipped.
+- The tale of the tape shows only to a signed-in member on somebody else's page. Hidden topics, removed posts and closed rooms never show, and spoiler topics keep a pinned post covered.

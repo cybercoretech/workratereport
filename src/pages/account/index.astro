@@ -1,6 +1,7 @@
 ---
 // Member account: Google sign-in, then the profile editor.
 import BoardPage from '../../components/BoardPage.astro';
+import '../../styles/profile.css';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const v = createHash('sha256').update(readFileSync('public/js/account.js')).digest('hex').slice(0, 10);
@@ -8,7 +9,7 @@ const avatars = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turn
 const front = { rocker: 'The Rocker', cowboy: 'The Cowboy', ghoul: 'The Ghoul', queen: 'The Queen', punk: 'The Punk', beast: 'The Beast' };
 const labels: Record<string, string> = { belt: 'Title belt', mask: 'Luchador mask', bell: 'Ring bell', mic: 'Promo microphone', chair: 'Steel chair', ropes: 'Ring ropes', boots: 'Wrestling boots', turnbuckle: 'Turnbuckle', emblem: 'Workrate Report emblem', ladder: 'Ladder match', ref: 'Referee whistle', stars: 'Five-star rating', luchador: 'The Luchador', announcer: 'The Ring Announcer', manager: 'The Shady Manager', fan: 'The Superfan' };
 ---
-<BoardPage title="Your account" h1={false} noindex section="/account/" trail={[['Your account']]} description="Sign in to rate matches and join the conversation.">
+<BoardPage title="Your account" h1={false} noindex section="/account/" scripts={['mypage.js']} trail={[['Your account']]} description="Sign in to rate matches and join the conversation.">
     <div id="signedOut" hidden class="p-block p-form account-signin">
       <h2>Members</h2>
       <h1>Join the card</h1>
@@ -69,6 +70,18 @@ const labels: Record<string, string> = { belt: 'Title belt', mask: 'Luchador mas
           </div>
         </div>
         <div class="desk-actions"><p class="desk-msg" id="profileMsg" role="status" aria-live="polite"></p><button class="btn" type="submit">Save profile</button></div>
+      </form>
+      <form id="pageForm" class="desk-form" hidden>
+        <div class="p-block p-form" id="page"><h2>Your page</h2>
+          <div class="fields">
+            <fieldset class="field wide"><legend>Banner</legend><p class="desk-hint">It runs across the top of your page. More open up as you post.</p><div class="u-pick" id="banners"></div></fieldset>
+            <fieldset class="field wide"><legend>Top five matches</legend><p class="desk-hint">Best first. Your own rating shows next to each one you’ve rated.</p><div class="u-slots" id="topFive"></div></fieldset>
+            <fieldset class="field wide"><legend>My Mount Rushmore</legend><p class="desk-hint" id="facesHint">Four wrestlers, your call.</p><div class="u-slots" id="fourFaces"></div></fieldset>
+            <label class="field wide">Pinned post<select name="pinned"><option value="">None</option></select><span class="desk-hint" id="pinHint">It sits at the top of your page.</span></label>
+          </div>
+          <datalist id="matchList"></datalist><datalist id="faceList"></datalist>
+        </div>
+        <div class="desk-actions"><p class="desk-msg" id="pageMsg" role="status" aria-live="polite"></p><button class="btn" type="submit">Save your page</button></div>
       </form>
     </div>
   <script is:inline slot="scripts" src={`/js/account.js?v=${v}`} defer></script>
