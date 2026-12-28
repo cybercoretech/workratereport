@@ -313,6 +313,10 @@ Cloudflare doesn't deploy these two with the site.
 
 From the Worker's folder: `npx wrangler deploy`, then `npx wrangler secret put <SECRET>` with an address verified in Email Routing, then point the routing rules at the Worker. `workers/mail` shares code with `functions/_lib`, so deploy it again after changing `phone`, `push`, `members` or `forum` there.
 
+### Outlaw Territory posters in Discord
+
+`.github/workflows/otw-poster.yml` posts one wanted poster every Friday, starting January 1, 2027, in the order listed in `scripts/post-poster.mjs`. New characters go at the end of that list. The channel's webhook address is the GitHub secret `OTW_DISCORD_WEBHOOK`; never put it in a file, an issue or a log. **Run workflow** can preview, send a test line, or post this week's poster again.
+
 ## 🔒 Security
 
 Found a hole? Please tell us privately: [workratereport.com/security](https://workratereport.com/security/).

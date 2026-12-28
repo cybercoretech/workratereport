@@ -1,0 +1,53 @@
+// Posts one Outlaw Territory wanted poster a week to Discord. .github/workflows/otw-poster.yml runs it on Fridays.
+//   node scripts/post-poster.mjs            shows this week's poster and the next one, posts nothing
+//   node scripts/post-poster.mjs test       posts a short test line
+//   node scripts/post-poster.mjs poster     posts this week's poster
+// The webhook's address works like a password: it lives in the GitHub secret OTW_DISCORD_WEBHOOK and is never printed.
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+export const START = '2027-01-01T20:00:00Z';
+const SITE = 'https://workratereport.com', WEEK = 7 * 864e5;
+const PURPLE = parseInt(JSON.parse(readFileSync(new URL('../src/look.json', import.meta.url), 'utf8')).fixed.neon, 16);
+const roster = JSON.parse(readFileSync(new URL('../src/data/otw-roster.json', import.meta.url), 'utf8')).flatMap((g) => g.people);
+
+// One a week, top to bottom. New people go at the END: moving anyone already posted would repeat or skip somebody.
+export const ORDER = `
+ace-sterling silas-crowe roxie-reign the-clockmaker hank-maddox jason-ellingson cronus tessa-morgan
+lucky-malone colt-rivers lexi-lavish the-collector alana-dolor jade-phoenix victor-sly erebus
+dominic-cross thad-worthington riley-hart ava-storm tommy-raines carter-kingsley miles-maverick hyperion
+trixie-vandal solomon-graves the-conductor preston-vale zane-carter mortimer-pike vivienne-black jett-black
+sterling-vance tartarus evan-edwards jonathan-pierce jaxon-steele-davenport`.trim().split(/\s+/);
+
+export const posterFor = (now) => roster.find((p) => p.slug === ORDER[Math.floor((now - Date.parse(START)) / WEEK)]);
+
+export const message = (p) => ({
+  username: 'Outlaw Territory',
+  allowed_mentions: { parse: [] },
+  embeds: [{
+    title: `WANTED: ${p.name}`,
+    url: `${SITE}/outlaw/roster/${p.slug}/`,
+    description: `${p.line}\n\n**Blackballed by The Office:** ${p.why}`,
+    color: PURPLE,
+    image: { url: `${SITE}/outlaw/roster/${p.slug}-share.jpg` },
+    footer: { text: 'Outlaw Territory Wrestling is our own made-up league. It hasn’t opened yet.' },
+  }],
+});
+
+export async function send(hook, body, get = fetch) {
+  if (!/^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(hook ?? '')) throw new Error('OTW_DISCORD_WEBHOOK is missing or is not a Discord webhook address.');
+  let r;
+  // Errors from fetch can carry the address, so they are replaced, not passed on.
+  try { r = await get(`${hook}?wait=true`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) }); } catch { throw new Error('Could not reach Discord. Look in the channel before running it again.'); }
+  if (!r.ok) throw new Error(`Discord said no (${r.status}).${r.status === 404 || r.status === 401 ? ' The webhook was probably deleted: make a new one and update the secret.' : ''}`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const what = process.argv[2] ?? 'preview', now = Date.now(), p = posterFor(now), hook = process.env.OTW_DISCORD_WEBHOOK?.trim();
+  try {
+    if (what === 'test') { await send(hook, { username: 'Outlaw Territory', allowed_mentions: { parse: [] }, content: 'Mic check. The wanted posters go up here every Friday.' }); console.log('Test line posted.'); }
+    else if (what === 'poster') {
+      if (p) { await send(hook, message(p)); console.log(`Posted ${p.name}.`); } else console.log('No poster this week.');
+    } else console.log(`This week: ${p?.name ?? 'nobody'}. Next week: ${posterFor(now + WEEK)?.name ?? 'nobody'}. Nothing was posted.`);
+  } catch (e) { console.error(e.message); process.exit(1); }
+}
