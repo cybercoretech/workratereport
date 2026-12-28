@@ -1,4 +1,5 @@
 // Turns src/look.json into the settings every page starts with.
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import look from '../look.json';
 import list from '../themes.json';
@@ -15,7 +16,9 @@ export const VARS: Record<string, string> = {
 const colors = box.exports.guard(look.palette).palette;
 const { strength, quiet, start, scenes, sections } = look.background;
 type Scene = (typeof scenes)['stadium'];
-const paint = (s: Scene) => `--stage:url(${s.page});--scene:url(${s.header});--scene-at:${s.at};--scene-phone:${s.phone}`;
+/** The address changes with the picture, so browsers never keep an old one. */
+const pic = (f: string) => `url(${f}?v=${createHash('sha256').update(readFileSync(`public${f}`)).digest('hex').slice(0, 10)})`;
+const paint = (s: Scene) => `--stage:${pic(s.page)};--scene:${pic(s.header)};--scene-at:${s.at};--scene-phone:${s.phone}`;
 /** The scene behind a section of the site, such as /forum/. */
 export const sceneOf = (section?: string) => (sections as Record<string, string>)[section ?? ''] ?? start;
 export const theme = look.theme;

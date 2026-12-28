@@ -76,3 +76,24 @@ M=700; y,x=np.mgrid[0:M,0:M]; d=np.hypot(x-M/2,y-M/2)/(M/2-4); n=noise(M,M,3,5);
 for _ in range(170):
     a,b=r.integers(20,M-20,2); q=abs(r.normal(0,1))*9+3; e=np.hypot(x-a,y-b)/q; m+=(-.10*np.exp(-e**4)+.08*np.exp(-((e-1.15)/.22)**2))
 m*=np.sqrt(np.clip(1-d*d*.75,0,1)); al=np.clip((1-d)*M/3,0,1); rgba=np.dstack([m*1.0*255,m*.80*255,m*.93*255,al*255]); cv2.imwrite(O+'moon.png',np.clip(rgba,0,255).astype(np.uint8))
+# the WRW logo as an old steel sign: grime, chipped paint, scratches and rust runs
+g=np.random.default_rng(19)
+m=cv2.imread(O+'wrw-mark.png',-1).astype(np.float32)/255; H,W=m.shape[:2]; c,a=m[...,:3].copy(),m[...,3]
+def noise(h,w,s,seed,o=5):
+    r=np.random.default_rng(seed); n=np.zeros((h,w),np.float32)
+    for k in range(o): q=max(2,int(s*2**k)); n+=cv2.resize(r.random((q,q)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)*.6**k
+    return (n-n.min())/(n.max()-n.min())
+def beat(c,k):
+    c=c*.86*(.34+.85*noise(H,W,5,1))[...,None]
+    chip=(noise(H,W,14,2,6)>1-.40*k).astype(np.float32); chip=cv2.GaussianBlur(chip,(0,0),1.1)[...,None]; edge=np.clip(cv2.GaussianBlur(chip[...,0],(0,0),4)-chip[...,0],0,1)[...,None]
+    steel=np.array([.13,.125,.14])*(.6+.8*noise(H,W,40,3))[...,None]; c=c*(1-chip)+steel*chip; c+=edge*np.array([.03,.10,.24])
+    s=np.zeros((H,W),np.float32)
+    for _ in range(int(95*k)):
+        x,y=g.integers(0,W),g.integers(0,H); L=g.integers(40,420); t=np.deg2rad(g.normal(-24,13)); cv2.line(s,(int(x),int(y)),(int(x+L*np.cos(t)),int(y+L*np.sin(t))),float(g.uniform(.3,1)),int(g.choice([1,1,2,3])),cv2.LINE_AA)
+    s=(s*(noise(H,W,60,4)>.35))[...,None]; c=c*(1-s*.75)+np.array([.42,.40,.42])*s*.75
+    run=np.zeros((H,W),np.float32)
+    for _ in range(int(46*k)):
+        x,y=int(g.integers(0,W)),int(g.integers(0,H*.8)); L=int(g.integers(60,300)); w=int(g.integers(3,14)); f=np.linspace(1,0,min(L,H-y))[:,None]*g.uniform(.3,.8); run[y:y+L,x:x+w]=np.maximum(run[y:y+L,x:x+w],f)
+    run=cv2.GaussianBlur(run,(0,0),2)[...,None]; return np.clip(c*(1-run*.8)+np.array([.035,.09,.22])*run*.8,0,1)
+b=beat(c,1.0); cv2.imwrite(O+'logo.png',(np.dstack([b,a])*255).astype(np.uint8))
+glow=np.clip((c.min(2)-.62)*3,0,1)[...,None]; cv2.imwrite(O+'logo-e.png',(np.clip(b*.55+glow*c*.9,0,1)*255).astype(np.uint8))

@@ -39,6 +39,11 @@ test('the forum front page has the same header as the rest, so its screens do no
   assert.doesNotMatch(read('src/styles/forum.css'), /\.is-index \.b-banner/);
 });
 
+test('a changed picture shows right away, not hours later', () => {
+  const css = read('dist/index.html');
+  for (const s of Object.values(scenes)) for (const f of [s.page, s.header]) assert.match(css, new RegExp(`url\\(${f.replaceAll('.', '\\.')}\\?v=[0-9a-f]{10}\\)`), f);
+});
+
 test('no spotlights over the city', () => {
   assert.match(read('public/js/lights.js'), /dataset\.scene === 'towers'/);
 });

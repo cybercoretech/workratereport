@@ -5,7 +5,7 @@ from mathutils import Vector
 D=sys.argv[-2]+'/'; KIND=sys.argv[-1]; PAGE=KIND=='towers-page'; random.seed(5)
 NEAR=3.9 if PAGE else 0  # the page picture is narrower, so the near street moves in
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
-S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=16 if PAGE else 36; S.cycles.use_denoising=True; S.cycles.max_bounces=4; S.cycles.transparent_max_bounces=16
+S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=18 if PAGE else 34; S.cycles.use_denoising=True; S.cycles.max_bounces=4; S.cycles.transparent_max_bounces=48
 S.render.threads_mode='FIXED'; S.render.threads=7; S.render.resolution_x,S.render.resolution_y=(1920,874) if PAGE else (2480,320); S.view_settings.view_transform='Standard'; S.render.filepath=D+KIND+'.png'
 W=bpy.data.worlds.new('w'); S.world=W; W.use_nodes=True; W.node_tree.nodes['Background'].inputs[0].default_value=(.030,.012,.075,1)
 IM={}
@@ -74,12 +74,13 @@ for y0,lo,hi,wmin,wmax in ((30,1.6,3.5,1.3,2.5),(20,.9,2.35,1.0,1.9),(12.5,.15,1
 fog(27,-3,3.0,(.17,.045,.31),.78); fog(17.5,-3,1.5,(.12,.03,.25),.55); fog(10.9,-3,.25,(.09,.02,.21),.5)
 def sign(i,x,y,top,w,k=1.15,rz=0):
     img=im(f's{i}.png'); h=w*(1.12*(4,3,2,3,2,3,2,2)[i]+.35)/1.35; w=min(w*1.1,h*img.size[0]/img.size[1]); block(x,y+.02,top-h,w*1.05,.12,h,duct); quad(x,y,top-h/2,w,h,mat(f's{i}',(.02,.02,.02),.35,0,None,k,None,f's{i}.png'),rz)
-for a in ((0,-9.05,9.2,1.12,.50),(1,-6.15,9.4,.98,.47),(3,-12.4,10.5,1.1,.42),(4,-7.75,10.3,.42,.36),(5,-4.2,9.8,.75,.40),(6,2.2,10,.55,.36),(7,-2.0,10.2,.5,.34),(4,8.95,9.3,.42,.34),(3,12.4,9.4,1.0,.42),(6,10.6,10.4,.75,.36)): a=(a[0],a[1]+NEAR,*a[2:]); sign(*a)
+for a in ((0,-9.05,9.2,1.12,.50),(1,-6.15,9.4,.98,.47),(3,-12.4,10.5,1.1,.42),(4,-7.75,10.3,.42,.36),(5,-4.2,9.8,.75,.40),(6,2.2,10,.55,.36),(7,-2.0,10.2,.5,.34),(4,8.95,9.3,.42,.34),(3,12.4,9.4,1.0,.42),(6,10.6,10.4,.75,.36)): a=(a[0],a[1]+NEAR,*a[2:]); (PAGE and 3.6<a[1]<7.6) or sign(*a)
 # buildings the near signs hang from
-for x,w,h,m in ((-10.35,1.25,.9,0),(-9.0,1.15,1.0,5),(-6.95,1.25,.84,2),(-5.45,1.0,.55,6),(-4.0,1.1,.62,1),(-2.4,1.2,.40,3),(-.9,1.3,.30,5),(.6,1.2,.42,0),(2.1,1.2,.44,6),(3.4,.95,.60,3),(4.5,1.1,.46,5),(5.7,1.2,.30,2),(7.0,1.3,.35,0),(8.4,1.3,.52,6),(9.7,1.15,.66,1),(11.1,1.1,.82,5),(12.4,1.1,.9,2),(13.8,1.3,.7,0),(-11.8,1.2,.9,6),(-13.2,1.2,.7,2)): tower(x+NEAR,9.55,w,h,fm[m])
+for x,w,h,m in ((-10.35,1.25,.9,0),(-9.0,1.15,1.0,5),(-6.95,1.25,.84,2),(-5.45,1.0,.55,6),(-4.0,1.1,.62,1),(-2.4,1.2,.40,3),(-.9,1.3,.30,5),(.6,1.2,.42,0),(2.1,1.2,.44,6),(3.4,.95,.60,3),(4.5,1.1,.46,5),(5.7,1.2,.30,2),(7.0,1.3,.35,0),(8.4,1.3,.52,6),(9.7,1.15,.66,1),(11.1,1.1,.82,5),(12.4,1.1,.9,2),(13.8,1.3,.7,0),(-11.8,1.2,.9,6),(-13.2,1.2,.7,2)): (PAGE and 3.6<x+NEAR<7.6) or tower(x+NEAR,9.55,w,h,fm[m])
 # WRW Towers
-X,Y=3.5 if PAGE else 6.25,6.0; hq=mat('hq',(.1,.1,.1),.9,0,None,1.5,'hq-c.png','hq-e.png','hq-h.png'); side=mat('hqs',(.1,.1,.1),.95,0,None,0,'c-old6.png'); stone=mat('stone',(.17,.145,.165),.85); iron=mat('iron',(.035,.03,.04),.6,.7)
-block(X,Y,-1.15,2.35,1.5,1.87,[hq,roof,side],uv=True); block(X,Y-.05,.72,2.47,1.6,.06,stone); block(X,Y-.025,.78,2.40,1.55,.10,stone); block(X,Y-.04,.34,2.39,.05,.03,stone); block(X,Y-.04,.02,2.39,.05,.03,stone)
+X,Y=(5.42,10.5) if PAGE else (5.55,6.0)  # on the page it fits the right margin of a wide screen
+hq=mat('hq',(.1,.1,.1),.9,0,None,1.5,'hq-c.png','hq-e.png','hq-h.png'); side=mat('hqs',(.1,.1,.1),.95,0,None,0,'c-old6.png'); stone=mat('stone',(.17,.145,.165),.85); iron=mat('iron',(.035,.03,.04),.6,.7)
+block(X,Y,-3,2.35,1.5,1.85,side); block(X,Y,-1.15,2.35,1.5,1.87,[hq,roof,side],uv=True); block(X,Y-.05,.72,2.47,1.6,.06,stone); block(X,Y-.025,.78,2.40,1.55,.10,stone); block(X,Y-.04,.34,2.39,.05,.03,stone); block(X,Y-.04,.02,2.39,.05,.03,stone)
 for q in range(19): block(X-1.13+q*.1255,Y-.045,.675,.045,.05,.045,stone)
 block(X-.75,Y+.6,.88,.45,.5,.24,side); block(X+.85,Y+.5,.88,.3,.4,.16,duct); block(X+.35,Y+.7,.88,.5,.3,.12,duct)
 cyl(X-1.0,Y+.35,.98,.16,.27,rust); cyl(X-1.0,Y+.35,1.25,.18,.10,iron,.01)
@@ -90,10 +91,49 @@ def word(tx,x,y,z,size,face,k,depth=.05,rot=0,sp=1.05):
         d=bpy.data.curves.new('t','FONT'); d.body=tx; d.font=F; d.size=size; d.align_x='CENTER'; d.align_y='CENTER'; d.space_character=sp; d.extrude=depth if part==0 else .004; d.offset=.012*size/.6 if part==0 else -.006*size/.6
         if part==0: d.bevel_depth=.004
         o=bpy.data.objects.new('t',d); o.location=(x,y+(depth if part==0 else -.012),z); o.rotation_euler=(math.pi/2,rot,0); S.collection.objects.link(o); d.materials.append(iron if part==0 else mat('n'+tx+str(k),(.3,.02,.03),.4,0,face,k))
+
+wire=mat('wire',(.20,.18,.20),.42,.9)
+def strand(ps,r,m):
+    c=bpy.data.curves.new('w','CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=1; q=c.splines.new('POLY'); q.points.add(len(ps)-1)
+    for a,p in zip(q.points,ps): a.co=(*p,1)
+    c.materials.append(m); o=bpy.data.objects.new('w',c); S.collection.objects.link(o)
+def coil(x0,x1,y,z,r,turns):
+    n=turns*22; ps=[]
+    for k in range(n+1):
+        t=k/n; a=t*turns*2*math.pi; rr=r*(1+.10*math.sin(a*.37)); ps.append((x0+(x1-x0)*t+.03*math.sin(a*1.0),y+rr*math.cos(a),z+rr*math.sin(a)))
+    strand(ps,.0065,wire)
+    for k in range(4,n,7):
+        p=Vector(ps[k]); 
+        for _ in range(2): d=Vector((random.uniform(-1,1),random.uniform(-1,1),random.uniform(-1,1))).normalized()*.030; strand([p-d,p+d],.0040,wire)
+def wrap(cx,cy,cz,w,tilt,n):
+    """Barbed wire pulled tight around the sign, twisted from two strands."""
+    for q in range(n):
+        x0=cx-w/2-.04; x1=cx+w/2+.04; z0=cz+random.uniform(-.30,.05); z1=z0+random.uniform(.05,.38); P0=[]
+        for s0 in (0,math.pi):
+            ps=[]
+            for k in range(121): t=k/120; ps.append((x0+(x1-x0)*t,cy-.055-.02*math.sin(t*math.pi)+.007*math.cos(t*90+s0),z0+(z1-z0)*t-.05*math.sin(t*math.pi)+.007*math.sin(t*90+s0)))
+            strand(ps,.0052,wire); P0=ps
+        for k in range(5,118,9):
+            p=Vector(P0[k])
+            for _ in range(2): d=Vector((random.uniform(-.6,.6),random.uniform(-.4,.4),random.uniform(-1,1))).normalized()*.036; strand([p-d,p+d],.0042,wire)
+def logo(cx,cy,cz,w,tilt,k):
+    """The WRW mark as a thick, beaten steel sign."""
+    h=w*750/1412; face=bpy.data.materials.new('logo'); face.use_nodes=True; t=face.node_tree; b=t.nodes['Principled BSDF']; x=t.nodes.new('ShaderNodeTexImage'); x.image=im('logo.png'); e=t.nodes.new('ShaderNodeTexImage'); e.image=im('logo-e.png'); L=t.links.new; L(x.outputs[0],b.inputs['Base Color']); L(x.outputs[1],b.inputs['Alpha']); L(e.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=k; b.inputs['Roughness'].default_value=.42; b.inputs['Metallic'].default_value=.25
+    back=bpy.data.materials.new('edge'); back.use_nodes=True; t=back.node_tree; b=t.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.10,.055,.13,1); b.inputs['Metallic'].default_value=.7; b.inputs['Roughness'].default_value=.45; x=t.nodes.new('ShaderNodeTexImage'); x.image=im('logo.png'); t.links.new(x.outputs[1],b.inputs['Alpha'])
+    for q in range(15):
+        o=quad(cx,cy+q*.008,cz,w,h,face if q==0 else back); o.rotation_euler=(0,tilt,0)
+    return h
+def beam(a,b,r,m): strand([a,b],r,m)
 word('O',X-.56,Y+.06,1.20,.72,(1,.035,.05),1.9); word('T',X+.02,Y+.06,1.17,.72,(1,.03,.045),.55,rot=.10); word('W',X+.64,Y+.06,1.20,.72,(1,.035,.05),1.9)
 for q in range(5): block(X-.80+q*.41,Y+.18,.86,.022,.022,.46,iron)
 block(X,Y+.17,.93,1.86,.025,.022,iron); block(X,Y+.17,1.28,1.86,.025,.022,iron)
-block(X,Y-.07,.105,2.05,.07,.20,iron); word('WRW TOWERS',X,Y-.10,.205,.225,(.62,.22,1),1.9,.015,0,1.2)
+coil(X-1.2,X+1.2,Y-.02,.975,.10,13)
+# on the front: hung from chains, one of them broken
+logo(X+.02,Y-.17,.02,1.95,.17,.20); wrap(X+.02,Y-.17,.02,1.7,.17,2)
+for x,z in ((X-.80,.60),): 
+    for q in range(9): beam((x+(-1)**q*.010,Y-.12,z-q*.05+.12),(x-(-1)**q*.010,Y-.12,z-q*.05+.07),.011,iron)
+for q in range(5): beam((X+.86+.012*q,Y-.10,.70-q*.05),(X+.875+.012*q,Y-.11,.655-q*.05),.011,iron)
+light((X,Y-.75,.62),(X,Y,-.05),(.95,.85,1),5,1.9,.12)
 sign(2,X-1.32,Y-.10,.62,.24,1.1)
 light((X,Y-.35,1.15),(X,Y+.3,.7),(1,.05,.08),13,1.6,.25); light((X,Y-.5,.22),(X,Y+.2,-.05),(.55,.2,1),8,1.9,.1); light((X-3.4,Y-3,2.2),(X,Y,.1),(.55,.40,1),85,1.4); light((X+3.2,Y-2,-.6),(X+.6,Y,.2),(1,.30,.62),34,.8)
 # moonlight, and the glow of the streets below
