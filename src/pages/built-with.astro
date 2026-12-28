@@ -54,7 +54,7 @@ const DRAWERS: [string, string, [string, string, string, string][]][] = [
         {DRAWERS.map(([name, id, tools], i) => <details id={`drawer-${id}`} open={i === 0}><summary><b>{name}</b><span>{tools.length === 1 ? '1 tool' : `${tools.length} tools`}</span></summary>
           <ul class={tools.length % 3 ? 'is-pairs' : undefined}>{tools.map(([tool, url, what, why]) => <li class="tr-tool"><h4><a href={url} target="_blank" rel="noopener">{tool}</a></h4><p>{what}</p><p set:html={why} /></li>)}</ul></details>)}
       </section>
-      <p class="tr-small">These names belong to their owners. None of these companies sponsors or endorses this site. Darkstar’s software projects live at <a href="https://cybercoretech.net/" target="_blank" rel="noopener">Cybercore Tech</a>.</p>
+      <p class="tr-small">These names belong to their owners. None of these companies sponsors or endorses this site. The Workrate Report is Darkstar’s side project, separate from Darkstar’s software company, <a href="https://cybercoretech.net/" target="_blank" rel="noopener">Cybercore Tech</a>.</p>
     </div>
     <SiteMenu />
   </div>
