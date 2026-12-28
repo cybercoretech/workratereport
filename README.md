@@ -232,7 +232,7 @@ node scripts/contrast-audit.mjs   # also runs in CI; fails if any pair is below 
 | `src/components/` | Stars, cards, grids, video facade, breadcrumbs; `brand/` = theme-following SVGs |
 | `src/styles/global.css` | Tokens, layout and all effect styles |
 | `src/look.json` | The look of the whole site: colors, fonts and the scene behind each section or single page (`background`). Change it here and it changes on every page |
-| `brand/tools/scenes/` | Draws those scenes in Blender: WRW Towers, the stadium and the barbed wire warehouse. Run `make_scenes.py` |
+| `brand/tools/scenes/` | Draws those scenes in Blender: WRW Towers, the stadium, the barbed wire warehouse and the bingo hall on a worn tape. Run `make_scenes.py` |
 | `public/js/` | `theme.js` (theme engine), `nav.js` (drawer), `menu.js` (header menus, Ctrl K), `pyro.js` (effects), `desk.js` (Author's Desk). Cache-busted by content hash |
 | `functions/` | Cloudflare Pages Functions: `/api/desk/*` (login, session, publish match, add wrestler, log), `/api/forum/*`, members and ratings, and `_lib/` helpers |
 | `tests/` | `npm test`: checks on the built site |

@@ -1,11 +1,12 @@
 /* The Workrate Report: the light show over the site's background.
  * In the stadium: beams through fog, dust and camera flashes. Over WRW Towers: light rain.
- * In the warehouse: two hanging lamps, and one flickers now and then. Runs near the top of a page only,
+ * In the warehouse: two hanging lamps, and one flickers now and then.
+ * In the bingo hall: a tracking line rolls up the old tape now and then. Runs near the top of a page only,
  * about 12 times a second, and never with effects off or on tribute pages. */
 (() => {
   const cv = document.querySelector('.stage-lights'), root = document.documentElement;
   if (!cv || 'quiet' in root.dataset) return;
-  const x = cv.getContext('2d'), Q = 0.5, scene = root.dataset.scene, city = scene === 'towers', shed = scene === 'warehouse';
+  const x = cv.getContext('2d'), Q = 0.5, scene = root.dataset.scene, city = scene === 'towers', shed = scene === 'warehouse', tape = scene === 'hall';
   const COLORS = ['150,90,255', '215,195,255', '255,60,85', '150,90,255', '90,135,255'], LAMPS = [-0.02, 0.1, 0.23, 0.36, 0.64, 0.77, 0.9, 1.02];
   let w, h, dust = [], flashes = [], pan = 0.5, aim = 0.5, last = 0, going = false;
 
@@ -39,9 +40,21 @@
     }
     for (const d of dust) { x.fillStyle = `rgba(255,236,210,${0.06 + 0.14 * Math.sin(t / 1300 + d.s) ** 2})`; x.beginPath(); x.arc(d.x + Math.sin(t / 3000 + d.s) * 14, (d.y + t / 140) % h, d.r, 0, 7); x.fill(); }
   }
+  /** A worn tape: a faint band of tracking noise climbs the screen for 5 seconds out of every 16. */
+  function tracking(t) {
+    x.clearRect(0, 0, w, h);
+    const p = (t % 16000) / 5000;
+    if (p > 1) return;
+    const Y = h - p * (h + 34);
+    for (let row = 0; row < 11; row++) for (let i = 0; i < w / 90; i++) {
+      x.fillStyle = `rgba(232,222,255,${(0.05 + Math.random() * 0.2) * Math.sin(((row + 1) / 12) * Math.PI)})`;
+      x.fillRect(Math.random() * w, Y + row * 3, 12 + Math.random() * 90, 2);
+    }
+  }
   function draw(t) {
     if (city) return rain(t);
     if (shed) return lamps(t);
+    if (tape) return tracking(t);
     x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter';
     const len = h * 1.05;
     LAMPS.forEach((p, i) => {
@@ -65,7 +78,7 @@
     requestAnimationFrame(loop);
     if (t - last < 85) return;
     last = t; pan += (aim - pan) * 0.08;
-    if (!city && !shed && Math.random() < 0.1 && flashes.length < 4) flashes.push({ x: Math.random() * w, y: h * (0.86 + Math.random() * 0.12), t: 0 });
+    if (!city && !shed && !tape && Math.random() < 0.1 && flashes.length < 4) flashes.push({ x: Math.random() * w, y: h * (0.86 + Math.random() * 0.12), t: 0 });
     draw(t);
   }
   const wake = () => { if (!going && wanted()) { going = true; requestAnimationFrame(loop); } };
