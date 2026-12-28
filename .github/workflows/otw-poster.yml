@@ -1,0 +1,35 @@
+name: Outlaw Territory poster
+
+# Fridays at noon Pacific (1 PM in summer): one wanted poster in the Discord channel.
+on:
+  schedule:
+    - cron: '0 20 * * 5'
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        options: [preview, test, poster]
+        default: preview
+  # Changes to the bot itself: a preview that posts nothing.
+  pull_request:
+    paths: [scripts/post-poster.mjs, .github/workflows/otw-poster.yml]
+
+permissions:
+  contents: read
+
+concurrency: otw-poster
+
+jobs:
+  poster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/post-poster.mjs "$WHAT"
+        env:
+          WHAT: ${{ github.event_name == 'schedule' && 'poster' || inputs.what || 'preview' }}
+          OTW_DISCORD_WEBHOOK: ${{ secrets.OTW_DISCORD_WEBHOOK }}
