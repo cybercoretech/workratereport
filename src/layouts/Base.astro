@@ -46,7 +46,7 @@ const latest = (await matches()).slice(0, 6);
 const isActive = (href: string) => (section ? section === href : Astro.url.pathname.startsWith(href));
 ---
 <!doctype html>
-<html lang="en" class="pyro" data-theme={theme.id} data-scene={sceneOf(section)} data-quiet={quiet ? '' : undefined}>
+<html lang="en" class="pyro" data-theme={theme.id} data-scene={sceneOf(Astro.url.pathname, section)} data-quiet={quiet ? '' : undefined}>
 <head>
   {/* One forum, one sign-in: test copies (<branch>.workrate-report.pages.dev) send these pages to the real site. */}
   <script is:inline data-one-site>

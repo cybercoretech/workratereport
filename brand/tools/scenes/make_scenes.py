@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Renders the pictures behind the header and the pages into public/scenes/.
 
-    python brand/tools/scenes/make_scenes.py [towers] [towers-page] [stadium]
+    python brand/tools/scenes/make_scenes.py [towers] [towers-page] [stadium] [warehouse] [warehouse-page]
 
 Needs Blender, OpenCV, numpy, Pillow and the Noto CJK fonts. Which part of the site shows which
 scene is set in src/look.json.
@@ -37,13 +37,15 @@ if __name__ == '__main__':
         work = Path(tmp)
         shutil.copy(HERE.parents[1] / 'fonts/Anton-Regular.ttf', work)
         shutil.copy(HERE.parents[1] / 'wrw/wrw-mark.png', work)
-        for kind in sys.argv[1:] or ['towers', 'towers-page', 'stadium']:
+        for kind in sys.argv[1:] or ['towers', 'towers-page', 'stadium', 'warehouse', 'warehouse-page']:
             scene = kind.removesuffix('-page')
             if scene == 'towers' and not (work / 'moon.png').exists():
                 subprocess.run([sys.executable, '-B', str(HERE / 'textures.py'), tmp], check=True)
+            if scene == 'warehouse' and not (work / 'canvas.png').exists():
+                subprocess.run([sys.executable, '-B', str(HERE / 'textures_warehouse.py')], check=True, cwd=tmp)
             subprocess.run(['blender', '-b', '--python-exit-code', '1', '-P', str(HERE / f'{scene}.py'), '--', tmp, kind], check=True, stdout=subprocess.DEVNULL)
             im = grade(work / f'{kind}.png')
-            if kind == 'towers':
+            if kind in ('towers', 'warehouse'):
                 im = im[:, :2420]
             cv2.imwrite(str(OUT / f'{kind}.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 80])
             print(kind, im.shape[1::-1], (OUT / f'{kind}.webp').stat().st_size // 1024, 'KB')
