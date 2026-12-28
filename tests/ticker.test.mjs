@@ -10,7 +10,7 @@ test('no page has the moving strip', () => {
 });
 test('the footer lists the six latest matches on every page', () => {
   for (const p of ['', 'forum/', 'wrestlers/mjf/']) {
-    const list = page(p).match(/<ul data-latest>([\s\S]*?)<\/ul>/)?.[1] ?? '';
+    const list = page(p).match(/<ul data-latest[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '';
     assert.equal([...list.matchAll(/<a href="\/matches\/20[^"]+\/">/g)].length, 6, p);
   }
 });
