@@ -120,7 +120,7 @@ test('every WRW belt has its own page, linked from the titles page', () => {
   assert.match(page('/forum/titles/records/'), /data-forum="records"/);
 });
 test('belts under posts and on profiles go to their own page', () => {
-  for (const f of ['forum.js', 'member.js']) assert.match(readFileSync(`public/js/${f}`, 'utf8'), /\/forum\/titles\/\$\{esc\([a-z.]+\)\}\//, f);
+  for (const f of ['forum.js', 'profile.js']) assert.match(readFileSync(`public/js/${f}`, 'utf8'), /\/forum\/titles\/\$\{esc\([a-z.]+\)\}\//, f);
 });
 
 /* ---------- the nightly check ---------- */

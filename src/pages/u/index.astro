@@ -1,8 +1,10 @@
 ---
 // Public member profile shell. /u/<handle>/ is served this page by
-// functions/u/[[path]].ts; member.js fills it from /api/members/<handle>.
+// functions/u/[[path]].ts; profile.js fills it from /api/members/<handle>.
 import BoardPage from '../../components/BoardPage.astro';
+import '../../styles/membership.css';
+import '../../styles/profile.css';
 ---
-<BoardPage title="Member" h1={false} noindex section="/u/" description="A member of The Workrate Report.">
+<BoardPage title="Member" h1={false} noindex section="/u/" scripts={['profile.js']} description="A member of The Workrate Report.">
   <div data-profile><p class="placeholder">Loading profile…</p></div>
 </BoardPage>

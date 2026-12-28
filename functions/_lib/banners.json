@@ -1,0 +1,17 @@
+[
+  {"id": "turnbuckle", "name": "Turnbuckle", "art": "/eras/today.webp", "posts": 0},
+  {"id": "bell", "name": "Opening bell", "art": "/sections/matches.webp", "posts": 0},
+  {"id": "tv", "name": "Rabbit ears", "art": "/eras/antenna.webp", "posts": 0},
+  {"id": "chair", "name": "Steel chair", "art": "/sections/watch.webp", "posts": 0},
+  {"id": "boots", "name": "Laced up", "art": "/sections/dna.webp", "posts": 10},
+  {"id": "mic", "name": "Hot mic", "art": "/sections/columns.webp", "posts": 10},
+  {"id": "late", "name": "Late-night TV", "art": "/eras/cable.webp", "posts": 50},
+  {"id": "lucha", "name": "Lucha", "art": "/eras/lucha.webp", "posts": 50},
+  {"id": "streamers", "name": "Streamers", "art": "/eras/roh.webp", "posts": 150},
+  {"id": "wire", "name": "Barbed wire", "art": "/eras/iwams.webp", "posts": 150},
+  {"id": "cage", "name": "Steel cage", "art": "/eras/attitude.webp", "posts": 400},
+  {"id": "bw", "name": "Black and white", "art": "/eras/nwo.webp", "posts": 400},
+  {"id": "gold", "name": "Gold streamers", "art": "/eras/njpw.webp", "needs": "front"},
+  {"id": "stars", "name": "Five stars", "art": "/sections/lists.webp", "needs": "front"},
+  {"id": "champ", "name": "Champion", "art": "/sections/champions.webp", "needs": "belt"}
+]
