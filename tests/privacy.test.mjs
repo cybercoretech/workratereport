@@ -38,7 +38,7 @@ test('both pages can be found, and Cybercore is mentioned once, quietly', () => 
   const foot = page('about').split('<footer')[1]; for (const p of ['privacy', 'built-with', 'security']) { assert.ok(foot.includes(`href="/${p}/"`), p); assert.ok(main('about').includes(`href="/${p}/"`), p); }
   assert.equal((words('built-with').match(/cybercore/gi) ?? []).length, 1); assert.doesNotMatch(words('privacy'), /cybercore/i);
   assert.ok((foot.match(/<li/g) ?? []).length < 60);
-  assert.doesNotMatch(words('support'), /who build this site/);
+  assert.doesNotMatch(words('support'), /who build this site/); for (const p of ['support', 'built-with']) assert.match(words(p), /Darkstar['’]s (own )?side project/, p);
 });
 
 test('every badge is a real picture, and none copies a seal we never earned', () => {
