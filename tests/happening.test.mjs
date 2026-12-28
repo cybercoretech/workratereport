@@ -48,9 +48,9 @@ test('shows are in date order and carry the date that takes them down', () => {
 // The main page's news: the top story, then the next headlines.
 const front = (h) => block(h, 'top-story') + block(h, 'headlines');
 
-test('the main page opens with the news, and the match of the week comes after it', () => {
+test('the main page opens with the top story, then the match of the week, then the headlines', () => {
   const h = page('/'), at = (id) => { const i = h.indexOf(`id="${id}"`); assert.ok(i > 0, id); return i; };
-  assert.ok(at('top-story') < at('headlines') && at('headlines') < at('motw') && at('motw') < at('latest'));
+  assert.ok(at('top-story') < at('motw') && at('motw') < at('headlines'));
   const top = block(h, 'top-story'), [first, ...rest] = data.news;
   assert.ok(top.includes(`href="/now/${first.id}/"`), 'the first story is the top story');
   assert.ok(!block(h, 'headlines').includes(`href="/now/${first.id}/"`), 'and is not listed twice');

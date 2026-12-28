@@ -1,112 +1,121 @@
 ---
-// The main page: a 2000s portal in the forum's style, blocks around the
-// latest news. Everything but the forum rooms is built from the site's own files.
-import { getCollection, getEntry } from 'astro:content';
+// The main page: the big screen, the quick buttons, then one full-width section after another.
+// Everything but the forum is built from the site's own files.
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { dreamers } from '../lib/dream';
-import '../styles/dream.css';
-import Block from '../components/Block.astro';
 import Board from '../components/Board.astro';
+import BoardStyle from '../components/BoardStyle.astro';
 import ForumScripts from '../components/ForumScripts.astro';
 import GrandOpening from '../components/GrandOpening.astro';
 import Happening from '../components/Happening.astro';
-import MatchRows from '../components/MatchRows.astro';
 import PromoLogo from '../components/PromoLogo.astro';
-import RoomRow from '../components/RoomRow.astro';
-import Stars from '../components/Stars.astro';
 import { tributePhoto } from '../lib/tributes';
-import { pictureFor } from '../lib/facts';
+import { dreamers } from '../lib/dream';
+import { fmtFactDate, pictureFor } from '../lib/facts';
 import { titlesOf } from '../lib/champions';
+import { colorOf, faces, news, short } from '../lib/news';
 import { beltSrc, titleFor, titles } from '../lib/titles';
-import { ROOMS, currentPromotions, matches, pick, byRatingDesc, fmtDate } from '../lib/site';
+import { ROOMS, currentPromotions, matches, fmtDate } from '../lib/site';
 import { getShows } from '../lib/shows';
 import BOARD from '../../functions/_lib/board.json';
+import PICKEM from '../data/pickem.json';
 import '../styles/portal.css';
+import '../styles/home.css';
 
 const all = await matches();
 const motw = all.find((m) => m.data.featured && m.data.era === 'modern') ?? all[0];
-const corners = motw.data.wrestlers.flatMap((w) => pictureFor(w.id) ?? []).slice(0, 2);
-const latest = all.filter((m) => m.data.era === 'modern' && m.id !== motw.id).slice(0, 6);
-const vault = pick(all.filter((m) => m.data.era === 'classic'), 3, byRatingDesc);
+const [top] = news;
+const card = PICKEM.find((c) => Date.parse(c.closes) > Date.now()) ?? PICKEM[PICKEM.length - 1];
+const locks = new Date(card.closes), pacific = (o: Intl.DateTimeFormatOptions) => locks.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', ...o });
+const dream = (await dreamers()).filter((w) => ['kenny-omega', 'mjf', 'ric-flair', 'steve-austin'].includes(w.id)).sort((a, b) => a.sides.join().localeCompare(b.sides.join()) * -1);
+const photos = (ids: string[]) => ids.flatMap((id) => pictureFor(id) ?? []).slice(0, 2);
+interface Slide { id: string; tab: string; kicker: string; title: string; text: string; go: string; href: string; pics: { src: string }[]; color: string; closes?: string }
+const slides: Slide[] = [
+  { id: 'top-story', tab: 'Top story', kicker: `${short(top.promotion)}, ${fmtFactDate(top.date)}`, title: top.teaser ?? top.headline, text: top.teaser ? '' : top.text, go: 'Read the story', href: `/now/${top.id}/`, pics: faces(top).slice(0, 2), color: colorOf(top) },
+  { id: 'motw', tab: 'Match of the week', kicker: `${motw.data.event}, ${fmtDate(motw.data.date)}`, title: motw.data.title, text: motw.data.summary ?? '', go: 'Read about it', href: `/matches/${motw.id}/`, pics: photos(motw.data.wrestlers.map((w) => w.id)), color: 'var(--neon)' },
+  { id: 'dream', tab: 'Dream matches', kicker: 'One round a week', title: 'Modern vs. Classic. You decide.', text: 'Today’s best against the legends. You vote, someone goes home.', go: 'See the bracket', href: '/dream/', pics: dream, color: 'var(--blue)' },
+  { id: 'pickem', tab: 'Pick’em', kicker: `Picks lock ${pacific({ month: 'long', day: 'numeric' })}, ${pacific({ hour: 'numeric', minute: '2-digit' })} Pacific`, title: `Call ${card.name}`, text: `${card.place}. ${card.matches.length} matches to pick before the bell.`, go: 'Make your picks', href: '/pickem/', pics: photos(card.matches[0].sides.flatMap((s) => s.pics?.[0] ?? [])), color: 'var(--plate)', closes: card.closes },
+];
 
 const wrestlers = await getCollection('wrestlers');
 const names = new Map(wrestlers.map((w) => [w.id, w.data.name.replace(/"/g, '')]));
-const promos = await currentPromotions();
 // The top title of each company, and WWE's second world title. Vacant ones drop off by themselves.
-const champs = promos.flatMap((p) => titlesOf(p.id).slice(0, p.id === 'wwe' ? 2 : 1).flatMap((t) => {
+const champs = (await currentPromotions()).flatMap((p) => titlesOf(p.id).slice(0, p.id === 'wwe' ? 2 : 1).flatMap((t) => {
   const [slug] = t.holders, photo = slug && pictureFor(slug), pickd = titleFor(p.id, t.title);
   return photo ? [{ slug, photo, name: names.get(slug)!, title: t.title, short: p.data.short, belt: pickd && beltSrc(pickd.id) }] : [];
 }));
-
-const dna = (await getCollection('dna')).find((d) => d.data.flagship)!;
-const pair = [await getEntry(dna.data.modern), await getEntry(dna.data.classic)].map((w) => ({ id: w!.id, photo: pictureFor(w!.id) }));
-const wyatt = pictureFor('bray-wyatt')!;
-const numbers = [[all.length, 'matches', '/matches/'], [wrestlers.length, 'wrestlers', '/wrestlers/'], [(await getCollection('promotions')).length, 'promotions', '/promotions/'], [titles.length, 'title histories', '/titles/']] as const;
+const quick = [
+  ['/forum/', 'Forum', 'Pull up a chair', 'mic'], ['/matches/', 'Matches', `${all.length} and counting`, 'bell'], ['/titles/', 'Champions', 'Who holds what', 'belt'],
+  ['/wrestlers/', 'Wrestlers', `${wrestlers.length} profiles`, 'mask'], ['/vault/', 'The Vault', 'Territories, WCW, ECW', 'ladder'], ['/outlaw/', 'Outlaw Territory', 'Our own promotion', 'otw'],
+];
+const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'modern', 'vault', 'world'].includes(r.id));
+const numbers = [[all.length, 'matches', '/matches/'], [wrestlers.length, 'wrestlers', '/wrestlers/'], [titles.length, 'title histories', '/titles/'], [(await getCollection('promotions')).length, 'promotions', '/promotions/']] as const;
 const bigShows = getShows().filter((s) => s.big);
-const dream = (await dreamers()).filter((w) => ['kenny-omega', 'mjf', 'ric-flair', 'steve-austin'].includes(w.id)).sort((a, b) => a.sides.join().localeCompare(b.sides.join()) * -1);
-const MENU = [['/matches/', 'Match Guide'], ['/dream/', 'Dream matches'], ['/pickem/', 'Pick’em'], ['/matches/top-rated/', 'Top rated'], ['/matches/year/', 'By year'], ['/wrestlers/all/', 'Wrestlers A to Z'], ['/titles/', 'Title history'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/dna/', 'Territory DNA'], ['/on-this-day/', 'On this day'], ['/watch/', 'Watch']];
-const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].includes(r.id));
+const wyatt = pictureFor('bray-wyatt')!;
 ---
 <Base title="Home" description="A pro wrestling fan site: current champions, wrestler profiles, match reviews, a fan forum, and the NWA, WCW, WWF and ECW vault. By a fan, since 1980."
   data={{ '@type': 'WebSite', name: 'The Workrate Report', alternateName: ['WRW', 'Workrate Report Wrestling'], url: new URL('/', Astro.site).href }}>
   <Board home>
     <GrandOpening />
-    <div class="portal">
-      <div class="p-left">
-        <Block id="menu" title="Main menu"><ul class="p-menu">{MENU.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></Block>
-        <Block id="promotions" title="Current promotions"><ul class="p-promos">{promos.map((p) => <li><a href={`/promotions/${p.id}/`}>{p.id !== 'nwa' && <PromoLogo slug={p.id} short={p.data.short} size="xs" />}<span>{p.data.short}</span></a></li>)}</ul></Block>
-        <Block id="otd" title="On this day"><div data-otd="small"><p><a href="/on-this-day/">Matches from today’s date</a></p></div></Block>
-        <Block id="memory" title="In memory" class="p-memory">
-          <a href="/tributes/bray-wyatt/"><img src={wyatt.src} alt="" width={wyatt.width} height={wyatt.height} loading="lazy" /><b>Bray Wyatt</b><small>1987–2023</small></a>
-          <a href="/tributes/bronson-reed/"><img src={tributePhoto('reed-2022').src} alt="" width="697" height="992" loading="lazy" /><b>Bronson Reed</b><small>1988–2026</small></a>
-          <p><a href="/tributes/">Everyone we lost in 2026</a></p>
-        </Block>
+    <section class="hm-tron" data-screen aria-label="What’s big right now">
+      <div class="hm-screen">
+        {slides.map((s, i) => <article class:list={['hm-slide', i === 0 && 'is-on']} id={`screen-${s.id}`} role="tabpanel" aria-labelledby={`tab-${s.id}`} style={`--c:${s.color}`} data-closes={s.closes}>
+          <div class={`hm-pics is-${s.pics.length}`}>{s.pics.length ? s.pics.map((p) => <img src={p.src} alt="" loading={i ? 'lazy' : 'eager'} />) : <PromoLogo slug={top.promotion} short={short(top.promotion)} size="lg" />}</div>
+          <div class="hm-copy"><p class="hm-kick">{s.kicker}</p><h2 id={s.id}><a href={s.href}>{s.title}</a></h2>{s.text && <p>{s.text}</p>}<a class="btn" href={s.href} tabindex="-1" aria-hidden="true">{s.go}</a></div><Fragment set:html="<!--/block-->" />
+        </article>)}
+        {['tl', 'tr', 'bl', 'br'].map((c) => <i class={`hm-corner ${c}`} aria-hidden="true" />)}
       </div>
-      <div class="p-mid">
-        <Happening part="front" />
-        <Block id="motw" title="Match of the week" class="p-main">
-          {corners.length === 2 && <div class="p-versus">{corners.map((c, i) => <>{i === 1 && <b>vs.</b>}<img src={c.src} width={c.width} height={c.height} alt="" /></>)}</div>}
-          <h3><a href={`/matches/${motw.id}/`}>{motw.data.title}</a></h3>
-          <p>{motw.data.event}, {fmtDate(motw.data.date)}</p>
-          {motw.data.summary && <p>{motw.data.summary}</p>}
-          <div class="p-stars">{motw.data.my_rating !== null && <Stars rating={motw.data.my_rating} who="Darkstar" ours />}{motw.data.meltzer_rating !== null && <Stars rating={motw.data.meltzer_rating} who="Meltzer" />}</div>
-          <p class="p-btns"><a class="btn" href={`/matches/${motw.id}/`}>Read the review</a><a class="btn ghost" href={`/matches/${motw.id}/#discuss`}>Talk about it</a></p>
-        </Block>
-        <MatchRows id="latest" title="Latest matches" list={latest} ratings />
-        <p class="p-more"><a href="/matches/all/">All {all.length} matches</a></p>
-      </div>
-      <div class="p-right">
-        <Block id="dream" title="Dream matches" class="p-dream"><a class="dm-strip" href="/dream/" tabindex="-1" aria-hidden="true">{dream.map((w) => <img src={w.src} alt="" loading="lazy" width="360" height="480" />)}</a><p><b>Modern vs. Classic.</b> Today’s best against the legends, one round a week, and you decide who wins.</p><p class="p-btns"><a class="btn" href="/dream/">See the bracket</a></p></Block>
-        <Block id="pickem" title="Pick’em"><p><b>Who wins?</b> Pick every match on the next big show before the bell, and see how you did against everybody else.</p><p class="p-btns"><a class="btn" href="/pickem/">Make your picks</a></p></Block>
-        <Happening part="soon" limit={10} />
-        <Block id="champions" title="Current champions">
-          <ul class="p-champs">{champs.map((c) => (
-            <li data-title={c.title} data-champ={c.slug}><img src={c.photo.src} width={c.photo.width} height={c.photo.height} alt="" loading="lazy" /><div><a href={`/wrestlers/${c.slug}/`}>{c.name}</a><span>{c.title.startsWith(c.short) || c.title.includes('WWE') ? c.title : `${c.short} ${c.title}`}</span>{c.belt && <img class="p-belt" src={c.belt} width="720" height="380" alt="" loading="lazy" />}</div></li>
-          ))}</ul>
-          <p><a href="/current/">Every current champion</a></p>
-        </Block>
-      </div>
-    </div>
-    <div class="p-pair">
-      <div><MatchRows id="vault" title="From the Vault" list={vault} /></div>
-      <div>
-        <Block id="dna" title="Territory DNA" class="p-dna">{pair.map((w) => w.photo && <img src={w.photo.src} width={w.photo.width} height={w.photo.height} alt="" loading="lazy" />)}<p><a href={`/dna/${dna.id}/`}>{dna.data.title}</a>{dna.data.summary}</p></Block>
-      </div>
-    </div>
+      <div class="hm-tabs" hidden><div role="tablist" aria-label="Big screen">{slides.map((s, i) => <button type="button" role="tab" id={`tab-${s.id}`} aria-controls={`screen-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0}>{s.tab}<i aria-hidden="true"></i></button>)}</div><button type="button" class="hm-hold" data-hold>Pause</button></div>
+    </section>
+    <nav class="hm-quick" data-quick aria-label="Jump to">{quick.map(([href, name, note, pic]) => <a class="lit" href={href}><img src={`/avatars/${pic}.webp`} alt="" width="62" height="62" /><b>{name}</b><small>{note}</small></a>)}</nav>
+
+    <section class="hm-sec" aria-labelledby="news-title">
+      <header class="hm-head"><h2 id="news-title">Latest news</h2><a href="/now/">All the news</a></header>
+      <Happening part="front" />
+    </section>
+
     <div data-forum="front">
-      <section data-following-box hidden><h2>Topics you follow</h2><div data-following></div></section>
-      <table class="b-table b-rooms">
-        <thead><tr><th scope="col" colspan="2"><h2 id="rooms">Forum</h2></th><th scope="col" class="b-num">Topics</th><th scope="col" class="b-num">Posts</th><th scope="col" class="b-last">Last post</th></tr></thead>
-        <tbody>{rooms.map((r) => <RoomRow room={r} level="h3" />)}</tbody>
-      </table><Fragment set:html="<!--/block-->" />
-      <p class="p-more"><a href="/forum/">All the rooms</a></p>
-      <Block id="numbers" title="WRW by the numbers" class="p-numbers"><ul data-numbers>
-        {numbers.map(([n, what, href]) => <li><b>{n}</b><span><a href={href}>{what}</a></span></li>)}
-        {bigShows.map((s) => <li data-show={s.date} hidden><b></b><span><span data-unit></span> <a href="/now/">{s.name}</a></span></li>)}
-        {['champion', 'votes'].map((k) => <li data-live={k} hidden><b></b><span></span></li>)}
-        {Object.entries(BOARD.crowd).map(([k, from]) => <li data-crowd={k} data-from={from} hidden><b></b><span>{{ members: 'members', posts: 'forum posts', online: 'members online now' }[k]}</span></li>)}
-      </ul></Block>
+      <div class="hm-sec hm-duo">
+        <section aria-labelledby="rooms">
+          <header class="hm-head"><h2 id="rooms">The forum</h2><a href="/forum/">All the rooms</a></header>
+          <ul class="hm-rooms">{rooms.map((r) => <li class="lit" data-room={r.id}>
+            <span class="b-dot"><img src={`/avatars/${r.icon}.webp`} alt="" width="70" height="70" loading="lazy" /><span class="visually-hidden" data-state></span></span>
+            <div class="b-main"><h3><a href={`/forum/r/${r.id}/`}>{r.name}</a></h3><p>{r.note}.</p></div>
+            <p class="b-last">…</p>
+            <p class="hm-count"><b data-posts>…</b><small data-word>posts</small><span class="visually-hidden">in <span data-topics>…</span> topics</span></p>
+          </li>)}</ul><Fragment set:html="<!--/block-->" />
+          <section data-following-box hidden><h3>Topics you follow</h3><div data-following></div></section>
+        </section>
+        <div class="hm-side">
+          <header class="hm-head"><h2>Coming up</h2><a href="/now/#soon">Every date</a></header>
+          <Happening part="soon" limit={10} />
+          <section class="hm-otd"><h2 id="otd">On this day</h2><div data-otd="small"><p><a href="/on-this-day/">Matches from today’s date</a></p></div><Fragment set:html="<!--/block-->" /></section>
+        </div>
+      </div>
+
+      <section class="hm-sec" aria-labelledby="champs-title">
+        <header class="hm-head"><h2 id="champs-title">Champions right now</h2><a href="/current/">Every champion</a></header>
+        <ul class="hm-champs" id="champions">{champs.map((c) => (
+          <li data-title={c.title} data-champ={c.slug}><a href={`/wrestlers/${c.slug}/`}><img src={c.photo.src} width={c.photo.width} height={c.photo.height} alt="" loading="lazy" />{c.belt && <img class="hm-belt" src={c.belt} width="720" height="380" alt="" loading="lazy" />}<b>{c.name}</b><small>{c.title.startsWith(c.short) || c.title.includes('WWE') ? c.title : `${c.short} ${c.title}`}</small></a></li>
+        ))}</ul><Fragment set:html="<!--/block-->" />
+      </section>
+
+      <section class="hm-sec">
+        <ul class="hm-numbers" id="numbers" aria-label="WRW by the numbers" data-numbers>
+          {numbers.map(([n, what, href]) => <li><b>{n}</b><span><a href={href}>{what}</a></span></li>)}
+          {bigShows.map((s) => <li data-show={s.date} hidden><b></b><span><span data-unit></span> <a href="/now/">{s.name}</a></span></li>)}
+          {['champion', 'votes'].map((k) => <li data-live={k} hidden><b></b><span></span></li>)}
+          {Object.entries(BOARD.crowd).map(([k, from]) => <li data-crowd={k} data-from={from} hidden><b></b><span>{{ members: 'members', posts: 'forum posts', online: 'members online now' }[k]}</span></li>)}
+        </ul><Fragment set:html="<!--/block-->" />
+        <div class="hm-memory" id="memory">
+          <h2>In memory</h2>
+          <a href="/tributes/bray-wyatt/"><img src={wyatt.src} alt="" width={wyatt.width} height={wyatt.height} loading="lazy" /><span><b>Bray Wyatt</b><small>1987–2023</small></span></a>
+          <a href="/tributes/bronson-reed/"><img src={tributePhoto('reed-2022').src} alt="" width="697" height="992" loading="lazy" /><span><b>Bronson Reed</b><small>1988–2026</small></span></a>
+          <a class="hm-all" href="/tributes/">Everyone we lost in 2026</a>
+        </div><Fragment set:html="<!--/block-->" />
+        <BoardStyle />
+      </section>
     </div>
   </Board>
-  <ForumScripts slot="scripts" also={['happening.js']} />
+  <ForumScripts slot="scripts" also={['happening.js', 'home.js']} />
 </Base>

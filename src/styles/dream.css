@@ -53,8 +53,6 @@ button.dm-side:hover img { scale: 1.04; }
 .dm-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
 .dm-credits { margin-top: 18px; font-size: 14px; } .dm-credits summary { min-height: 44px; padding: 11px 0; cursor: pointer; } .dm-credits p { line-height: 1.7; overflow-wrap: anywhere; }
 
-/* The box on the main page */
-.p-dream { position: relative; } .p-dream .dm-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: #0b0a0e; } .p-dream .dm-strip img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; }
 
 @media (max-width: 860px) {
   .dm-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; } .board .dm-cols h3.is-classic { text-align: left; }
@@ -68,6 +66,5 @@ button.dm-side:hover img { scale: 1.04; }
   .duel.is-big .dm-side { aspect-ratio: 3 / 5; } .is-big .dm-name { left: 12px; right: 12px; bottom: 12px; font-size: 24px; } .is-big .dm-pct { left: 12px; bottom: 62px; font-size: 28px; } .is-big .dm-side:last-child .dm-pct { right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .dm-side img { transition: none; } }
-.p-dream p { margin: 10px 0 0; }
 /* This one photo is very bright, and white names have to stay readable on it. */
 .dm-side:not(.is-off) img[src$="kenny-omega.jpg"] { filter: brightness(.8) contrast(1.12); }
