@@ -26,7 +26,7 @@ export async function currentPromotions() {
 }
 
 /** Accent colours for the current promotions (glows and the video wall). */
-export const PROMO_COLOR: Record<string, string> = { wwe: '#b3122a', nxt: '#8a6a00', evolve: '#0f7a55', aaa: '#a01870', aew: '#8f6410', mlw: '#1d4fb8', hog: '#5a2aa0', nwa: '#a3400c', tna: '#1f5a8a', cmll: '#1b6b8f', roh: '#8c1c2c', njpw: '#a3202e', noah: '#1c7a4a' };
+export const PROMO_COLOR: Record<string, string> = { wwe: '#b3122a', nxt: '#4b4b57', evolve: '#0f7a55', aaa: '#a01870', aew: '#5b5672', mlw: '#1d4fb8', hog: '#5a2aa0', nwa: '#a3400c', tna: '#1f5a8a', cmll: '#1b6b8f', roh: '#8c1c2c', njpw: '#a3202e', noah: '#1c7a4a' };
 
 /** Desktop header menus: [link, label, note]. CURRENT also lists its promotions. */
 export const MENUS: { id: string; label: string; items: [string, string, string][] }[] = [

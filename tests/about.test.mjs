@@ -18,3 +18,4 @@ test('every wrestler and promotion it links to has a page', () => {
   assert.ok(new Set(links).size > 25, String(links.length));
   for (const l of links) assert.ok(existsSync(`dist${l}index.html`), l);
 });
+test('it says why the site is purple', () => assert.match(text, /purple as a nod to classic ’90s Undertaker/));

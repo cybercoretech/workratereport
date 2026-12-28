@@ -91,7 +91,7 @@
     const g = c.getContext('2d');
     g.scale(dpr, dpr);
     const css = getComputedStyle(root);
-    const colors = ['--gold', '--hot', '--canvas', '--red'].map((v) => css.getPropertyValue(v).trim() || '#d4a537');
+    const colors = ['--accent', '--hot', '--canvas', '--red'].map((v) => css.getPropertyValue(v).trim() || '#fff');
     const sparks = [];
     for (const side of [0, 1]) {
       for (let i = 0; i < 70; i++) {

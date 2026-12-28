@@ -1,23 +1,23 @@
 /* Outlaw Territory Wrestling (/outlaw/). Names start with o-. The belt boxes stay dark in every theme, like the belts. */
-.o-head { padding: 34px 24px 28px; background: repeating-linear-gradient(-62deg, #0000 0 22px, #ffffff05 22px 24px), linear-gradient(100deg, #2b1209, #131014 45%, #0e1526); color: #ece5d8; text-align: center; }
+.o-head { padding: 34px 24px 28px; background: repeating-linear-gradient(-62deg, #0000 0 22px, #ffffff05 22px 24px), linear-gradient(100deg, #1d0b3a, #131014 45%, #0e1526); color: #ece5d8; text-align: center; }
 .board .o-head h1 { margin: 0; font-size: clamp(34px, 6.4vw, 74px); line-height: 1.02; color: #fff; }
 .o-head p { max-width: 60ch; margin: 12px auto 0; font-size: 17px; line-height: 1.6; }
-.o-head .o-line { margin-top: 10px; font: 400 clamp(18px, 2.4vw, 26px)/1.15 var(--display); letter-spacing: .05em; text-transform: uppercase; color: #f0b23c; }
-.o-soon { max-width: none; margin: 18px 0; padding: 12px 16px; border-left: 4px solid #b4491d; background: var(--b-row-2); }
+.o-head .o-line { margin-top: 10px; font: 400 clamp(18px, 2.4vw, 26px)/1.15 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--neon-hi); }
+.o-soon { max-width: none; margin: 18px 0; padding: 12px 16px; border-left: 4px solid var(--neon); background: var(--b-row-2); }
 .o-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 20px 0 26px; }
 .o-pick > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; }
 .o-pick button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #56525c; border-bottom: 2px solid #56525c; background: #1b1a20; color: #ddd8cf; font: 400 15px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transform: skewX(-12deg); }
-.o-pick button:hover { border-bottom-color: #f0b23c; color: #fff; }
-.o-pick button[aria-pressed=true] { border-color: #f0b23c; background: #3a2413; color: #fff; }
+.o-pick button:hover { border-bottom-color: var(--neon-hi); color: #fff; }
+.o-pick button[aria-pressed=true] { border-color: var(--neon-hi); background: #2a1258; color: #fff; }
 .o-pick i { width: 13px; height: 18px; background: var(--dot); outline: 1px solid #fff5; }
 .o-belts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0 0 32px; padding: 0; }
 .o-belts li { padding: 20px 18px 16px; border: 1px solid #38353e; background: radial-gradient(70% 60% at 50% 32%, #34313a, #151419); color: #d5d0c6; text-align: center; }
 .o-belts img { width: min(100%, 520px); height: auto; margin: auto; filter: drop-shadow(0 12px 14px #000b); }
 .o-belts a { display: block; color: #fff; text-decoration: none; }
 .board .o-belts h3 { margin: 14px 0 0; font: 400 25px/1.1 var(--display); text-transform: uppercase; color: inherit; }
-.o-belts a:hover h3 { color: #f0b23c; }
+.o-belts a:hover h3 { color: var(--neon-hi); }
 .o-belts p { max-width: 44ch; margin: 6px auto 0; font-size: 15px; }
-.o-belts .o-vacant { color: #f0b23c; font-weight: 700; }
+.o-belts .o-vacant { color: var(--neon-hi); font-weight: 700; }
 .board .o-hero { background: radial-gradient(60% 60% at 50% 34%, #38343e, #131217); color: #d5d0c6; }
 .o-hero img { width: min(100%, 860px); }
 .w-next:has([data-otw-belt]) { grid-template-columns: 1fr auto 1fr; }

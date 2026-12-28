@@ -62,7 +62,7 @@
   /* Arena lights in the theme's own colours */
   const bc = beams.getContext('2d');
   function lights(t) {
-    const w = beams.clientWidth, h = beams.clientHeight, css = getComputedStyle(tron), cols = ['--red', '--gold', '--blue'].map((k) => css.getPropertyValue(k).trim());
+    const w = beams.clientWidth, h = beams.clientHeight, css = getComputedStyle(tron), cols = ['--red', '--accent', '--blue'].map((k) => css.getPropertyValue(k).trim());
     if (beams.width !== w || beams.height !== h) { beams.width = w; beams.height = h; }
     bc.clearRect(0, 0, w, h); bc.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 9; i++) {

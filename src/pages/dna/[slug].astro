@@ -40,7 +40,7 @@ const jump = [
     {d.data.draft && <p>Draft: this comparison is still being written.</p>}
     <div class="dna-pair">
       <div class="dna-side modern">{full && <><WrestlerPhoto slug={modern!.id} name={names.modern} size="hero" eager /><PhotoCredit slug={modern!.id} /></>}<span class="era">Modern</span><p class="d-name"><a href={`/wrestlers/${modern?.id}/`}>{modern?.data.name}</a></p></div>
-      <div class="dna-link" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M15 6c30 12-30 36 0 48M45 6c-30 12 30 36 0 48" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/><path d="M20 18h20M18 30h24M20 42h20" stroke="var(--gold)" stroke-width="2"/></svg></div>
+      <div class="dna-link" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M15 6c30 12-30 36 0 48M45 6c-30 12 30 36 0 48" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/><path d="M20 18h20M18 30h24M20 42h20" stroke="var(--accent)" stroke-width="2"/></svg></div>
       <div class="dna-side classic">{full && <><WrestlerPhoto slug={classic!.id} name={names.classic} size="hero" eager /><PhotoCredit slug={classic!.id} /></>}<span class="era">Classic</span><p class="d-name"><a href={`/wrestlers/${classic?.id}/`}>{classic?.data.name}</a></p></div>
     </div>
     <p>{d.data.summary}</p>

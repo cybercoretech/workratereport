@@ -1,7 +1,7 @@
 /* The control page: numbers, slanted tabs, one list per tab. */
 .k-nums { list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .k-nums li { display: grid; gap: 4px; padding: 13px 14px; background: var(--b-row); }
-.k-nums b { font: 400 32px/1 var(--display); color: var(--gold); }
+.k-nums b { font: 400 32px/1 var(--display); color: var(--accent); }
 .k-nums span { font-weight: 700; font-size: 14px; }
 .k-nums small { color: var(--soft); font-size: 12px; }
 .k-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px 10px 0; background: var(--b-line) top / 100% 3px no-repeat, var(--b-bar); border: 1px solid var(--line); }
@@ -9,12 +9,12 @@
 .k-tabs button::before { content: ''; position: absolute; inset: 5px 2px; z-index: -1; background: var(--b-tab); border-bottom: 2px solid var(--b-tab-edge); transform: skewX(-12deg) scaleX(0); transform-origin: left; }
 .k-tabs button:is(:hover, [aria-selected=true])::before { transform: skewX(-12deg); }
 .k-tabs button:is(:hover, [aria-selected=true]) { color: #fff; }
-.k-tabs em { display: inline-block; margin-left: 5px; padding: 3px 7px; background: var(--gold); color: var(--ink); font: 700 13px/1 var(--ui); }
+.k-tabs em { display: inline-block; margin-left: 5px; padding: 3px 7px; background: var(--accent); color: var(--ink); font: 700 13px/1 var(--ui); }
 .k-tabs em[hidden], .k-panel[hidden], .k-done[hidden] { display: none; }
 .k-panel { padding-top: 16px; }
 .k-panel h2 { margin: 26px 0 10px; }
 .k-panel > h2:first-child, .k-panel > section:first-child > h2 { margin-top: 0; }
-.k-kind { display: inline-block; margin-right: 10px; padding: 4px 9px; background: var(--red-plate); color: #fff; font: 400 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; transform: skewX(-12deg); }
+.k-kind { display: inline-block; margin-right: 10px; padding: 4px 9px; background: var(--plate); color: #fff; font: 400 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; transform: skewX(-12deg); }
 .k-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 1px; border: 1px solid var(--line); background: var(--line); }
 .k-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; padding: 14px 16px; background: var(--b-row); }
 .k-list li > div:not(.f-send) { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
@@ -27,14 +27,14 @@
 .k-sw span { width: 24px; text-align: left; }
 .k-sw i { position: relative; width: 54px; height: 26px; border: 1px solid var(--soft); background: var(--b-cat); transform: skewX(-12deg); }
 .k-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 18px; background: var(--soft); transition: left .18s; }
-.k-sw[aria-checked=true] i { border-color: var(--gold); }
-.k-sw[aria-checked=true] i::after { left: 29px; background: var(--gold); }
+.k-sw[aria-checked=true] i { border-color: var(--accent); }
+.k-sw[aria-checked=true] i::after { left: 29px; background: var(--accent); }
 .k-done { margin: 0 0 18px; padding: 34px; text-align: center; background: var(--b-row); border: 1px solid var(--line); }
 @media (max-width: 860px) { .k-nums { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 480px) { .k-nums { grid-template-columns: repeat(2, 1fr); } .k-tabs button { padding: 0 11px; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .k-sw i::after { transition: none; } }
 /* The Live tab */
 .k-pulse b, .k-warn b { margin-right: 6px; }
-.k-pulse b { padding: 4px 9px; background: var(--red-plate); color: #fff; font: 400 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
-.k-warn { margin: 0 0 10px; padding: 12px 16px; border-left: 4px solid var(--red-plate); background: var(--b-row); }
-.k-live .is-fresh { box-shadow: inset 4px 0 0 var(--gold); }
+.k-pulse b { padding: 4px 9px; background: var(--plate); color: #fff; font: 400 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.k-warn { margin: 0 0 10px; padding: 12px 16px; border-left: 4px solid var(--live); background: var(--b-row); }
+.k-live .is-fresh { box-shadow: inset 4px 0 0 var(--accent); }
