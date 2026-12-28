@@ -2,6 +2,7 @@
 // The frame of the main page, the forum and the site's sections: a classic 2000s board in two
 // styles, WRW night (follows the site theme) and 2003 blue. The choice is kept in the browser.
 // `section` (such as /matches/) adds that section's own menu under the main one.
+import Sign from './Sign.astro';
 import Tagline from './Tagline.astro';
 import { SECTIONS } from '../lib/site';
 import '../styles/forum.css';
@@ -16,12 +17,12 @@ const links = site ? [['/', 'Home'], ['/matches/', 'Matches'], ['/titles/', 'Cha
 <script is:inline>try { if (localStorage.getItem('wr-board') === 'blue') document.documentElement.dataset.board = 'blue'; } catch {}</script>
 <div class:list={['board', 'wrap', index && 'is-index']}>
   <div class="b-banner" data-pagefind-ignore>
-    <a href={site ? '/' : '/forum/'}><img src="/brand/wrw-logo.webp?v=purple" alt={site ? 'WRW home' : 'WRW forum index'} width="740" height="342" /></a>
+    <Sign kind="logo" href={site ? '/' : '/forum/'} label={site ? 'WRW home' : 'WRW forum index'} />
     <div class="b-id">
-      <Name class="b-name"><span class="visually-hidden">{name}</span><picture><source media="(max-width: 820px)" srcset="/brand/name-stack.webp" width="620" height="303" /><img src="/brand/name-line.webp" alt="" width="1200" height="165" /></picture></Name>
+      <Name class="b-name"><span class="visually-hidden">{name}</span><img src="/brand/name-line.webp" alt="" width="1200" height="165" /></Name>
       <Tagline />
     </div>
-    <img class="b-belt" src="/board/belts/wrw.webp" alt="" width="760" height="352" />
+    <Sign kind="belt" />
   </div>
   <div class="b-bar" data-pagefind-ignore>
     <nav aria-label={site ? 'Main page menu' : 'Forum menu'}>{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : section === href || (href === '/forum/titles/' && here.startsWith(href)) ? 'true' : undefined}>{label}</a>)}{!site && <a href="/forum/mod/" data-staff-link hidden>Staff login</a>}</nav>

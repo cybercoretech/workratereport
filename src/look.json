@@ -1,6 +1,7 @@
 {
   "about": "The look of the whole site. Change it here and it changes on every page. Colors are six letters and numbers, without the #.",
   "theme": { "id": "rest-in-purple", "label": "REST IN PURPLE", "recipe": "OUR OWN COLORS" },
+  "tagline": ["Est. 1980", "Still ringside"],
   "palette": {
     "bg": "111014", "white": "f3eee3", "panel": "1b1a20", "line": "34313b", "muted": "a59f97",
     "orange": "a873ff", "red": "c8102e", "cyan": "3f7fd9", "hot_pink": "cfaeff", "acid_green": "7ccf4f", "purple": "8a45f5",

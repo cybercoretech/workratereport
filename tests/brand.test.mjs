@@ -21,7 +21,7 @@ test('the banner shows the name as a drawn nameplate, with the real words kept f
   for (const [page, words] of [['/', 'The Workrate Report'], ['/forum/', 'The Workrate Report forum'], ['/pickem/', 'The Workrate Report']]) {
     const b = html(page).split('class="b-banner"')[1].split('class="b-bar"')[0];
     assert.match(b, new RegExp(`<span class="visually-hidden">${words}</span>`), page);
-    assert.match(b, /<source media="\(max-width: 820px\)" srcset="\/brand\/name-stack\.webp"[^>]*>\s*<img src="\/brand\/name-line\.webp" alt=""/, page);
+    assert.match(b, /<img src="\/brand\/name-line\.webp" alt=""/, page);
   }
   for (const f of ['name-line', 'name-stack']) assert.ok(statSync(`dist/brand/${f}.webp`).size / 1024 < 60, f);
 });
@@ -75,7 +75,7 @@ test('the tagline is the owner’s, not about ratings', () => {
   const home = html('/');
   const h1 = home.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   assert.equal(h1, 'The Workrate Report');
-  assert.match(home, /<\/h1>\s*<p class="tagline"><span>Est\. 1980<\/span><time data-clock hidden><\/time><\/p>/);
+  assert.match(home, /<\/h1>\s*<p class="motto"><span>Est\. 1980<\/span><i aria-hidden="true"><\/i><b>Still ringside<\/b><\/p>/);
   assert.match(home, /<title>The Workrate Report: a pro wrestling fan site, Est\. 1980<\/title>/);
   assert.doesNotMatch(home, /Every match\. <em>|Match ratings from a fan|Pro wrestling match reviews/);
 });
@@ -94,14 +94,14 @@ test('every page ends with the inspired-by line', () => {
   }
 });
 
-test('the clock beside “Est. 1980” shows the visitor’s own date and time, and keeps ticking', () => {
+test('the clock in the top bar shows the visitor’s own date and time, and keeps ticking', () => {
   const code = html('/').split('<script>').map((s) => s.split('</script>')[0]).find((s) => s.includes('wrClock'));
   const clocks = [0, 1].map(() => ({ hidden: true, innerHTML: '', dateTime: '' })); let now = Date.UTC(2026, 11, 27, 22, 45, 8, 300), next;
   class D extends Date { constructor() { super(now); } }
   const ctx = { window: {}, Date: D, clearTimeout() {}, setTimeout: (f, ms) => { next = [f, ms]; }, matchMedia: () => ({ matches: false }), document: { querySelectorAll: () => clocks } };
   process.env.TZ = 'America/Los_Angeles'; vm.runInNewContext(code, ctx);
   const text = () => clocks.map((c) => c.innerHTML.replace(/<[^>]+>/g, ''));
-  assert.deepEqual(text(), ['Live: Sun, Dec 27, 2:45:08 PM', 'Live: Sun, Dec 27, 2:45:08 PM']); assert.equal(clocks[0].hidden, false); assert.equal(next[1], 700);
+  assert.deepEqual(text(), ['Live Sun, Dec 27, 2:45:08 PM', 'Live Sun, Dec 27, 2:45:08 PM']); assert.equal(clocks[0].hidden, false); assert.equal(next[1], 700);
   now += 700; next[0](); assert.match(text()[0], /2:45:09 PM$/);
   now = Date.UTC(2027, 0, 1, 8, 0, 0); next[0](); assert.match(text()[0], /Fri, Jan 1, 12:00:00 AM$/);
 });
