@@ -19,5 +19,16 @@
     "prose": "'Source Serif 4', Georgia, 'Times New Roman', serif",
     "code": "'JetBrains Mono', ui-monospace, monospace"
   },
-  "background": { "picture": "/brand/stage.webp", "strength": 0.62, "quiet": 0.2 }
+  "background": {
+    "about": "The scene behind each part of the site: `page` fills the page, `header` sits behind the name, `at` and `phone` are where the header picture sits. A section not listed gets the `start` scene.",
+    "strength": 0.62, "quiet": 0.2, "start": "stadium",
+    "scenes": {
+      "stadium": { "page": "/brand/stage.webp", "header": "/scenes/stadium.webp", "at": "50% 50%", "phone": "82% 50%" },
+      "towers": { "page": "/scenes/towers-page.webp", "header": "/scenes/towers.webp", "at": "50% 25%", "phone": "83% 0" }
+    },
+    "sections": {
+      "/outlaw/": "towers", "/forum/": "towers", "/about/": "towers", "/membership/": "towers", "/account/": "towers",
+      "/u/": "towers", "/search/": "towers", "/desk/": "towers", "/404/": "towers"
+    }
+  }
 }
