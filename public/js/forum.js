@@ -476,6 +476,7 @@
         tr.querySelector('[data-state]').textContent = fresh ? 'New posts' : 'No new posts';
         tr.querySelector('[data-topics]').textContent = room.threads.toLocaleString();
         tr.querySelector('[data-posts]').textContent = room.posts.toLocaleString();
+        const word = tr.querySelector('[data-word]'); if (word) word.textContent = room.posts === 1 ? 'post' : 'posts';
         tr.querySelector('.b-last').innerHTML = t ? `<a href="/forum/t/${t.id}/">${esc(t.title)}</a><br>${t.last_by ? `by ${esc(t.last_by)}, ` : ''}${when(t.last_post)}` : 'No posts yet';
       }
       el.querySelectorAll('[data-room]').forEach((tr) => { if (!r.rooms.some((x) => x.id === tr.dataset.room)) tr.remove(); });

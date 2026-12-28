@@ -1,4 +1,4 @@
-// The main page: a 2000s portal in the forum's style. Run `npm run build` first.
+// The main page: the big screen, quick buttons, then one full-width section after another. Run `npm run build` first.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -8,14 +8,25 @@ const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const main = page('/').split('<main')[1].split('</main>')[0];
 const block = (id) => { const at = main.indexOf(`id="${id}"`); assert.ok(at > 0, id); return main.slice(at).split('<!--/block-->')[0]; };
 
-test('the main page uses the forum board, with its own menu', () => {
-  assert.match(main, /class="board wrap is-index"/);
-  const bar = main.slice(main.indexOf('class="b-bar"')).split('</nav>')[0];
-  for (const href of ['/', '/matches/', '/titles/', '/wrestlers/', '/vault/', '/forum/']) assert.ok(bar.includes(`href="${href}"`), href);
-  assert.match(bar, /href="\/" aria-current="page"/);
-  assert.equal((main.match(/<h1/g) ?? []).length, 1);
+test('the big screen comes first, then the quick buttons, news, forum and champions', () => {
+  assert.match(main, /class="board wrap is-index is-home"/); assert.equal((main.match(/<h1/g) ?? []).length, 1);
+  const at = ['data-screen', 'data-quick', 'headlines', 'rooms', 'soon', 'champions', 'numbers', 'memory'].map((k) => main.indexOf(k.startsWith('data-') ? k : `id="${k}"`));
+  assert.ok(at.every((x) => x > 0), at.join()); assert.deepEqual(at, [...at].sort((x, y) => x - y));
+  const quick = main.slice(main.indexOf('data-quick')).split('</nav>')[0];
+  for (const href of ['/forum/', '/matches/', '/titles/', '/wrestlers/', '/vault/', '/outlaw/']) assert.ok(quick.includes(`href="${href}"`), href);
+  assert.match(quick, /avatars\/otw\.webp/, 'Outlaw Territory wears its own logo');
 });
-
+test('the big screen works without JavaScript, for keyboards, and can be paused', () => {
+  const s = main.slice(main.indexOf('data-screen')).split('</section>')[0], tabs = [...s.matchAll(/role="tab"[^>]*aria-controls="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(tabs.length, 4); for (const id of tabs) assert.match(s, new RegExp(`id="${id}"[^>]*role="tabpanel"|role="tabpanel"[^>]*id="${id}"`), id);
+  assert.equal((s.match(/aria-selected="true"/g) ?? []).length, 1); assert.match(s, /data-hold/);
+  for (const [, l] of s.matchAll(/href="(\/[^"#?]*)/g)) assert.ok(existsSync(`dist${l}index.html`), l);
+  const js = readFileSync('public/js/home.js', 'utf8'); assert.match(js, /prefers-reduced-motion/); assert.match(js, /visibilitychange/);
+});
+test('the pick’em slide says when picks lock, and knows when they have', () => {
+  const card = json('src/data/pickem.json').find((c) => main.includes(`Call ${c.name}`)); assert.ok(card); assert.ok(main.includes(`data-closes="${card.closes}"`));
+  assert.match(main, /Picks lock [A-Z][a-z]+ \d+, \d+:\d\d [AP]M Pacific/);
+});
 test('one style switch works on the main page and the forum', () => {
   for (const p of ['/', '/forum/']) {
     assert.match(page(p), /data-board-style="blue"/, p);
@@ -34,18 +45,14 @@ test('the champions block matches the champions file, with photos and belts', ()
 });
 
 test('every block links to real pages', () => {
-  for (const id of ['menu', 'promotions', 'memory', 'motw', 'latest', 'champions', 'vault', 'dna', 'numbers', 'rooms']) {
+  for (const id of ['memory', 'motw', 'champions', 'numbers', 'rooms', 'headlines', 'otd']) {
     const links = [...block(id).matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
     if (id !== 'numbers') assert.ok(links.length, `${id} has links`);
     for (const l of links) assert.ok(existsSync(`dist${l}index.html`), `${id}: ${l}`);
   }
-  for (const id of ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'mlw', 'hog', 'nwa']) assert.ok(block('promotions').includes(`href="/promotions/${id}/"`), id);
 });
 
-test('matches show newest first, and no picture is missing', () => {
-  const dates = [...block('latest').matchAll(/datetime="([\d-]+)"/g)].map((m) => m[1]);
-  assert.equal(dates.length, 6);
-  assert.deepEqual(dates, [...dates].sort().reverse());
+test('no picture on the main page is missing', () => {
   for (const [, src] of main.matchAll(/<img[^>]*src="(\/[^"]+)"/g)) assert.ok(existsSync(`dist${src.split("?")[0]}`), src);
 });
 
