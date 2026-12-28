@@ -1,0 +1,11 @@
+// Keep this file .jsonc: wrangler looks for that first, in parent folders too, and could pick up another project's.
+{
+  "name": "workrate-mail",
+  "main": "index.ts",
+  "compatibility_date": "2026-10-01",
+  // It only receives email, so it needs no web address.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "workrate-report", "database_id": "861ea80a-3d45-4394-978d-5b97f1816b13" }]
+}

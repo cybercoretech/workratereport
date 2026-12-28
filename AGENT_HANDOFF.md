@@ -262,6 +262,12 @@ The forum look with the navbar's parts, from three mockups (A neon board, B term
 - It gets mail only once the routing rule for `support@` says "Send to a Worker". To switch it off, point that rule back at the inbox.
 - Cloudflare refuses the automatic reply when the sender's mail fails DMARC; the message is still forwarded.
 
+## Mail Worker (2026-12-27)
+
+- `workers/mail/` is the Worker `workrate-mail` for `mods@` (into the staff's Mail tab), `security@` (forward, phone alert, one reply) and `alerts@` (forward and phone alert, never a reply). Whatever fails, the email still reaches the owner. Rules for replies are shared with the support Worker in `workers/reply.ts`.
+- The inbox is the secret `INBOX`, a verified destination address. Never write it in the repo. Cloudflare does not deploy it with the site. From `workers/mail`: `npx wrangler deploy`, then `npx wrangler secret put INBOX`, then point the three routing rules at the Worker. To switch it off, point them back at the inbox.
+- It shares `functions/_lib/{phone,push,members,forum}.ts` with the site, so deploy it again after changing those. `tests/mail-worker.test.mjs`.
+
 ## Help page and The Manager (2026-12-25)
 
 - `/help/` = `src/pages/help.astro`, `src/styles/help.css`, `public/js/help.js`. The answers live in `functions/_lib/help.json`; the owner approved them, so ask before changing one.
