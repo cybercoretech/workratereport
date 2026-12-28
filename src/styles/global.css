@@ -294,6 +294,7 @@ p { margin: 0 0 1em; }
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 15px 22px; border-radius: 10px; border: 1px solid var(--accent); color: var(--canvas); background: linear-gradient(var(--plate), color-mix(in oklab, var(--plate), black 35%)); transition: transform .2s, box-shadow .2s; }
 .btn:hover { color: var(--canvas); transform: translateY(-2px); box-shadow: 0 10px 30px color-mix(in oklab, var(--accent), transparent 65%); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn.ghost { background: none; color: var(--accent); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 

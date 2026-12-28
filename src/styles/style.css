@@ -1,0 +1,18 @@
+/* The style page's own layout. The parts on it are styled by the site's own files. */
+.sp-bar { position: sticky; top: calc(var(--header-h) + 6px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 16px; padding: 8px 12px; border: 1px solid var(--line); background: var(--b-row-2); }
+.sp-bar p { margin: 0; font-size: 14px; color: var(--soft); }
+.board .sp-part { scroll-margin-top: calc(var(--header-h) + 70px); } .sp-part > h2 { scroll-margin-top: calc(var(--header-h) + 70px); }
+.board .sp-from { margin: 0 0 16px; font-size: 14px; color: var(--soft); } .sp-from code { overflow-wrap: anywhere; color: var(--text); }
+.sp-show > h3 { margin: 18px 0 8px; } .sp-show > * + * { margin-top: 16px; }
+.sp-colors, .sp-grid, .sp-stars { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sp-colors { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); } .sp-colors li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 0 12px; align-items: center; }
+.sp-chip { transition: none !important; grid-row: span 2; height: 48px; border: 1px solid var(--line); } .sp-colors b { align-self: end; } .sp-colors code { align-self: start; font-size: 13px; color: var(--soft); overflow-wrap: anywhere; }
+.sp-h1, .sp-h2 { margin: 0; font-family: var(--display); line-height: 1.1; text-transform: uppercase; color: var(--canvas); } .board .sp-h1 { font-size: clamp(28px, 3.6vw, 42px); } .board .sp-h2 { font-size: 28px; } .board .sp-prose { font: 19px/1.7 'Source Serif 4', Georgia, serif; }
+.sp-signs { display: flex; flex-wrap: wrap; gap: 20px; } .sp-signs .sign { width: 170px; } .sp-name { width: min(100%, 520px); height: auto; }
+.sp-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); } .sp-grid.is-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); } .sp-grid.is-small { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.sp-grid li { padding: 10px; border: 1px solid var(--line); background: var(--b-row-2); text-align: center; } .sp-grid img { display: block; width: 100%; height: auto; margin: 0 auto 8px; } .sp-grid b, .sp-grid small { display: block; } .sp-grid small { font-size: 13px; color: var(--soft); }
+.sp-era { max-width: 420px; } .sp-stars li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; } .sp-stars b { min-width: 150px; }
+.sp-form { display: grid; gap: 14px; max-width: 520px; } .board .sp-form p { margin: 0; } .sp-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sp-phone { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; } .board .sp-phone p { margin: 0; } .sp-screen { overflow-x: auto; } .sp-screen iframe { display: block; height: 780px; border: 10px solid var(--line); border-radius: 26px; background: var(--b-back); }
+.sp-dark { display: grid; gap: 14px; padding: 18px; background: var(--b-hero); } .board .sp-dark p { margin: 0; } .s-title { font-family: var(--display); text-transform: uppercase; }
+@media (max-width: 600px) { .sp-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .sp-grid li { padding: 7px; } .sp-signs { gap: 12px; } .sp-signs .sign { width: 130px; } }
