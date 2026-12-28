@@ -13,7 +13,11 @@ export const VARS: Record<string, string> = {
   hot_pink: '--hot', acid_green: '--acid', purple: '--purple', red_text: '--red-text', cyan_text: '--blue-text', red_plate: '--plate',
 };
 const colors = box.exports.guard(look.palette).palette;
-const { picture, strength, quiet } = look.background;
+const { strength, quiet, start, scenes, sections } = look.background;
+type Scene = (typeof scenes)['stadium'];
+const paint = (s: Scene) => `--stage:url(${s.page});--scene:url(${s.header});--scene-at:${s.at};--scene-phone:${s.phone}`;
+/** The scene behind a section of the site, such as /forum/. */
+export const sceneOf = (section?: string) => (sections as Record<string, string>)[section ?? ''] ?? start;
 export const theme = look.theme;
 export const ink = `#${look.palette.bg}`;
 export const picker = JSON.stringify({ ...look.theme, palette: look.palette, vars: VARS });
@@ -23,5 +27,5 @@ export const css = `:root{${[
   ...Object.entries(VARS).filter(([k]) => colors[k]).map(([k, v]) => `${v}:#${colors[k]}`),
   ...Object.entries(look.fixed).map(([k, v]) => `--${k}:#${v}`),
   ...Object.entries(look.fonts).map(([k, v]) => `--${k}:${v}`),
-  `--stage:url(${picture})`, `--stage-strength:${strength}`, `--stage-quiet:${quiet}`,
-].join(';')}}`;
+  `--stage-strength:${strength}`, `--stage-quiet:${quiet}`,
+].join(';')}}${Object.entries(scenes).map(([name, s]) => `html[data-scene=${name}]{${paint(s)}}`).join('')}`;

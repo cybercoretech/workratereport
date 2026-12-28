@@ -26,12 +26,16 @@ html[data-board=blue] .board {
 .board h1 { margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
 .board h2 { margin: 28px 0 10px; font-size: 28px; line-height: 1.1; }
 
-.b-banner { display: grid; grid-template-columns: 170px minmax(0, 1fr) 170px; gap: 24px; align-items: center; padding: 10px 22px; background: repeating-linear-gradient(90deg, #ffffff09 0 1px, transparent 1px 32px), repeating-linear-gradient(#ffffff07 0 1px, transparent 1px 32px), var(--b-hero); color: #d5d2cc; }
+.b-banner { display: grid; grid-template-columns: 170px minmax(0, 1fr) 170px; gap: 24px; align-items: center; padding: 10px 22px; --scene-tint: color-mix(in srgb, var(--plate), transparent 65%); --shade: color-mix(in srgb, var(--night), transparent 45%); --veil: linear-gradient(90deg, transparent 24%, var(--shade) 36% 62%, transparent 74%);
+  /* The section's scene from src/look.json, tinted by the theme and darker behind the name */
+  background: var(--veil), linear-gradient(var(--scene-tint), var(--scene-tint)), var(--scene) var(--scene-at) / cover var(--night); background-blend-mode: normal, color, normal; color: #d5d2cc; }
+html[data-board=blue] .b-banner { --scene-tint: #0b4668; }
+html[data-quiet] .b-banner { --shade: color-mix(in srgb, var(--night), transparent 25%); --veil: linear-gradient(var(--shade), var(--shade)); }
 .b-id { display: grid; justify-items: center; gap: 12px; }
 .b-banner .b-name { margin: 0; line-height: 0; }
 .b-banner .b-name img { width: min(480px, 100%); height: auto; margin-inline: auto; }
-.is-index .b-banner { grid-template-columns: minmax(0, 264px) minmax(0, 1fr) minmax(0, 264px); gap: 26px; padding: 22px 24px; }
-.is-index .b-banner .b-name img { width: min(620px, 100%); }
+.is-home .b-banner { grid-template-columns: minmax(0, 264px) minmax(0, 1fr) minmax(0, 264px); gap: 26px; padding: 22px 24px; }
+.is-home .b-banner .b-name img { width: min(620px, 100%); }
 /* The navbar's parts: a light line on top, and slanted tabs that light up. */
 .b-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; padding: 6px 14px 4px; border-bottom: 1px solid var(--line); background: var(--b-line) top / 100% 3px no-repeat, var(--b-bar); font-size: 14px; }
 .b-bar nav, .b-style { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
@@ -245,7 +249,7 @@ html[data-board=blue] .board .f-rate button:hover ~ button { color: #8b979e; }
 
 @media (max-width: 820px) {
   /* The clock gets a row of its own under the logo and the name. */
-  .b-banner, .is-index .b-banner { grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+  .b-banner, .is-home .b-banner { grid-template-columns: 1fr 1fr; gap: 12px; padding: 60px 12px 12px; --veil: linear-gradient(transparent 55%, color-mix(in srgb, var(--night), transparent 25%) 85%); background-position: 0 0, 0 0, var(--scene-phone); background-size: auto, auto, auto 100%; }
   .b-id { grid-column: span 2; order: 3; }
   .b-banner .b-name img { width: min(330px, 88vw); }
   .b-page { padding: 14px 10px 20px; }

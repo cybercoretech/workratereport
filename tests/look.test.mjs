@@ -21,9 +21,9 @@ test('every page takes its colors from the settings file', () => {
   }
 });
 
-test('every page has the one background, once', () => {
-  const { background } = look();
-  assert.ok(existsSync(`public${background.picture}`), 'the background picture is missing');
+test('every page has one background, once', () => {
+  const { scenes, start } = look().background;
+  assert.ok(existsSync(`public${scenes[start].page}`), 'the background picture is missing');
   for (const f of pages) assert.equal(read(f).split('class="stage"').length - 1, 1, f);
   for (const f of globSync('src/styles/*.css')) assert.doesNotMatch(read(f), /(^|[},\s])(html|body)(\[[^\]]*\])?(::before|::after)?\s*\{[^}]*background(-image)?:(?!\s*(none|var\(--night\)))/, `${f} paints its own page background`);
 });

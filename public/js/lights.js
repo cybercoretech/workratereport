@@ -1,10 +1,10 @@
-/* The Workrate Report: the light show over the site's one background.
- * Beams through fog, dust and camera flashes. Runs near the top of a page only,
+/* The Workrate Report: the light show over the site's background.
+ * In the stadium: beams through fog, dust and camera flashes. Over WRW Towers: light rain. Runs near the top of a page only,
  * about 12 times a second, and never with effects off or on tribute pages. */
 (() => {
   const cv = document.querySelector('.stage-lights'), root = document.documentElement;
   if (!cv || 'quiet' in root.dataset) return;
-  const x = cv.getContext('2d'), Q = 0.5;
+  const x = cv.getContext('2d'), Q = 0.5, city = root.dataset.scene === 'towers';
   const COLORS = ['150,90,255', '215,195,255', '255,60,85', '150,90,255', '90,135,255'], LAMPS = [-0.02, 0.1, 0.23, 0.36, 0.64, 0.77, 0.9, 1.02];
   let w, h, dust = [], flashes = [], pan = 0.5, aim = 0.5, last = 0, going = false;
 
@@ -19,7 +19,15 @@
     for (const [at, c] of stops) g.addColorStop(at, c);
     x.fillStyle = g; x.fillRect(X - r, Y - r, r * 2, r * 2);
   }
+  function rain(t) {
+    x.clearRect(0, 0, w, h); x.lineWidth = 1;
+    for (const d of dust) {
+      const len = 9 + d.r * 9, Y = (d.y + t * (0.35 + d.r * 0.2)) % (h + len), X = d.x * 1.12 - Y * 0.12;
+      x.strokeStyle = `rgba(205,190,255,${0.1 + d.r * 0.1})`; x.beginPath(); x.moveTo(X, Y - len); x.lineTo(X - len * 0.12, Y); x.stroke();
+    }
+  }
   function draw(t) {
+    if (city) return rain(t);
     x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter';
     const len = h * 1.05;
     LAMPS.forEach((p, i) => {
@@ -43,7 +51,7 @@
     requestAnimationFrame(loop);
     if (t - last < 85) return;
     last = t; pan += (aim - pan) * 0.08;
-    if (Math.random() < 0.1 && flashes.length < 4) flashes.push({ x: Math.random() * w, y: h * (0.86 + Math.random() * 0.12), t: 0 });
+    if (!city && Math.random() < 0.1 && flashes.length < 4) flashes.push({ x: Math.random() * w, y: h * (0.86 + Math.random() * 0.12), t: 0 });
     draw(t);
   }
   const wake = () => { if (!going && wanted()) { going = true; requestAnimationFrame(loop); } };
