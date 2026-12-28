@@ -1,0 +1,53 @@
+{
+ "about": "The Tape Wall. Each shelf holds six tapes; each tape is a match file and what is written on its label.",
+ "shelves": [
+  { "name": "Our picks", "note": "One from every era", "tapes": [
+    ["1989-04-02-ric-flair-v-ricky-the-dragon-steamboat", "Flair v. Steamboat"],
+    ["1987-03-29-savage-steamboat-wrestlemania-3", "Savage v. Steamboat"],
+    ["1997-03-23-bret-austin-wrestlemania-13", "Hart v. Austin"],
+    ["2017-01-04-okada-omega-wk11", "Okada v. Omega"],
+    ["2023-03-05-mjf-danielson-revolution", "MJF v. Danielson"],
+    ["2026-08-30-ospreay-omega-all-in", "Ospreay v. Omega"]
+  ] },
+  { "name": "The eighties", "note": "Starrcade to WrestleWar", "tapes": [
+    ["1983-11-24-flair-race-starrcade", "Flair v. Race"],
+    ["1987-03-29-savage-steamboat-wrestlemania-3", "Savage v. Steamboat"],
+    ["1987-07-04-wargames-great-american-bash", "WarGames"],
+    ["1988-03-27-flair-sting-clash-1", "Flair v. Sting"],
+    ["1989-04-02-ric-flair-v-ricky-the-dragon-steamboat", "Flair v. Steamboat"],
+    ["1989-05-07-flair-steamboat-wrestlewar", "Flair v. Steamboat, May"]
+  ] },
+  { "name": "2023", "note": "Six from the year", "tapes": [
+    ["2023-06-25-ospreay-omega-forbidden-door", "Ospreay v. Omega"],
+    ["2023-08-12-naito-ospreay-g1-climax", "Naito v. Ospreay"],
+    ["2023-03-05-mjf-danielson-revolution", "MJF v. Danielson"],
+    ["2023-10-01-danielson-sabre-wrestledream", "Danielson v. Sabre Jr."],
+    ["2023-03-22-omega-vikingo-dynamite", "Omega v. Vikingo"],
+    ["2023-04-01-ripley-flair-wrestlemania-39", "Ripley v. Flair"]
+  ] },
+  { "name": "2024", "note": "Six from the year", "tapes": [
+    ["2024-04-21-ospreay-danielson-dynasty", "Ospreay v. Danielson"],
+    ["2024-03-03-ospreay-takeshita-revolution", "Ospreay v. Takeshita"],
+    ["2024-10-05-punk-mcintyre-bad-blood", "Punk v. McIntyre"],
+    ["2024-05-04-rhodes-styles-backlash", "Rhodes v. Styles"],
+    ["2024-06-30-strickland-ospreay-forbidden-door", "Strickland v. Ospreay"],
+    ["2024-04-07-bayley-sky-wrestlemania-xl", "Bayley v. Sky"]
+  ] },
+  { "name": "2025", "note": "Six from the year", "tapes": [
+    ["2025-07-11-bandido-takeshita-supercard", "Bandido v. Takeshita"],
+    ["2025-03-01-owens-zayn-elimination-chamber", "Owens v. Zayn"],
+    ["2025-07-13-sky-ripley-evolution", "Sky v. Ripley"],
+    ["2025-08-03-rhodes-cena-summerslam", "Rhodes v. Cena"],
+    ["2025-10-11-cena-styles-crown-jewel", "Cena v. Styles"],
+    ["2025-01-05-omega-kidd-wrestle-dynasty", "Omega v. Kidd"]
+  ] },
+  { "name": "2026", "note": "Six from the year", "tapes": [
+    ["2026-08-30-ospreay-omega-all-in", "Ospreay v. Omega"],
+    ["2026-01-04-tanahashi-okada-wrestle-kingdom-20", "Tanahashi v. Okada"],
+    ["2026-07-08-mjf-omega-beach-break", "MJF v. Omega"],
+    ["2026-04-19-punk-reigns-wrestlemania-42", "Punk v. Reigns"],
+    ["2026-08-02-reigns-rollins-summerslam", "Reigns v. Rollins"],
+    ["2026-08-30-mone-nightingale-all-in", "Nightingale v. Moné"]
+  ] }
+ ]
+}

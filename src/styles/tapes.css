@@ -1,0 +1,76 @@
+/* The Tape Wall. The wood paneling is the one brown thing on the site, and it is dark in both board styles. */
+@font-face { font-family: 'Permanent Marker'; src: url('../fonts/permanent-marker.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'VT323'; src: url('../fonts/vt323.woff2') format('woff2'); font-display: swap; }
+.tp {
+  --canvas: color-mix(in srgb, white, var(--night) 4%); --text: var(--canvas); --soft: color-mix(in srgb, white, var(--wood) 24%); --accent: var(--neon-hi);
+  position: relative; contain: paint; margin-top: 26px; padding: 30px 30px 34px; color: var(--text); font-size: 16px; line-height: 1.5;
+  background: radial-gradient(560px 460px at 78% 52%, color-mix(in srgb, var(--neon), transparent 74%), transparent 70%), linear-gradient(color-mix(in srgb, var(--night), transparent 52%), color-mix(in srgb, var(--night), transparent 34%)), var(--night) url(/tapes/wood.webp) 50% 0 / cover;
+  box-shadow: inset 0 0 0 3px var(--night), inset 0 0 0 4px color-mix(in srgb, var(--wood), transparent 45%), inset 0 0 90px color-mix(in srgb, black, transparent 30%);
+}
+/* On the main page it is not drawn until it is nearly on screen, which keeps the top of the page smooth. */
+.tp:not(.is-full) { content-visibility: auto; contain-intrinsic-size: auto 780px; }
+.tp.is-full { margin: -18px -20px -26px; padding: 34px 40px 48px; }
+.board .tp :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; } .tp ul { list-style: none; }
+.tp-head { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 20px; margin-bottom: 28px; padding-bottom: 12px; }
+.tp-head::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, var(--live), var(--canvas) 22%, var(--blue) 40%, transparent 75%); }
+.board .tp-head :is(h1, h2) { font: 400 clamp(30px, 3.4vw, 44px)/1.05 var(--display); text-transform: uppercase; background: linear-gradient(var(--canvas) 30%, var(--neon-hi)); background-clip: text; color: transparent; }
+.board .tp-head h1 { font-size: clamp(40px, 5vw, 64px); }
+.tp-head p { color: var(--soft); }
+
+/* the timeline */
+.tp-eras { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-bottom: 40px; }
+.tp-eras::before { content: ''; position: absolute; left: 8.3%; right: 8.3%; top: 17px; border-top: 2px dashed var(--wood); }
+.tp-eras button { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 0 4px 6px; border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; }
+.tp-eras i { width: 36px; height: 36px; margin-bottom: 6px; background: var(--wood); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.tp-eras i::after { content: ''; display: block; margin: 2px; width: 32px; height: 32px; background: var(--night); clip-path: inherit; }
+.tp-eras b { font: 400 21px/1 var(--display); text-transform: uppercase; } .tp-eras small { font-size: 14px; }
+.tp-eras button:hover, .tp-eras [aria-pressed=true] { color: var(--canvas); }
+.tp-eras button:hover i { background: var(--neon-hi); } .tp-eras [aria-pressed=true] i { background: var(--canvas); } .tp-eras [aria-pressed=true] i::after { background: var(--neon); }
+
+/* the shelf */
+.tp-room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 48px; align-items: center; }
+.tp-piles { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: end; padding: 0 12px; }
+.tp-piles li { position: relative; margin-top: -10.9%; } .tp-piles li:first-child { margin-top: 0; }
+.tp-piles li:nth-child(1) { z-index: 3; left: 9px; } .tp-piles li:nth-child(2) { z-index: 2; left: -7px; } .tp-piles li:nth-child(3) { z-index: 1; } .tp-piles ul + ul li:nth-child(1) { left: -8px; }
+.tp-tape { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; container-type: inline-size; filter: drop-shadow(0 5px 4px color-mix(in srgb, black, transparent 45%)); }
+.pyro .tp-tape { transition: transform .3s cubic-bezier(.2, 1.2, .4, 1); }
+.tp-tape img { display: block; width: 100%; height: auto; }
+.tp-tape span { position: absolute; left: var(--l, 36%); right: var(--r, 4%); top: 49%; height: 38%; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2.4cqw; color: var(--pen, var(--night)); font: 400 min(5.3cqw, calc(var(--fit, 74cqw) / var(--len)))/1 'Permanent Marker', cursive; white-space: nowrap; mix-blend-mode: multiply; }
+.tp-tape b { font-weight: 400; transform: rotate(-.7deg); } .tp-tape i { font-style: normal; }
+.is-sun { --l: 44%; --fit: 66cqw; } .is-royal { --pen: var(--neon-lo); } .is-memphis { --l: 39.5%; --pen: color-mix(in srgb, var(--neon-lo), blue 45%); } .is-rental { --l: 34.5%; --pen: color-mix(in srgb, var(--live), black 18%); }
+.is-bare { --l: 13%; --r: 9%; --fit: 96cqw; } .tp-tape.is-bare span { top: 56%; height: 24%; }
+@media (hover: hover) { .tp-tape:hover { transform: translate(14px, -3px); } }
+.board .tp-tape:focus-visible, .board .tp-eras button:focus-visible { outline: 3px solid var(--neon-hi); outline-offset: 3px; }
+.tp-tape[aria-pressed=true] { transform: translateX(-10px); filter: drop-shadow(0 0 9px var(--neon-hi)); }
+.tp-plank { position: relative; z-index: 1; display: block; width: 100%; height: auto; margin-top: -2.6%; }
+.tp-card { min-height: 214px; margin: 22px 12px 0; }
+.board .tp-card h3 { font: 400 clamp(24px, 2.2vw, 31px)/1.1 var(--display); text-transform: uppercase; }
+.board .tp-card .tp-event { margin-top: 5px; color: var(--neon-hi); font-weight: 700; } .board .tp-card [data-tape-text] { max-width: 60ch; margin-top: 7px; }
+.board .tp-stars { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .tp-stars:empty { display: none; }
+.tp-stars span { padding: 4px 11px; background: color-mix(in srgb, black, transparent 45%); font-weight: 700; } .tp-stars .is-mine { background: var(--neon-lo); color: white; }
+.tp-card .btn { margin-top: 4px; }
+
+/* the TV and the VCR */
+.tp-tv { position: relative; width: 100%; max-width: 480px; margin-inline: auto; }
+.tp-set { position: relative; z-index: 2; display: block; width: 100%; height: auto; pointer-events: none; }
+.tp-crt { position: absolute; left: 12.1%; top: 23.6%; width: 75.2%; height: 43.6%; overflow: hidden; border-radius: 9% / 11%; background: var(--night); color: white; font: 400 24px/1 VT323, monospace; text-shadow: 2px 2px 0 black; }
+.tp-crt::after { content: ''; position: absolute; inset: 0; z-index: 5; background: repeating-linear-gradient(color-mix(in srgb, black, transparent 80%) 0 1px, transparent 1px 3px); }
+.tp-pics { display: flex; height: 100%; } .tp-pics img { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.board .tp-play { position: absolute; z-index: 3; left: 9%; top: 9%; text-transform: uppercase; } .tp-play::after { content: ''; display: inline-block; margin-left: 9px; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: white; }
+.board .tp-date { position: absolute; z-index: 3; inset: auto 0 0; padding: 34px 9% 7%; background: linear-gradient(transparent, color-mix(in srgb, black, transparent 25%)); }
+.tp-snow { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; opacity: 0; image-rendering: pixelated; } .tp-snow.is-on { opacity: 1; }
+.tp-slot { position: absolute; z-index: 3; left: 15.2%; top: 87.4%; width: 29%; height: 4.6%; background: url(/tapes/bare.webp) 0 84% / 100% auto no-repeat; }
+.tp-clock { position: absolute; z-index: 3; left: 57%; top: 87.4%; width: 30%; height: 4.6%; display: grid; place-items: center; color: var(--vcr); font: 400 28px/1 VT323, monospace; text-shadow: 0 0 10px var(--vcr); }
+.tp-tv.is-empty .tp-slot, .tp-tv.is-empty :is(.tp-play, .tp-date) { visibility: hidden; }
+.tp-fly { position: fixed; z-index: 98; margin: 0; pointer-events: none; }
+.board .tp-more { margin-top: 22px; } .board .tp-more a { display: inline-block; padding: 10px 0; color: var(--neon-hi); font-weight: 700; }
+
+@media (max-width: 1100px) { .tp-room { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px; } .tp-piles { padding: 0 8px; gap: 16px; } }
+@media (max-width: 820px) {
+  .tp { padding: 18px 14px 20px; } .tp.is-full { margin: -14px -10px -20px; padding: 22px 14px 28px; }
+  .tp-room { grid-template-columns: minmax(0, 1fr); gap: 20px; } .tp-tv { order: -1; width: min(100%, 340px); }
+  .tp-left { display: flex; flex-direction: column; } .tp-card { order: -1; min-height: 0; margin: 0 0 22px; }
+  .tp-piles { grid-template-columns: 1fr; gap: 0; padding: 0 20px; } .tp-piles ul { position: relative; z-index: 2; } .tp-piles ul + ul { z-index: 1; margin-top: -10.9%; }
+  .tp-crt { font-size: 20px; } .tp-clock { font-size: 21px; }
+  .tp-eras { grid-template-columns: repeat(3, 1fr); row-gap: 16px; margin-bottom: 24px; } .tp-eras::before, .tp-eras small { display: none; }
+}

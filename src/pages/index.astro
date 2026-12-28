@@ -8,6 +8,7 @@ import BoardStyle from '../components/BoardStyle.astro';
 import ForumScripts from '../components/ForumScripts.astro';
 import GrandOpening from '../components/GrandOpening.astro';
 import Happening from '../components/Happening.astro';
+import TapeWall from '../components/TapeWall.astro';
 import PromoLogo from '../components/PromoLogo.astro';
 import { tributePhoto } from '../lib/tributes';
 import { dreamers } from '../lib/dream';
@@ -74,6 +75,8 @@ const wyatt = pictureFor('bray-wyatt')!;
       <Happening part="front" />
     </section>
 
+    <TapeWall />
+
     <div data-forum="front">
       <div class="hm-sec hm-duo">
         <section aria-labelledby="rooms">
@@ -117,5 +120,5 @@ const wyatt = pictureFor('bray-wyatt')!;
       </section>
     </div>
   </Board>
-  <ForumScripts slot="scripts" also={['happening.js', 'home.js']} />
+  <ForumScripts slot="scripts" also={['happening.js', 'home.js', 'tapes.js']} />
 </Base>

@@ -1,0 +1,43 @@
+---
+// The Tape Wall: shelves of matches on tape, a TV and a VCR. `full` is the page at /tapes/;
+// without it, the first shelf for the main page. The shelves are src/data/tapes.json.
+import TAPES from '../data/tapes.json';
+import { fmtDate, matches } from '../lib/site';
+import { pictureFor } from '../lib/facts';
+import '../styles/tapes.css';
+const { full = false } = Astro.props as { full?: boolean };
+const all = new Map((await matches()).map((m) => [m.id, m]));
+const SLEEVES = ['hg', 'sun', 'royal', 'bare', 'memphis', 'rental'];
+const shelves = (full ? TAPES.shelves : TAPES.shelves.slice(0, 1)).map((s) => ({ ...s, tapes: s.tapes.map(([id, label], i) => {
+  const d = all.get(id)!.data;
+  return { label, year: d.date.getUTCFullYear(), sleeve: SLEEVES[i], data: { id, title: d.title, event: d.event, date: fmtDate(d.date), text: d.summary ?? '', meltzer: d.meltzer_rating ?? null,
+    pics: d.wrestlers.flatMap((w) => pictureFor(w.id)?.src ?? []).slice(0, 2) } };
+}) }));
+const first = shelves[0].tapes[0].data, H = full ? 'h1' : 'h2';
+---
+<section class:list={['tp', full && 'is-full']} id="tapes" data-tapes aria-labelledby="tapes-title">
+  <header class="tp-head"><H id="tapes-title">The Tape Wall</H><p>Pick a tape and put it in the VCR.</p></header>
+  {full && <div class="tp-eras" role="group" aria-label="Pick a shelf">{shelves.map((s, i) => <button type="button" data-era={i} aria-pressed={i === 0 ? 'true' : 'false'}><i aria-hidden="true"></i><b>{s.name}</b><small>{s.note}</small></button>)}</div>}
+  <div class="tp-room">
+    <div class="tp-left">
+      {shelves.map((s, i) => <div class="tp-shelf" data-shelf={i} hidden={i > 0}>
+        <div class="tp-piles">{[s.tapes.slice(0, 3), s.tapes.slice(3)].map((pile) => <ul>{pile.map((t) => <li>
+          <button type="button" class={`tp-tape is-${t.sleeve}`} data-tape={JSON.stringify(t.data)} aria-pressed={i === 0 && t.data.id === first.id ? 'true' : 'false'} aria-label={`Play ${t.data.title}, ${t.year}`}>
+            <img src={`/tapes/${t.sleeve}.webp`} alt="" width="1080" height="250" loading="lazy" /><span style={`--len:${t.label.length}`} aria-hidden="true"><b>{t.label}</b><i>’{String(t.year).slice(2)}</i></span>
+          </button></li>)}</ul>)}</div>
+        <img class="tp-plank" src="/tapes/shelf.webp" alt="" width="1800" height="150" loading="lazy" />
+      </div>)}
+      <div class="tp-card" aria-live="polite">
+        <h3 data-tape-title>{first.title}</h3><p class="tp-event" data-tape-event>{`${first.event}, ${first.date}`}</p><p data-tape-text>{first.text}</p>
+        <p class="tp-stars" data-tape-stars>{first.meltzer !== null && <span>Meltzer {first.meltzer}★</span>}</p>
+        <a class="btn" data-tape-link href={`/matches/${first.id}/`}>Read about it</a>
+      </div>
+    </div>
+    <div class="tp-tv" aria-hidden="true">
+      <div class="tp-crt"><div class="tp-pics" data-tape-pics>{first.pics.map((src) => <img src={src} alt="" loading="lazy" />)}</div><p class="tp-play">Play</p><p class="tp-date" data-tape-date>{first.date}</p><canvas class="tp-snow" width="150" height="87"></canvas></div>
+      <img class="tp-set" src="/tapes/tv.webp" alt="" width="1000" height="1240" loading="lazy" />
+      <span class="tp-slot"></span><span class="tp-clock" data-tape-year>{shelves[0].tapes[0].year}</span>
+    </div>
+  </div>
+  {!full && <p class="tp-more"><a href="/tapes/">See the whole wall</a></p>}
+</section><Fragment set:html="<!--/tapes-->" />
