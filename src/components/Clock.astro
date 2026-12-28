@@ -1,0 +1,14 @@
+---
+// The LIVE clock in the top bar, in the visitor's own time zone. Hidden without scripts and skipped by screen readers.
+// The script sits right here so the clock is there from the first paint.
+---
+<p class="onair" data-clock hidden aria-hidden="true"></p>
+<script is:inline>
+(window.wrClock ??= () => {
+  const d = new Date(), two = (n) => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const day = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const text = `<b>Live</b> <span><i>${day},</i> <em>${d.getHours() % 12 || 12}:${two(d.getMinutes())}${calm ? '' : `:${two(d.getSeconds())}`} ${d.getHours() < 12 ? 'AM' : 'PM'}</em></span>`;
+  for (const c of document.querySelectorAll('[data-clock]')) if (c.innerHTML !== text) { c.innerHTML = text; c.hidden = false; }
+  clearTimeout(window.wrTick); window.wrTick = setTimeout(window.wrClock, 1000 - d.getMilliseconds());
+})();
+</script>

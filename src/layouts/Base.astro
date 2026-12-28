@@ -1,5 +1,6 @@
 ---
 import barlow from '../fonts/barlow-500.woff2?url';
+import Clock from '../components/Clock.astro';
 import Tagline from '../components/Tagline.astro';
 import '../styles/global.css';
 import BrandMark from '../components/BrandMark.astro';
@@ -130,6 +131,7 @@ const isActive = (href: string) => (section ? section === href : Astro.url.pathn
           <span></span><span></span><span></span>
         </button>
       </div>
+      <Clock />
     </div>
   </header>
 

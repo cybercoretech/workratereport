@@ -1,0 +1,7 @@
+---
+// A lit Titantron sign: the WRW logo (a link home) or the WRW belt.
+interface Props { kind: 'logo' | 'belt'; href?: string; label?: string }
+const { kind, href, label } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag href={href} class={`sign s-${kind}`} aria-label={label}><span class="vid"><i></i></span><img class="mark" src={`/brand/mark-${kind}.webp`} alt="" width="620" height="319" /><img class="fr" src="/brand/frame-tron.webp" alt="" width="860" height="560" /></Tag>
