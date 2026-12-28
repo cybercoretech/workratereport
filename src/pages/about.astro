@@ -1,37 +1,89 @@
 ---
-// The owner's own story; the eras are in lib/eras.ts. The facts are theirs or checked; keep home towns and age off the page unless they say otherwise (Tucson is there for the arena).
+// The owner's own story; the eras are in lib/eras.ts. The facts are theirs or checked; cities they lived in are fine to name (they said so on December 28, 2026), but never where they live now.
 import Block from '../components/Block.astro';
 import BoardPage from '../components/BoardPage.astro';
 import EraCard from '../components/EraCard.astro';
 import SiteMenu from '../components/SiteMenu.astro';
 import WrestlerPhoto from '../components/WrestlerPhoto.astro';
+import '../styles/about.css';
 import { ERAS, linked, nameOf } from '../lib/eras';
 
 const NOW = ['will-ospreay', 'kyle-fletcher', 'penta', 'darby-allin', 'konosuke-takeshita'];
 const NWA = ['nikita-koloff', 'magnum-ta', 'tully-blanchard', 'dusty-rhodes', 'ric-flair', 'barry-windham', 'ricky-steamboat', 'harley-race', 'sting', 'terry-funk', 'lex-luger'];
 const FACES: [string, string[]][] = [['Favorite of all time', ['ric-flair']], ['Favorite right now', ['mjf']], ['My current top five', NOW], ['My NWA favorites of the 1980s', NWA]];
 const TEAMS = ['The Road Warriors: [[road-warrior-hawk|Hawk]] and [[road-warrior-animal|Animal]]', 'The Midnight Express: [[bobby-eaton]] with Dennis Condrey, then Stan Lane', 'The Rock ’n’ Roll Express: [[ricky-morton]] and [[robert-gibson]]', '[[arn-anderson]] and [[tully-blanchard]]'];
+const TABS = [['story', 'My story'], ['game', 'Student of the game'], ['code', 'Code & computers'], ['favorites', 'Favorites'], ['site', 'This site']];
+const FACTS = [['Watching since', '1980'], ['First trade', 'Master Tech'], ['These days', 'Writes open source code'], ['Favorite of all time', 'Ric Flair'], ['Favorite right now', 'MJF'], ['Favorite faction', 'The Four Horsemen']];
+const YEARS: [string, string, string][] = [
+  ['1990', 'Windows 3.0', 'My first Windows, then years of whatever came next. I liked 98SE. It was pretty stable.'],
+  ['The ’90s', 'Teaching myself to code', 'C and C++ were the big ones, and Java and JavaScript showed up in 1995. I spent lots of time with JavaScript, and I still use it.'],
+  ['2000 to 2004', 'My own shop in Tucson', 'I had a business, a license and customers. I built PCs and websites, swapped out 56k modems and learned networking the hard way, on the fly. I also ran the website for a small online store: design, orders and shipping.'],
+  ['2009', 'Hello, Linux', 'I looked at SUSE and Debian, then put Ubuntu 9.10 next to Windows 7. It came with EXT4. What the heck is EXT4? I didn’t know, but it sounded really cool. Terminal, root access, sudo, oh hell yeah! Windows got dumped soon after.'],
+  ['After that', 'Android', 'Custom ROMs, theme packs, tweaks and tips. I wrote Android code on Ubuntu for a few years and kept one Windows machine around while I was on XDA Developers.'],
+  ['2012', 'Two of everything', 'Two main machines, both built by me: ASUS boards, six-core AMD FX chips and 16 gigs of RAM each. I went back and forth between Debian, Ubuntu, LXDE and FreeBSD. Xfce is still my all-time favorite desktop.'],
+  ['Today', 'Arch, by way of Omarchy', 'I found Arch and never left. My main machine runs Omarchy, and CachyOS is on the second one for testing. I write mostly Rust, C++, Lua and TypeScript, plus some Go.'],
+];
+const TOOLS = [['Notepad++', 'Always.'], ['Dreamweaver', 'Used it a lot.'], ['Paint Shop Pro', 'A lot of this too.'], ['Photoshop', 'All those hours, and then I had to learn GIMP.'], ['Flash', 'A love-hate relationship.'], ['FrontPage', 'Brief. I didn’t like the format.'], ['Vim', 'Started when I got to Arch.'], ['Eclipse', 'Not until about 2020.']];
+const STORES = ['CompUSA', 'Computer City', 'Fry’s Electronics', 'Circuit City', 'The Good Guys!', 'RadioShack', 'Egghead Software', 'TigerDirect', 'Tucows', 'Download.com'];
 ---
-<BoardPage title="About" h1={false} description="Who writes The Workrate Report: one fan who has watched wrestling since 1980, from the AWA and the territories to AEW and New Japan." section="/about/" trail={[['About']]}>
-  <header class="e-top"><h1>A student of the game</h1><p>I started watching wrestling in 1980, when I was about six, and I never stopped. I’m a fan, same as you, and not a know-it-all. I’m a student of the game, just like Triple H, and I learn something new every day. These are the eras I lived through, the way I remember them.</p></header>
-  <ol class="e-grid" id="eras">{ERAS.map((era) => <EraCard era={era} />)}</ol>
-  <div class="i-cols">
-    <div>
-    <Block id="online" title="Online the whole time" class="i-text"><div class="prose">
-      <p>I got on in the early days of the World Wide Web with AOL, CompuServe and any other free disc that would connect me, on a 14.4k modem. Then came 56k, DSL, cable and fiber. I was always on: reading, posting, hunting for news and buying tickets.</p>
-    </div></Block>
-    <Block id="favorites" title="My favorites" class="a-favs">
-      {FACES.map(([head, list]) => <><h3>{head}</h3><ul class="a-faces">{list.map((id) => <li><a href={`/wrestlers/${id}/`}><WrestlerPhoto slug={id} name={nameOf(id)} /><span>{nameOf(id)}</span></a></li>)}</ul></>)}
+<BoardPage title="About" h1={false} description="Meet Darkstar, who runs The Workrate Report: a wrestling fan since 1980, a former Master Tech and a self-taught, old-school coder." section="/about/" trail={[['About']]}>
+  <header class="ab-top"><img src="/avatars/darkstar.webp" width="512" height="512" alt="Darkstar’s clay picture: a bearded coder in a dark hood and mirrored glasses" fetchpriority="high" /><div><h1>I’m Darkstar</h1><p>Gen X, a wrestling fan since 1980, and an old-school hacker in the original sense: I take things apart to see how they work.</p></div></header>
+  <div class="ab" data-tabs>
+    <nav class="ab-tabs" aria-label="About Darkstar">{TABS.map(([id, name]) => <a href={`#${id}`} data-tab>{name}</a>)}</nav>
+
+    <div id="story" data-tab-panel class="ab-side">
+      <Block id="bio" title="My story" class="i-text"><div class="prose">
+        <p>It started with cars. I was 9, helping my dad change the oil. I became a Master Tech, and I worked at chain shops, dealerships and independents. I’m done turning wrenches for a living. Now I write open source code.</p>
+        <p>I taught myself to code in the early ’90s, the hard way. I read, I tried, and I failed hundreds of times. I learned a lot from people on forums and bulletin boards. Since then I’ve built hundreds of websites and written thousands of lines of Python by hand.</p>
+        <p>Cars, computers, phones: I always want to know what’s under the hood. It’s why I left Windows. I kept asking myself, can I do more? Why is the code locked? I’m an old-school hacker, and I like software anybody can open up and learn from.</p>
+        <p>That’s also why I use AI now. It’s one more tool, and I still make the call. <a href="/built-with/#why-ai">Here’s how I use it on this site</a>.</p>
+        <p>My software company is <a href="https://cybercoretech.net/" target="_blank" rel="noopener">Cybercore Tech</a>, and <a href="https://github.com/cybercoretech" target="_blank" rel="noopener">the code is on GitHub</a>. The Workrate Report is my fan site.</p>
+      </div></Block>
+      <Block id="facts" title="The short version" class="ab-facts"><dl>{FACTS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></Block>
+    </div><Fragment set:html="<!--/tab-->" />
+
+    <div id="game" data-tab-panel>
+      <Block id="student" title="A student of the game" class="i-text"><div class="ab-game"><div class="prose">
+        <p>I started watching wrestling in 1980, when I was about six, and I never stopped. We had an antenna in Washington State and no cable. If it came over the air, I watched it.</p>
+        <p>Wrestling came with me everywhere I lived. I watched Bill Watts’ UWF in Massachusetts, and the Monday night war and the Attitude Era in Arizona.</p>
+        <p>I’m a fan, same as you, and not a know-it-all. I’m a student of the game, just like Triple H, and I learn something new every day.</p>
+      </div>
+      <figure><a href="/eras/attitude/"><img src="/about/raw-ticket-1999.webp" width="1200" height="668" alt="My ticket stub: Raw Is War, TCC Arena, Tucson, January 26, 1999, section 218, $19" loading="lazy" /></a><figcaption>Raw in Tucson, January 26, 1999. Nineteen dollars, and I still have the ticket.</figcaption></figure></div></Block>
+      <h2 class="ab-h" id="eras">The eras I lived through</h2>
+      <ol class="e-grid">{ERAS.map((era) => <EraCard era={era} />)}</ol>
+    </div><Fragment set:html="<!--/tab-->" />
+
+    <div id="code" data-tab-panel>
+      <Block id="years" title="From Windows 3.0 to Omarchy"><ol class="ab-years">{YEARS.map(([when, head, text]) => <li><span>{when}</span><div><h3>{head}</h3><p>{text}</p></div></li>)}</ol></Block>
+      <div class="ab-two">
+        <Block id="online" title="Online the whole time" class="i-text"><div class="prose">
+          <p>I got on in the early days of the web with AOL, CompuServe and any other free disc that would connect me, on a 14.4k modem. Then came 56k, DSL, cable and fiber. I was always on: reading, posting, hunting for news and buying tickets.</p>
+          <p>In the browser wars I picked Netscape Navigator. ICQ, AIM, Yahoo! Messenger and mIRC were how you kept in touch, and Winamp really did whip the llama’s ass.</p>
+        </div></Block>
+        <Block id="tools" title="My toolbox over the years"><dl class="ab-tools">{TOOLS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></Block>
+      </div>
+      <Block id="stores" title="Remember these?" class="ab-stores"><p>Where I got my parts, my software and my downloads.</p><ul>{STORES.map((x) => <li>{x}</li>)}</ul></Block>
+    </div><Fragment set:html="<!--/tab-->" />
+
+    <div id="favorites" data-tab-panel>
+      <Block id="favs" title="My favorites" class="a-favs">
+      <div class="ab-favs">{FACES.map(([head, list]) => <div><h3>{head}</h3><ul class="a-faces">{list.map((id) => <li><a href={`/wrestlers/${id}/`}><WrestlerPhoto slug={id} name={nameOf(id)} /><span>{nameOf(id)}</span></a></li>)}</ul></div>)}</div>
       <h3>Favorite faction</h3>
       <p>The <a href="/wrestlers/factions/four-horsemen/">Four Horsemen</a>, and the 1988 lineup above all: <Fragment set:html={linked('[[ric-flair]], [[arn-anderson]], [[tully-blanchard]] and [[barry-windham]], with J.J. Dillon.')} /></p>
       <h3>Favorite NWA tag teams of the 1980s</h3>
       <ul class="a-teams">{TEAMS.map((t) => <li set:html={linked(t)} />)}</ul>
-    </Block>
-    <Block id="why" title="Why this site" class="i-text"><div class="prose">
-      <p>Cagematch tells you what the crowd thought. This site tells you why: one voice, one scale, and the context of having watched it the first time around. Want to argue about it? <a href="/forum/">The forum is open</a>.</p>
-      <p>I made the site purple as a nod to classic ’90s <a href="/wrestlers/undertaker/">Undertaker</a>.</p>
-    </div></Block>
-    </div>
-    <SiteMenu />
+      </Block>
+    </div><Fragment set:html="<!--/tab-->" />
+
+    <div id="site" data-tab-panel class="ab-site">
+      <Block id="why" title="Why this site" class="i-text"><div class="prose">
+        <p>Cagematch tells you what the crowd thought. This site tells you why: one voice, one scale, and the context of having watched it the first time around.</p>
+        <p>What you get here is one fan’s honest opinion. My ratings are mine, yours are yours, and nobody pays for a good review. Here’s <a href="/ratings/">how I rate</a>. Think I got one wrong? <a href="/forum/">Come tell me in the forum</a>.</p>
+        <p>I made the site purple as a nod to classic ’90s <a href="/wrestlers/undertaker/">Undertaker</a>.</p>
+      </div></Block>
+      <SiteMenu />
+    </div><Fragment set:html="<!--/tab-->" />
   </div>
+  {/* Runs before the page is drawn, so nothing jumps. Without it every tab is simply open. */}
+  <script is:inline src="/js/about.js"></script>
 </BoardPage>
