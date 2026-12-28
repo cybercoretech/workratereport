@@ -1,15 +1,16 @@
 /* The Workrate Report: the light show over the site's background.
- * In the stadium: beams through fog, dust and camera flashes. Over WRW Towers: light rain. Runs near the top of a page only,
+ * In the stadium: beams through fog, dust and camera flashes. Over WRW Towers: light rain.
+ * In the warehouse: two hanging lamps, and one flickers now and then. Runs near the top of a page only,
  * about 12 times a second, and never with effects off or on tribute pages. */
 (() => {
   const cv = document.querySelector('.stage-lights'), root = document.documentElement;
   if (!cv || 'quiet' in root.dataset) return;
-  const x = cv.getContext('2d'), Q = 0.5, city = root.dataset.scene === 'towers';
+  const x = cv.getContext('2d'), Q = 0.5, scene = root.dataset.scene, city = scene === 'towers', shed = scene === 'warehouse';
   const COLORS = ['150,90,255', '215,195,255', '255,60,85', '150,90,255', '90,135,255'], LAMPS = [-0.02, 0.1, 0.23, 0.36, 0.64, 0.77, 0.9, 1.02];
   let w, h, dust = [], flashes = [], pan = 0.5, aim = 0.5, last = 0, going = false;
 
-  function cone(X, angle, len, half, color, strength) {
-    x.save(); x.translate(X, -6); x.rotate(angle);
+  function cone(X, angle, len, half, color, strength, Y = -6) {
+    x.save(); x.translate(X, Y); x.rotate(angle);
     const g = x.createLinearGradient(0, 0, 0, len);
     g.addColorStop(0, `rgba(${color},${strength})`); g.addColorStop(0.25, `rgba(${color},${strength / 2})`); g.addColorStop(1, `rgba(${color},0)`);
     x.fillStyle = g; x.beginPath(); x.moveTo(-3, 0); x.lineTo(3, 0); x.lineTo(half, len); x.lineTo(-half, len); x.fill(); x.restore();
@@ -26,8 +27,21 @@
       x.strokeStyle = `rgba(205,190,255,${0.1 + d.r * 0.1})`; x.beginPath(); x.moveTo(X, Y - len); x.lineTo(X - len * 0.12, Y); x.stroke();
     }
   }
+  /** The lamp cuts out twice every 14 seconds. Keep it slow: fast flashing can hurt people. */
+  const flicker = (t) => { const p = t % 14000; return p < 110 || (p > 300 && p < 410) ? 0.12 : 0.9 + 0.1 * Math.sin(t / 900); };
+  function lamps(t) {
+    x.globalAlpha = 1; x.clearRect(0, 0, w, h);
+    const s = Math.max(w / 1920, h / 874), at = (X, Y) => [(w - 1920 * s) / 2 + X * s, h - 874 * s + Y * s]; // follows the picture, which fills the screen from the bottom
+    for (const [lamp, k] of [[at(1735, 15), flicker(t)], [at(253, -20), 0.75]]) {
+      const [X, Y] = lamp;
+      if (k < 0.5) glow(X, Y + 220 * s, 520 * s, [[0, 'rgba(10,6,20,.75)'], [1, 'rgba(10,6,20,0)']]);
+      x.globalAlpha = k; cone(X, 0, 760 * s, 330 * s, '255,224,184', 0.2, Y); glow(X, Y, 90 * s, [[0, 'rgba(255,240,214,.8)'], [1, 'rgba(255,214,160,0)']]); x.globalAlpha = 1;
+    }
+    for (const d of dust) { x.fillStyle = `rgba(255,236,210,${0.06 + 0.14 * Math.sin(t / 1300 + d.s) ** 2})`; x.beginPath(); x.arc(d.x + Math.sin(t / 3000 + d.s) * 14, (d.y + t / 140) % h, d.r, 0, 7); x.fill(); }
+  }
   function draw(t) {
     if (city) return rain(t);
+    if (shed) return lamps(t);
     x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter';
     const len = h * 1.05;
     LAMPS.forEach((p, i) => {
@@ -51,7 +65,7 @@
     requestAnimationFrame(loop);
     if (t - last < 85) return;
     last = t; pan += (aim - pan) * 0.08;
-    if (!city && Math.random() < 0.1 && flashes.length < 4) flashes.push({ x: Math.random() * w, y: h * (0.86 + Math.random() * 0.12), t: 0 });
+    if (!city && !shed && Math.random() < 0.1 && flashes.length < 4) flashes.push({ x: Math.random() * w, y: h * (0.86 + Math.random() * 0.12), t: 0 });
     draw(t);
   }
   const wake = () => { if (!going && wanted()) { going = true; requestAnimationFrame(loop); } };

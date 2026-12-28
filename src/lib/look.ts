@@ -14,13 +14,13 @@ export const VARS: Record<string, string> = {
   hot_pink: '--hot', acid_green: '--acid', purple: '--purple', red_text: '--red-text', cyan_text: '--blue-text', red_plate: '--plate',
 };
 const colors = box.exports.guard(look.palette).palette;
-const { strength, quiet, start, scenes, sections } = look.background;
+const { strength, quiet, start, scenes, sections, pages } = look.background;
 type Scene = (typeof scenes)['stadium'];
 /** The address changes with the picture, so browsers never keep an old one. */
 const pic = (f: string) => `url(${f}?v=${createHash('sha256').update(readFileSync(`public${f}`)).digest('hex').slice(0, 10)})`;
 const paint = (s: Scene) => `--stage:${pic(s.page)};--scene:${pic(s.header)};--scene-at:${s.at};--scene-phone:${s.phone}`;
-/** The scene behind a section of the site, such as /forum/. */
-export const sceneOf = (section?: string) => (sections as Record<string, string>)[section ?? ''] ?? start;
+/** The scene behind a page: its own, or the one for its section of the site, such as /forum/. */
+export const sceneOf = (path: string, section?: string) => (pages as Record<string, string>)[path] ?? (sections as Record<string, string>)[section ?? ''] ?? start;
 export const theme = look.theme;
 export const ink = `#${look.palette.bg}`;
 export const picker = JSON.stringify({ ...look.theme, palette: look.palette, vars: VARS });
