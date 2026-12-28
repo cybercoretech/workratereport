@@ -10,7 +10,8 @@ import MatchRows from '../../components/MatchRows.astro';
 import { pictureFor } from '../../lib/facts';
 import ForumScripts from '../../components/ForumScripts.astro';
 import { fmtDate, matches } from '../../lib/site';
-import { value, isFiveStar } from '../../lib/ratings';
+import { isFiveStar } from '../../lib/ratings';
+import SITES from '../../data/rating-sites.json';
 
 export async function getStaticPaths() {
   return (await getCollection('matches')).map((m) => ({ params: { slug: m.id }, props: { match: m } }));
@@ -26,10 +27,9 @@ const hasReview = (match.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().leng
 // Tale of the tape: two photos face off; tags and multi-man matches line everyone up.
 const faces = people.map((w) => ({ id: w.id, name: w.data.name, photo: pictureFor(w.id) }));
 const shown = faces.filter((f) => f.photo), duel = faces.length === 2 && shown.length === 2;
-// Me vs. Meltzer meter: 0% = I rated it higher, 100% = Meltzer did.
-const both = m.my_rating !== null && m.meltzer_rating !== null;
-const diff = both ? value(m.meltzer_rating) - value(m.my_rating) : 0;
-const pos = 50 + Math.max(-45, Math.min(45, diff * 22.5));
+// Other sites, in their own style. Stars and scores out of ten can share a scale with ours; letter grades can't.
+const others = SITES.flatMap((s) => { const o = m.other_ratings.find((x) => x.site === s.id); return o ? [{ ...s, ...o, n: s.kind === 'ten' ? Number(o.score) / 2 : s.kind === 'stars' ? Number(o.score) : null }] : []; });
+const stand = [['Darkstar', m.my_rating], ['Dave Meltzer', m.meltzer_rating], ...others.map((o) => [o.name, o.n])].filter((x): x is [string, number] => typeof x[1] === 'number' && x[1] >= 0).sort((a, b) => b[1] - a[1]);
 
 const all = await matches();
 const related = all.filter((o) => o.id !== match.id && o.data.wrestlers.some((w) => m.wrestlers.some((x) => x.id === w.id))).slice(0, 3);
@@ -49,21 +49,24 @@ const event = m.event + (/\b(?:19|20)\d\d\b/.test(m.event) ? '' : ` ${m.date.get
     </header>
 
     <table class="b-table m-ratings" id="ratings">
-      <thead><tr><th scope="col">My rating</th><th scope="col">Dave Meltzer, Wrestling Observer</th><th scope="col">Fans</th></tr></thead>
+      <thead><tr><th scope="col">Darkstar</th><th scope="col">Dave Meltzer and other sites</th><th scope="col">Fans</th></tr></thead>
       <tbody>
         <tr>
-          <td data-who="My rating"><Stars rating={m.my_rating} size="lg" /></td>
-          <td data-who="Dave Meltzer, Wrestling Observer">{m.meltzer_rating === null ? <span class="unrated">Not on file</span> : <Stars rating={m.meltzer_rating} size="lg" />}</td>
+          <td data-who="Darkstar"><div class="fan-panel" data-owner-rating><div data-owner-stars><Stars rating={m.my_rating} size="lg" ours /></div></div></td>
+          <td data-who="Dave Meltzer and other sites">
+            {m.meltzer_rating === null ? <span class="unrated">No Meltzer rating on file</span> : <Stars rating={m.meltzer_rating} size="lg" />}
+            <ul class="m-sites">
+              {m.meltzer_rating !== null && <li><span>Dave Meltzer, Wrestling Observer</span><b>{m.meltzer_rating === 'dud' ? 'DUD' : `${m.meltzer_rating}★`}</b></li>}
+              {others.map((o) => <li><a href={o.url} target="_blank" rel="noopener">{o.name}</a> <b>{o.score}{o.kind === 'ten' ? '/10' : o.kind === 'stars' ? '★' : ''}</b></li>)}
+            </ul>
+          </td>
           <td data-who="Fans"><div class="fan-panel" data-fan-rating={match.id}><span class="unrated">Loading fan ratings…</span></div></td>
         </tr>
-        {both && (
-          <tr><td colspan="3">
-            <div class="meter" role="img" aria-label={diff === 0 ? 'We agree' : diff > 0 ? `Meltzer rated it ${diff} stars higher` : `I rated it ${-diff} stars higher`}>
-              <div class="meter-track"><span class="meter-knot" style={`--pos:${pos}%`}></span></div>
-              <div class="meter-labels"><span>I rated it higher</span><span>Meltzer rated it higher</span></div>
-            </div>
-          </td></tr>
-        )}
+        <tr data-stand hidden={stand.length < 2}><td colspan="3">
+          <h2>Where our rating stands</h2>
+          <ul class="m-stand">{stand.map(([who, n]) => <li data-by={who} data-n={n}><span>{who}</span><i style={`--w:${n / 7}`}></i><b>{n.toFixed(2)}</b></li>)}</ul>
+          {others.some((o) => o.kind !== 'stars') && <p class="video-note">{others.some((o) => o.kind === 'ten') && 'Scores out of ten are cut in half to fit. '}{others.some((o) => o.kind === 'grade') && 'Letter grades stay as they are above, since they don’t turn into stars.'}</p>}
+        </td></tr>
       </tbody>
     </table>
 

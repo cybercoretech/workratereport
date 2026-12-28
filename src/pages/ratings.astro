@@ -1,12 +1,14 @@
 ---
 import InfoPage from '../components/InfoPage.astro';
 import Stars from '../components/Stars.astro';
-const scale: [number | 'dud', string][] = [[5, 'All-time classic. Our scale stops here.'], [4.75, 'Match of the year contender'], [4.5, 'Match of the year contender'], [4, 'Great, worth going out of your way to see'], [3.5, 'Good, solid'], [3, 'Good, solid'], [2.5, 'Average TV match'], [2, 'Average TV match'], [1.5, 'Below average'], [1, 'Below average'], [0.5, 'Bad'], ['dud', 'Nothing worthwhile'], [-1, 'So bad it is offensive']];
+const scale: [number | 'dud', string][] = [[6, 'The full Purple Star. As good as it gets.'], [5.5, 'Past perfect. The Purple Star, half full.'], [5, 'All-time classic'], [4.75, 'Match of the year contender'], [4.5, 'Match of the year contender'], [4, 'Great, worth going out of your way to see'], [3.5, 'Good, solid'], [3, 'Good, solid'], [2.5, 'Average TV match'], [2, 'Average TV match'], [1.5, 'Below average'], [1, 'Below average'], [0.5, 'Bad'], ['dud', 'Nothing worthwhile'], [-1, 'So bad it is offensive']];
 ---
 <InfoPage title="How we rate" box="The scale" description="The Workrate Report's five-star scale, precise to a hundredth of a star, next to Dave Meltzer's.">
-  <p>Every match is rated on a five-star scale, the system Dave Meltzer made famous in the Wrestling Observer, but ours is precise to a hundredth of a star, so a 4.89 and a 4.97 can say different things. Five stars is the ceiling here. When Meltzer goes past it (Omega vs. Okada went to six, then seven), we show his rating as he gave it, next to ours.</p>
-  <p>Meltzer's ratings are quoted one match at a time, credited to him and the Wrestling Observer. They're entered by hand, never copied in bulk from any database.</p>
+  <p>Every match is rated on a five-star scale, the system Dave Meltzer made famous in the Wrestling Observer, but ours is precise to a hundredth of a star, so a 4.89 and a 4.97 can say different things. Five stars is a perfect match.</p>
+  <p><strong>The Purple Star.</strong> Once in a great while a match goes past perfect. Then it gets a sixth star, in WRW purple, and it can be part full: a 5.37 is five gold stars and a bit over a third of a purple one. Only Darkstar can give it, and six is the ceiling. Fans rate up to five.</p>
+  <p>When Meltzer goes past five (Omega vs. Okada went to six, then seven), we show his rating as he gave it, next to ours.</p>
+  <p>Meltzer's ratings are quoted one match at a time, credited to him and the Wrestling Observer. They're entered by hand, never copied in bulk from any database. Scores from Cagematch, 411mania, Bleacher Report, CBS Sports and Cultaholic work the same way: one at a time, in each site’s own style, with a link.</p>
   <table slot="more" class="b-table i-scale"><thead><tr><th scope="col">Stars</th><th scope="col">What it means</th></tr></thead><tbody>
-    {scale.map(([r, t]) => <tr><th scope="row"><Stars rating={r} /></th><td>{t}</td></tr>)}
+    {scale.map(([r, t]) => <tr><th scope="row"><Stars rating={r} ours /></th><td>{t}</td></tr>)}
   </tbody></table>
 </InfoPage>

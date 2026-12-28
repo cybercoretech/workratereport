@@ -12,6 +12,7 @@ duration: "35:55"
 result: "Page won the title by submission"
 my_rating: null       # your rating: max 5, quarter steps, or dud
 meltzer_rating: 5.5
+other_ratings: [{"site":"bleacher-report","score":"A","url":"https://bleacherreport.com/articles/25225399-aew-all-2025-results-winners-live-grades-reaction-and-highlights-texas"}]
 youtube: "t5e9Z5ozLCE"
 video_note: "Official highlights from AEW, six minutes."
 picked_by:

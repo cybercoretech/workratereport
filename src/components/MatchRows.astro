@@ -19,10 +19,10 @@ const stars = (r: number | 'dud') => (r === 'dud' ? 'DUD' : `${r}★`);
     return (
       <tr {...full && { 'data-match': '', 'data-era': m.data.era, 'data-promotion': m.data.promotion.id, 'data-year': m.data.date.getUTCFullYear(), 'data-type': m.data.type, 'data-rating': mine ?? '', 'data-search': `${m.data.title} ${m.data.event}`.toLowerCase() }}>
         <td class="b-icon"><span class="p-faces">{pics.length ? pics.map((p) => <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />) : <img src="/avatars/bell.webp" alt="" width="60" height="60" loading="lazy" />}</span></td>
-        <td class="b-main">{notes?.[i] && <span class="p-rank">{notes[i]}</span>}<h3><a href={`/matches/${m.id}/`}>{m.data.title}</a></h3><p>{m.data.event}{full && m.data.title_match && <><br />{m.data.title_match}</>}<span class="p-small">{shorts.get(m.data.promotion.id)}{ratings && (mine !== null ? `, ${stars(mine)} from me` : dave !== null ? `, ${stars(dave)} from Meltzer` : '')}</span><span class="b-small">{fmtDate(m.data.date)}</span></p></td>
+        <td class="b-main">{notes?.[i] && <span class="p-rank">{notes[i]}</span>}<h3><a href={`/matches/${m.id}/`}>{m.data.title}</a></h3><p>{m.data.event}{full && m.data.title_match && <><br />{m.data.title_match}</>}<span class="p-small">{shorts.get(m.data.promotion.id)}{ratings && (mine !== null ? `, ${stars(mine)} from Darkstar` : dave !== null ? `, ${stars(dave)} from Meltzer` : '')}</span><span class="b-small">{fmtDate(m.data.date)}</span></p></td>
         <td class="b-num">{shorts.get(m.data.promotion.id)}</td>
-        {ratings && full && <td class="b-num">{mine === null && dave === null ? <small>Not rated</small> : <>{mine !== null && <Stars rating={mine} who="Mine" />}{dave !== null && <Stars rating={dave} who="Meltzer" />}</>}</td>}
-        {ratings && !full && <td class="b-num">{mine !== null ? <>{stars(mine)}<br /><small>Mine</small></> : dave !== null ? <>{stars(dave)}<br /><small>Meltzer</small></> : <small>Not rated</small>}</td>}
+        {ratings && full && <td class="b-num">{mine === null && dave === null ? <small>Not rated</small> : <>{mine !== null && <Stars rating={mine} who="Darkstar" ours />}{dave !== null && <Stars rating={dave} who="Meltzer" />}</>}</td>}
+        {ratings && !full && <td class="b-num">{mine !== null ? <>{stars(mine)}<br /><small>Darkstar</small></> : dave !== null ? <>{stars(dave)}<br /><small>Meltzer</small></> : <small>Not rated</small>}</td>}
         <td class="b-last"><time datetime={day}>{fmtDate(m.data.date)}</time>{m.data.youtube && <><br />Official video</>}{picks.length > 1 && <><br />Picked by {picks.length} critics</>}</td>
       </tr>
     );

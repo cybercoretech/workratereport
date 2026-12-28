@@ -1,13 +1,14 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import SITES from './data/rating-sites.json';
 
-// Our ratings: precise to 0.01 (4.89, 4.97), 5 is the hard cap (BLUEPRINT §5).
+// Our ratings: precise to 0.01 (4.89, 4.97), 5 is a full house and past it, up to 6, is the Purple Star (BLUEPRINT §5).
 // "dud" and negatives are allowed. null = not rated yet.
 const quarter = (n: number) => Math.round(n * 4) === n * 4;
 const hundredth = (n: number) => Math.abs(Math.round(n * 100) - n * 100) < 1e-6;
 const myRating = z
-  .union([z.number().min(-5).max(5).refine(hundredth, 'use at most two decimals (like 4.89)'), z.literal('dud')])
+  .union([z.number().min(-5).max(6).refine(hundredth, 'use at most two decimals (like 4.89)'), z.literal('dud')])
   .nullable();
 // Meltzer's scale: quarter stars, no cap (Omega/Okada went to 7).
 const meltzerRating = z
@@ -31,6 +32,8 @@ const matches = defineCollection({
     result: z.string().optional(),
     my_rating: myRating,
     meltzer_rating: meltzerRating,
+    // Other sites' scores for the match, entered by hand and linked (src/data/rating-sites.json).
+    other_ratings: z.array(z.object({ site: z.enum(SITES.map((s) => s.id) as [string, ...string[]]), score: z.string(), url: z.string().url() })).default([]),
     youtube: z.string().regex(/^[\w-]{11}$/).nullable().default(null),
     // What the video is, when it isn't simply the match ("Highlights, 2 minutes").
     video_note: z.string().optional(),

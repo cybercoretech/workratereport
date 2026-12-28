@@ -1,0 +1,7 @@
+[
+  { "id": "cagematch", "name": "Cagematch", "kind": "ten", "host": "cagematch.net", "hint": "Out of 10, like 9.42" },
+  { "id": "411mania", "name": "411mania", "kind": "stars", "host": "411mania.com", "hint": "Stars, like 4.5" },
+  { "id": "bleacher-report", "name": "Bleacher Report", "kind": "grade", "host": "bleacherreport.com", "hint": "Grade, like A-" },
+  { "id": "cbs-sports", "name": "CBS Sports", "kind": "grade", "host": "cbssports.com", "hint": "Grade, like A-" },
+  { "id": "cultaholic", "name": "Cultaholic", "kind": "grade", "host": "cultaholic.com", "hint": "Grade, like A-" }
+]

@@ -12,6 +12,7 @@ duration: "34:25"
 result: "Ospreay won the title by pinfall"
 my_rating: null       # your rating: max 5, quarter steps, or dud
 meltzer_rating: 6.5
+other_ratings: [{"site":"bleacher-report","score":"A+","url":"https://bleacherreport.com/articles/25494541-aew-all-2026-winners-live-grades-reaction-highlights-wembley-stadium"}]
 youtube: "LJxwEkDzc4Q"
 video_note: "Official highlights from AEW, about two minutes."
 picked_by:

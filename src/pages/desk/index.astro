@@ -1,4 +1,5 @@
 ---
+import SITES from '../../data/rating-sites.json';
 // The Author's Desk: the owner's private page for writing and publishing
 // reviews. Everything here is driven by /js/desk.js and /api/desk/*; the
 // page itself holds no data and isn't linked from the public site.
@@ -73,8 +74,8 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
             <div>
               <h3>My rating</h3>
               <div class="rating-pick">
-                <input type="range" min="0" max="5" step="0.01" value="0" id="myRange" aria-label="My rating in stars (slider)" />
-                <input type="number" min="0" max="5" step="0.01" value="0" id="myExact" class="rating-exact" inputmode="decimal" aria-label="My rating, exact" />
+                <input type="range" min="0" max="6" step="0.01" value="0" id="myRange" aria-label="My rating in stars (slider)" />
+                <input type="number" min="0" max="6" step="0.01" value="0" id="myExact" class="rating-exact" inputmode="decimal" aria-label="My rating, exact" />
               </div>
               <div class="seg nudge" role="group" aria-label="Fine-tune my rating">
                 <button type="button" data-nudge="-0.25">−0.25</button>
@@ -89,12 +90,22 @@ const types = ['singles', 'tag', 'six-man', 'triple-threat', 'fatal-four-way', '
                 <button type="button" data-my="negative">Negative</button>
               </div>
               <label class="field" id="negField" hidden>Minus stars<input type="number" min="0.01" max="5" step="0.01" id="negValue" value="1" /></label>
+              <p class="desk-hint">Past 5 fills the Purple Star. 6 is the most.</p>
               <div class="star-preview" id="myPreview" aria-hidden="true"></div>
             </div>
             <div>
               <h3>Meltzer's rating</h3>
               <label class="field">Stars (blank = never rated, "dud" allowed)<input name="meltzer_rating" placeholder="e.g. 5.75" inputmode="decimal" /></label>
               <p class="desk-hint">Can go past 5, exactly as he gave it.</p>
+            </div>
+          </div>
+
+          <div class="p-block p-form">
+            <h2>Other sites</h2>
+            <p class="desk-hint">What they gave the match, in their own style, with the link to their review. Leave a site blank if it has none.</p>
+            <div class="fields">{SITES.map((s) => <>
+              <label class="field">{s.name}<input data-site={s.id} placeholder={s.hint} autocomplete="off" /></label>
+              <label class="field">{s.name} link<input data-site-url={s.id} type="url" placeholder={`https://${s.host}/…`} autocomplete="off" /></label></>)}
             </div>
           </div>
 

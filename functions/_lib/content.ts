@@ -1,6 +1,11 @@
 // Validates desk input and writes match/wrestler Markdown files.
 // Mirrors src/content.config.ts so a published file always passes the build.
+import SITES from '../../src/data/rating-sites.json';
+
 export type Rating = number | 'dud' | null;
+
+export interface OtherRating { site: string; score: string; url: string }
+export interface Pick { who: string; note: string; url: string }
 
 export interface MatchInput {
   title: string; date: string; promotion: string; event: string; venue?: string;
@@ -9,6 +14,7 @@ export interface MatchInput {
   my_rating: Rating; meltzer_rating: Rating; youtube: string | null;
   where_to_watch: string[]; dna: string[]; tags: string[]; featured: boolean;
   summary?: string; verify: string[];
+  other_ratings: OtherRating[]; picked_by: Pick[]; video_note?: string;
 }
 
 export interface Catalog { wrestlers: string[]; promotions: string[]; dna: string[]; matches?: string[] }
@@ -31,6 +37,24 @@ function rating(v: unknown, cap: number, field: string, errors: string[], precis
   if (n > cap) errors.push(`${field}: ${cap} is the most allowed`);
   if (n < -5) errors.push(`${field}: -5 is the lowest allowed`);
   return precise ? Math.round(n * 100) / 100 : n;
+}
+
+const web = (v: unknown) => { try { const u = new URL(str(v, 500)); return u.protocol === 'https:' ? u : null; } catch { return null; } };
+const objects = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object').slice(0, max) as Record<string, unknown>[] : []);
+
+/** Scores other sites gave, each in that site's own style and linked to that site. */
+function others(v: unknown, errors: string[]): OtherRating[] {
+  const seen = new Set<string>();
+  return objects(v, 20).flatMap((x) => {
+    const site = SITES.find((s) => s.id === x.site), score = str(x.score, 10).toUpperCase(), url = web(x.url);
+    if (!site || seen.has(site.id)) { errors.push('Other ratings: unknown site, or the same site twice'); return []; }
+    seen.add(site.id);
+    const n = /^\d+(\.\d+)?$/.test(score) ? Number(score) : NaN;
+    const ok = site.kind === 'ten' ? n <= 10 && hundredth(n) : site.kind === 'stars' ? n <= 5 && quarter(n) : /^([A-D][+-]?|F)$/.test(score);
+    if (!ok) errors.push(`${site.name}: ${site.hint}`);
+    if (!url || !(url.hostname === site.host || url.hostname.endsWith(`.${site.host}`))) errors.push(`${site.name}: paste the link to its review on ${site.host}`);
+    return ok && url ? [{ site: site.id, score, url: url.href }] : [];
+  });
 }
 
 /** Accepts a YouTube URL or bare ID; returns the 11-character ID or null. */
@@ -67,11 +91,13 @@ export function validateMatch(raw: Record<string, unknown>, cat: Catalog) {
     title, date, promotion, event, venue: str(raw.venue, 200) || undefined, wrestlers, era: era ?? 'modern', type,
     title_match: str(raw.title_match, 200) || undefined, duration: str(raw.duration, 20) || undefined,
     result: str(raw.result, 200) || undefined,
-    my_rating: rating(raw.my_rating, 5, 'My rating', errors, true),
+    my_rating: rating(raw.my_rating, 6, 'My rating', errors, true),
     meltzer_rating: rating(raw.meltzer_rating, 10, 'Meltzer rating', errors),
     youtube: yt ?? null, where_to_watch: list(raw.where_to_watch, 10), dna,
     tags: list(raw.tags, 20).map(slugify).filter(Boolean), featured: raw.featured === true,
     summary: str(raw.summary, 300) || undefined, verify: list(raw.verify, 10),
+    other_ratings: others(raw.other_ratings, errors), video_note: str(raw.video_note, 300) || undefined,
+    picked_by: objects(raw.picked_by, 20).flatMap((x) => { const url = web(x.url); return url && str(x.who) ? [{ who: str(x.who), note: str(x.note), url: url.href }] : []; }),
   };
   if (data.duration && !/^\d{1,2}(:\d{2}){1,2}$/.test(data.duration)) errors.push('Time must look like 23:45 or 1:02:30');
   return { data, errors };
@@ -89,6 +115,8 @@ export function matchFile(d: MatchInput, body: string) {
     d.title_match && `title_match: ${q(d.title_match)}`, d.duration && `duration: ${q(d.duration)}`,
     d.result && `result: ${q(d.result)}`, d.summary && `summary: ${q(d.summary)}`,
     `my_rating: ${rv(d.my_rating)}`, `meltzer_rating: ${rv(d.meltzer_rating)}`,
+    d.other_ratings.length && `other_ratings: ${JSON.stringify(d.other_ratings)}`, d.picked_by.length && `picked_by: ${JSON.stringify(d.picked_by)}`,
+    d.video_note && `video_note: ${q(d.video_note)}`,
     `youtube: ${d.youtube ? q(d.youtube) : 'null'}`, `where_to_watch: ${arr(d.where_to_watch)}`,
     d.dna.length && `dna: ${arr(d.dna, false)}`, d.tags.length && `tags: ${arr(d.tags, false)}`,
     `featured: ${d.featured}`, `verify: ${arr(d.verify)}`,
