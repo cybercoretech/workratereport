@@ -33,39 +33,50 @@
   }
 
   /* ---------- fan ratings ---------- */
-  function starRow(r) {
-    return `<span class="stars lg is-in" style="--r:${r === null ? 0 : r / 5}"><span class="stars-row"><i></i></span></span>`;
+  // Past five, Darkstar's rating fills a sixth, purple star.
+  const starRow = (r, size = 'lg') => `<span class="stars ${size} is-in" style="--r:${Math.min(5, r ?? 0) / 5}"><span class="stars-row"><i></i></span>${r > 5 ? `<span class="star-purple" style="--p:${r - 5}"><i></i></span>` : ''}</span>`;
+  /* "Where our rating stands": best first, with Darkstar's and the fans' put in once they load. */
+  function stand(who, n) {
+    const row = $('[data-stand]'), ul = $('.m-stand');
+    if (!ul) return;
+    ul.querySelector(`[data-by="${who}"]`)?.remove();
+    if (n !== null) ul.insertAdjacentHTML('beforeend', `<li data-by="${who}" data-n="${n}"><span>${who}</span><i style="--w:${n / 7}"></i><b>${n.toFixed(2)}</b></li>`);
+    ul.append(...[...ul.children].sort((x, y) => y.dataset.n - x.dataset.n));
+    row.hidden = ul.children.length < 2;
   }
   async function fanRating(el) {
-    const id = el.dataset.fanRating;
-    const render = (s) => {
+    const id = el.dataset.fanRating, own = $('[data-owner-rating]'), before = own?.querySelector('[data-owner-stars]').innerHTML, filed = $('.m-stand [data-by="Darkstar"]')?.dataset.n;
+    const render = (s, say = '') => {
       const avg = s.average === null ? '<span class="unrated">No fan ratings yet</span>' : `${starRow(s.average)}<span class="fan-avg">${s.average.toFixed(2)}</span>`;
-      const count = `<span class="muted fan-count">${s.count} ${s.count === 1 ? 'fan' : 'fans'}</span>`;
+      const count = s.count ? `<span class="muted fan-count">${s.count} ${s.count === 1 ? 'fan' : 'fans'}</span>` : '';
       let control = '';
       if (s.signedIn) {
-        const v = s.mine ?? 3;
+        const v = s.mine ?? 3, most = s.isOwner ? 6 : 5, step = s.isOwner ? 0.01 : 0.25;
         control = `<div class="fan-control"><label class="visually-hidden" for="fanRange-${esc(id)}">Your rating</label>
-          <input type="range" min="0" max="5" step="0.25" value="${v}" id="fanRange-${esc(id)}" />
-          <output>${s.mine === null ? 'Rate it' : `${s.mine.toFixed(2)}`}</output>
+          <input type="range" min="0" max="${most}" step="${step}" value="${v}" id="fanRange-${esc(id)}" />
+          ${s.isOwner ? `<input type="number" min="0" max="6" step="0.01" value="${v.toFixed(2)}" inputmode="decimal" aria-label="Your rating, exact" />` : `<output>${s.mine === null ? 'Rate it' : s.mine.toFixed(2)}</output>`}
           <button type="button" class="btn" data-fan-save>${s.mine === null ? 'Rate' : 'Update'}</button>
-          ${s.mine !== null ? '<button type="button" class="linkish" data-fan-clear>Remove</button>' : ''}</div>`;
+          ${s.mine !== null ? '<button type="button" class="linkish" data-fan-clear>Remove</button>' : ''}</div>${s.isOwner ? '<p class="fan-signin">Past 5 fills the Purple Star.</p>' : ''}`;
       } else {
         control = `<p class="fan-signin"><a href="/account/?return=${encodeURIComponent(here())}">Sign in</a> to add your rating.</p>`;
       }
-      el.innerHTML = `<span class="rating-who">Fans</span><div class="fan-summary">${avg}${count}</div>${control}<p class="fan-msg" role="status" aria-live="polite"></p>`;
-      const range = el.querySelector('input[type=range]');
-      if (range) {
-        const out = el.querySelector('output');
-        range.addEventListener('input', () => { out.textContent = Number(range.value).toFixed(2); });
-        el.querySelector('[data-fan-save]').addEventListener('click', async () => {
-          const r = await json(`/api/ratings/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ rating: Number(range.value) }) });
-          if (r.ok) { render(r); el.querySelector('.fan-msg').textContent = 'Thanks, your rating is in.'; } else el.querySelector('.fan-msg').textContent = r.error || 'Could not save';
-        });
-        el.querySelector('[data-fan-clear]')?.addEventListener('click', async () => {
-          const r = await json(`/api/ratings/${encodeURIComponent(id)}`, { method: 'DELETE', body: '{}' });
-          if (r.ok) render(r);
-        });
-      }
+      const msg = `<p class="fan-msg" role="status" aria-live="polite">${say}</p>`;
+      el.innerHTML = `<span class="rating-who">Fans</span><div class="fan-summary">${avg}${count}</div>${s.isOwner ? '' : control + msg}`;
+      if (own) own.innerHTML = `<div data-owner-stars>${s.owner === null ? before : `<div class="fan-summary">${starRow(s.owner)}<span class="fan-avg">${s.owner.toFixed(2)}</span></div>`}</div>${s.isOwner ? control + msg : ''}`;
+      stand('Darkstar', s.owner ?? (filed ? Number(filed) : null)); stand('Fans', s.average);
+      const box = s.isOwner && own ? own : el, range = box.querySelector('input[type=range]');
+      if (!range) return;
+      const out = box.querySelector('output'), exact = box.querySelector('input[type=number]'), note = (t) => { box.querySelector('.fan-msg').textContent = t; };
+      range.addEventListener('input', () => { if (exact) exact.value = Number(range.value).toFixed(2); else out.textContent = Number(range.value).toFixed(2); });
+      exact?.addEventListener('input', () => { if (exact.value !== '') range.value = exact.value; });
+      box.querySelector('[data-fan-save]').addEventListener('click', async () => {
+        const r = await json(`/api/ratings/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ rating: Number((exact ?? range).value) }) });
+        if (r.ok) render(r, s.isOwner ? 'Saved as Darkstar’s rating.' : 'Thanks, your rating is in.'); else note(r.error || 'Could not save');
+      });
+      box.querySelector('[data-fan-clear]')?.addEventListener('click', async () => {
+        const r = await json(`/api/ratings/${encodeURIComponent(id)}`, { method: 'DELETE', body: '{}' });
+        if (r.ok) render(r); else note(r.error || 'Could not remove it');
+      });
     };
     const s = await json(`/api/ratings/${encodeURIComponent(id)}`);
     if (s.status === 404 || s.ok === false) { el.innerHTML = '<span class="rating-who">Fans</span><span class="unrated">Fan ratings are coming soon</span>'; return; }
@@ -83,5 +94,5 @@
     document.dispatchEvent(new CustomEvent('wr:member', { detail: me }));
     return me;
   });
-  window.WRMember = { json, avatar, esc, ready, get me() { return me; }, get switch() { return sw; } };
+  window.WRMember = { json, avatar, esc, ready, starRow, get me() { return me; }, get switch() { return sw; } };
 })();

@@ -69,7 +69,7 @@ const rooms = ROOMS.filter((r) => ['main-event', 'matches', 'live', 'vault'].inc
           <h3><a href={`/matches/${motw.id}/`}>{motw.data.title}</a></h3>
           <p>{motw.data.event}, {fmtDate(motw.data.date)}</p>
           {motw.data.summary && <p>{motw.data.summary}</p>}
-          <div class="p-stars">{motw.data.my_rating !== null && <Stars rating={motw.data.my_rating} who="Mine" />}{motw.data.meltzer_rating !== null && <Stars rating={motw.data.meltzer_rating} who="Meltzer" />}</div>
+          <div class="p-stars">{motw.data.my_rating !== null && <Stars rating={motw.data.my_rating} who="Darkstar" ours />}{motw.data.meltzer_rating !== null && <Stars rating={motw.data.meltzer_rating} who="Meltzer" />}</div>
           <p class="p-btns"><a class="btn" href={`/matches/${motw.id}/`}>Read the review</a><a class="btn ghost" href={`/matches/${motw.id}/#discuss`}>Talk about it</a></p>
         </Block>
         <MatchRows id="latest" title="Latest matches" list={latest} ratings />

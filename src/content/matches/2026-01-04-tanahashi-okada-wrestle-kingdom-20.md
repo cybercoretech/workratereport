@@ -11,6 +11,7 @@ duration: "33:00"
 result: "Okada won by pinfall"
 my_rating: null       # your rating: max 5, quarter steps, or dud
 meltzer_rating: 6
+other_ratings: [{"site":"bleacher-report","score":"A-","url":"https://bleacherreport.com/articles/25347438-njpw-wrestle-kingdom-20-results-winners-live-grades-reaction-and-highlights"}]
 youtube: "5GvC7kCFy9M"
 video_note: "Official highlights of the whole show from New Japan, in Japanese. The full match is on NJPW World."
 picked_by:

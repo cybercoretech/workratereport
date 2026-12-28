@@ -388,3 +388,9 @@ long text on the few pages outside the board, such as the tributes. Checked by `
 - Banners are `functions/_lib/banners.json`, own art only, never photos: 4 for everyone, 2 more at 10, 50, 150 and 400 posts, 2 for Front Row, and Champion for belt holders (never sold). Pin a post at 50, Mount Rushmore at 150, gold frame at 400.
 - `/data/profile.json` lists the matches and faces to pick from (faces need a picture). A saved id that later leaves the site is skipped.
 - The tale of the tape shows only to a signed-in member on somebody else's page. Hidden topics, removed posts and closed rooms never show, and spoiler topics keep a pinned post covered.
+
+## Ratings: Darkstar, the Purple Star and other sites (2026-12-27)
+
+- The owner's rating on a match page is **Darkstar's**, never part of the fan average: `functions/api/ratings/[match].ts` returns `owner` and `isOwner`, takes 0 to 6 in hundredths from the admin, and 0 to 5 in quarters from everybody else. Past 5 fills a sixth, purple star (`Stars.astro` with `ours`, `starRow` in `member.js`). `my_rating` in the match file (the desk) shows until a live rating exists. Lists and cards still read the file.
+- Other sites' scores are `other_ratings` in the match file, one at a time, by hand, each with its link. The sites and their style are `src/data/rating-sites.json`; the desk form has a box for each. Letter grades are never turned into stars. Cagematch, 411mania and Cultaholic are never read by a script.
+- The desk now keeps `picked_by` and `video_note` when it publishes a match.

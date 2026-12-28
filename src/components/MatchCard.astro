@@ -24,7 +24,7 @@ const five = isFiveStar(m.my_rating) || isFiveStar(m.meltzer_rating);
   {m.summary && <p class="summary">{m.summary}</p>}
   {m.picked_by.length > 0 && <p class="event">Picked by {m.picked_by.length} {m.picked_by.length === 1 ? 'source' : 'sources'}{m.youtube && ' · Video'}</p>}
   <div class="card-foot">
-    <div class="card-ratings"><Stars rating={m.my_rating} who="Mine" /></div>
+    <div class="card-ratings"><Stars rating={m.my_rating} who="Darkstar" ours /></div>
     {m.meltzer_rating !== null && <div class="card-ratings"><Stars rating={m.meltzer_rating} who="Meltzer" /></div>}
   </div>
 </a>

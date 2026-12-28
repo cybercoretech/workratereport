@@ -21,7 +21,7 @@
     if (r === null) return '<span class="unrated">Not rated yet</span>';
     if (r === 'dud') return '<span class="stamp is-in">DUD</span>';
     if (r < 0) return `<span class="stamp is-in">MINUS ${-r}★</span>`;
-    return `<span class="stars lg is-in" style="--r:${Math.min(5, r) / 5}"><span class="stars-row"><i></i></span><span class="stars-text">${Number(r).toFixed(2)} / 5</span></span>`;
+    return `<span class="stars lg is-in" style="--r:${Math.min(5, r) / 5}"><span class="stars-row"><i></i></span>${r > 5 ? `<span class="star-purple" style="--p:${r - 5}"><i></i></span>` : ''}<span class="stars-text">${Number(r).toFixed(2)} / ${r > 5 ? 6 : 5}</span></span>`;
   };
 
   const login = $('#deskLogin'), app = $('#deskApp'), form = $('#matchForm');
@@ -102,6 +102,7 @@
 
   /* ---------- form ---------- */
   const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean);
+  let kept = {};
   const draftKey = () => `wr-desk-draft:${current || 'new'}`;
 
   function fill(d, body) {
@@ -110,6 +111,9 @@
     form.elements.era.value = d.era || 'modern';
     form.elements.type.value = [...form.elements.type.options].some((o) => o.value === d.type) ? d.type : (d.type ? 'other' : 'singles');
     form.elements.meltzer_rating.value = d.meltzer_rating ?? '';
+    $$('[data-site]').forEach((i) => { const o = (d.other_ratings || []).find((x) => x.site === i.dataset.site); i.value = o?.score ?? ''; $(`[data-site-url="${i.dataset.site}"]`).value = o?.url ?? ''; });
+    // The form has no boxes for these, so they ride along and publishing keeps them.
+    kept = { picked_by: d.picked_by || [], video_note: d.video_note };
     form.elements.youtube.value = d.youtube ?? '';
     form.elements.where_to_watch.value = (d.where_to_watch || []).join('\n');
     form.elements.tags.value = (d.tags || []).join(', ');
@@ -148,6 +152,7 @@
       title_match: form.elements.title_match.value, duration: form.elements.duration.value, result: form.elements.result.value,
       my_rating: my.mode === 'none' ? null : my.mode === 'dud' ? 'dud' : my.mode === 'negative' ? -Math.abs(Number($('#negValue').value)) : my.value,
       meltzer_rating: melt === '' ? null : melt === 'dud' ? 'dud' : Number(melt),
+      other_ratings: $$('[data-site]').map((i) => ({ site: i.dataset.site, score: i.value.trim(), url: $(`[data-site-url="${i.dataset.site}"]`).value.trim() })).filter((x) => x.score || x.url), ...kept,
       youtube: form.elements.youtube.value.trim() || null, where_to_watch: lines(form.elements.where_to_watch.value),
       dna: $$('input[name=dna]:checked').map((c) => c.value),
       tags: form.elements.tags.value.split(',').map((t) => t.trim()).filter(Boolean),
@@ -246,7 +251,7 @@
   }));
   // 0.01 precision: slider for feel, exact box for typing, nudges for fine-tuning.
   const setMy = (v) => {
-    my.value = Math.min(5, Math.max(0, Math.round(Number(v) * 100) / 100 || 0));
+    my.value = Math.min(6, Math.max(0, Math.round(Number(v) * 100) / 100 || 0));
     renderRating(); form.dispatchEvent(new Event('input'));
   };
   $('#myRange').addEventListener('input', (e) => setMy(e.target.value));

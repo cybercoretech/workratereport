@@ -121,6 +121,14 @@
 .m-ratings .fan-panel { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 92px; }
 .m-ratings .fan-panel > .rating-who { display: none; }
 .board :is(.fan-avg, .fan-control output) { font: 700 16px/1 var(--read); color: var(--text); }
+.fan-control input[type=number] { width: 84px; padding: 8px; font-size: 16px; }
+.board ul.m-sites, .board ul.m-stand { margin: 0; padding: 0; list-style: none; }
+.m-sites li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); text-align: left; } .m-sites li:first-child { margin-top: 12px; }
+.m-sites b, .m-stand b { font-variant-numeric: tabular-nums; }
+.board .m-ratings td h2 { margin: 0 0 10px; padding: 0; border: 0; background: none; color: var(--text); font-size: 19px; }
+.m-stand { max-width: 640px; margin-inline: auto !important; } .m-stand li { display: grid; grid-template-columns: minmax(96px, 150px) 1fr 44px; gap: 12px; align-items: center; padding: 5px 0; text-align: left; }
+@media (max-width: 700px) { .m-stand li { grid-template-columns: 96px 1fr 40px; gap: 8px; } }
+.m-stand i { height: 14px; background: linear-gradient(90deg, var(--soft) calc(var(--w) * 100%), transparent 0); } .m-stand [data-by=Darkstar] { font-weight: 700; } .m-stand [data-by=Darkstar] i { background: linear-gradient(90deg, #8a45f5 calc(var(--w) * 100%), transparent 0); }
 .m-ratings td[colspan] { padding: 12px 18px 14px; }
 .m-ratings .meter { margin: 0 auto; }
 .board .meter-labels { font: 400 13px/1.4 var(--read); letter-spacing: 0; text-transform: none; color: var(--soft); }

@@ -221,7 +221,7 @@ Each has `title, date, summary`. A column adds `series` (`i-was-there` | `analys
 
 ## 5. Rating system
 
-A **5-star scale** following Meltzer's convention. **Our ratings are precise to 0.01** (user, 2026-10-16: "so I can make precise adjustments like 4.89, 4.97"). Meltzer's are quoted in his quarter steps. Reference points:
+A **5-star scale** following Meltzer's convention. **Our ratings are precise to 0.01** (user, 2026-10-16: "so I can make precise adjustments like 4.89, 4.97"). Past 5 is the **Purple Star**, a sixth star only the owner can give, up to 6 (owner, 2026-12-27). Fans stop at 5 in quarter steps. Meltzer's are quoted in his quarter steps. Reference points:
 
 | Rating | Meaning |
 |---|---|

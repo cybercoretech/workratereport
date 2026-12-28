@@ -12,6 +12,7 @@ duration: "21:50"
 result: "Moné won the title by submission"
 my_rating: null       # your rating: max 5, quarter steps, or dud
 meltzer_rating: 5
+other_ratings: [{"site":"bleacher-report","score":"A+","url":"https://bleacherreport.com/articles/25494541-aew-all-2026-winners-live-grades-reaction-highlights-wembley-stadium"}]
 youtube: "csJIfP6_VLk"
 video_note: "Official highlights from AEW, about two minutes."
 picked_by:

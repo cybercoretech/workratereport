@@ -1,14 +1,14 @@
 /* Member pages (/u/<handle>/, [data-profile]): the banner, the tale of the tape and what they've put up.
  * Reads /api/members/<handle>, and /data/profile.json for match and wrestler names. */
 (() => {
-  const { json, avatar, esc, ready } = window.WRMember;
+  const { json, avatar, esc, ready, starRow } = window.WRMember;
   const el = document.querySelector('[data-profile]');
   if (!el) return;
   const days = (n) => `${n.toLocaleString()} ${n === 1 ? 'day' : 'days'}`;
   const date = (t, o) => new Date(t * 1000).toLocaleDateString(undefined, o);
   const month = (t) => date(t, { year: 'numeric', month: 'long' });
   const block = (title, body, cls = '') => (body ? `<section class="p-block ${cls}"><h2>${title}</h2><div>${body}</div></section>` : '');
-  const stars = (r) => `<span class="u-stars"><span class="stars is-in" style="--r:${r / 5}"><span class="stars-row"><i></i></span></span> <b>${Number(r).toFixed(2)}</b></span>`;
+  const stars = (r) => `<span class="u-stars">${starRow(r, '')} <b>${Number(r).toFixed(2)}</b></span>`;
   const link = (p) => `/forum/t/${p.thread}/${p.at > 1 ? `?page=${p.at}` : ''}#p${p.id}`;
 
   ready.then(async (me) => {
