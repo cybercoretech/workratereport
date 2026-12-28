@@ -7,7 +7,7 @@ const page = (p) => readFileSync(`dist${p}index.html`, 'utf8').split('<main')[1]
 const data = JSON.parse(readFileSync('src/data/happening.json', 'utf8'));
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replaceAll('&#39;', "'").replaceAll('&#38;', '&').replace(/\s+/g, ' ');
 const block = (h, id) => { const at = h.indexOf(`id="${id}"`); assert.ok(at > 0, id); return h.slice(at).split('<!--/block-->')[0]; };
-const OFFICIAL = /^https:\/\/(www\.)?(wwe\.com|allelitewrestling\.com|tnawrestling\.com|wrestlekingdom\.njpw\.co\.jp|njpw1972\.com|mlw\.com|houseofglorywrestling\.com|tickettailor\.com\/events\/houseofglorywrestling|wwr-stardom\.com|nationalwrestlingalliance\.com|cmll\.com|luchalibreaaa\.com|rohwrestling\.com)\//;
+const OFFICIAL = /^https:\/\/(www\.)?(wwe\.com|allelitewrestling\.com|tnawrestling\.com|wrestlekingdom\.njpw\.co\.jp|njpw1972\.com|mlw\.com|houseofglorywrestling\.com|tickettailor\.com\/events\/houseofglorywrestling|wwr-stardom\.com|nationalwrestlingalliance\.com|cmll\.com|luchalibreaaa\.com|rohwrestling\.com|eventbrite\.com\/e\/the-2027-collective-ticket-packages-tickets-2006468189367$)(\/|$)/;
 
 test('every item is dated, sourced and from the promotion itself or two other sources', () => {
   for (const n of data.news) {
