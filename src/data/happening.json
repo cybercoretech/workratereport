@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-28",
  "news": [
   {
    "id": "cena-femi-raw",
@@ -44,6 +44,77 @@
     [
      "/promotions/wwe/",
      "WWE"
+    ]
+   ]
+  },
+  {
+   "id": "two-giants-one-weekend",
+   "date": "2026-12-28",
+   "promotion": "wwe",
+   "headline": "Two giants, one weekend: WrestleMania and Revolution",
+   "text": "WrestleMania 43 is in Riyadh on April 10 and 11. AEW Revolution is at SoFi Stadium on April 10, and the indies are heading to Los Angeles too.",
+   "sources": [
+    {
+     "name": "wwe.com: WrestleMania 43",
+     "url": "https://www.wwe.com/wrestlemania-43-april-10-11-riyadh-saudi-arabia"
+    },
+    {
+     "name": "allelitewrestling.com: Revolution",
+     "url": "https://www.allelitewrestling.com/events/80"
+    },
+    {
+     "name": "SoFi Stadium",
+     "url": "https://www.sofistadium.com/news/detail/sofi-stadium-in-los-angeles-to-host-aew-revolution-presented-by-upper-deck-on-saturday-april-10"
+    },
+    {
+     "name": "PWPonderings: The Collective’s schedule",
+     "url": "https://pwponderings.com/2026/12/10/gcw-reveals-full-schedule-for-the-2027-collective/"
+    },
+    {
+     "name": "Voices of Wrestling: every show that weekend",
+     "url": "https://www.voicesofwrestling.com/pro-wrestling-upcoming-schedules-event-pages/revolution-weekend-2027-full-schedule-map/"
+    },
+    {
+     "name": "Wrestling Headlines: Supercard of Honor",
+     "url": "https://wrestlingheadlines.com/roh-supercard-of-honor-2027-april-9-los-angeles/"
+    },
+    {
+     "name": "Fightful: AEW’s invitation",
+     "url": "https://www.fightful.com/wrestling-news/tony-khan-im-very-excited-to-extend-the-invitation-to-all-of-our-tremendous-partners-to-come-be-a-part-of-aew-revolution-week"
+    }
+   ],
+   "story": [
+    "The two biggest companies in American wrestling have picked the same weekend. WWE runs WrestleMania 43 on Saturday, April 10 and Sunday, April 11 in Riyadh, Saudi Arabia. AEW runs Revolution that same Saturday at SoFi Stadium in the Los Angeles area.",
+    "Both are firsts. WWE says it’s the first WrestleMania held outside North America. For AEW, it’s the first show at SoFi and the first Revolution in a stadium.",
+    "They overlap on the clock, too. WrestleMania starts at 5 p.m. Eastern both nights, which is midnight in Riyadh. Revolution starts at 4 p.m. Pacific on Saturday, or 7 p.m. Eastern, two hours after WrestleMania’s first night begins.",
+    "With WrestleMania overseas, plenty of the independent shows are setting up around AEW instead. GCW’s The Collective runs April 8 to 10 at the Ukrainian Cultural Center in Los Angeles, with Bloodsport Reborn on Thursday and Joey Janela’s Spring Break 11 on Friday. House of Glory, Kitsune Women’s Wrestling and Josh Barnett’s Devils in the City of Angels have their own shows in the area on Friday, April 9.",
+    "Ring of Honor plans to be there as well. Tony Khan said Supercard of Honor will likely be on April 9, but there’s no official date or building yet. He has also invited New Japan, CMLL and STARDOM to be part of the week. We haven’t seen an answer from any of them so far.",
+    "We’ll add the matches and the missing details as they’re confirmed."
+   ],
+   "links": [
+    [
+     "/promotions/wwe/",
+     "WWE"
+    ],
+    [
+     "/promotions/aew/",
+     "AEW"
+    ],
+    [
+     "/promotions/gcw/",
+     "GCW"
+    ],
+    [
+     "/promotions/hog/",
+     "House of Glory"
+    ],
+    [
+     "/now/rumble-2027/",
+     "The Royal Rumble comes first"
+    ],
+    [
+     "/now/",
+     "Every date we’re watching"
     ]
    ]
   },
@@ -577,6 +648,15 @@
    "source": "https://www.nationalwrestlingalliance.com/post/nwa-returns-to-tampa-fl-for-nwa-powerrr-live-february-27th-2027"
   },
   {
+   "id": "the-collective-2027",
+   "date": "2027-04-08",
+   "promotion": "gcw",
+   "name": "The Collective",
+   "place": "Ukrainian Cultural Center, Los Angeles, through April 10",
+   "main": "Bloodsport Reborn, Joey Janela’s Spring Break 11 and more",
+   "source": "https://www.eventbrite.com/e/the-2027-collective-ticket-packages-tickets-2006468189367"
+  },
+  {
    "id": "hog-culture-clash-2027",
    "date": "2027-04-09",
    "promotion": "hog",
@@ -593,6 +673,16 @@
    "big": true,
    "intro": "AEW runs a stadium in Los Angeles. The card has not been announced yet.",
    "source": "https://www.allelitewrestling.com/events"
+  },
+  {
+   "id": "wrestlemania-43",
+   "date": "2027-04-10",
+   "promotion": "wwe",
+   "name": "WrestleMania 43",
+   "place": "Riyadh, Saudi Arabia, April 10 and 11, 5 p.m. ET",
+   "big": true,
+   "intro": "Two nights, and the first WrestleMania outside North America.",
+   "source": "https://www.wwe.com/wrestlemania-43-april-10-11-riyadh-saudi-arabia"
   },
   {
    "id": "mlw-charleston-2027",
