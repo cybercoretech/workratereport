@@ -44,8 +44,8 @@ test('a promotion page has its story, facts and matches, and its own belts', () 
   assert.ok(main('/vault/wwf/').split('id="stars"')[1].split('<!--/block-->')[0].includes('href="/wrestlers/randy-savage/"'), 'a nickname in the profile name still links');
 });
 
-test('events and feuds are all listed, and their matches run oldest first', () => {
-  assert.deepEqual(rows(main('/vault/events/'), 'event').sort(), ids('events').sort());
+test('every feud and every show with a match is listed, and their matches run oldest first', () => {
+  assert.deepEqual(rows(main('/vault/events/'), 'event').sort(), ids('events').filter((id) => dates(main(`/vault/events/${id}/`)).length).sort());
   assert.deepEqual(rows(main('/vault/feuds/'), 'feud').sort(), ids('feuds').sort());
   for (const p of [...EVENTS, ...FEUDS]) { const d = dates(main(p)); assert.deepEqual(d, [...d].sort(), p); }
   for (const id of ids('feuds')) {

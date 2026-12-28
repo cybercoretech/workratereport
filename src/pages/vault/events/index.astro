@@ -1,25 +1,23 @@
 ---
-import { getCollection, getEntries } from 'astro:content';
+import { getEntries } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Board from '../../../components/Board.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import ForumScripts from '../../../components/ForumScripts.astro';
 import { pictureFor } from '../../../lib/facts';
 import { matches } from '../../../lib/site';
-import { editionsOf } from '../../../lib/vault';
+import { bigShows } from '../../../lib/vault';
 import '../../../styles/portal.css';
 const all = await matches();
-const events = await Promise.all((await getCollection('events')).map(async (e) => {
-  const list = editionsOf(e, all);
+const events = await Promise.all((await bigShows(all)).map(async ({ e, list }) => {
   return { e, promos: await getEntries(e.data.promotions), n: list.length, pics: [...new Set(list.flatMap((m) => m.data.wrestlers.map((w) => w.id)))].flatMap((id) => pictureFor(id) ?? []).slice(0, 2) };
 }));
-events.sort((a, b) => b.n - a.n || a.e.data.name.localeCompare(b.e.data.name));
 ---
-<Base title="Events" seo="Classic wrestling events" section="/vault/" vault description="Starrcade, WrestleMania, Clash of the Champions, November to Remember and more: the classic shows and the matches that made them.">
+<Base title="Events" seo="Classic wrestling events" section="/vault/" vault description="Starrcade, WrestleMania, Clash of the Champions, SummerSlam and more: the classic shows and the matches that made them.">
   <Crumbs trail={[['Classic Vault', '/vault/'], ['Events']]} />
   <Board section="/vault/">
     <h1>The big shows</h1>
-    <p class="b-lede">Starrcade to WrestleMania, Clash of the Champions to November to Remember. Every match on the site from each show, in order.</p>
+    <p class="b-lede">Starrcade to WrestleMania, Clash of the Champions to Wrestle Kingdom. Every match on the site from each show, in order.</p>
     <table class="b-table p-matches">
       <thead><tr><th scope="col" colspan="2">Show</th><th scope="col" class="b-num">Matches</th><th scope="col" class="b-last">Years</th></tr></thead>
       <tbody>{events.map(({ e, promos, n, pics }) => { const who = promos.map((p) => p.data.short).join(', '); return (

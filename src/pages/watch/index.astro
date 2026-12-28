@@ -9,7 +9,7 @@ const pairs = await getCollection('dna');
   <LinkRows id="start" title="Where to go" list={[
     { href: '/watch/services/', name: 'Where to watch', text: 'The streaming services and official channels, and what each one carries.' },
     { href: '/watch/then-and-now/', name: 'Then & Now', text: `${pairs.length} Territory DNA ${pairs.length === 1 ? 'pairing' : 'pairings'}, each with a classic match and a modern match to watch together.` },
-    { href: '/watch/starter-paths/', name: 'Starter paths', text: 'Short, ordered watch lists for newcomers.' },
+    ...(paths.length ? [{ href: '/watch/starter-paths/', name: 'Starter paths', text: 'Short, ordered watch lists for newcomers.' }] : []),
     { href: '/matches/all/', name: 'Every match on the site', text: 'Many come with the official video.' },
   ]} />
   {paths.length > 0 && <LinkRows id="paths" title="Starter paths" note="Matches" list={paths.slice(0, 3).map((p) => ({ href: `/watch/starter-paths/${p.id}/`, name: p.data.title, text: p.data.summary, note: String(p.data.steps.length) }))} />}

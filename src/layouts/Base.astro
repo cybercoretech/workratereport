@@ -7,7 +7,7 @@ import '../styles/global.css';
 import BoardStyle from '../components/BoardStyle.astro';
 import BrandMark from '../components/BrandMark.astro';
 import HeaderMenu from '../components/HeaderMenu.astro';
-import { SECTIONS, MAIL, matches } from '../lib/site';
+import { SECTIONS, MAIL, matches, ready } from '../lib/site';
 import { short } from '../lib/describe';
 import { css, ink, picker, sceneOf, theme, themeScript } from '../lib/look';
 import { sharePicture } from '../lib/share';
@@ -48,7 +48,7 @@ type Group = { label: string; href?: string; links: readonly (readonly [string, 
 const FOOT: Group[] = [
   ...SECTIONS.filter((s) => ['/matches/', '/wrestlers/', '/vault/'].includes(s.href)).map((s) => ({ label: s.label, href: s.href, links: s.sub })),
   { label: 'Latest matches', href: '/matches/all/', live: '', links: latest.map((m) => [`/matches/${m.id}/`, m.data.title] as const) },
-  { label: 'The Report', links: [['/titles/', 'Title history'], ['/dna/', 'Territory DNA'], ['/lists/', 'Lists'], ['/columns/', 'Columns'], ['/search/', 'Search'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate']] },
+  { label: 'The Report', links: ready<[string, string]>([['/titles/', 'Title history'], ['/dna/', 'Territory DNA'], ['/lists/', 'Lists'], ['/columns/', 'Columns'], ['/search/', 'Search'], ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate']]) },
   { label: 'This site', links: [['/about/', 'About'], ['/built-with/', 'Built with'], ['/join/', 'Join the team'], ['/membership/', 'Membership'], ['/support/', 'Support the site'], ['/help/', 'Help'], ['/contact/', 'Contact']] },
 ];
 const isActive = (href: string) => (section ? section === href : Astro.url.pathname.startsWith(href));

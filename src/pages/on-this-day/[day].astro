@@ -1,16 +1,13 @@
 ---
 import BoardPage from '../../components/BoardPage.astro';
 import MatchRows from '../../components/MatchRows.astro';
-import { byDay, allDays, dayLabel } from '../../lib/onthisday';
+import { around, byDay, allDays, dayLabel } from '../../lib/onthisday';
 export async function getStaticPaths() {
   const days = await byDay();
-  return allDays().map((k) => ({ params: { day: k }, props: { list: days.get(k) ?? [] } }));
+  return allDays().map((k) => ({ params: { day: k }, props: { list: days.get(k) ?? [], ...around(k, days) } }));
 }
 const { day } = Astro.params;
-const { list } = Astro.props;
-const all = allDays();
-const i = all.indexOf(day!);
-const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
+const { list, prev, next } = Astro.props;
 ---
 <BoardPage title={`On this day: ${dayLabel(day!)}`} h1={dayLabel(day!)} noindex={list.length === 0} section="/on-this-day/" trail={[['On this day', '/on-this-day/'], [dayLabel(day!)]]} description={`What happened in wrestling on ${dayLabel(day!)}${list.length ? `: ${list.map((m) => `${m.data.title} (${m.data.date.getUTCFullYear()})`).join(', ')}` : ''}.`}>
   <MatchRows id="matches" title="On this day" list={list} full empty={`No matches from ${dayLabel(day!)} on the site yet.`} />
