@@ -9,7 +9,10 @@
 .p-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .b-table.i-scale th[scope=row] { width: 190px; font-weight: 400; }
 .b-table.i-scale .stars { flex-wrap: nowrap; }
-.board .credits-grid { margin-top: 18px; gap: 14px 18px; } .board .credit-item img { border-radius: 0; } .board .credit-item { overflow-wrap: anywhere; line-height: 1.5; } .board .credit-item > div { min-width: 0; }
+.board .credits-grid { margin-top: 18px; gap: 14px 18px; } .board .credit-item img { border-radius: 0; } .board .credit-item { overflow-wrap: anywhere; line-height: 1.5; } .board .credit-item > div { min-width: 0; } .board .credit-item a { display: inline-block; padding: 4px 0; }
+/* Long lists folded by letter. */
+.fold { border-top: 1px solid var(--line); } .fold > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; font: 400 20px/1 var(--display); color: var(--accent); }
+.fold > summary::-webkit-details-marker { display: none; } .fold > summary::after { content: '+'; margin-left: auto; padding: 0 8px; font-size: 24px; } .fold[open] > summary::after { content: '−'; } .fold > summary small { font: 400 14px/1 var(--read); color: var(--soft); } .board .fold .credits-grid { margin: 4px 0 20px; }
 .i-score { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 0; } .i-score div { display: flex; flex-direction: column-reverse; padding: 8px 10px; text-align: center; } .i-score dd { margin: 0; font: 400 38px/1.1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; } .i-score dt { font-size: 13px; color: var(--soft); }
 .i-score + p { margin-top: 10px; text-align: center; }
 .b-table.i-split :is(td, thead th:not(:first-child)) { text-align: center; }
@@ -30,7 +33,7 @@
 
 /* the video wall, always dark */
 .board :is(.tron, .tron-band) { --ink: #0b0a0e; --canvas: #f6f1e6; --panel: #1b1a20; --panel-2: #24222a; --line: #413e49; --text: #f6f1e6; --soft: #d5d2cc; --muted: #c4bfb6; --accent: var(--neon); --accent-hi: var(--neon-hi); margin-inline: -20px; }
-.board .tron { margin-top: -18px; } .board .tron-band { margin-bottom: 20px; padding: 24px 0 26px; }
+.board .tron { margin-top: -18px; } .board .tron-band { background: var(--b-tab); margin-bottom: 20px; padding: 24px 0 26px; }
 .board :is(.tron, .tron-band) .wrap { width: auto; margin: 0; padding-inline: 20px; }
 .board .tron-wall { max-height: 460px; } .board .tron-copy h1 { font-size: clamp(38px, 5vw, 66px); color: var(--canvas); } .board .tron-band-head h2 { font-size: 28px; }
 .board .tron .btn.ghost { --btn: linear-gradient(#3b3843, #24222a); color: #f6f1e6; }

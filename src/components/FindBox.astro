@@ -1,0 +1,10 @@
+---
+// Type a name to shorten a long list on the same page. Rows carry data-find="the name";
+// groups of rows carry data-find-group. public/js/find.js does the work and shows the box.
+interface Props { label?: string }
+const { label = 'Type a name' } = Astro.props;
+---
+<form class="b-find" role="search" aria-label="Find a name on this page" data-pagefind-ignore hidden>
+  <label>{label}<input type="search" autocomplete="off" spellcheck="false" /></label>
+  <p data-find-count aria-live="polite"></p>
+</form>

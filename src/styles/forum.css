@@ -61,7 +61,7 @@ html[data-quiet] .b-banner { --shade: color-mix(in srgb, var(--night), transpare
 .b-table thead th[colspan] { padding-left: 16px; text-align: left; }
 @media (hover: hover) { .b-table tbody tr:hover > td { background: var(--b-row-3); } .b-table tbody tr:hover > td:first-child { box-shadow: inset 3px 0 var(--b-tab); } }
 .b-table td, .b-table tbody th { padding: 9px 12px; background: var(--b-row); vertical-align: middle; text-align: left; }
-.b-table .b-group th { padding: 7px 12px; background: var(--b-cat); color: var(--accent); font-size: 15px; }
+.b-table .b-group th { padding: 7px 12px; background: var(--b-cat); color: var(--accent); font-size: 15px; } .b-group a { display: inline-block; padding: 4px 0; }
 .b-table :is(h2, h3) { margin: 0; font: 700 16px/1.4 var(--read); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
 .b-main p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .b-table td.b-num, .b-table td.b-last { background: var(--b-row-2); font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -177,6 +177,7 @@ html[data-board=blue] .board .f-rate button:hover ~ button { color: #8b979e; }
 .f-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 16px; }
 .f-top p { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; color: var(--soft); }
 .f-pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 18px 0; font-size: 14px; color: var(--soft); }
+.f-pager > a:not(.btn) { padding: 12px 10px; }
 .f-pager > :first-child { justify-self: start; }
 .f-pager > :last-child { justify-self: end; }
 .f-mod { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding: 8px 14px; margin-bottom: 16px; border: 1px dashed var(--b-mod); font-size: 14px; }

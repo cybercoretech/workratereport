@@ -1,0 +1,13 @@
+---
+// Photo credits in a grid. Long lists fold up by letter; a nickname in front of a name doesn't count.
+import { letterFor, plainName } from '../lib/roster';
+interface Props { list: any[]; name: (x: any) => string }
+const { list, name } = Astro.props;
+const items = await Promise.all([...list].sort((a, b) => plainName(name(a)).localeCompare(plainName(name(b))))
+  .map(async (x) => ({ name: name(x), html: await Astro.slots.render('default', [x]) })));
+const letters = [...new Set(items.map((x) => letterFor(x.name)))].sort();
+const groups = list.length > 24 ? letters.map((l) => ({ l, items: items.filter((x) => letterFor(x.name) === l) })) : [{ l: '', items }];
+---
+{groups.map((g) => g.l
+  ? <details class="fold" data-find-group><summary>{g.l} <small>{g.items.length}</small></summary><div class="credits-grid">{g.items.map((x) => <div class="credit-item" data-find={x.name}><Fragment set:html={x.html} /></div>)}</div></details>
+  : <div class="credits-grid" data-find-group>{g.items.map((x) => <div class="credit-item" data-find={x.name}><Fragment set:html={x.html} /></div>)}</div>)}

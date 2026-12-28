@@ -21,7 +21,7 @@
 .tphoto { margin: 0; min-width: 0; }
 .tphoto img { display: block; width: 100%; height: auto; border-radius: 10px; background: #0b0c0e; }
 .tphoto figcaption { display: grid; gap: 4px; margin-top: 10px; font: 15px/1.45 var(--ui); color: var(--soft); }
-.tphoto small { font-size: 12px; color: var(--muted); }
+.tphoto small { font-size: 13px; color: var(--muted); }
 
 .tpeople { display: grid; gap: clamp(44px, 6vw, 72px); }
 .tperson { display: grid; gap: 22px; scroll-margin-top: calc(var(--header-h) + 20px); }
@@ -80,7 +80,7 @@
   .wy-title { display: grid; justify-items: end; text-align: right; margin-bottom: auto; }
   .wy-title h1 { width: min-content; font-size: clamp(110px, 12vw, 176px); }
 }
-.wy-credit { font: 12px/1.5 var(--ui); margin-top: 0; margin-bottom: 16px; }
+.wy-credit { font: 13px/1.5 var(--ui); margin-top: 0; margin-bottom: 16px; }
 
 .wy-flies { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .wy-flies i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; background: var(--ember); box-shadow: 0 0 10px 3px #ffd98a88; opacity: 0; }

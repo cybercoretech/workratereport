@@ -4,7 +4,7 @@
 .board .ab-top h1 { margin: 0 0 10px; font: 400 clamp(38px, 5.4vw, 66px)/1.04 var(--display); } .board .ab-top p { max-width: 54ch; margin: 0; font-size: 19px; line-height: 1.5; }
 .ab-tabs { display: grid; grid-template-columns: repeat(5, auto); gap: 6px; margin: 0 0 18px; border-bottom: 3px solid var(--accent); }
 .board .ab-tabs a { display: grid; place-items: center; min-height: 52px; padding: 8px 12px; border: 1px solid var(--line); border-bottom: 0; background: var(--b-row); color: var(--text); font: 400 19px/1.15 var(--display); letter-spacing: .01em; text-align: center; text-decoration: none; }
-.board .ab-tabs a:hover { background: color-mix(in srgb, var(--accent), transparent 80%); } .board .ab-tabs a[aria-selected=true] { background: var(--plate); color: var(--b-head-text); }
+.board .ab-tabs a:hover { background: color-mix(in srgb, var(--accent), transparent 80%); } .board .ab-tabs a[aria-selected=true] { background: var(--b-tab); color: var(--b-tab-text); }
 [data-tab-panel] { scroll-margin-top: 150px; } [data-tab-panel][hidden] { display: none; }
 .ab-side { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0 18px; align-items: start; }
 .board .ab .prose p { font-size: 18px; line-height: 1.65; }

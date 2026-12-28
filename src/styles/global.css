@@ -71,7 +71,7 @@ p { margin: 0 0 1em; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--ink); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
 .skip-link:focus { top: 12px; }
-.eyebrow { font: 700 12px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+.eyebrow { font: 700 13px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
 .eyebrow::before { content: ''; width: 26px; height: 3px; background: linear-gradient(90deg, var(--red) 0 33%, var(--canvas) 33% 66%, var(--blue) 66%); border-radius: 2px; }
 .muted { color: var(--muted); }
 .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--soft); max-width: 62ch; }
@@ -481,7 +481,7 @@ p { margin: 0 0 1em; }
 .dna-side .wphoto { width: min(280px, 64vw); margin: 0 auto; }
 .dna-side .photo-credit { margin: 10px auto 16px; max-width: 34ch; }
 .dna-jump { margin-top: 28px; }
-.cites { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 500 12px/1.5 var(--ui); letter-spacing: 0; text-transform: none; }
+.cites { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 500 13px/1.5 var(--ui); letter-spacing: 0; text-transform: none; }
 .cites a { color: var(--muted); padding: 4px 0; text-underline-offset: 3px; }
 .cites a:hover, .cites a:focus-visible { color: var(--accent); }
 .dna-tape { margin: 0; }
@@ -489,7 +489,7 @@ p { margin: 0 0 1em; }
 .dna-tape-row:last-child { border-bottom: 0; }
 .dna-tape dt { font: 400 18px/1.1 var(--display); text-transform: uppercase; color: var(--accent); }
 .dna-tape dd { margin: 0; overflow-wrap: anywhere; }
-.dna-tape .who { display: block; font: 700 12px/1.6 var(--ui); color: var(--muted); }
+.dna-tape .who { display: block; font: 700 13px/1.6 var(--ui); color: var(--muted); }
 .rap-note { max-width: 70ch; color: var(--soft); margin: -12px 0 26px; }
 .rap { margin-top: 48px; }
 .rap > h3 { margin: 0; }

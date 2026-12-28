@@ -23,8 +23,8 @@ const groups = [['modern', 'Modern'], ['vault', 'Classic Vault'], ['territory', 
           {promos.filter((p) => p.data.group === g).map((p) => (
             <tr>
               <td class="p-logo"><PromoLogo slug={p.id} short={p.data.short} size="xs" /></td>
-              <td class="b-main"><h3><a href={`/matches/promotion/${p.id}/`}>{p.data.name}</a></h3><p>{p.data.years}<span class="p-small">{p.list.length} {p.list.length === 1 ? 'match' : 'matches'}</span></p></td>
-              <td class="b-num">{p.list.length}</td>
+              <td class="b-main"><h3><a href={`/matches/promotion/${p.id}/`}>{p.data.name}</a></h3><p>{p.data.years}{p.list.length > 0 && <span class="p-small">{p.list.length} {p.list.length === 1 ? 'match' : 'matches'}</span>}</p></td>
+              <td class="b-num">{p.list.length || ''}</td>
               <td class="b-last">{p.list[0] ? <><a href={`/matches/${p.list[0].id}/`}>{p.list[0].data.title}</a><br />{fmtDate(p.list[0].data.date)}</> : 'None yet'}</td>
             </tr>
           ))}
