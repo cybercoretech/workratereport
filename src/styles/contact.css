@@ -19,5 +19,5 @@
 .c-send small, .c-note { color: var(--soft); font-size: 15px; }
 .c-send b { overflow-wrap: anywhere; }
 .c-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; margin: 0; padding: 20px; list-style: none; }
-.c-list :is(b, a) { display: block; overflow-wrap: anywhere; }
+.c-list :is(b, a) { display: block; overflow-wrap: anywhere; } .c-list a { padding: 6px 0; }
 @media (max-width: 900px) { .c-cards { grid-template-columns: 1fr 1fr; padding: 14px; } .c-cards label { flex-direction: column; align-items: flex-start; } .c-two, .c-list { grid-template-columns: minmax(0, 1fr); } }

@@ -14,7 +14,7 @@ const { title, seo, lede, description = lede, list, trail, section = '/matches/'
   <Board section={section}>
     <h1>{title}</h1>
     {lede && <p class="b-lede">{lede}</p>}
-    <MatchRows id="list" title={`${list.length} ${list.length === 1 ? 'match' : 'matches'}`} list={list} full empty={empty} />
+    <MatchRows id="list" title={list.length ? `${list.length} ${list.length === 1 ? 'match' : 'matches'}` : 'Matches'} list={list} full empty={empty} />
     <slot />
   </Board>
   <ForumScripts slot="scripts" />

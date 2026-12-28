@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Board from './Board.astro';
 import Crumbs from './Crumbs.astro';
 import ForumScripts from './ForumScripts.astro';
+import FindBox from './FindBox.astro';
 import RosterRows from './RosterRows.astro';
 interface Props { title: string; seo: string; description: string; lede?: string; list: CollectionEntry<'wrestlers'>[]; trail: [string, string?][] }
 const { title, seo, description, lede, list, trail } = Astro.props;
@@ -14,7 +15,8 @@ const { title, seo, description, lede, list, trail } = Astro.props;
   <Board section="/wrestlers/">
     <h1>{title}</h1>
     {lede && <p class="b-lede">{lede}</p>}
+    <FindBox />
     <RosterRows id="roster" title={`${list.length} wrestlers`} list={list} letters />
   </Board>
-  <ForumScripts slot="scripts" />
+  <ForumScripts slot="scripts" also={['find.js']} />
 </Base>

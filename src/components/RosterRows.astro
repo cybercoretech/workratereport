@@ -22,14 +22,14 @@ const groups = letters ? [...new Set(rows.map((r) => letterOf(r.w)))].map((l) =>
 <table class="b-table p-matches p-roster">
   <thead><tr><th scope="col" colspan="2"><h2 id={id}>{title}</h2></th><th scope="col" class="b-last">Signature match</th><th scope="col" class="b-num">Matches</th></tr></thead>
   {groups.map((g) => (
-    <tbody>
+    <tbody data-find-group>
       {letters && <tr class="b-group" id={`letter-${g.l}`}><th scope="rowgroup" colspan="4">{g.l}</th></tr>}
       {g.rows.map(({ w, photo, n, now }) => (
-        <tr data-wrestler={w.id}>
+        <tr data-wrestler={w.id} data-find={w.data.name}>
           <td class="b-icon">{photo ? <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" /> : <span class="p-initials" aria-hidden="true">{initials(w.data.name)}</span>}</td>
           <td class="b-main"><h3><a href={`/wrestlers/${w.id}/`}>{w.data.name}</a></h3><p>{now}{n > 0 && <span class="p-small">{n} {n === 1 ? 'match' : 'matches'}</span>}</p><ChampPlates slug={w.id} /></td>
           <td class="b-last">{w.data.signature_match}</td>
-          <td class="b-num">{n}</td>
+          <td class="b-num">{n || ''}</td>
         </tr>
       ))}
     </tbody>

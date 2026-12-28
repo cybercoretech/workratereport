@@ -122,7 +122,7 @@
 .board .hm-memory h2 { font: 400 26px/1 var(--display); text-transform: uppercase; color: var(--soft); }
 .board .hm-memory a { display: flex; align-items: center; gap: 12px; color: var(--text); }
 .hm-memory img { width: 54px; height: 64px; object-fit: cover; object-position: 50% 10%; filter: grayscale(1); }
-.board .hm-memory .hm-all { margin-left: auto; color: var(--accent); font-weight: 700; }
+.board .hm-memory .hm-all { margin-left: auto; padding: 6px 0; color: var(--accent); font-weight: 700; }
 .is-home .hm-sec > .b-style { justify-content: flex-end; margin-top: 26px; font-size: 14px; }
 
 @media (max-width: 1100px) {
@@ -142,7 +142,7 @@
   .hm-tabs { flex-direction: column; } .hm-tabs > div { grid-template-columns: 1fr 1fr; }
   .hm-tabs button { min-height: 46px; border-bottom: 1px solid var(--edge); font-size: 15.5px; } .hm-tabs .hm-hold { min-height: 44px; }
   .hm-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .board .hm-quick a { grid-template-columns: 46px minmax(0, 1fr); column-gap: 9px; min-height: 70px; padding: 8px; } .hm-quick img { width: 46px; height: 46px; } .hm-quick b { font-size: 16.5px; } .is-home .hm-quick small { font-size: 12.5px; }
+  .board .hm-quick a { grid-template-columns: 46px minmax(0, 1fr); column-gap: 9px; min-height: 70px; padding: 8px; } .hm-quick img { width: 46px; height: 46px; } .hm-quick b { font-size: 16.5px; } .is-home .hm-quick small { font-size: 13px; }
   .hm-sec { padding: 18px 14px 20px; }
   .hm-rooms li { grid-template-columns: 58px minmax(0, 1fr) 46px; gap: 12px; } .hm-rooms .b-dot img { width: 58px; height: 58px; } .hm-rooms .b-last { display: none; }
   .hm-champs li { flex-basis: 150px; } .hm-champs a > img:first-child { height: 190px; }
