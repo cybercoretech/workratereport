@@ -25,11 +25,13 @@
     "scenes": {
       "stadium": { "page": "/brand/stage.webp", "header": "/scenes/stadium.webp", "at": "50% 50%", "phone": "82% 50%" },
       "towers": { "page": "/scenes/towers-page.webp", "header": "/scenes/towers.webp", "at": "50% 25%", "phone": "80% 0" },
-      "warehouse": { "page": "/scenes/warehouse-page.webp", "header": "/scenes/warehouse.webp", "at": "50% 92%", "phone": "76% 0" }
+      "warehouse": { "page": "/scenes/warehouse-page.webp", "header": "/scenes/warehouse.webp", "at": "50% 92%", "phone": "76% 0" },
+      "hall": { "page": "/scenes/hall-page.webp", "header": "/scenes/hall.webp", "at": "50% 70%", "phone": "76% 0" }
     },
     "sections": {
       "/outlaw/": "towers", "/forum/": "towers", "/about/": "towers", "/membership/": "towers", "/account/": "towers",
-      "/u/": "towers", "/search/": "towers", "/desk/": "towers", "/404/": "towers"
+      "/u/": "towers", "/search/": "towers", "/desk/": "towers", "/404/": "towers",
+      "/vault/": "hall"
     },
     "pages": {
       "/promotions/ecw/": "warehouse", "/promotions/czw/": "warehouse", "/promotions/iwa-ms/": "warehouse",

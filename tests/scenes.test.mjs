@@ -32,7 +32,7 @@ test('WRW Towers stands behind Outlaw Territory, the forum and the site pages', 
 });
 
 test('the stadium stands behind the wrestling pages and the tributes', () => {
-  for (const f of ['index.html', 'matches/index.html', 'titles/index.html', 'current/index.html', 'wrestlers/index.html', 'tapes/index.html', 'vault/index.html', 'tributes/index.html']) assert.equal(scene(f), 'stadium', f);
+  for (const f of ['index.html', 'matches/index.html', 'titles/index.html', 'current/index.html', 'wrestlers/index.html', 'tapes/index.html', 'tributes/index.html']) assert.equal(scene(f), 'stadium', f);
 });
 
 test('every page has exactly one scene, and the header takes its picture from it', () => {
@@ -50,6 +50,12 @@ test('the forum front page has the same header as the rest, so its screens do no
 test('a changed picture shows right away, not hours later', () => {
   const css = read('dist/index.html');
   for (const s of Object.values(scenes)) for (const f of [s.page, s.header]) assert.match(css, new RegExp(`url\\(${f.replaceAll('.', '\\.')}\\?v=[0-9a-f]{10}\\)`), f);
+});
+
+test('the bingo hall tape stands behind the whole Vault, ECW included', () => {
+  const pages = globSync('dist/vault/**/index.html');
+  assert.ok(pages.length > 10);
+  for (const f of pages) assert.equal(scene(f.slice(5)), 'hall', f);
 });
 
 // Runs the real light show on a fake screen and lists what it draws.
@@ -77,4 +83,14 @@ test('the lamp flickers now and then, and never fast enough to bother anyone', (
   assert.ok(dips.length >= 2, 'it never flickers');
   assert.ok(lit.filter((v) => v < 0.6).length < lit.length * 0.1, 'it is dark too often');
   for (const d of dips) assert.ok(dips.filter((e) => e >= d && e < d + 1000).length <= 2, 'more than two dips in a second');
+});
+
+test('the bingo hall gets one slow tracking line now and then, and nothing from the stadium', () => {
+  const times = Array.from({ length: 400 }, (_, i) => 5000 + i * 90), frames = show('hall', times);
+  assert.ok(!frames.flat().some(([k]) => k === 'createLinearGradient' || k === 'stroke'));
+  const rows = frames.map((f) => f.filter(([k]) => k === 'fillRect')).map((r) => r.length && Math.min(...r.map((c) => c[3])));
+  const on = rows.filter(Boolean).length / rows.length;
+  assert.ok(on > 0.1 && on < 0.5, `on screen ${on} of the time`);
+  const run = rows.slice(rows.findIndex(Boolean, 0));
+  for (let i = 1; run[i] && i < 20; i++) assert.ok(run[i] <= run[i - 1] && run[i - 1] - run[i] < 40, 'it jumps');
 });
