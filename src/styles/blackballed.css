@@ -1,0 +1,27 @@
+/* Get Blackballed and each member's poster. Names start with bb-. The choices reuse the tryout's .t-opts. */
+@font-face { font-family: 'Permanent Marker'; src: url('../fonts/permanent-marker.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Office Type'; src: url('../fonts/courier-prime.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Office Type'; src: url('../fonts/courier-prime-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.bb { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.bb-form { display: grid; gap: 14px; min-width: 0; } .bb-side { position: sticky; top: 12px; min-width: 0; }
+.bb-set { display: grid; gap: 20px; }
+.bb-f { display: grid; gap: 4px; font-size: 16px; } .bb-f span, .bb-note { font-size: 14px; color: var(--soft); } .bb-note { margin: 0; }
+.bb-f .t-area { margin-top: 4px; field-sizing: content; }
+.bb-l { padding: 0; margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+.bb .t-opts small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); } .bb-3 { grid-template-columns: repeat(3, 1fr); }
+.bb-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.bb-faces label { position: relative; display: block; border: 2px solid var(--line); background: var(--b-cat); font-size: 14px; text-align: center; cursor: pointer; }
+.bb-faces input { position: absolute; inset: 0; opacity: 0; margin: 0; } .bb-faces img { display: block; width: 100%; height: auto; } .bb-faces span { display: block; padding: 7px 4px; }
+.bb-faces label:has(:checked) { border-color: var(--hot); background: color-mix(in oklab, var(--panel), var(--hot) 24%); font-weight: 700; } .bb-faces label:has(:focus-visible) { outline: 2px solid var(--hot); outline-offset: 2px; }
+.bb-ideas { display: grid; gap: 8px; margin: 0; font-size: 15px; }
+.bb-ideas button, .bb-look button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); background: var(--b-cat); color: var(--text); font: 500 15px/1.35 var(--ui); text-align: left; cursor: pointer; }
+.bb-ideas button:hover, .bb-look button:hover { border-color: var(--hot); }
+.bb-look { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; } .bb-look button { text-align: center; } .bb-look [aria-pressed=true] { border-color: var(--hot); background: color-mix(in oklab, var(--panel), var(--hot) 24%); font-weight: 700; }
+.bb canvas { display: block; width: 100%; height: auto; margin-bottom: 12px; }
+.bb-mine { grid-column: 1 / -1; margin: 0; } .bb-note.warn { color: var(--text); font-weight: 700; } .bb-note:empty { display: none; }
+.bb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 26px; } .bb-pair figure { display: grid; gap: 12px; justify-items: center; margin: 0; } .bb-pair canvas { display: block; width: 100%; height: auto; }
+.bb-words { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; font-size: 18px; line-height: 1.65; } .bb-words blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent); }
+.bb-by { margin: 24px 0 14px; } .bb-staff { display: grid; gap: 12px; justify-items: start; max-width: 560px; margin: 22px 0; padding: 14px 16px; border: 1px solid var(--line); background: var(--b-cat); } .bb-staff p { margin: 0; } .bb-staff label { width: 100%; }
+@media (max-width: 700px) { .bb-pair, .bb-words { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .bb { grid-template-columns: minmax(0, 1fr); } .bb-side { position: static; } }
+@media (max-width: 480px) { .bb-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bb-3 { grid-template-columns: 1fr; } }

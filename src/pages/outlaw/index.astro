@@ -14,6 +14,7 @@ const groups = [['titles', 'The titles', OTW.titles.filter((t) => !t.territory)]
   <header class="o-head"><h1>Outlaw Territory Wrestling</h1><p class="o-line">Every territory needs an outlaw</p>
     <p>It’s 1985. The Office runs professional wrestling, and everyone on our roster has been blackballed. So they went out and started their own.</p></header>
   <p class="o-soon"><b>The league hasn’t opened yet.</b> You can <a href="/outlaw/roster/">meet the roster</a> now. Outlaw Territory, The Office and everyone in them are made up by The Workrate Report.</p>
+  <p class="p-btns o-cta"><a class="btn" href="/outlaw/blackballed/">Get blackballed</a> <span>Make your own outlaw and hang your poster.</span></p>
   <section aria-labelledby="roster"><h2 id="roster">The most wanted</h2>
     <ul class="o-faces">{FACES.map((p) => <li><a href={`/outlaw/roster/${p.slug}/`}><img src={`/outlaw/roster/${p.slug}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" /><b>{p.name}</b></a></li>)}</ul>
     <p class="o-all"><a href="/outlaw/roster/">See all {ALL.length} wanted posters</a></p></section>

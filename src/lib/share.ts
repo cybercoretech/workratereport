@@ -13,6 +13,7 @@ export function sharePicture(path: string) {
   if (first === 'wrestlers' && LOST.has(second)) return null;
   const wanted = first === 'outlaw' && second === 'roster' && ROSTER.flatMap((g) => g.people).find((p) => p.slug === third);
   if (wanted) return { src: `/outlaw/roster/${wanted.slug}-share.jpg`, alt: `Wanted poster: ${wanted.name}, Outlaw Territory Wrestling` };
+  if (first === 'outlaw' && (second === 'blackballed' || second === 'wanted')) return { src: '/outlaw/blackballed/share.jpg', alt: 'A wanted poster and a letter from The Office, for an Outlaw Territory wrestler' };
   const name = ALSO[first] ?? (first in SECTIONS && first !== 'champions' ? (first as Section) : null);
   return name && { src: `/sections/share/${name}.jpg`, alt: `${SECTIONS[name].replace('|', ' ')}: The Workrate Report` };
 }

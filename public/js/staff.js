@@ -148,7 +148,7 @@
 
   /* ---------- the desk ---------- */
   const WHAT = { 'mail-reply': 'answered mail about', 'mail-done': 'finished mail about', 'mail-pass': 'passed on mail about', 'mail-delete': 'deleted mail about', 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', room: 'worked on the rooms:', dream: 'ran the dream matches:', pickem: 'entered pick’em results:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', unwarn: 'took back the warning to', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
-    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-hold': 'held the first post of', setting: 'changed a switch:', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
+    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-hold': 'held the first post of', setting: 'changed a switch:', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'outlaw-up': 'put up the outlaw of', 'outlaw-down': 'took down the outlaw of', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   const KIND = (x) => (x.first ? 'First post' : x.ref && x.state === 'hidden' ? 'Held post' : x.ref ? 'Check this' : 'Report');
   function reports(r) {
@@ -160,6 +160,9 @@
     const held = [...r.banned.map((m) => ({ ...m, note: `Suspended ${m.banned_until ? `until ${day(m.banned_until)}` : 'for good'}${m.ban_reason ? `: ${m.ban_reason}` : ''}` })), ...r.muted.map((m) => ({ ...m, note: `Muted until ${day(m.muted_until)}` }))];
     return { cards: r.reports.map(card).join(''), held: `<section><h2>Muted and suspended</h2>${held.length ? `<ul class="f-banned">${held.map((m) => `<li data-handle="${esc(m.handle)}"><span>${esc(m.display_name || m.handle)} (@${esc(m.handle)}) <span class="muted">${esc(m.note)}</span></span><button type="button" class="linkish" data-do="member">Member tools</button></li>`).join('')}</ul>` : '<p class="placeholder">Nobody is muted or suspended.</p>'}</section>` };
   }
+  const outlaws = (list) => list.map((o) => `<li class="panel f-report" data-outlaw="${o.id}"><p><span class="k-kind">Outlaw</span><b>${esc(o.name)}</b>, ${esc(o.style)} from ${esc(o.home)}</p><p class="muted">Made by ${at(o.by.handle)}, ${when(o.updated)}. ${esc(o.note)}</p>
+      <div class="f-body"><p><b>What they did:</b> ${esc(o.why)}</p><p><b>Bio:</b> ${esc(o.bio)}</p><p><b>Promo:</b> ${esc(o.promo)}</p></div><label class="field">If it’s a no, tell them why<input data-why maxlength="200"></label>
+      <div class="f-send"><button type="button" class="btn" data-outlaw-do="up">Put it up</button><button type="button" class="btn ghost" data-outlaw-do="down">No</button><a href="/outlaw/wanted/${o.id}/">See the poster</a><span class="desk-msg" role="status"></span></div></li>`).join('');
   function team(t) {
     const roles = (v) => [['moderator', 'Moderator'], ['supermod', 'SuperMod']].map(([k, w]) => `<option value="${k}"${k === v ? ' selected' : ''}>${w}</option>`).join('');
     const belts = (v) => `<option value="">No belt yet</option>${t.belts.map((b) => `<option value="${b.slug}"${b.slug === v ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}`;
@@ -287,11 +290,11 @@
     const r = await api('/mod');
     if (r.locked || !M.me) { el.innerHTML = `<p>${M.me ? 'Your staff tools are locked.' : 'This page is for the staff.'}</p><button type="button" class="btn" data-staff-link>Staff login</button>`; login(); return; }
     if (!r.ok) { el.innerHTML = problem(r); return; }
-    const owner = r.role === 'admin', [t, l, s, tr, c, rm, found, ml] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, api('/rooms?manage=1'), M.json('/api/staff/find?members='), M.json('/api/staff/mail')]), again = () => desk(el);
+    const owner = r.role === 'admin', [t, l, s, tr, c, rm, found, ml, ol] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, api('/rooms?manage=1'), M.json('/api/staff/find?members='), M.json('/api/staff/mail'), M.json('/api/outlaw?waiting=1')]), again = () => desk(el);
     if (rm.ok) ROOMS = rm.rooms;
-    const rep = reports(r), tries = tr?.ok ? tryouts(tr) : { cards: '', team: '' }, count = r.reports.length + (tr?.waiting?.length ?? 0) + (rm.asked?.length ?? 0);
+    const rep = reports(r), tries = tr?.ok ? tryouts(tr) : { cards: '', team: '' }, count = r.reports.length + (tr?.waiting?.length ?? 0) + (rm.asked?.length ?? 0) + (ol.waiting?.length ?? 0);
     const tabs = [
-      ['needs', `Needs you <em${count ? '' : ' hidden'}>${count}</em>`, `<ul class="f-reports">${rep.cards}${window.WRRooms.asked(rm)}${tries.cards}</ul><p class="k-done"${count ? ' hidden' : ''}>All caught up. Nothing needs you.</p>${owner ? '<div data-updates></div>' : ''}`],
+      ['needs', `Needs you <em${count ? '' : ' hidden'}>${count}</em>`, `<ul class="f-reports">${rep.cards}${window.WRRooms.asked(rm)}${outlaws(ol.waiting ?? [])}${tries.cards}</ul><p class="k-done"${count ? ' hidden' : ''}>All caught up. Nothing needs you.</p>${owner ? '<div data-updates></div>' : ''}`],
       ...(ml?.ok ? [['mail', `Mail <em${ml.mail.length ? '' : ' hidden'}>${ml.mail.length}</em>`, mailbox(ml.mail, owner)]] : []),
       ['live', 'Live', '<div data-live><p class="placeholder">Looking…</p></div>'],
       ['forum', 'Forum', topicTools()],
@@ -328,6 +331,7 @@
         if (await run(() => M.json('/api/staff/mail', { method: 'POST', body: JSON.stringify({ action: d.mailDo, id: Number(li.dataset.mail), text: li.querySelector('[data-answer]')?.value }) }))) again();
         return;
       }
+      if (d.outlawDo) { if (await run(() => M.json('/api/outlaw', { method: 'POST', body: JSON.stringify({ action: d.outlawDo, id: Number(li.dataset.outlaw), note: li.querySelector('[data-why]').value }) }))) again(); return; }
       if (d.roomDo) {
         if (d.roomDo === 'add' || d.roomDo === 'edit') { window.WRRooms.form(rm, rm.rooms.find((x) => x.id === li?.dataset.room), again); return; }
         if ((d.roomDo === 'close' && !sure('Really close it?')) || (d.roomDo === 'no' && !sure('Really say no?'))) return;
@@ -381,7 +385,7 @@
     const box = me.notices ?? [];
     if (!box.length && !me.muted_until) return;
     page.insertAdjacentHTML('afterbegin', `<section class="s-notices" aria-label="Messages from the staff">${me.muted_until ? `<p><b>You’re muted until ${day(me.muted_until)}.</b> You can read, but not post.</p>` : ''}
-      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', mail: 'An answer to your message', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', first: 'Your first post is up', 'first-no': 'Your first post wasn’t approved', care: 'Are you OK?', tryout: 'News from the tryouts', room: 'About the room you suggested' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}${n.kind === 'tryout' ? ` <a href="${me.role === 'admin' ? '/forum/mod/#tryouts' : '/join/'}">See it</a>` : ''}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
+      ${box.map((n) => `<div data-notice="${n.id}">${n.kind === 'ref' ? '<img class="s-refface" src="/avatars/the-ref.webp" alt="" width="56" height="56">' : ''}<p><b>${{ warn: 'A warning from the staff', mute: 'The staff muted you', role: 'Welcome to the staff', belt: 'You won a title', mail: 'An answer to your message', ref: 'The Ref hid a post of yours', 'ref-back': 'Your post is back', first: 'Your first post is up', 'first-no': 'Your first post wasn’t approved', care: 'Are you OK?', tryout: 'News from the tryouts', outlaw: 'About your outlaw', room: 'About the room you suggested' }[n.kind] ?? 'From the staff'}</b><br>${esc(n.text)}${n.kind === 'tryout' ? ` <a href="${me.role === 'admin' ? '/forum/mod/#tryouts' : '/join/'}">See it</a>` : ''}</p><button type="button" class="b-btn">I’ve read this</button></div>`).join('')}</section>`);
     page.querySelector('.s-notices').addEventListener('click', async (ev) => {
       const d = ev.target.closest('button')?.closest('[data-notice]');
       if (!d) return;

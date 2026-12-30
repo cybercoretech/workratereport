@@ -1,0 +1,12 @@
+---
+// One member's outlaw. This is an empty shell: functions/outlaw/wanted puts the
+// name in the title, and public/js/blackballed.js draws the rest.
+import BoardPage from '../../../components/BoardPage.astro';
+import '../../../styles/outlaw.css';
+import '../../../styles/blackballed.css';
+---
+<BoardPage title="Wanted" h1={false} section="/outlaw/" noindex trail={[['Outlaw Territory', '/outlaw/'], ['Get Blackballed', '/outlaw/blackballed/'], ['Wanted']]} scripts={['outlaw-poster.js', 'blackballed.js']} description="A wanted poster from Outlaw Territory Wrestling, made by a member of The Workrate Report.">
+  <div data-wanted><header class="o-head"><h1>Wanted</h1><p class="o-line" data-line></p></header>
+    <div data-body><p class="placeholder">Finding the poster…</p><noscript>Posters need JavaScript.</noscript></div></div>
+  <p class="o-soon">Outlaw Territory, The Office and everyone in them are made up. <a href="/outlaw/">What’s Outlaw Territory?</a></p>
+</BoardPage>
