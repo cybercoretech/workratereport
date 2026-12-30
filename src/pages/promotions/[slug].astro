@@ -4,6 +4,7 @@ import Block from '../../components/Block.astro';
 import BoardPage from '../../components/BoardPage.astro';
 import MatchRows from '../../components/MatchRows.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
+import PromoPhotos from '../../components/PromoPhotos.astro';
 import RosterRows from '../../components/RosterRows.astro';
 import TitleList from '../../components/TitleList.astro';
 import TitleRows from '../../components/TitleRows.astro';
@@ -59,6 +60,7 @@ const isVault = d.group !== 'modern';
         {f?.logo && <p class="photo-credit">Logo: {f.logo.credit} · {f.logo.license_url ? <a href={f.logo.license_url} rel="license noopener" target="_blank">{f.logo.license}</a> : f.logo.license} · <a href={f.logo.source} rel="noopener" target="_blank">{logoHost(f.logo)}</a></p>}
         {f?.qid && <p class="photo-credit">Facts checked against <a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a>.</p>}
       </Block>
+      <PromoPhotos photos={d.photos} />
     </aside>
     <div>
       <Block id="story" title="History" class="w-career"><div class="prose"><Content /></div></Block>
