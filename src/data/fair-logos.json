@@ -5,5 +5,12 @@
     "height": 265,
     "owner": "WWE",
     "source": "https://en.wikipedia.org/wiki/File:AWA_original_logo.jpg"
+  },
+  "world-class": {
+    "src": "/promotions/world-class.png",
+    "width": 204,
+    "height": 141,
+    "owner": "WWE",
+    "source": "https://en.wikipedia.org/wiki/File:World_Class_Championship_Wrestling.jpg"
   }
 }
