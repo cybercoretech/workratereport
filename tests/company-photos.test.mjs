@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 const page = (p) => readFileSync(`dist${p}index.html`, 'utf8');
-const COUNT = { awa: 3, memphis: 4, 'world-class': 4 };
+const COUNT = { awa: 3, memphis: 4, 'world-class': 4, 'mid-south': 4 };
 
 for (const [id, count] of Object.entries(COUNT)) test(`${id}: every photo is free and credited`, () => {
   const credits = page('/credits/');
