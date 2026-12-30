@@ -1,0 +1,7 @@
+---
+// The owner's own memory of a company, in their words. Only ever text they have approved.
+import Block from './Block.astro';
+interface Props { text?: string }
+const { text } = Astro.props;
+---
+{text && <Block id="memory" title="Darkstar remembers" class="p-memory"><blockquote>{text}</blockquote></Block>}
