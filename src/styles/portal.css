@@ -175,6 +175,7 @@ html[data-board=blue] .board .plogo-text { color: var(--neon-hi); }
 .w-cols > *, .p-top > * { min-width: 0; }
 /* A company page: the facts beside the story, then everything else at full width. */
 .p-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: start; }
+.p-memory blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--accent); font-size: 18px; line-height: 1.6; }
 .p-photos figure { margin: 0; } .p-photos figure + figure { margin-top: 22px; }
 .p-photos img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .p-photos figcaption { margin-top: 8px; } .p-photos figcaption .photo-credit { display: block; margin-top: 2px; }

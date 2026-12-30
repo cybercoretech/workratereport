@@ -87,6 +87,7 @@ const promotions = defineCollection({
     website: z.string().url().optional(),
     standouts: z.array(z.string()).default([]),
     // Old photos, free licenses only.
+    memory: z.string().optional(),
     photos: z.array(z.object({ src: z.string().startsWith('/promotions/photos/'), width: z.number(), height: z.number(), alt: z.string(), caption: z.string(), credit: z.string(), license: z.string(), license_url: z.string().url().optional(), source: z.string().startsWith('https://commons.wikimedia.org/wiki/File:') })).default([]),
     // Names on the promotion's own roster page, and that page.
     roster: z.array(z.string()).default([]),

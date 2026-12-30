@@ -11,6 +11,7 @@ founders: ["Bill Watts"]
 owner: "Bill Watts; sold to Jim Crockett Promotions in 1987"
 based: "Louisiana, Oklahoma and Mississippi"
 standouts: ["Junkyard Dog", "\"Million Dollar Man\" Ted DiBiase", "\"Dr. Death\" Steve Williams", "\"Hacksaw\" Jim Duggan", "Jake \"The Snake\" Roberts", "Magnum T.A.", "Butch Reed", "Terry Taylor", "Eddie Gilbert", "Terry Gordy", "Michael \"P.S.\" Hayes", "Bobby Eaton", "Sting", "The Ultimate Warrior"]
+memory: "I remember Sting when he was barely a pro, feuding with “Hot Stuff” Eddie Gilbert over the UWF TV title."
 photos:
   - { src: "/promotions/photos/mid-south-jyd-1983.webp", width: 720, height: 1047, alt: "The Junkyard Dog grinning with a long steel chain around his neck and in his teeth", caption: "The Junkyard Dog in 1983.", credit: "Pro Wrestling Illustrated, October 1983", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Junkyard_Dog,_1983.jpg" }
   - { src: "/promotions/photos/mid-south-watts-desk-1986.webp", width: 684, height: 546, alt: "Bill Watts at his desk, writing in a large open book", caption: "Bill Watts at his desk, about 1986.", credit: "Inside Wrestling, April 1986", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Bill_Watts_Mid_South_wrestling_booker_1986.png" }
@@ -53,12 +54,14 @@ In 1985 Ted Turner put Mid-South on TBS, and it became the station’s top-rated
 
 [Terry Gordy](/wrestlers/terry-gordy/) beat Jim Duggan in Houston on May 30 to become the first UWF champion. Two rookies also passed through as a team called the Blade Runners. You know them as [Sting](/wrestlers/sting/) and the [Ultimate Warrior](/wrestlers/ultimate-warrior/).
 
+Sting started out in Eddie Gilbert’s group, Hot Stuff International, and they won the tag titles twice in 1986. In 1987 they fell out, and Sting went after his old boss while Gilbert held the TV title.
+
 ### The end
 
 Then oil prices fell, and so did the money in Oklahoma and Louisiana. Watts lost about half a million dollars trying to go national. On April 9, 1987, he sold to [Jim Crockett Promotions](/promotions/jcp-nwa/).
 
 Crockett kept the UWF name on television for a while. [Steve Williams](/wrestlers/steve-williams/) won its world title that July and was the last to hold it. At Starrcade in November, [Nikita Koloff](/wrestlers/nikita-koloff/) won the match that folded the UWF TV title into his own. Herb Abrams used the same name for [a different company](/promotions/uwf-abrams/) from 1990.
 
-Watts ran WCW for a short time in 1992, and Jim Ross put him in the WWE Hall of Fame in 2009. He died on November 17, 2026, at 87.
+Watts ran WCW for a short time in 1992, and Jim Ross put him in the WWE Hall of Fame in 2009. He died on November 17, 2026, at 87. [Our tribute to him is here](/tributes/#bill-watts).
 
-Sources: [Pro Wrestling Stories](https://prowrestlingstories.com/pro-wrestling-stories/mid-south-wrestling/), [Sports Illustrated](https://www.si.com/fannation/wrestling/mid-south-wrestling-booker-and-wwe-hall-of-famer-bill-watts-dies-at-87), Kayfabe Memories on [the Superdome](https://kayfabememories.com/Regions/midsouth/msw19-2.htm) and [Cornette](https://kayfabememories.com/Regions/midsouth/msw22.htm), and Wikipedia on [Mid-South](https://en.wikipedia.org/wiki/Universal_Wrestling_Federation_(Bill_Watts)), [the Junkyard Dog](https://en.wikipedia.org/wiki/Junkyard_Dog), [Bill Watts](https://en.wikipedia.org/wiki/Bill_Watts), [Jim Cornette](https://en.wikipedia.org/wiki/Jim_Cornette) and the [UWF title](https://en.wikipedia.org/wiki/UWF_Heavyweight_Championship).
+Sources: [Pro Wrestling Stories](https://prowrestlingstories.com/pro-wrestling-stories/mid-south-wrestling/), [Sports Illustrated](https://www.si.com/fannation/wrestling/mid-south-wrestling-booker-and-wwe-hall-of-famer-bill-watts-dies-at-87), Kayfabe Memories on [the Superdome](https://kayfabememories.com/Regions/midsouth/msw19-2.htm) and [Cornette](https://kayfabememories.com/Regions/midsouth/msw22.htm), and Wikipedia on [Mid-South](https://en.wikipedia.org/wiki/Universal_Wrestling_Federation_(Bill_Watts)), [the Junkyard Dog](https://en.wikipedia.org/wiki/Junkyard_Dog), [Bill Watts](https://en.wikipedia.org/wiki/Bill_Watts), [Jim Cornette](https://en.wikipedia.org/wiki/Jim_Cornette), [Sting](https://en.wikipedia.org/wiki/Sting_(wrestler)), [Eddie Gilbert](https://en.wikipedia.org/wiki/Eddie_Gilbert_(wrestler)) and the [UWF title](https://en.wikipedia.org/wiki/UWF_Heavyweight_Championship).

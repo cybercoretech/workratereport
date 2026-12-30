@@ -4,6 +4,7 @@ import Block from '../../components/Block.astro';
 import BoardPage from '../../components/BoardPage.astro';
 import MatchRows from '../../components/MatchRows.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
+import PromoMemory from '../../components/PromoMemory.astro';
 import PromoPhotos from '../../components/PromoPhotos.astro';
 import RosterRows from '../../components/RosterRows.astro';
 import TitleList from '../../components/TitleList.astro';
@@ -66,6 +67,7 @@ const isVault = d.group !== 'modern';
     </aside>
     <div>
       <Block id="story" title="History" class="w-career"><div class="prose"><Content /></div></Block>
+      <PromoMemory text={d.memory} />
       {d.standouts.length > 0 && <Block id="stars" title="Who made it"><ul class="m-list">{d.standouts.map((n) => { const id = linkFor(n); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : n}</li>; })}</ul></Block>}
     </div>
   </div><Fragment set:html="<!--/p-top-->" />

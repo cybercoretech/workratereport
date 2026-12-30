@@ -7,6 +7,7 @@ import ForumScripts from '../../components/ForumScripts.astro';
 import Block from '../../components/Block.astro';
 import MatchRows from '../../components/MatchRows.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
+import PromoMemory from '../../components/PromoMemory.astro';
 import PromoPhotos from '../../components/PromoPhotos.astro';
 import RosterRows from '../../components/RosterRows.astro';
 import TitleRows from '../../components/TitleRows.astro';
@@ -49,6 +50,7 @@ const events = (await bigShows(all)).map(({ e }) => e).filter((e) => e.data.prom
       </aside>
       <div>
         <Block id="story" title="The story" class="w-career">{hasHistory ? <div class="prose"><Content /></div> : <p class="placeholder">The history of {d.short} is being written.</p>}</Block>
+        <PromoMemory text={d.memory} />
         <MatchRows id="matches" title="Matches, best first" list={list} ratings />
         {belts.length > 0 && <TitleRows id="titles" title="Championships" groups={[{ id: 'belts', list: belts }]} />}
         {roster.length > 0 && <RosterRows id="roster" title="Who worked here" list={roster} />}
