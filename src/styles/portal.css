@@ -184,6 +184,7 @@ html[data-board=blue] .board .plogo-text { color: var(--neon-hi); }
 .board .w-photo .btn { width: 100%; justify-content: center; margin-top: 12px; }
 .w-career .prose { max-width: 76ch; font: 400 16px/1.7 var(--read); }
 .w-career .prose p { margin: 0 0 1em; }
+.w-career .prose ul { list-style: disc; margin: 0 0 1em; padding-left: 1.2em; } .w-career .prose li { margin-bottom: .4em; }
 .w-career > div > p { margin-top: 14px; }
 .board .placeholder { padding: 0; border: 0; color: var(--soft); }
 .board .held a, .board .held :is(b, small) { font-family: var(--read); }

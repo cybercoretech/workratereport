@@ -8,6 +8,6 @@ const { photos } = Astro.props;
 {photos.length > 0 && <Block id="photos" title="Photos" class="p-photos">
   {photos.map((p) => <figure>
     <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
-    <figcaption>{p.caption}<span class="photo-credit">{p.credit} · {p.license} · <a href={p.source} rel="noopener" target="_blank">Wikimedia Commons</a></span></figcaption>
+    <figcaption>{p.caption}<span class="photo-credit">{p.credit} · {p.license_url ? <a href={p.license_url} rel="license noopener" target="_blank">{p.license}</a> : p.license} · <a href={p.source} rel="noopener" target="_blank">Wikimedia Commons</a></span></figcaption>
   </figure>)}
 </Block>}
