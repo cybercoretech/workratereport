@@ -312,6 +312,7 @@ html[data-board=blue] .board .plogo-text { color: var(--neon-hi); }
 
 /* the Vault */
 .v-top .plogo { justify-content: center; width: 220px; height: 120px; margin: 0 auto; }
+.v-top .plogo img { max-height: 104px; }
 .v-top .plogo:not(.on-dark, .is-badge) { background: #f2eee6; }
 .m-tape > p { max-width: 68ch; margin-inline: auto; }
 /* one news story */
