@@ -8,7 +8,7 @@ const block = (h, id) => h.split(`id="${id}"`)[1]?.split('</section>')[0] ?? '';
 
 test('each one is small, credited and listed on its own', () => {
   const fair = json('src/data/fair-logos.json'), free = json('src/data/promotion-facts.json'), credits = page('/credits/');
-  assert.deepEqual(Object.keys(fair), ['awa']);
+  assert.deepEqual(Object.keys(fair), ['awa', 'world-class']);
   assert.match(page('/promotions/'), /shown small, as fair use/); assert.doesNotMatch(page('/promotions/'), /shown only where/);
   for (const [id, l] of Object.entries(fair)) {
     assert.ok(!free[id]?.logo, `${id}: has a free logo, use that`); assert.ok(l.width <= 300 && l.height <= 300 && existsSync(`dist${l.src}`));

@@ -7,7 +7,7 @@ export interface PromoFacts { qid: string; label: string | null; founded: string
 const all = data as Record<string, PromoFacts>;
 export const promoFacts = (slug: string): PromoFacts | null => all[slug] ?? null;
 /** Logos with white lettering, which disappears on the light plate. */
-export const DARK_LOGOS = ['mlw', 'nxt'];
+export const DARK_LOGOS = ['mlw', 'nxt', 'world-class'];
 export const allLogos = () => Object.entries(all).filter(([, f]) => f.logo).map(([slug, f]) => ({ slug, logo: f.logo! }));
 /** Logos of closed companies that aren't free: shown small, as fair use, with their owner's name. */
 export interface FairLogo { src: string; width: number; height: number; owner: string; source: string }
