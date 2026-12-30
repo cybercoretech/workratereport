@@ -101,3 +101,23 @@ test('Get Blackballed is on the Outlaw Territory pages, and says who writes and 
 test('the poster only uses fonts we serve, so it looks the same on every computer', () => {
   const js = readFileSync('public/js/outlaw-poster.js', 'utf8'); assert.doesNotMatch(js, /cursive|Segoe|Chancery/); assert.match(js, /anton, body, type, typeBold, marker\]/, 'every font is loaded before drawing');
 });
+
+/* ---------- the wall ---------- */
+const wall = (before) => call(null, 'outlaw', 'GET', { query: `?wall=1${before ? `&before=${before}` : ''}` });
+const many = (n) => { for (let i = 1; i <= n; i++) { join(`w${i}`); db.prepare("INSERT INTO outlaws (member, name, home, say, style, side, face, why, bio, promo, state, created, updated, hung) VALUES (?, ?, 'Here', 'he', 'tech', 'own', 'punk', 'Nothing.', 'b', 'p', 'up', 1, 1, ?)").run(`id-w${i}`, `Outlaw ${i}`, 1000 + Math.floor(i / 2)); } };
+test('the wall shows the ones that are up, newest first, and nothing private', async () => {
+  cast(); const ann = await hang('ann'); cast('unsafe\nS5'); await hang('bob'); cast(); await act('mod', 'draft'); many(1);
+  const r = await wall(); assert.deepEqual(r.wall.map((o) => o.name), [FORM.name, 'Outlaw 1']); assert.equal(r.total, 2); assert.equal(r.next, null);
+  assert.deepEqual(Object.keys(r.wall[0]).sort(), ['by', 'face', 'id', 'name', 'style', 'why']); assert.equal(r.wall[0].id, ann.id); assert.doesNotMatch(JSON.stringify(r), /id-ann|private\.test/);
+  db.prepare("UPDATE members SET banned = 1 WHERE id = 'id-ann'").run(); assert.equal((await wall()).total, 1);
+});
+test('a long wall loads in parts, with nobody skipped or shown twice', async () => {
+  many(50); const seen = []; let next = null, parts = 0;
+  do { const r = await wall(next); seen.push(...r.wall.map((o) => o.name)); next = r.next; parts++; } while (next && parts < 9);
+  assert.equal(parts, 3); assert.equal(seen.length, 50); assert.equal(new Set(seen).size, 50);
+  for (const bad of ['x', '1.', "1.1'--"]) assert.equal((await wall(encodeURIComponent(bad))).wall.length, 24, bad);
+});
+test('the wall has its own page, apart from our roster, with links to it', () => {
+  const h = readFileSync('dist/outlaw/wall/index.html', 'utf8'), main = h.split('<main')[1].split('</main>')[0]; assert.match(main, /data-wall/); assert.match(main, /href="\/outlaw\/roster\/"/); assert.match(main, /href="\/outlaw\/blackballed\/"/); assert.doesNotMatch(main, /Ace Sterling/);
+  for (const p of ['outlaw', 'outlaw/roster', 'outlaw/blackballed']) assert.match(readFileSync(`dist/${p}/index.html`, 'utf8').split('<main')[1], /href="\/outlaw\/wall\/"/, p);
+});

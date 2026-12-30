@@ -1,8 +1,8 @@
-/* Get Blackballed ([data-bb]) and each outlaw's own page ([data-wanted]).
+/* Get Blackballed ([data-bb]), each outlaw's own page ([data-wanted]) and the wall ([data-wall]).
  * Talks to /api/outlaw. The poster itself is drawn by outlaw-poster.js.
  */
 (() => {
-  const { json, esc } = window.WRMember, { draw, save } = window.WROutlaw;
+  const { json, esc } = window.WRMember, { draw, save } = window.WROutlaw ?? {};
   const send = (body) => json('/api/outlaw', { method: 'POST', body: JSON.stringify(body) }).catch(() => ({ error: 'No connection. Try again.' }));
   const say = (el, text, bad = false) => { el.textContent = text; el.classList.toggle('warn', bad); };
   /** A second press before anything is thrown away. */
@@ -72,7 +72,7 @@
       <div class="bb-pair"><figure><canvas data-draw="poster" width="1080" height="1350" role="img"></canvas><button class="btn" type="button" data-save="poster">Save the poster</button></figure><figure><canvas data-draw="letter" width="1080" height="1350" role="img"></canvas><button class="btn ghost" type="button" data-save="letter">Save the letter</button></figure></div>
       <div class="bb-words"><section aria-labelledby="bio"><h2 id="bio">The story so far</h2>${text(o.bio)}</section><section aria-labelledby="promo"><h2 id="promo">First promo</h2><blockquote>${text(o.promo)}</blockquote></section></div>
       <p class="bb-by">Made by <a href="/u/${encodeURIComponent(o.by.handle)}/">${esc(o.by.name)}</a>, a member here. ${o.mine ? '<a href="/outlaw/blackballed/">Change it</a>' : `Something wrong with it? Report it from <a href="/u/${encodeURIComponent(o.by.handle)}/">their page</a>.`}</p>
-      <p class="p-btns"><button class="btn ghost" type="button" data-copy>Copy the link</button><a class="btn ghost" href="/outlaw/blackballed/">${o.mine ? 'Back to the form' : 'Get blackballed yourself'}</a></p>
+      <p class="p-btns"><button class="btn ghost" type="button" data-copy>Copy the link</button><a class="btn ghost" href="/outlaw/wall/">See the wall</a><a class="btn ghost" href="/outlaw/blackballed/">${o.mine ? 'Back to the form' : 'Get blackballed yourself'}</a></p>
       ${o.manage ? `<div class="bb-staff"><p><b>Staff</b></p>${o.state === 'up' ? '' : '<button class="btn" type="button" data-rule="up">Put it up</button>'}${o.state === 'down' ? '' : '<label class="bb-f">Why it’s coming down (they’ll see this)<input class="t-area" data-note maxlength="200"></label><button class="btn ghost" type="button" data-rule="down">Take it down</button>'}</div>` : ''}<p class="bb-note" role="status" data-told></p>`;
     const canvases = [...box.querySelectorAll('canvas')], told = box.querySelector('[data-told]');
     for (const x of canvases) await draw(x, x.dataset.draw, o).catch(() => {});
@@ -84,6 +84,20 @@
       else if (d.rule) { b.disabled = true; const x = await send({ action: d.rule, id: o.id, note: box.querySelector('[data-note]')?.value ?? '' }); if (x.ok) location.reload(); else { b.disabled = false; say(told, x.error || 'Try again', true); } }
     });
   }
+  /* ---------- the wall ---------- */
+  function wall(root) {
+    const ul = root.querySelector('ul'), told = root.querySelector('[data-told]'), more = root.querySelector('[data-more]'); let next = '';
+    const card = (o) => `<li><a href="/outlaw/wanted/${o.id}/"><span class="o-wanted">Wanted</span><img class="bb-old" src="/avatars/${esc(o.face)}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><h3>${esc(o.name)}</h3></a><p class="o-role">${esc(o.style)}</p><p><b>Blackballed:</b> ${esc(o.why)}</p><p class="bb-made">Made by <a href="/u/${encodeURIComponent(o.by.handle)}/">${esc(o.by.name)}</a></p></li>`;
+    async function load() {
+      more.disabled = true; const r = await json(`/api/outlaw?wall=1${next ? `&before=${next}` : ''}`).catch(() => ({})); more.disabled = false;
+      if (!r.ok) { say(told, 'The wall didn’t load. Try again.', true); more.hidden = false; more.textContent = 'Try again'; return; }
+      const from = ul.children.length; ul.insertAdjacentHTML('beforeend', r.wall.map(card).join('')); if (from) ul.children[from]?.querySelector('a').focus();
+      next = r.next; more.hidden = !next; more.textContent = 'Show more'; say(told, r.total ? `${r.total} ${r.total === 1 ? 'outlaw' : 'outlaws'} so far, newest first.` : 'Nobody’s up yet. Yours could be the first.');
+    }
+    more.addEventListener('click', load); load();
+  }
+  const board = document.querySelector('[data-wall]');
+  if (board) wall(board);
   const bb = document.querySelector('[data-bb]'), one = document.querySelector('[data-wanted]');
   if (bb) maker(bb);
   if (one) poster(one);
