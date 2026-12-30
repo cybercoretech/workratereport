@@ -9,6 +9,7 @@ import '../../../styles/outlaw.css';
   <header class="o-head"><h1>The roster</h1><p class="o-line">Wanted by every crowd. Blackballed by The Office.</p>
     <p>It’s 1985, and none of these people can get booked anywhere else. Here’s what each of them did.</p></header>
   <p class="o-soon"><b>The league hasn’t opened yet.</b> Outlaw Territory, The Office and everyone in them are made up by The Workrate Report. They aren’t based on real people.</p>
+  <p class="p-btns o-cta"><a class="btn" href="/outlaw/blackballed/">Get blackballed</a> <span>Make your own outlaw and hang your poster.</span></p>
   <nav class="o-jump" aria-label="Jump to a group">{ROSTER.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}</nav>
   {ROSTER.map((g, n) => <section aria-labelledby={g.id}><h2 id={g.id}>{g.name}</h2><p>{g.note}</p>
     <ul class="o-posters">{g.people.map((p) => <li><a href={`/outlaw/roster/${p.slug}/`}><span class="o-wanted">Wanted</span><img src={`/outlaw/roster/${p.slug}.webp`} alt="" width="640" height="640" loading={n ? 'lazy' : 'eager'} decoding="async" /><h3>{p.name}</h3></a><p class="o-role">{p.role}</p><p><b>Blackballed:</b> {p.why}</p></li>)}</ul></section>)}

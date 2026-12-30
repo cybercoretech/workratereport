@@ -111,7 +111,7 @@ export async function judgePost(env: Env, me: Member, body: string, held = false
 /* ---------- first posts ---------- */
 export const FIRST = 'First post';
 /** A member whose posts still wait: none of them has been up yet, and the owner's switch is on. */
-async function isFirst(env: Env, me: Member) {
+export async function isFirst(env: Env, me: Member) {
   if (level(me.role) || me.played_by || !(await switches(env)).hold_first) return false;
   return !(await env.DB.prepare("SELECT 1 FROM forum_posts WHERE author = ?1 AND state = 'ok' UNION ALL SELECT 1 FROM staff_log WHERE about = ?1 AND action = 'restore' LIMIT 1").bind(me.id).first());
 }

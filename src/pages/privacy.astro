@@ -73,6 +73,7 @@ const DETAILS: [string, string, [string, string, string][]][] = [
   ]],
   ['games', 'Votes, picks and tryouts', [
     ['Dream match votes', 'Nobody sees who you picked', 'We keep who voted so each vote counts once. Only the totals are shown, never who picked whom.'],
+    ['Your outlaw', 'Public once you hang it', 'If you <a href="/outlaw/blackballed/">get blackballed</a>, we keep the wrestler you made: the answers on the form, the bio and the promo. An AI on Cloudflare writes the first draft. It gets only the answers on the form, never your account details, and Cloudflare says it doesn’t keep them or train AI on them. A draft is private. Once you hang the poster, anyone can see it with your name and handle. You can delete it any time, and deleting your account deletes it too.'],
     ['Pick’em picks', 'Your score is public, your picks aren’t', 'We keep your picks so we can score them. Nobody else sees who you picked. We show how each match splits, in percentages with no names, once at least five people have picked it. Your name, avatar and score show on the boards, even if your profile is private. Deleting your account takes them off.'],
     ['Tryouts', 'Only Darkstar reads them', 'If you try out for the team, we save your score, how many times you tried and what you wrote about yourself. Only Darkstar can read it. If you’re turned down, we delete what you wrote right away and keep only the score and the date. Withdraw or leave the team and we delete all of it. Team members’ names and jobs are public on <a href="/team/">the Team page</a>.'],
   ]],
@@ -116,7 +117,7 @@ const DETAILS: [string, string, [string, string, string][]][] = [
         <table><thead><tr><th scope="col">Company</th><th scope="col">What it does here</th><th scope="col">What it sees</th></tr></thead><tbody>{COMPANIES.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-h="What it does here">{b}</td><td data-h="What it sees">{c}</td></tr>)}</tbody></table>
         <p class="tr-note">Why we picked each one is on <a href="/built-with/">Built with</a>.</p>
       </Block>
-      <p class="tr-small">Members must be 13 or older. Last updated December 27, 2026.</p>
+      <p class="tr-small">Members must be 13 or older. Last updated December 29, 2026.</p>
     </div>
     <SiteMenu />
   </div>
