@@ -7,6 +7,7 @@ import ForumScripts from '../../components/ForumScripts.astro';
 import Block from '../../components/Block.astro';
 import MatchRows from '../../components/MatchRows.astro';
 import PromoLogo from '../../components/PromoLogo.astro';
+import PromoPhotos from '../../components/PromoPhotos.astro';
 import RosterRows from '../../components/RosterRows.astro';
 import TitleRows from '../../components/TitleRows.astro';
 import { matches, byRatingDesc } from '../../lib/site';
@@ -44,6 +45,7 @@ const events = (await bigShows(all)).map(({ e }) => e).filter((e) => e.data.prom
         {d.standouts.length > 0 && <Block id="stars" title="Standout stars"><ul class="m-list">{d.standouts.map((n) => { const id = profile.get(plain(n)); return <li>{id ? <a href={`/wrestlers/${id}/`}>{n}</a> : n}</li>; })}</ul></Block>}
         {events.length > 0 && <Block id="events" title="The big shows"><ul class="m-list">{events.map((e) => <li><a href={`/vault/events/${e.id}/`}>{e.data.name}</a></li>)}</ul></Block>}
         <Block id="more" title="See also"><ul class="p-counts"><li><a href={`/promotions/${p.id}/`}>Company page</a></li><li><a href={`/matches/promotion/${p.id}/`}>All its matches <b>{list.length}</b></a></li><li><a href="/forum/r/vault/">Talk about it</a></li></ul></Block>
+        <PromoPhotos photos={d.photos} />
       </aside>
       <div>
         <Block id="story" title="The story" class="w-career">{hasHistory ? <div class="prose"><Content /></div> : <p class="placeholder">The history of {d.short} is being written.</p>}</Block>

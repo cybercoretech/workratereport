@@ -1,0 +1,13 @@
+---
+// Old photos on a company's pages, each with its credit.
+import type { CollectionEntry } from 'astro:content';
+import Block from './Block.astro';
+interface Props { photos: CollectionEntry<'promotions'>['data']['photos'] }
+const { photos } = Astro.props;
+---
+{photos.length > 0 && <Block id="photos" title="Photos" class="p-photos">
+  {photos.map((p) => <figure>
+    <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
+    <figcaption>{p.caption}<span class="photo-credit">{p.credit} · {p.license} · <a href={p.source} rel="noopener" target="_blank">Wikimedia Commons</a></span></figcaption>
+  </figure>)}
+</Block>}
