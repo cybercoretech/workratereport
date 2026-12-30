@@ -752,6 +752,8 @@ kbd { font: 600 12px/1 var(--ui); color: var(--muted); }
 .plogo.is-badge { background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--accent), transparent 78%), transparent 70%), linear-gradient(160deg, var(--panel-2), var(--ink)); }
 .plogo-text { font: 400 clamp(26px, 3.4vw, 40px)/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); text-align: center; padding: 0 12px; text-shadow: 0 2px 0 #0008; }
 .plogo.is-lg .plogo-text { font-size: clamp(40px, 6vw, 64px); }
+.plogo.is-lg.is-long .plogo-text { font-size: 38px; line-height: 1.1; }
+.plogo.is-xs.is-long .plogo-text { font-size: 13px; line-height: 1.1; padding: 0 2px; }
 .pcard { gap: 12px; }
 .pprofile { display: grid; gap: clamp(24px, 4vw, 48px); align-items: center; }
 @media (min-width: 860px) { .pprofile { grid-template-columns: 320px minmax(0, 1fr); } }
