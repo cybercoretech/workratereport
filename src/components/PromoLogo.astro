@@ -1,10 +1,10 @@
 ---
-// A promotion's logo when a copyright-free file exists; otherwise the
-// site's own badge with the promotion's name (never a copy of their artwork).
-import { promoFacts, DARK_LOGOS } from '../lib/promos';
+// A promotion's logo when a copyright-free file exists, or one listed in
+// data/fair-logos.json; otherwise the site's own badge with its name.
+import { promoFacts, fairLogo, DARK_LOGOS } from '../lib/promos';
 interface Props { slug: string; short: string; size?: 'xs' | 'sm' | 'lg' }
 const { slug, short, size = 'sm' } = Astro.props;
-const logo = promoFacts(slug)?.logo;
+const logo = promoFacts(slug)?.logo ?? fairLogo(slug);
 ---
 <span class:list={['plogo', `is-${size}`, logo && DARK_LOGOS.includes(slug) && 'on-dark', !logo && 'is-badge', !logo && short.length > 7 && 'is-long']}>
   {logo ? <img src={logo.src} width={logo.width} height={logo.height} alt={`${short} logo`} loading="lazy" decoding="async" />

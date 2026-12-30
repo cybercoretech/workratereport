@@ -10,12 +10,13 @@ import { allPhotos, allOfficial } from '../../lib/facts';
 import { allTributePhotos } from '../../lib/tributes';
 import { allDreamPhotos } from '../../lib/dream';
 import { allEraPhotos } from '../../lib/eras';
-import { allLogos } from '../../lib/promos';
+import { allFairLogos, allLogos } from '../../lib/promos';
 import { titlePhotos, allBelts } from '../../lib/titles';
 const fileName = (src: string) => decodeURIComponent(src.split('File:')[1]).replaceAll('_', ' ').replace(/\.\w+$/, '');
 const promos = await getCollection('promotions');
 const promoNames = Object.fromEntries(promos.map((p) => [p.id, p.data.name]));
 const promoPhotos = promos.flatMap((p) => p.data.photos.map((photo) => ({ ...photo, slug: p.id })));
+const LOGO_STYLE = 'object-fit:contain;height:40px;background:#fff1';
 const logos = allLogos().filter((l) => promoNames[l.slug]);
 const names = Object.fromEntries((await getCollection('wrestlers')).map((w) => [w.id, w.data.name]));
 const photos = allPhotos().filter((p) => names[p.slug]).sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
@@ -80,10 +81,17 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
   </>)}</CreditList>
   </Block>
   <Block id="logos" title="Promotion logos">
-  <p>Shown only where Wikimedia Commons or Wikipedia lists the file as free to use (usually logos too simple for copyright). Logos are trademarks of their owners and appear only to identify the promotions.</p>
+  <p>These are shown because Wikimedia Commons or Wikipedia lists the file as free to use (usually logos too simple for copyright). Logos are trademarks of their owners and appear only to identify the promotions.</p>
   <CreditList list={logos} name={(l) => promoNames[l.slug]}>{({ slug, logo }: any) => (<>
-      <img src={logo.src} alt="" loading="lazy" width="64" height="40" style="object-fit:contain;height:40px;background:#fff1" />
+      <img src={logo.src} alt="" loading="lazy" width="64" height="40" style={LOGO_STYLE} />
       <div><b><a href={`/promotions/${slug}/`}>{promoNames[slug]}</a></b>{logo.credit} · {logo.license_url ? <a href={logo.license_url} rel="license noopener" target="_blank">{logo.license}</a> : logo.license} · <a href={logo.source} rel="noopener" target="_blank">source</a></div>
+  </>)}</CreditList>
+  </Block>
+  <Block id="fair-logos" title="Logos of closed companies">
+  <p><b>These are not free to reuse.</b> Each belongs to the owner named. We show one small copy, with the background removed, to identify the company its history page is about, which we believe is fair use. If you own one and want it changed or removed, email <a href="mailto:copyright@workratereport.com">copyright@workratereport.com</a> and we will take it down.</p>
+  <CreditList list={allFairLogos()} name={(l) => promoNames[l.slug]}>{({ slug, logo }: any) => (<>
+      <img src={logo.src} alt="" loading="lazy" width="64" height="40" style={LOGO_STYLE} />
+      <div><b><a href={`/promotions/${slug}/`}>{promoNames[slug]}</a></b>© {logo.owner} · fair use · <a href={logo.source} rel="noopener" target="_blank">source</a></div>
   </>)}</CreditList>
   </Block>
 </BoardPage>

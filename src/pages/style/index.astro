@@ -103,7 +103,7 @@ const PARTS = [['colors', 'Colors'], ['words', 'Words'], ['buttons', 'Buttons'],
     <ul class="sp-grid">{titlesIn('aew').slice(0, 4).map((t) => <li><img class="belt-pic" src={`/titles/${t.id}.webp`} alt="" loading="lazy" /><b>{t.name}</b></li>)}</ul>
   </StylePart>
 
-  <StylePart id="logos" title="Promotion logos" files={['src/components/PromoLogo.astro', 'src/data/promotion-facts.json']} about="Three sizes. A promotion without a free logo gets our own plate with its name.">
+  <StylePart id="logos" title="Promotion logos" files={['src/components/PromoLogo.astro', 'src/data/promotion-facts.json', 'src/data/fair-logos.json']} about="Three sizes. A promotion without a logo gets our own plate with its name.">
     {(['lg', 'sm', 'xs'] as const).map((size) => <div class="sp-logos">{promos.map((p) => <PromoLogo slug={p.id} short={p.data.short} size={size} />)}</div>)}
   </StylePart>
 

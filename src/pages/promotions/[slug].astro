@@ -9,7 +9,7 @@ import RosterRows from '../../components/RosterRows.astro';
 import TitleList from '../../components/TitleList.astro';
 import TitleRows from '../../components/TitleRows.astro';
 import { matches, byRatingDesc } from '../../lib/site';
-import { promoFacts, prettyUrl, logoHost } from '../../lib/promos';
+import { promoFacts, fairLogo, prettyUrl, logoHost } from '../../lib/promos';
 import { fmtFactDate } from '../../lib/facts';
 import { titlesOf, titlesHeldBy, nowFor, checked } from '../../lib/champions';
 import { titlesIn } from '../../lib/titles';
@@ -19,6 +19,7 @@ export async function getStaticPaths() {
 const { p } = Astro.props;
 const d = p.data;
 const f = promoFacts(p.id);
+const fair = f?.logo ? null : fairLogo(p.id);
 const { Content } = await render(p);
 const all = await matches();
 const list = all.filter((m) => m.data.promotion.id === p.id).sort(byRatingDesc);
@@ -58,6 +59,7 @@ const isVault = d.group !== 'modern';
           {website && <tr><th scope="row">Website</th><td><a href={website} rel="noopener" target="_blank">{prettyUrl(website)}</a></td></tr>}
         </tbody></table>
         {f?.logo && <p class="photo-credit">Logo: {f.logo.credit} · {f.logo.license_url ? <a href={f.logo.license_url} rel="license noopener" target="_blank">{f.logo.license}</a> : f.logo.license} · <a href={f.logo.source} rel="noopener" target="_blank">{logoHost(f.logo)}</a></p>}
+        {fair && <p class="photo-credit">Logo: © {fair.owner} · <a href="/credits/#fair-logos">fair use</a> · <a href={fair.source} rel="noopener" target="_blank">Wikipedia</a></p>}
         {f?.qid && <p class="photo-credit">Facts checked against <a href={`https://www.wikidata.org/wiki/${f.qid}`} rel="noopener" target="_blank">Wikidata</a>.</p>}
       </Block>
       <PromoPhotos photos={d.photos} />

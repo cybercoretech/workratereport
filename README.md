@@ -158,7 +158,7 @@ The Titantron sits at the top of `/current/`. The main page is a forum-style por
 
 ## 🏢 Promotions
 
-`/promotions/` lists every company; each has a page with its history, an at-a-glance table, standout stars (linked when they have a profile), the site's wrestlers and matches, and the official site. Hand-checked facts live in each `src/content/promotions/*.md`; Wikidata facts and free logos are the fallback:
+`/promotions/` lists every company; each has a page with its history, an at-a-glance table, standout stars (linked when they have a profile), the site's wrestlers and matches, and the official site. Hand-checked facts live in each `src/content/promotions/*.md`; Logos of closed companies that aren't free live in `src/data/fair-logos.json`, with their owner. Wikidata facts and free logos are the fallback:
 
 ```sh
 node scripts/fetch-promotion-data.mjs   # src/data/promotion-facts.json + public/promotions/<slug>.png
