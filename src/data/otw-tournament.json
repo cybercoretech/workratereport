@@ -1,0 +1,111 @@
+{
+  "season": 1,
+  "name": "OTW Heavyweight Title Tournament",
+  "title": "territory-crown",
+  "order": [
+    1,
+    16,
+    8,
+    9,
+    5,
+    12,
+    4,
+    13,
+    3,
+    14,
+    6,
+    11,
+    7,
+    10,
+    2,
+    15
+  ],
+  "luck": 4,
+  "edge": 0.2,
+  "rounds": [
+    {
+      "name": "First round",
+      "when": "Weeks 1 and 2",
+      "type": "standard"
+    },
+    {
+      "name": "Quarterfinals",
+      "when": "Week 3",
+      "type": "falls"
+    },
+    {
+      "name": "Semifinals",
+      "when": "Week 4",
+      "type": "two"
+    },
+    {
+      "name": "The final",
+      "when": "Week 6",
+      "type": "cage"
+    }
+  ],
+  "types": {
+    "standard": {
+      "name": "One fall",
+      "note": "Regular rules. Technique and talking count a little more.",
+      "weights": {
+        "power": 0.8,
+        "speed": 1.1,
+        "tech": 1.2,
+        "tough": 0.7,
+        "talk": 1.2
+      }
+    },
+    "falls": {
+      "name": "Falls Count Anywhere",
+      "note": "In the ring, in the seats or in the parking lot. Speed and toughness count more.",
+      "weights": {
+        "power": 1.1,
+        "speed": 1.3,
+        "tech": 0.6,
+        "tough": 1.2,
+        "talk": 0.8
+      }
+    },
+    "two": {
+      "name": "2 out of 3 Falls",
+      "note": "Beat them twice. Technique counts the most.",
+      "weights": {
+        "power": 0.7,
+        "speed": 0.9,
+        "tech": 1.4,
+        "tough": 1.0,
+        "talk": 1.0
+      }
+    },
+    "cage": {
+      "name": "Steel Cage",
+      "note": "Nobody gets in and nobody gets out. Power and toughness count more.",
+      "weights": {
+        "power": 1.4,
+        "speed": 0.7,
+        "tech": 0.8,
+        "tough": 1.1,
+        "talk": 1.0
+      }
+    }
+  },
+  "roster": [
+    {"slug": "ace-sterling", "finisher": "The Sterling Standard", "skills": {"power": 5, "speed": 6, "tech": 5, "tough": 4, "talk": 5}},
+    {"slug": "stone-hayes", "finisher": "The Quarry Drop", "skills": {"power": 8, "speed": 1, "tech": 3, "tough": 10, "talk": 3}},
+    {"slug": "lucky-malone", "finisher": "The River Card", "skills": {"power": 3, "speed": 4, "tech": 6, "tough": 4, "talk": 8}},
+    {"slug": "solomon-graves", "finisher": "Six Feet Down", "skills": {"power": 8, "speed": 2, "tech": 4, "tough": 8, "talk": 3}},
+    {"slug": "sterling-vance", "finisher": "The Hostile Takeover", "skills": {"power": 4, "speed": 4, "tech": 8, "tough": 4, "talk": 5}},
+    {"slug": "dominic-cross", "finisher": "The State Final", "skills": {"power": 6, "speed": 4, "tech": 9, "tough": 4, "talk": 2}},
+    {"slug": "ragin-red-stevens", "finisher": "The Blast Furnace", "skills": {"power": 7, "speed": 4, "tech": 2, "tough": 9, "talk": 3}},
+    {"slug": "tartarus", "finisher": "Lockdown", "skills": {"power": 8, "speed": 2, "tech": 4, "tough": 9, "talk": 2}},
+    {"slug": "blackout", "finisher": "The Night Shift", "skills": {"power": 8, "speed": 3, "tech": 3, "tough": 9, "talk": 2}},
+    {"slug": "hank-maddox", "finisher": "Double Overtime", "skills": {"power": 6, "speed": 3, "tech": 4, "tough": 8, "talk": 4}},
+    {"slug": "colt-rivers", "finisher": "The Rio Grande", "skills": {"power": 6, "speed": 6, "tech": 4, "tough": 6, "talk": 3}},
+    {"slug": "victor-sly", "finisher": "The Pickpocket", "skills": {"power": 2, "speed": 7, "tech": 8, "tough": 3, "talk": 5}},
+    {"slug": "jason-ellingson", "finisher": "The Cold Call", "skills": {"power": 4, "speed": 5, "tech": 5, "tough": 4, "talk": 7}},
+    {"slug": "zane-carter", "finisher": "The Encore", "skills": {"power": 3, "speed": 7, "tech": 4, "tough": 3, "talk": 8}},
+    {"slug": "jaxon-steele-davenport", "finisher": "The Double Barrel", "skills": {"power": 8, "speed": 4, "tech": 3, "tough": 5, "talk": 5}},
+    {"slug": "miles-maverick", "finisher": "One More Try", "skills": {"power": 4, "speed": 5, "tech": 4, "tough": 9, "talk": 3}}
+  ]
+}

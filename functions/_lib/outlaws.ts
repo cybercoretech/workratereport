@@ -54,17 +54,19 @@ export async function mentions(env: Env, request: Request, story: string) {
 }
 
 /* ---------- the writer ---------- */
-export async function write(env: Env, a: Answers) {
+/** What the AI answered, or null when it's down or too slow. */
+export async function runWriter(env: Env, prompt: object): Promise<unknown> {
   if (!env.AI) return null;
   let timer: ReturnType<typeof setTimeout> | null = null;
   try {
     const answer = await Promise.race([
-      env.AI.run(MODEL, ask(a)),
+      env.AI.run(MODEL, prompt as ReturnType<typeof ask>),
       new Promise<never>((_, no) => { timer = setTimeout(() => no(new Error('too slow')), WAIT); }),
     ]);
-    return readDraft((answer as { response?: unknown }).response);
+    return (answer as { response?: unknown }).response;
   } catch (e) { console.error('The outlaw writer failed.', (e as Error).message); return null; } finally { if (timer) clearTimeout(timer); }
 }
+export const write = async (env: Env, a: Answers) => readDraft(await runWriter(env, ask(a)));
 const day = () => { const t = now(); return t - (t % 86400); };
 export const draftsLeft = async (env: Env, member: string) => Math.max(0, DRAFTS - ((await env.DB.prepare('SELECT count FROM rate_limits WHERE bucket = ?1 AND window = ?2').bind(`outlaw:${member}`, day()).first<{ count: number }>())?.count ?? 0));
 /** Gives a draft back when the AI didn't deliver. */

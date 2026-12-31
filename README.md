@@ -313,6 +313,10 @@ Cloudflare doesn't deploy these two with the site.
 
 From the Worker's folder: `npx wrangler deploy`, then `npx wrangler secret put <SECRET>` with an address verified in Email Routing, then point the routing rules at the Worker. `workers/mail` shares code with `functions/_lib`, so deploy it again after changing `phone`, `push`, `members` or `forum` there.
 
+### The OTW tournament
+
+`/outlaw/tournament/` shows the bracket, and the owner runs it from the **OTW Tournament** tab on the control page: make the draw, run each match, read the story, post it. The seeds, skills, rounds and odds are in `src/data/otw-tournament.json`, and `functions/_lib/match.ts` decides who wins. A result is saved before the AI writes about it and nothing can change it. It needs migration `0024_otw_tournament.sql`.
+
 ### The contracts clock
 
 `workers/clock` rings `/api/clock` every fifteen minutes, so Outlaw Territory's offers are opened on time even when nobody is on the site. Everything it sets off lives in `functions/_lib/clock.ts` and deploys with the site; the Worker has no database and no secrets. Deploy it once, from its folder: `npx wrangler deploy`. Monday's signings go to Discord from `.github/workflows/otw-signings.yml`, with the same webhook as the posters.

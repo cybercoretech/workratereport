@@ -85,7 +85,7 @@ export const SECTIONS = [
     ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'], ['/promotions/tna/', 'TNA'], ['/promotions/njpw/', 'NJPW'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
   { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/titles/', 'WRW titles and ranks'], ['/forum/rules/', 'House rules']] },
-  { href: '/outlaw/', label: 'Outlaw Territory', sub: [['/outlaw/roster/', 'The roster'], ['/outlaw/wall/', 'The wall'], ['/outlaw/contracts/', 'Contracts'], ['/outlaw/bank/', 'The bank'], ...OTW.titles.map((t) => [`/outlaw/${t.slug}/`, t.name] as const)] },
+  { href: '/outlaw/', label: 'Outlaw Territory', sub: [['/outlaw/roster/', 'The roster'], ['/outlaw/wall/', 'The wall'], ['/outlaw/tournament/', 'The tournament'], ['/outlaw/contracts/', 'Contracts'], ['/outlaw/bank/', 'The bank'], ...OTW.titles.map((t) => [`/outlaw/${t.slug}/`, t.name] as const)] },
   { href: '/matches/top-rated/', label: 'Rankings', sub: [
     ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate'] ] },
   { href: '/wrestlers/', label: 'Wrestlers', sub: [
