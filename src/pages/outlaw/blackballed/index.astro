@@ -32,7 +32,7 @@ const IDEAS = ['Told the boss his toupee was on backwards. On live TV.', 'Won a 
       <form class="lk" data-look-form>
         <div class="lk-see"><canvas data-wrestler width="560" height="560" role="img" aria-label="Your wrestler"></canvas><button class="btn ghost" type="button" data-random>Surprise me</button></div>
         <div class="lk-pick">
-          <div class="lk-tabs" role="group" aria-label="What to change">{DRAWERS.map(([n], i) => <button type="button" data-drawer={i} aria-pressed={String(!i)}>{n}</button>)}</div>
+          <div class="lk-tabs" role="group" aria-label="What to change">{DRAWERS.map(([n], i) => <button type="button" data-drawer={i} aria-pressed={i ? "false" : "true"}>{n}</button>)}</div>
           {DRAWERS.map(([, sets], i) => <div class="bb-set" data-in={i} hidden={Boolean(i)}>{sets.map(([k, n, colors]) => <fieldset class="t-set"><legend class="bb-l">{n}{colors && <span data-named={k}></span>}</legend>
             <div class={colors ? 'lk-colors' : 'lk-chips'}>{colors
               ? LOOKS.colors[colors as keyof typeof LOOKS.colors].map(([v, name, hex]) => <label title={name} style={`--c:#${hex}`}><input type="radio" name={k} value={v} checked={v === FIRST[k]} aria-label={name} data-name={name} /></label>)
