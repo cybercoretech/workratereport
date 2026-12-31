@@ -11,20 +11,20 @@
   /* ---------- making one ---------- */
   function maker(root) {
     const $ = (s) => root.querySelector(s), form = $('[data-form]'), F = form.elements, why = $('[data-why]'), canvas = $('[data-poster]'), bio = $('[data-bio]'), promo = $('[data-promo]'), said = $('[data-said]'), wrote = $('[data-wrote]'), KEEP = 'wr-outlaw';
-    let look = 'poster', signedIn = false, left = 3, mine = null;
+    const box = $('[data-enter]'); let look = 'poster', signedIn = false, left = 3, mine = null;
     const answers = () => ({ name: F.name.value, home: F.home.value, say: F.say.value, style: F.style.value, side: F.side.value, face: F.face.value, why: why.value });
     const paint = () => { const a = answers(); draw(canvas, look, { name: a.name.trim() || 'Your name', home: a.home.trim() || 'Parts Unknown', style: form.querySelector('[name=style]:checked').dataset.word, face: a.face, why: a.why.trim() || 'Won’t say.' }).catch(() => {}); };
     const fill = (o) => { for (const k of ['name', 'home', 'say', 'style', 'side', 'face']) if (o[k]) F[k].value = o[k]; if (o.why) why.value = o.why; bio.value = o.bio ?? ''; promo.value = o.promo ?? ''; };
     // What they typed survives the trip to Google and back.
-    const keep = () => { try { sessionStorage.setItem(KEEP, JSON.stringify({ ...answers(), bio: bio.value, promo: promo.value })); } catch {} };
+    const keep = () => { try { sessionStorage.setItem(KEEP, JSON.stringify({ ...answers(), bio: bio.value, promo: promo.value, enter: box.querySelector('input').checked })); } catch {} };
     const count = () => { $('[data-left]').textContent = left ? `The writer has ${left} more ${left === 1 ? 'draft' : 'drafts'} for you today.` : 'No more drafts today. You can still change every word yourself.'; for (const b of root.querySelectorAll('[data-write]')) b.disabled = signedIn && !left; };
     const link = () => { const at = $('[data-mine]'); at.hidden = !mine || mine.state === 'draft'; if (!at.hidden) at.innerHTML = `${{ up: `<b>${esc(mine.name)} is up.</b> Changes show once you hang the poster again.`, waiting: `<b>${esc(mine.name)} is waiting for the staff.</b> You’ll get a message when somebody has looked.`, down: `<b>The staff took ${esc(mine.name)} down.</b> ${esc(mine.note)}` }[mine.state]} <a href="/outlaw/wanted/${mine.id}/">See the page</a>`; $('[data-remove]').hidden = !mine; };
     const signIn = (el) => { keep(); el.classList.add('warn'); el.innerHTML = `<a href="/account/?return=${encodeURIComponent('/outlaw/blackballed/')}">Sign in with Google</a> first. What you typed will be here when you get back.`; };
     async function load() {
       const r = await json('/api/outlaw').catch(() => ({}));
-      signedIn = Boolean(r.signedIn); left = r.left ?? 3; mine = r.mine ?? null;
+      signedIn = Boolean(r.signedIn); left = r.left ?? 3; mine = r.mine ?? null; box.hidden = !r.five?.open; box.querySelector('input').checked = Boolean(r.five?.entered);
       let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEEP)); if (signedIn) sessionStorage.removeItem(KEEP); } catch {}
-      if (kept || mine) fill(kept ?? mine);
+      if (kept || mine) fill(kept ?? mine); if (kept?.enter) box.querySelector('input').checked = true;
       count(); link(); paint();
     }
     form.addEventListener('submit', (e) => e.preventDefault());
@@ -47,7 +47,7 @@
       } else if ('hang' in d) {
         if (!signedIn) { signIn(said); return; }
         b.disabled = true; say(said, 'The Ref is reading it…');
-        const r = await send({ action: 'hang', ...answers(), bio: bio.value, promo: promo.value });
+        const r = await send({ action: 'hang', ...answers(), bio: bio.value, promo: promo.value, enter: box.querySelector('input').checked });
         b.disabled = false;
         if (!r.ok) { say(said, r.error || 'That didn’t work. Try again.', true); return; }
         if (r.state === 'up') { location.href = `/outlaw/wanted/${r.id}/`; return; }
@@ -87,7 +87,7 @@
   /* ---------- the wall ---------- */
   function wall(root) {
     const ul = root.querySelector('ul'), told = root.querySelector('[data-told]'), more = root.querySelector('[data-more]'); let next = '';
-    const card = (o) => `<li><a href="/outlaw/wanted/${o.id}/"><span class="o-wanted">Wanted</span><img class="bb-old" src="/avatars/${esc(o.face)}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><h3>${esc(o.name)}</h3></a><p class="o-role">${esc(o.style)}</p><p><b>Blackballed:</b> ${esc(o.why)}</p><p class="bb-made">Made by <a href="/u/${encodeURIComponent(o.by.handle)}/">${esc(o.by.name)}</a></p></li>`;
+    const card = (o) => `<li><a href="/outlaw/wanted/${o.id}/"><span class="o-wanted">Wanted</span><img class="bb-old" src="/avatars/${esc(o.face)}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><h3>${esc(o.name)}</h3></a><p class="o-role">${esc(o.style)}</p>${o.five ? '<p><b>One of the Opening Five</b></p>' : ''}<p><b>Blackballed:</b> ${esc(o.why)}</p><p class="bb-made">Made by <a href="/u/${encodeURIComponent(o.by.handle)}/">${esc(o.by.name)}</a></p></li>`;
     async function load() {
       more.disabled = true; const r = await json(`/api/outlaw?wall=1${next ? `&before=${next}` : ''}`).catch(() => ({})); more.disabled = false;
       if (!r.ok) { say(told, 'The wall didn’t load. Try again.', true); more.hidden = false; more.textContent = 'Try again'; return; }

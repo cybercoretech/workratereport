@@ -1,0 +1,30 @@
+---
+// The Opening Five: the contest's rules. Dates and numbers come from src/data/opening-five.json.
+import BoardPage from '../../../components/BoardPage.astro';
+import Block from '../../../components/Block.astro';
+import FIVE from '../../../data/opening-five.json';
+import { MAIL } from '../../../lib/site';
+import '../../../styles/outlaw.css';
+import '../../../styles/membership.css';
+---
+<BoardPage title="The Opening Five" seo="The Opening Five: win a free Front Row seat" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The Opening Five']]}
+  description="Tell us how your wrestler got blackballed. Darkstar picks the five best stories, and each winner gets three months of Front Row free.">
+  <header class="o-head"><h1>The Opening Five</h1><p class="o-line">Five best stories. Five free seats.</p>
+    <p>Make your own outlaw and tell us how you got blackballed. Darkstar picks the five best stories, and each one gets three months of Front Row free.</p></header>
+  <p class="p-btns o-cta"><a class="btn" href="/outlaw/blackballed/">Get blackballed</a> <span>Open from January 1 through {FIVE.closesText.replace('Thursday, ', '')}.</span></p>
+  <Block id="how" title="How to enter" class="i-text"><ol><li>Sign in and <a href="/outlaw/blackballed/">make your outlaw</a>. It’s free.</li><li>Tick <b>Enter my story in the Opening Five</b>.</li><li>Press <b>Hang my poster</b> by {FIVE.closesText}.</li></ol>
+    <p>You can change your story until then. Untick the box and hang it again if you change your mind.</p></Block>
+  <Block id="rules" title="The rules" class="i-text"><ul class="mb-perks">
+    <li>You have to be 18 or older. One entry each. The staff can’t enter</li>
+    <li>There’s nothing to buy, and paying for anything here doesn’t help you win</li>
+    <li>Darkstar picks the winners, not a drawing. The best stories are funny, original and sound like they belong in 1985</li>
+    <li>You can start from the AI’s draft. What you do with it is what counts</li>
+    <li>Your poster has to be up when the winners are picked. If the staff have to look at it first, you keep your entry while you wait</li>
+    <li>The forum’s rules count here too. Made-up people only</li>
+    <li>If there are fewer than five good stories, some seats may stay empty</li>
+    <li>The contest is void where the law doesn’t allow it</li></ul></Block>
+  <Block id="prize" title="What you win" class="i-text"><p>A <a href="/membership/">Front Row</a> seat for three months, worth $15. That’s the six Front Row avatars, two extra banners, new era pages a week early, the badge next to your posts and a ticket stub that says “The Opening Five”.</p>
+    <p>We never ask for a card. The seat never renews and ends by itself. You can’t trade it for money or give it to somebody else.</p></Block>
+  <Block id="winners" title="When you’ll know" class="i-text"><p>Darkstar starts reading on January 8. Winners get a message on the site, and their posters are marked on <a href="/outlaw/wall/">the wall</a>.</p>
+    <p>The contest is run by The Workrate Report. Questions? Write to <a href={`mailto:${MAIL.support}`}>{MAIL.support}</a>. What we keep is on <a href="/privacy/">the privacy page</a>.</p></Block>
+</BoardPage>

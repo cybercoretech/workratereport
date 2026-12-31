@@ -1,6 +1,7 @@
 // Memberships. Stripe holds the cards, the payments and the receipts. The site keeps a copy of each
 // subscription's state, and always asks Stripe for it: nothing in a browser or a message is taken at its word.
 import type { Env } from './env';
+import { freeSeat, running } from './five';
 import { FRONT_AVATARS, now, type Member } from './members';
 
 export const SEATS: Record<string, { name: string; prices: Record<string, number> }> = {
@@ -106,7 +107,8 @@ export async function refresh(env: Env, id: string) {
     env.DB.prepare(`UPDATE memberships SET since = ?2, seat = (SELECT COALESCE(MAX(x.seat), 0) + 1 FROM memberships x WHERE x.live = memberships.live) WHERE member = ?1 AND seat IS NULL AND status IN ${ALIVE}`).bind(member, now()),
     // No Front Row seat anymore: an avatar that came with it goes back to the belt.
     env.DB.prepare(`UPDATE members SET avatar = 'preset:belt', updated = ?2 WHERE id = ?1 AND role != 'admin' AND avatar IN (${FRONT_AVATARS.map((a) => `'preset:${a}'`).join(', ')})
-      AND NOT EXISTS (SELECT 1 FROM memberships WHERE member = ?1 AND plan = 'front' AND status IN ${ALIVE})`).bind(member, now()),
+      AND NOT EXISTS (SELECT 1 FROM memberships WHERE member = ?1 AND plan = 'front' AND status IN ${ALIVE})
+      AND NOT EXISTS (SELECT 1 FROM free_seats y WHERE y.member = ?1 AND ${running()})`).bind(member, now()),
   ]);
 }
 
@@ -117,7 +119,7 @@ export const holds = (s: Seat | null) => Boolean(s && alive(s.status) && s.until
 export const frontRow = async (env: Env, me: Member) => {
   if (me.role === 'admin') return true;
   const s = await seatOf(env, me);
-  return holds(s) && s?.plan === 'front';
+  return (holds(s) && s?.plan === 'front') || Boolean(await freeSeat(env, me.id));
 };
 /** The same test in SQL, for a memberships row called x. */
 export const paidUp = (env: Env) => `x.live = ${Number(isLive(env))} AND x.status IN ${ALIVE} AND x.until > ${now() - GRACE}`;

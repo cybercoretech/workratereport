@@ -3,6 +3,7 @@
 .go[hidden] { display: none; }
 .go h2 { margin: 0; font: 400 clamp(46px, 9vw, 104px)/.98 var(--display); letter-spacing: .01em; text-transform: uppercase; color: #ffd46b; text-shadow: 0 3px 0 #7a4d08, 0 10px 34px #000; }
 .go p { max-width: 58ch; margin: 14px auto 0; font-size: 18px; line-height: 1.5; }
+.go p a { color: inherit; font-weight: 700; }
 .go .go-day { margin-top: 0; margin-bottom: 8px; font: 400 22px/1.2 var(--display); }
 .go-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 .go .go-btns > * { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; border: 1px solid #ffd46b; background: #160b10; color: #ffd46b; font: 700 16px/1.3 var(--ui); text-decoration: none; cursor: pointer; }

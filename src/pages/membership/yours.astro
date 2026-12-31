@@ -12,7 +12,7 @@ import '../../styles/membership.css';
     <p class="mb-go" data-none hidden><a class="btn" href="/membership/">See the seats</a></p>
     <div class="mb-acct" data-seatview hidden><Stub />
       <Block id="details" title="Details" class="i-text"><dl class="mb-sum"><div><dt>Seat</dt><dd data-s="seat"></dd></div><div><dt>Status</dt><dd data-s="status"></dd></div><div><dt>Next payment</dt><dd data-s="next"></dd></div></dl>
-        <p class="mb-go"><button class="btn" type="button" data-manage>Manage membership</button><a href="/membership/" data-again hidden>Pick a seat again</a></p><p class="mb-small">Opens Stripe’s page, where you can change your card, get receipts, switch seats or cancel.</p>
+        <p class="mb-go"><button class="btn" type="button" data-manage>Manage membership</button><a href="/membership/" data-again hidden>Pick a seat again</a></p><p class="mb-small" data-manage-note>Opens Stripe’s page, where you can change your card, get receipts, switch seats or cancel.</p>
         <label class="mb-ok" data-showbox><input type="checkbox" data-shown /> <span>Show my name on the <a href="/supporters/">Supporters page</a></span></label>
         <p class="mb-msg warn" role="alert" data-msg></p></Block>
     </div>

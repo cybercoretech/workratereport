@@ -1,5 +1,6 @@
 // Shared by every forum route: rooms, input rules, who may do what, and the
 // shape of the threads and posts we send out.
+import { running } from './five';
 import { SEATS, paidUp } from './membership';
 import { fail, type Env } from './env';
 import { champions } from './belts';
@@ -93,7 +94,7 @@ export async function postsOf(env: Env, thread: number, page: number, me: Member
       (SELECT AVG(x.stars) FROM forum_ratings x WHERE x.post = p.id) AS rating, (SELECT COUNT(*) FROM forum_ratings x WHERE x.post = p.id) AS ratings,
       COALESCE((SELECT x.stars FROM forum_ratings x WHERE x.post = p.id AND x.member = ?2), 0) AS my_stars,
       EXISTS(SELECT 1 FROM tryouts x WHERE x.member = p.author AND x.state = 'signed') AS team,
-      (SELECT x.plan FROM memberships x WHERE x.member = p.author AND ${paidUp(env)}) AS plan
+      CASE WHEN EXISTS(SELECT 1 FROM free_seats y WHERE y.member = p.author AND ${running()}) THEN 'front' ELSE (SELECT x.plan FROM memberships x WHERE x.member = p.author AND ${paidUp(env)}) END AS plan
     FROM page p LEFT JOIN members m ON m.id = p.author LEFT JOIN n ON n.author = p.author ORDER BY p.id`)
     .bind(thread, me?.id ?? '').all<PostRow>(), champions(env)]);
   return results.map((p) => {

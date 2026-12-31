@@ -75,6 +75,12 @@
     }
     if (!r.signedIn) return state(signIn('/membership/yours/'));
     $('[data-none]').hidden = Boolean(r.member || paid);
+    if (r.free && !r.member?.active) {
+      stub({ plan: 'front', name: r.name, founder: true, since: r.free.since }); $('[data-stub] [data-founder]').textContent = 'The Opening Five';
+      put('seat', 'Front Row, won in the Opening Five'); put('status', `Free until ${at(r.free.until)}`); put('next', 'None. It ends by itself');
+      for (const e of all('[data-manage], [data-manage-note], [data-showbox], [data-again], [data-none]')) e.hidden = true;
+      $('[data-seatview]').hidden = false; return state('Darkstar picked your story. Enjoy the seat.');
+    }
     if (!r.member) return state(esc(words) || 'You don’t have a membership yet.');
     const draw = (m) => {
       stub({ ...m, name: r.name });

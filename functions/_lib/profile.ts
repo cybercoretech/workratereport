@@ -5,6 +5,7 @@ import { champions } from './belts';
 import { rankOf } from './board';
 import type { Env } from './env';
 import type { Member } from './members';
+import { freeSeat } from './five';
 import { frontRow, holds, seatOf, shownSeat } from './membership';
 import { postsBy } from './rooms';
 import { level } from './staff';
@@ -18,10 +19,10 @@ export const TOO_MANY = { top: TOP, faces: HEADS };
 
 /** What a member has earned. `m` must be their own row, with their real role. */
 export async function standing(env: Env, m: Member) {
-  const [count, front, held, seat] = await Promise.all([postsBy(env, m.id), frontRow(env, m), champions(env), seatOf(env, m)]);
+  const [count, front, held, seat, free] = await Promise.all([postsBy(env, m.id), frontRow(env, m), champions(env), seatOf(env, m), freeSeat(env, m.id)]);
   const rank = rankOf(m, count, held[m.id]), earned = level(m.role) ? Infinity : count;
   const opens = (b: Banner) => (b.needs === 'front' ? front : b.needs === 'belt' ? Boolean(rank.belt) : earned >= b.posts!);
-  return { count, rank, seat, banners: ALL.map((b) => ({ ...b, open: opens(b) })), can: { pin: earned >= PIN, faces: earned >= FACES }, frame: earned >= FRAME };
+  return { count, rank, seat, free, banners: ALL.map((b) => ({ ...b, open: opens(b) })), can: { pin: earned >= PIN, faces: earned >= FACES }, frame: earned >= FRAME };
 }
 type Standing = Awaited<ReturnType<typeof standing>>;
 
@@ -58,7 +59,7 @@ export async function pageOf(env: Env, m: Member) {
   };
 }
 const bannerOf = (s: Standing, id: string) => { const { name, art, id: b } = s.banners.find((x) => x.id === id && x.open) ?? PLAIN; return { id: b, name, art }; };
-const stub = ({ seat }: Standing) => { const x = holds(seat) && shownSeat(seat); return x ? { plan: x.plan, name: x.name, seat: x.seat, founder: x.founder, since: x.since } : null; };
+const stub = ({ seat, free }: Standing) => { const x = holds(seat) && shownSeat(seat); return free && !(x && x.plan === 'front') ? { plan: 'front', name: free.name, seat: null, founder: false, since: free.since, five: true } : x ? { plan: x.plan, name: x.name, seat: x.seat, founder: x.founder, since: x.since } : null; };
 
 /** The other corner of the tale of the tape: whoever is looking. Only they get this. */
 export const corner = async (env: Env, v: Member) => ({

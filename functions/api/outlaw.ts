@@ -2,11 +2,12 @@
 // ?wall=1 is everybody's, newest first (&before= for the next part);
 // ?waiting=1 is the staff's list. POST { action }:
 //   draft  { …form }                 the AI writes a bio and a promo
-//   hang   { …form, bio, promo }     The Ref checks it, then it goes up
+//   hang   { …form, bio, promo, enter }  The Ref checks it, then it goes up; enter: the Opening Five
 //   remove                           deletes yours
 //   up     { id }                    staff
 //   down   { id, note }              staff
 import { fail, json, type Env } from '../_lib/env';
+import { enter, isOpen, leave, rowOf } from '../_lib/five';
 import { idOf, line, writer } from '../_lib/forum';
 import { allow, currentMember, now } from '../_lib/members';
 import { badName, draftsLeft, giveBack, mentions, mineOf, out, readForm, readStory, ROW, save, SITE_DRAFTS, DRAFTS, wasTakenDown, write, type Row } from '../_lib/outlaws';
@@ -34,17 +35,17 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       env.DB.prepare("SELECT COUNT(*) AS n FROM outlaws o JOIN members m ON m.id = o.member WHERE m.banned = 0 AND o.state = 'up'").first<{ n: number }>(),
     ]);
     const part = list.results.slice(0, WALL), last = part.at(-1);
-    return json({ ok: true, total: count?.n ?? 0, next: list.results.length > WALL && last ? `${last.hung}.${last.id}` : null, wall: part.map((o) => { const { id, name, style, face, why, by } = out(o); return { id, name, style, face, why, by }; }) });
+    return json({ ok: true, total: count?.n ?? 0, next: list.results.length > WALL && last ? `${last.hung}.${last.id}` : null, wall: part.map((o) => { const { home: _h, side: _s, bio: _b, promo: _p, hung: _u, ...card } = out(o); return card; }) });
   }
   if (q.has('id')) {
     const o = await one(env, idOf(q.get('id'))), mine = o && me?.id === o.member, staff = isMod(me);
     if (!o || (o.state !== 'up' && !mine && !(staff && o.state !== 'draft'))) return fail(404, 'No poster here');
     return json({ ok: true, outlaw: { ...out(o), ...(mine && { mine: true }), ...((mine || staff) && { state: o.state, note: o.note }), ...(outranks(me, o.role) && { manage: true }) } });
   }
-  if (!me) return json({ ok: true, signedIn: false, left: DRAFTS, mine: null });
-  const o = await mineOf(env, me.id);
+  if (!me) return json({ ok: true, signedIn: false, left: DRAFTS, mine: null, five: { open: isOpen(), entered: false } });
+  const [o, f] = await Promise.all([mineOf(env, me.id), rowOf(env, me.id)]);
   const { member: _, ...mine } = o ?? { member: '' };
-  return json({ ok: true, signedIn: true, left: await draftsLeft(env, me.id), mine: o ? mine : null });
+  return json({ ok: true, signedIn: true, left: await draftsLeft(env, me.id), mine: o ? mine : null, five: { open: isOpen() && me.role === 'member', entered: Boolean(f) } });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -69,7 +70,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   if (me.played_by) return fail(403, 'Characters can’t have an outlaw of their own');
-  if (action === 'remove') { await env.DB.prepare('DELETE FROM outlaws WHERE member = ?1').bind(me.id).run(); return json({ ok: true }); }
+  if (action === 'remove') { await leave(env, me.id); await env.DB.prepare('DELETE FROM outlaws WHERE member = ?1').bind(me.id).run(); return json({ ok: true }); }
   if (action !== 'draft' && action !== 'hang') return fail(422, 'Unknown action');
 
   if (me.muted_until > now()) return fail(403, 'The staff muted you for now. You can still read.');
@@ -103,6 +104,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (call.do === 'hide' && call.why !== 'a threat') return fail(422, `The Ref can’t allow that: ${call.why}`);
   const why = call.do !== 'ok' ? call.why : isMod(me) ? '' : await wasTakenDown(env, me.id) ? 'The staff took the last one down' : await isFirst(env, me) ? 'A new member’s first' : '';
   const state = why ? 'waiting' : 'up', saved = await save(env, me, form, story, state, why);
+  await enter(env, me, body.enter === true);
   if (why && mine?.state !== 'waiting') await buzz(env, 'an outlaw is waiting');
   return json({ ok: true, id: saved!.id, state });
 };

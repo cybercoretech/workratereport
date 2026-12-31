@@ -22,7 +22,7 @@
 .bb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 26px; } .bb-pair figure { display: grid; gap: 12px; justify-items: center; margin: 0; } .bb-pair canvas { display: block; width: 100%; height: auto; }
 .bb-words { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; font-size: 18px; line-height: 1.65; } .bb-words blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent); }
 .bb-by { margin: 24px 0 14px; } .bb-staff { display: grid; gap: 12px; justify-items: start; max-width: 560px; margin: 22px 0; padding: 14px 16px; border: 1px solid var(--line); background: var(--b-cat); } .bb-staff p { margin: 0; } .bb-staff label { width: 100%; }
-.bb-old { filter: sepia(.85) contrast(1.05); } .o-posters .bb-made a { display: inline; color: inherit; font-weight: 700; text-decoration: underline; } .bb-more { text-align: center; }
+.bb-old { filter: sepia(.85) contrast(1.05); } .o-posters .bb-made a { display: inline; color: inherit; font-weight: 700; text-decoration: underline; } .bb-enter { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--accent); background: var(--b-row-2); line-height: 1.5; } .bb-enter[hidden] { display: none; } .bb-enter input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); } .bb-more { text-align: center; }
 @media (max-width: 700px) { .bb-pair, .bb-words { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .bb { grid-template-columns: minmax(0, 1fr); } .bb-side { position: static; } }
 @media (max-width: 480px) { .bb-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bb-3 { grid-template-columns: 1fr; } }
