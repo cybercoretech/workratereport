@@ -33,5 +33,5 @@ test('the wall can be paused and works without scripts', () => {
 
 test('the promotions band names every current promotion', () => {
   const band = html.slice(html.indexOf('class="tron-band"')).split('</section>')[0];
-  for (const id of ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'mlw', 'hog', 'nwa']) assert.ok(band.includes(`href="/promotions/${id}/"`), id);
+  for (const id of ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'tna', 'mlw', 'hog', 'nwa']) assert.ok(band.includes(`href="/promotions/${id}/"`), id);
 });

@@ -11,7 +11,7 @@ title_match: "Submission match · Ken Shamrock as special referee"
 result: "Bret won when Austin passed out"
 summary: "The double turn that kicked open the Attitude Era."
 my_rating: null       # your rating: max 5, quarter steps, or dud
-meltzer_rating: null
+meltzer_rating: 5
 youtube: null         # official upload ID only
 where_to_watch: ["Peacock (WWE library)"]
 featured: false

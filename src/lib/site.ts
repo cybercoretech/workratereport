@@ -14,7 +14,7 @@ export const MAIL = { contact: 'contact@workratereport.com', support: 'support@w
 export const SUPPORT = 'https://buymeacoffee.com/cybercoretech';
 
 /** The promotions under CURRENT, in menu order (slugs in src/content/promotions). */
-export const CURRENT = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'mlw', 'hog', 'nwa'] as const;
+export const CURRENT = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'tna', 'mlw', 'hog', 'nwa'] as const;
 
 export async function currentPromotions() {
   const all = await getCollection('promotions');
@@ -79,7 +79,7 @@ export const SECTIONS = [
     ['/matches/promotion/', 'By promotion'], ['/matches/year/', 'By year'] ] },
   { href: '/current/', label: 'Current', sub: [
     ['/now/', 'What’s happening'], ['/now/#soon', 'Coming up'],
-    ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'],
+    ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'], ['/promotions/tna/', 'TNA'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
   { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/titles/', 'WRW titles and ranks'], ['/forum/rules/', 'House rules']] },
   { href: '/outlaw/', label: 'Outlaw Territory', sub: [['/outlaw/roster/', 'The roster'], ['/outlaw/wall/', 'The wall'], ...OTW.titles.map((t) => [`/outlaw/${t.slug}/`, t.name] as const)] },

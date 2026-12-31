@@ -11,6 +11,7 @@ title_match: "AEW World Championship"
 duration: "26:00"
 result: "Danielson won the title by submission"
 my_rating: null       # your rating: max 5, quarter steps, or dud
+meltzer_rating: 5.25
 youtube: "c68aQwkmzAI"
 video_note: "The full match, from AEW."
 picked_by:

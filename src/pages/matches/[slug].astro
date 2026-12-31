@@ -115,7 +115,7 @@ const event = m.event + (/\b(?:19|20)\d\d\b/.test(m.event) ? '' : ` ${m.date.get
             </tbody>
           </table>
         </Block>
-        <Block id="people" title="In this match"><ul class="m-list m-people">{faces.map((f) => <li><a href={`/wrestlers/${f.id}/`}>{f.photo ? <img src={f.photo.src} width={f.photo.width} height={f.photo.height} alt="" loading="lazy" /> : <i></i>}{f.name}</a></li>)}</ul></Block>
+        <Block id="people" title="In this match"><ul class="m-list m-people">{faces.map((f) => <li><a href={`/wrestlers/${f.id}/`}>{f.photo ? <img src={f.photo.src} width={f.photo.width} height={f.photo.height} alt="" loading="lazy" /> : <i></i>}{f.name}</a></li>)}{m.also.map((n) => <li><span><i></i>{n}</span></li>)}</ul></Block>
         {dna.length > 0 && <Block id="dna" title="Territory DNA"><ul class="m-list">{dna.map((d) => <li><a href={`/dna/${d.id}/`}>{d.data.title}</a></li>)}</ul></Block>}
         {m.verify.length > 0 && <Block id="verify" title="Being verified"><ul class="m-list">{m.verify.map((v) => <li>{v}</li>)}</ul></Block>}
       </aside>
