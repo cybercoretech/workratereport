@@ -229,3 +229,26 @@ test('the bot’s shows are on the page in date order, and the rules are written
   assert.deepEqual(dates, [...dates].sort());
   assert.ok(existsSync('docs/coming-up-bot.md'));
 });
+
+test('the phone alert waits for the new dates to be live, and opens Coming up', () => {
+  const flow = read('.github/workflows/update-shows.yml');
+  assert.ok(flow.indexOf('Wait for the live page') > flow.indexOf('name: Publish'), 'after publishing');
+  assert.ok(flow.indexOf('Wait for the live page') < flow.indexOf('Tell the owner’s phone'), 'before the alert');
+  assert.ok(flow.includes("'https://workratereport.com/now/#soon'"));
+});
+test('a name in all capitals is written the normal way, and other names are left alone', () => {
+  const soon = read('dist/now/index.html').split('id="soon"')[1].split('<!--/block-->')[0];
+  const { shows } = JSON.parse(read('src/data/shows-auto.json'));
+  if (shows.some((s) => s.name.startsWith('SHOTZI'))) {
+    assert.match(soon, /Shotzi Blackheart’s House of Horrors - Los Angeles/);
+    assert.match(soon, /The Globe Theatre/);
+  }
+  assert.match(soon, /UNO Lakefront Arena|WrestleMania 43/);
+  assert.doesNotMatch(soon, /SHOTZI/);
+});
+test('Coming up has its own place in the menus and a clear link on the main page', () => {
+  const home = read('dist/index.html');
+  const menu = home.split('id="menu-current"')[1].split('<!--/menu-->')[0], drawer = home.split('id="siteDrawer"')[1].split('</aside>')[0];
+  for (const part of [menu, drawer]) assert.match(part, /href="\/now\/#soon"/);
+  assert.match(home.split('<main')[1], /href="\/now\/#soon">All upcoming shows</);
+});
