@@ -23,6 +23,8 @@ export interface Env {
   STRIPE_WEBHOOK_SECRET?: string;
   /** "yes" lets everybody join with a live key. Until then only the owner can. */
   STRIPE_OPEN?: string;
+  /** Only in the tests: other dates for opening week. */
+  WEEK?: { opens: string; closes: string };
   /** The last day of the opening sale, like 2027-03-31 (Pacific time). Empty means no sale. */
   STRIPE_SALE?: string;
   /** Test-only stand-in for src/data/early.json. */

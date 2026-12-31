@@ -6,6 +6,7 @@ import { hasRole, isMod } from '../_lib/staff';
 import { AVATARS, FIRST_AVATAR, FRONT_AVATARS, allow, currentMember, now, publicMember, signedIn } from '../_lib/members';
 import { tidyAvatar } from '../_lib/five';
 import { frontRow } from '../_lib/membership';
+import { freeWeek } from '../_lib/week';
 import { limitsOf } from '../_lib/pictures';
 import { enforceProfile, judge } from '../_lib/ref';
 
@@ -27,7 +28,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const front = await frontRow(env, m);
   if (!front && await tidyAvatar(env, m)) m.avatar = FIRST_AVATAR;
   const { results: notices } = await env.DB.prepare('SELECT id, kind, text, created FROM member_notices WHERE member = ?1 AND seen IS NULL ORDER BY id LIMIT 10').bind(m.id).all();
-  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility, notices, media: await limitsOf(env, m), front, muted_until: m.muted_until > now() ? m.muted_until : 0, ...(hasRole(m) && { unlocked: isMod(m) }) }, ...sw });
+  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility, notices, media: await limitsOf(env, m), front, week: freeWeek(env), muted_until: m.muted_until > now() ? m.muted_until : 0, ...(hasRole(m) && { unlocked: isMod(m) }) }, ...sw });
 };
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {

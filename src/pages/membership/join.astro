@@ -2,11 +2,13 @@
 // The last look before Stripe: the seat, the price, and that it renews.
 import BoardPage from '../../components/BoardPage.astro';
 import Stub from '../../components/Stub.astro';
+import WEEK from '../../data/opening-week.json';
 import '../../styles/membership.css';
 ---
 <BoardPage title="Check your seat" h1={false} noindex section="/membership/" trail={[['Membership', '/membership/'], ['Check your seat']]} scripts={['membership.js']} description="Check your seat and its price before you pay on Stripe’s page.">
   <div data-membership="join">
     <p class="mb-test" data-test hidden>Test mode. Pay with card number 4242 4242 4242 4242, any future date and any code. No real money moves.</p>
+    <p class="mb-found" data-week hidden>Front Row’s extras are free for everybody through {WEEK.closesText}. If you’d rather join now, thank you. You’re charged today, not when the free week ends.</p>
     <div class="mb-pay"><div><h1>Check your seat</h1><p data-state role="status">Loading<noscript>: this page needs JavaScript</noscript></p>
       <form class="mb-join" data-form hidden>
         <fieldset><legend>Which seat?</legend><div data-options></div></fieldset>

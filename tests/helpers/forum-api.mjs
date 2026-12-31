@@ -55,6 +55,7 @@ beforeEach(() => {
       if (say instanceof Error) throw say;
       return { response: typeof say === 'string' ? `\n\n${say}` : say };
     } },
+    WEEK: { opens: '2000-01-01T00:00:00Z', closes: '2000-01-02T00:00:00Z' }, // opening week is over, whatever today is
     SESSION_SECRET: 'test-secret',
     PICTURES: { put: async (k, v) => { bucket.set(k, new Uint8Array(v)); }, get: async (k) => (bucket.has(k) ? { body: bucket.get(k) } : null), delete: async (k) => { for (const x of [k].flat()) bucket.delete(x); } },
     DB: { prepare: (sql) => new Statement(db, sql), batch: async (list) => { db.exec('BEGIN'); try { const r = list.map((s) => ({ results: s.rows() })); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } } },

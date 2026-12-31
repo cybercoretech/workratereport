@@ -1,5 +1,5 @@
 ---
-// The Grand Opening party, January 1, 2027. Hidden until public/js/opening.js says it is time.
+// The Grand Opening party, from New Year's Eve through January 7, 2027. Hidden until public/js/opening.js says it is time.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import '../styles/opening.css';
@@ -7,13 +7,15 @@ const v = createHash('sha256').update(readFileSync('public/js/opening.js')).dige
 ---
 <section class="go" data-opening data-pagefind-ignore aria-labelledby="go-title" hidden>
   <i class="go-beam" aria-hidden="true"></i><i class="go-beam" aria-hidden="true"></i><i class="go-beam" aria-hidden="true"></i><i class="go-beam" aria-hidden="true"></i>
-  <p class="go-day">New Year’s Day, 2027</p>
+  <p class="go-day" data-opening-day>New Year’s Day, 2027</p>
   <h2 id="go-title">Grand Opening</h2>
   <p>The Workrate Report is open. Come in, look around, and tell us about the first match you remember.</p>
-  <p><b>Win a Front Row seat.</b> Make your own outlaw and tell us how you got blackballed. Darkstar picks the five best stories, and each one gets three months free. <a href="/outlaw/opening-five/">How it works</a></p>
+  <p><b>Front Row is free through January 7.</b> Sign in and pick from the six extra avatars and two extra banners. No card, and it ends by itself.</p>
+  <p><b>Win three more months of it.</b> From January 1, make your own outlaw and tell us how you got blackballed. Darkstar picks the five best stories, and each one keeps Front Row for three months. <a href="/outlaw/opening-five/">How it works</a></p>
   <div class="go-btns">
     <button type="button" data-opening-pyro>Set off the pyro</button>
     <button type="button" data-opening-bell>Ring the bell</button>
+    <a href="/account/">Get your free week</a>
     <a href="/forum/">Join the forum</a>
   </div>
 </section>

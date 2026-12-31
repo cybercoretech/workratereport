@@ -1,11 +1,18 @@
-/* The Grand Opening: New Year's Day 2027, midnight to midnight Pacific, main page only.
+/* The Grand Opening: New Year's Eve 2026 through January 7, 2027, Pacific time, main page only.
+ * Counts down to midnight, then sets off the pyro for everybody who's there.
  * Shows the party on time and takes it down again by itself. ?party=1 shows it early.
  * The pyro follows the "Pyro effects" switch and reduced motion; the bell only rings on a press.
  */
 (() => {
-  const START = Date.parse('2027-01-01T00:00:00-08:00'), END = Date.parse('2027-01-02T00:00:00-08:00');
+  const START = Date.parse('2026-12-31T00:00:00-08:00'), MIDNIGHT = Date.parse('2027-01-01T00:00:00-08:00'), END = Date.parse('2027-01-08T00:00:00-08:00');
   const isParty = (t) => t >= START && t < END;
-  globalThis.WROpening = { isParty };
+  const two = (n) => String(n).padStart(2, '0');
+  function dayLine(t) {
+    if (t >= MIDNIGHT) return t < MIDNIGHT + 864e5 ? 'New Year’s Day, 2027' : 'Opening week';
+    const s = Math.ceil((MIDNIGHT - t) / 1000);
+    return `New Year’s Eve. 2027 starts in ${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+  }
+  globalThis.WROpening = { isParty, dayLine };
   if (typeof document === 'undefined') return;
   const box = document.querySelector('[data-opening]');
   if (!box) return;
@@ -61,10 +68,13 @@
   pyro.addEventListener('click', show);
   box.querySelector('[data-opening-bell]').addEventListener('click', () => window.WRBell?.(true));
 
-  let first = true;
+  const day = box.querySelector('[data-opening-day]');
+  let first = true, before = Date.now() < MIDNIGHT;
   function check() {
     const now = early || isParty(Date.now());
     pyro.hidden = !on();
+    day.textContent = dayLine(Date.now());
+    if (before && Date.now() >= MIDNIGHT) { before = false; if (now) show(); }
     if (now === !box.hidden) return;
     box.hidden = !now;
     if (!now || !first) return;
@@ -74,5 +84,5 @@
     if (!seen || early) setTimeout(show, 700);
   }
   check();
-  setInterval(check, 5000);
+  setInterval(check, 1000);
 })();

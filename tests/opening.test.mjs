@@ -1,4 +1,4 @@
-// The Grand Opening party: New Year's Day 2027, 24 hours Pacific time, main page only.
+// The Grand Opening party: New Year's Eve 2026 through January 7, 2027, Pacific time, main page only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -8,13 +8,13 @@ const code = () => readFileSync('public/js/opening.js', 'utf8');
 const party = () => { const c = vm.createContext({}); vm.runInContext(code(), c); return c.WROpening; };
 const css = () => readFileSync('src/styles/opening.css', 'utf8');
 
-test('the party runs from midnight to midnight Pacific on January 1, then stops by itself', () => {
+test('the party runs from New Year’s Eve through January 7, Pacific time, then stops by itself', () => {
   const { isParty } = party();
   const at = (s) => isParty(Date.parse(s));
-  assert.equal(at('2026-12-31T23:59:59-08:00'), false);
-  assert.equal(at('2027-01-01T00:00:00-08:00'), true);
-  assert.equal(at('2027-01-01T23:59:59-08:00'), true);
-  assert.equal(at('2027-01-02T00:00:00-08:00'), false);
+  assert.equal(at('2026-12-30T23:59:59-08:00'), false);
+  assert.equal(at('2026-12-31T00:00:00-08:00'), true);
+  assert.equal(at('2027-01-07T23:59:59-08:00'), true);
+  assert.equal(at('2027-01-08T00:00:00-08:00'), false);
 });
 
 test('the main page has the party, hidden until it is time', () => {

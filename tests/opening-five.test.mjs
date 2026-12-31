@@ -47,7 +47,8 @@ test('a winner gets Front Row for three months, is told, and it’s written down
 test('it ends by itself, and a Front Row avatar goes back to the emblem', async () => {
   await win(); db.prepare("UPDATE members SET avatar = 'preset:punk' WHERE id IN ('id-ann', 'id-bob')").run(); assert.equal((await me('ann')).avatar, 'preset:punk');
   at(row().until * 1000 + 1000); const m = await me('ann'); assert.equal(m.front, false); assert.equal(m.avatar, 'preset:emblem'); assert.equal((await call('ann', 'membership', 'GET')).free, null);
-  assert.equal((await me('bob')).avatar, 'preset:punk', 'nobody else’s picture is touched');
+  db.prepare("INSERT INTO memberships (member, live, customer, subscription, plan, per, amount, status, until, ending, checked) VALUES ('id-bob', 0, 'c', 's', 'front', 'month', 500, 'active', 9999999999, 0, 1)").run();
+  assert.equal((await me('bob')).avatar, 'preset:punk', 'a paid seat keeps its picture');
 });
 test('five seats, one each, for people whose poster is up', async () => {
   at(OPENS); for (const n of [1, 2, 3, 4, 5, 6]) { join(`w${n}`); await hang(`w${n}`); db.prepare("UPDATE outlaws SET state = 'up' WHERE member = ?").run(`id-w${n}`); }
