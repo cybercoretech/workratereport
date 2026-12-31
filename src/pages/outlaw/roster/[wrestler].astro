@@ -10,7 +10,7 @@ const face = (slug: string) => ({ src: `/outlaw/roster/${slug}.webp`, alt: '', w
 <BoardPage title={p.name} seo={`${p.name}, Outlaw Territory Wrestling`} h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The roster', '/outlaw/roster/'], [p.name]]}
   description={`Wanted: ${p.name} of Outlaw Territory Wrestling, our own made-up league. Blackballed by The Office: ${p.why}`}>
   <article class="o-poster"><p class="o-wanted">Wanted</p><img src={`/outlaw/roster/${p.slug}.webp`} alt={`${p.name} as a clay figure`} width="640" height="640" decoding="async" />
-    <h1>{p.name}</h1><p class="o-role">{p.role}</p><p class="o-quip">{p.line}</p><p class="o-why"><b>Blackballed:</b> {p.why}</p></article>
+    <h1>{p.name}</h1><p class="o-role">{p.tag ?? p.role}</p><p class="o-quip">{p.line}</p><p class="o-why"><b>Blackballed:</b> {p.why}</p></article>
   <p class="o-soon"><b>The league hasn’t opened yet.</b> {p.name}, The Office and Outlaw Territory are made up by The Workrate Report.</p>
   <section aria-labelledby="group"><h2 id="group">{g.name}</h2><p>{g.note}</p>
     <ul class="o-faces">{g.people.filter((x) => x !== p).map((x) => <li><a href={`/outlaw/roster/${x.slug}/`}><img {...face(x.slug)} /><b>{x.name}</b></a></li>)}</ul></section>

@@ -1,0 +1,65 @@
+{
+  "season": 1,
+  "starts": null,
+  "weeks": 6,
+  "cap": 1500,
+  "spots": 4,
+  "lengths": [
+    2,
+    4,
+    6
+  ],
+  "opensHoursBefore": 54,
+  "face": "ace-sterling",
+  "wants": {
+    "money": [
+      "Cash up front",
+      "The signing bonus counts double."
+    ],
+    "security": [
+      "A steady job",
+      "Every week on the deal makes your offer look 5% better."
+    ],
+    "friends": [
+      "Their own people",
+      "Your offer looks 15% better for each of their group already in your stable."
+    ],
+    "spotlight": [
+      "The spotlight",
+      "Your offer looks 15% worse for each wrestler you’ve already signed."
+    ],
+    "clean": [
+      "Good company",
+      "Won’t sign with a rule breaker, whatever you pay."
+    ]
+  },
+  "talent": [
+    { "slug": "ace-sterling", "asks": 900, "wants": "clean" },
+    { "slug": "jade-phoenix", "asks": 550, "wants": "security" },
+    { "slug": "ava-storm", "asks": 550, "wants": "spotlight" },
+    { "slug": "stone-hayes", "asks": 600, "wants": "friends" },
+    { "slug": "lucky-malone", "asks": 500, "wants": "money" },
+    { "slug": "solomon-graves", "asks": 500, "wants": "friends" },
+    { "slug": "sterling-vance", "asks": 500, "wants": "money" },
+    { "slug": "vivienne-black", "asks": 500, "wants": "spotlight" },
+    { "slug": "dominic-cross", "asks": 450, "wants": "spotlight" },
+    { "slug": "ragin-red-stevens", "asks": 450, "wants": "friends" },
+    { "slug": "blackout", "asks": 450, "wants": "friends" },
+    { "slug": "tartarus", "asks": 450, "wants": "money" },
+    { "slug": "colt-rivers", "asks": 400, "wants": "clean" },
+    { "slug": "tessa-morgan", "asks": 400, "wants": "clean" },
+    { "slug": "roxie-reign", "asks": 400, "wants": "spotlight" },
+    { "slug": "hank-maddox", "asks": 350, "wants": "security" },
+    { "slug": "trixie-vandal", "asks": 350, "wants": "friends" },
+    { "slug": "victor-sly", "asks": 350, "wants": "money" },
+    { "slug": "jason-ellingson", "asks": 350, "wants": "money" },
+    { "slug": "jaxon-steele-davenport", "asks": 350, "wants": "spotlight" },
+    { "slug": "zane-carter", "asks": 300, "wants": "spotlight" },
+    { "slug": "preston-vale", "asks": 300, "wants": "money" },
+    { "slug": "evan-edwards", "asks": 300, "wants": "security" },
+    { "slug": "thad-worthington", "asks": 300, "wants": "money" },
+    { "slug": "jett-black", "asks": 250, "wants": "friends" },
+    { "slug": "riley-hart", "asks": 250, "wants": "security" },
+    { "slug": "miles-maverick", "asks": 150, "wants": "security" }
+  ]
+}
