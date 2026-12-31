@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "news": [
   {
    "id": "cena-femi-raw",
-   "date": "2026-12-25",
+   "date": "2026-12-30",
    "promotion": "wwe",
    "who": "john-cena",
    "faces": [
     "john-cena",
     "oba-femi"
    ],
-   "headline": "John Cena and Oba Femi are coming back to Raw",
-   "text": "WWE says both will be on the January 11 Raw in Chicago. Cena has a special announcement, and WWE isn’t saying what it is.",
+   "headline": "Cena, Femi and a ladder match: Raw loads up for January 11",
+   "text": "Cena has a special announcement in Chicago, Femi faces Big Cass, and Seth Rollins meets Jacob Fatu. There’s a ladder match too.",
    "sources": [
     {
      "name": "wwe.com",
@@ -19,14 +19,14 @@
     },
     {
      "name": "Wrestling Headlines",
-     "url": "https://wrestlingheadlines.com/oba-femis-wwe-return-date-announced-john-cena-set-for-special-announcement-on-raw/"
+     "url": "https://wrestlingheadlines.com/wwe-releases-breaking-news-announcement-for-stacked-wwe-raw-on-january-11-in-chicago/"
     }
    ],
    "story": [
-    "Two big names are on their way back to Raw. WWE used Christmas Day to announce that John Cena and Oba Femi will both be on the January 11 show at the United Center in Chicago.",
-    "Cena’s last match was in December 2025. WWE says he has a special announcement and footage nobody has seen before. It hasn’t said what either one is about.",
-    "For Femi, it’s a return after some time away from TV. WWE hasn’t named an opponent for him.",
-    "The same Raw has the ladder match for the vacant Women’s Intercontinental title. It starts at 8 p.m. Eastern on Netflix."
+    "WWE keeps adding to the January 11 Raw at the United Center in Chicago. John Cena and Oba Femi were announced on Christmas Day, and three more matches have joined them since.",
+    "Femi now has an opponent for the first match back: Big Cass. Seth Rollins faces Jacob Fatu, who came back on December 28 and left Rollins in the Tongan Death Grip as Raw went off the air. Chad Gable defends the Intercontinental title against Ethan Page.",
+    "The vacant Women’s Intercontinental title is up in a six-woman ladder match with Lyra Valkyria, Lola Vice, Sol Ruca, Raquel Rodriguez, Jaida Parker and Kelani Jordan.",
+    "Then there’s Cena, whose last match was in December 2025. WWE says it’s a special announcement and hasn’t said what it’s about. Raw starts at 8 p.m. Eastern on Netflix."
    ],
    "links": [
     [
@@ -45,6 +45,122 @@
      "/promotions/wwe/",
      "WWE"
     ]
+   ]
+  },
+  {
+   "id": "946-tag-titles",
+   "date": "2026-12-28",
+   "promotion": "wwe",
+   "who": "carmelo-hayes",
+   "headline": "The 946 win the World Tag Team titles",
+   "teaser": "New World Tag Team Champions (spoiler)",
+   "text": "Carmelo Hayes and Cruz Montana beat Penta and Je’Von Evans to open the last Raw of 2026.",
+   "story": [
+    "The last Raw of 2026 opened with a title change. Carmelo Hayes and Cruz Montana of The 946 beat Penta and Je’Von Evans for the World Tag Team titles on December 28 in Tampa, Florida.",
+    "Jaida Parker made the difference. While Parker had the referee’s attention, Montana hit Evans with Spin the Block and got the pin.",
+    "Penta and Evans had been champions since Crown Jewel on November 7, a run of 51 days.",
+    "The 946 didn’t get to enjoy it for long. They met Solo Sikoa and The Usos in the main event, which ended in a disqualification win for The Bloodline. Then Jacob Fatu came back, cleared out The 946 and put Seth Rollins in the Tongan Death Grip as the show ended."
+   ],
+   "links": [
+    [
+     "/wrestlers/carmelo-hayes/",
+     "Carmelo Hayes"
+    ],
+    [
+     "/wrestlers/penta/",
+     "Penta"
+    ],
+    [
+     "/wrestlers/jevon-evans/",
+     "Je’Von Evans"
+    ],
+    [
+     "/titles/world-tag-wwe/",
+     "World Tag Team title history"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "wwe.com",
+     "url": "https://www.wwe.com/shows/raw/2026-12-28"
+    },
+    {
+     "name": "Yahoo Sports",
+     "url": "https://sports.yahoo.com/wrestling/articles/wwe-raw-results-946-win-110718448.html"
+    }
+   ]
+  },
+  {
+   "id": "dream-queendom-2026",
+   "date": "2026-12-29",
+   "promotion": "stardom",
+   "headline": "Rina and Hazuki win STARDOM’s top titles",
+   "teaser": "STARDOM has new champions (spoiler)",
+   "text": "Three titles changed hands at Dream Queendom in Tokyo. Rina took the red belt one day after turning 20.",
+   "story": [
+    "STARDOM closed its year with three new champions. Dream Queendom drew 6,673 people to Ryogoku Kokugikan in Tokyo on December 29.",
+    "In the main event, Rina beat Suzu Suzuki in just under 25 minutes for the World of STARDOM title, the one fans call the red belt. Rina had turned 20 the day before and earned the match by winning this year’s 5 Star Grand Prix. It would have been Suzuki’s fifth defense.",
+    "Hazuki beat Hanan for the Wonder of STARDOM title, the white belt. It’s Hazuki’s first time holding it, ten years after an earlier try against Kairi.",
+    "Ema Maishima took the High Speed title from Yuna Mizumori. AZM and Miyu Amasaki kept the Goddesses of STARDOM tag titles.",
+    "STARDOM is back on January 3 at Yokohama Budokan, where Natsupoi wrestles for the last time."
+   ],
+   "links": [
+    [
+     "/now/kairi-stardom/",
+     "Kairi Sane returns to STARDOM"
+    ],
+    [
+     "/now/#soon",
+     "Every upcoming show"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "wwr-stardom.com (in Japanese)",
+     "url": "https://wwr-stardom.com/event/20261229_ryogoku/"
+    },
+    {
+     "name": "POST Wrestling",
+     "url": "https://www.postwrestling.com/2026/12/29/stardom-dream-queendom-results-rina-wins-red-belt-hazuki-wins-white-belt/"
+    }
+   ]
+  },
+  {
+   "id": "tna-25-years",
+   "date": "2026-12-29",
+   "promotion": "tna",
+   "headline": "TNA takes its 25th year on the road, with a stop at the old ECW Arena",
+   "text": "Victory Road is March 18 in Reading, Pennsylvania. Two nights at Philadelphia’s 2300 Arena follow.",
+   "story": [
+    "TNA has filled in the first part of its “Celebrating 25 Years” tour. The company ran its first show in 2002.",
+    "It starts in Texas. Genesis is Thursday, February 4 at the Curtis Culwell Center in Garland, and iMPACT! tapes in San Antonio on February 6 and 7.",
+    "Pennsylvania is next. The 20th Victory Road airs live on AMC from Santander Arena in Reading on Thursday, March 18.",
+    "Then it’s two nights of iMPACT! at the 2300 Arena in Philadelphia, March 20 and 21. If you watched wrestling in the ’90s you know that building as the ECW Arena.",
+    "Tickets for the Pennsylvania shows go on sale Friday, January 8 at 10 a.m. Eastern."
+   ],
+   "links": [
+    [
+     "/promotions/tna/",
+     "TNA"
+    ],
+    [
+     "/promotions/ecw/",
+     "ECW"
+    ],
+    [
+     "/now/#soon",
+     "Every upcoming show"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "tnawrestling.com: Pennsylvania",
+     "url": "https://tnawrestling.com/news/tna-wrestling-brings-three-live-events-to-pennsylvania-including-victory-road-airing-live-on-amc"
+    },
+    {
+     "name": "tnawrestling.com: Texas",
+     "url": "https://tnawrestling.com/news/tna-wrestling-kicks-off-its-celebrating-25-years-tour-with-major-live-events-in-dallas-san-antonio"
+    }
    ]
   },
   {
@@ -260,6 +376,160 @@
    ]
   },
   {
+   "id": "gleat-closing",
+   "date": "2026-12-23",
+   "promotion": "indies",
+   "headline": "Japan’s GLEAT will stop running shows in February",
+   "text": "The company’s president says it closes at the end of February 2027, after about six years.",
+   "story": [
+    "GLEAT is coming to an end. President Hiroyuki Suzuki announced on December 23 that the Japanese company will stop operating at the end of February 2027.",
+    "Suzuki said the parent company, Lidet Entertainment, needs to focus on its advertising business, and that GLEAT hadn’t reached the point where it could stand on its own.",
+    "GLEAT had something different to offer. Along with regular pro wrestling, it ran shoot-style matches, with former MMA fighter Kiyoshi Tamura helping to run the company.",
+    "Minoru Tanaka, Soma Watanabe and Hayato Tamura leave when their contracts end on December 31. The rest of the roster will decide their own next steps."
+   ],
+   "links": [
+    [
+     "/promotions/indies/",
+     "The independents"
+    ],
+    [
+     "/now/",
+     "More news"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "POST Wrestling",
+     "url": "https://www.postwrestling.com/2026/12/23/gleat-suspending-operations-in-february-2027-multiple-wrestlers-leaving-at-end-of-year/"
+    },
+    {
+     "name": "F4W",
+     "url": "https://www.f4wonline.com/news/other-wrestling/japanese-wrestling-promotion-gleat-shutting-down-after-six-years/"
+    }
+   ]
+  },
+  {
+   "id": "ospreay-wrestle-kingdom",
+   "date": "2026-12-22",
+   "promotion": "njpw",
+   "who": "will-ospreay",
+   "headline": "Will Ospreay is out of Wrestle Kingdom, and HENARE steps in",
+   "text": "New Japan says Ospreay hasn’t been medically cleared. HENARE faces Callum Newman at the Tokyo Dome instead.",
+   "story": [
+    "Will Ospreay won’t make it to the Tokyo Dome. New Japan announced on December 22 that Ospreay hasn’t been medically cleared for Wrestle Kingdom 21 on January 4.",
+    "Ospreay suffered a concussion at AEW Full Gear on November 14 and gave up the AEW World title because of it. That’s the title MJF won in the ladder match at Worlds End.",
+    "HENARE takes the spot against Callum Newman. It’s HENARE’s first singles match at the Tokyo Dome. Ospreay apologized to fans, said everything had been tried, and asked them to get behind HENARE.",
+    "The rest of the big matches are still on, with Yota Tsuji defending the IWGP Heavyweight title against Kenny Omega on top. Our Pick’em already has the new match, and it closes when the show starts: 11:30 p.m. Pacific on Sunday, January 3."
+   ],
+   "links": [
+    [
+     "/wrestlers/will-ospreay/",
+     "Will Ospreay"
+    ],
+    [
+     "/pickem/",
+     "Make your picks"
+    ],
+    [
+     "/promotions/njpw/",
+     "New Japan"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "allelitewrestling.com",
+     "url": "https://www.allelitewrestling.com/news/watch-njpw-wrestle-kingdom-21-live-on-myaew"
+    },
+    {
+     "name": "Fightful",
+     "url": "https://www.fightful.com/wrestling-news/henare-replacing-will-ospreay-in-match-against-callum-newman-at-njpw-wrestle-kingdom-21"
+    }
+   ]
+  },
+  {
+   "id": "ali-aew",
+   "date": "2026-12-23",
+   "promotion": "aew",
+   "headline": "Mustafa Ali signs with AEW",
+   "text": "Ali was FTR’s mystery partner on Dynamite: Holiday Bash in Chicago, and AEW confirmed the signing that night.",
+   "sources": [
+    {
+     "name": "allelitewrestling.com",
+     "url": "https://www.allelitewrestling.com/news/mustafa-ali-is-all-elite-top-guy-enterprises"
+    },
+    {
+     "name": "POST Wrestling",
+     "url": "https://www.postwrestling.com/2026/12/23/mustafa-ali-makes-aew-debut-on-dynamite-signs-with-company/"
+    }
+   ],
+   "story": [
+    "Mustafa Ali is in AEW. He walked out as FTR’s mystery partner on Dynamite: Holiday Bash, December 23, at Wintrust Arena in Chicago.",
+    "Stokely Hathaway made the introduction and brought Ali into his group, Top Guy Enterprises, next to Dax Harwood and Cash Wheeler of FTR and the Kasper Brothers.",
+    "The three of them beat “Speedball” Mike Bailey, Místico and Máscara Dorada. FTR hit the Shatter Machine on Dorada, and Ali finished it with a 450 splash.",
+    "Tony Khan then made it official online, writing that Ali “is ALL ELITE!” Ali had left TNA earlier in the year. AEW hasn’t said how long the deal runs or what’s next for him."
+   ],
+   "links": [
+    [
+     "/wrestlers/dax-harwood/",
+     "Dax Harwood"
+    ],
+    [
+     "/wrestlers/cash-wheeler/",
+     "Cash Wheeler"
+    ],
+    [
+     "/wrestlers/mistico/",
+     "Místico"
+    ],
+    [
+     "/promotions/aew/",
+     "AEW"
+    ]
+   ]
+  },
+  {
+   "id": "womens-ic-vacant",
+   "date": "2026-12-21",
+   "promotion": "wwe",
+   "who": "iyo-sky",
+   "headline": "Women’s Intercontinental title is vacant",
+   "text": "WWE took the title off IYO SKY, who will be away for a while. A ladder match on the January 11 Raw will crown a new champion.",
+   "sources": [
+    {
+     "name": "wwe.com",
+     "url": "https://www.wwe.com/shows/raw/2026-12-21"
+    },
+    {
+     "name": "Yahoo Sports",
+     "url": "https://sports.yahoo.com/wrestling/articles/iyo-sky-stripped-women-intercontinental-011528987.html"
+    },
+    {
+     "name": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/wwe-releases-breaking-news-announcement-for-stacked-wwe-raw-on-january-11-in-chicago/"
+    }
+   ],
+   "story": [
+    "The Women’s Intercontinental title has no champion. On the December 21 Raw, General Manager Adam Pearce said IYO SKY had been stripped of it.",
+    "In the story on TV, SKY was found unconscious in the WWE Performance Center parking lot after the December 15 NXT. WWE hasn’t said who did it. Pearce said he talked with SKY and WWE’s medical staff before making the call.",
+    "A ladder match on the January 11 Raw will crown the next champion. Six women are in it: Lyra Valkyria, Lola Vice, Sol Ruca, Raquel Rodriguez, Jaida Parker and Kelani Jordan.",
+    "WWE hasn’t given a date for SKY’s return."
+   ],
+   "links": [
+    [
+     "/wrestlers/iyo-sky/",
+     "IYO SKY"
+    ],
+    [
+     "/titles/womens-ic/",
+     "Title history"
+    ],
+    [
+     "/promotions/wwe/",
+     "WWE"
+    ]
+   ]
+  },
+  {
    "id": "chelsea-green-surgery",
    "date": "2026-12-24",
    "promotion": "wwe",
@@ -327,85 +597,6 @@
     [
      "/promotions/tna/",
      "TNA"
-    ]
-   ]
-  },
-  {
-   "id": "ali-aew",
-   "date": "2026-12-23",
-   "promotion": "aew",
-   "headline": "Mustafa Ali signs with AEW",
-   "text": "Ali was FTR’s mystery partner on Dynamite: Holiday Bash in Chicago, and AEW confirmed the signing that night.",
-   "sources": [
-    {
-     "name": "allelitewrestling.com",
-     "url": "https://www.allelitewrestling.com/news/mustafa-ali-is-all-elite-top-guy-enterprises"
-    },
-    {
-     "name": "POST Wrestling",
-     "url": "https://www.postwrestling.com/2026/12/23/mustafa-ali-makes-aew-debut-on-dynamite-signs-with-company/"
-    }
-   ],
-   "story": [
-    "Mustafa Ali is in AEW. He walked out as FTR’s mystery partner on Dynamite: Holiday Bash, December 23, at Wintrust Arena in Chicago.",
-    "Stokely Hathaway made the introduction and brought Ali into his group, Top Guy Enterprises, next to Dax Harwood and Cash Wheeler of FTR and the Kasper Brothers.",
-    "The three of them beat “Speedball” Mike Bailey, Místico and Máscara Dorada. FTR hit the Shatter Machine on Dorada, and Ali finished it with a 450 splash.",
-    "Tony Khan then made it official online, writing that Ali “is ALL ELITE!” Ali had left TNA earlier in the year. AEW hasn’t said how long the deal runs or what’s next for him."
-   ],
-   "links": [
-    [
-     "/wrestlers/dax-harwood/",
-     "Dax Harwood"
-    ],
-    [
-     "/wrestlers/cash-wheeler/",
-     "Cash Wheeler"
-    ],
-    [
-     "/wrestlers/mistico/",
-     "Místico"
-    ],
-    [
-     "/promotions/aew/",
-     "AEW"
-    ]
-   ]
-  },
-  {
-   "id": "womens-ic-vacant",
-   "date": "2026-12-21",
-   "promotion": "wwe",
-   "who": "iyo-sky",
-   "headline": "Women’s Intercontinental title is vacant",
-   "text": "WWE took the title off IYO SKY, who will be away for a while. A ladder match on the January 11 Raw will crown a new champion.",
-   "sources": [
-    {
-     "name": "wwe.com",
-     "url": "https://www.wwe.com/shows/raw/2026-12-21"
-    },
-    {
-     "name": "Yahoo Sports",
-     "url": "https://sports.yahoo.com/wrestling/articles/iyo-sky-stripped-women-intercontinental-011528987.html"
-    }
-   ],
-   "story": [
-    "The Women’s Intercontinental title has no champion. On the December 21 Raw, General Manager Adam Pearce said IYO SKY had been stripped of it.",
-    "In the story on TV, SKY was found unconscious in the WWE Performance Center parking lot after the December 15 NXT. WWE hasn’t said who did it. Pearce said he talked with SKY and WWE’s medical staff before making the call.",
-    "A ladder match on the January 11 Raw will crown the next champion. Lyra Valkyria and Lola Vice both argued their case to Pearce. He said both could be in it, but neither spot is official yet.",
-    "WWE hasn’t given a date for SKY’s return."
-   ],
-   "links": [
-    [
-     "/wrestlers/iyo-sky/",
-     "IYO SKY"
-    ],
-    [
-     "/titles/womens-ic/",
-     "Title history"
-    ],
-    [
-     "/promotions/wwe/",
-     "WWE"
     ]
    ]
   },
@@ -497,7 +688,7 @@
    "promotion": "aew",
    "name": "Dynamite: New Year’s Smash",
    "place": "Gateway Arena, Atlanta, 3:45 p.m. ET",
-   "main": "AEW World title: MJF vs. Konosuke Takeshita. Also Ilja Dragunov vs. Brody King and Darby Allin vs. Kyle Fletcher",
+   "main": "AEW World title: MJF vs. Konosuke Takeshita. Also Ilja Dragunov vs. Brody King, Darby Allin vs. Kyle Fletcher and Queen Aminata vs. Megan Bayne, all for titles",
    "source": "https://www.allelitewrestling.com/news/aew-collision-holiday-bash-results-december-26-2026"
   },
   {
@@ -515,7 +706,8 @@
    "promotion": "aaa",
    "name": "Guerra de Titanes",
    "place": "Arena GNP Seguros, Acapulco, Mexico",
-   "source": "https://www.wwe.com/event/aaa-lucha-libre-worldwide-6"
+   "source": "https://www.wwe.com/event/aaa-lucha-libre-worldwide-6",
+   "main": "Rey Fénix vs. Jack Cartwheel for the Cruiserweight title, and the Wagner Brothers defend the tag titles"
   },
   {
    "id": "new-year-dream-2027",
@@ -543,6 +735,15 @@
    "source": "https://wrestlekingdom.njpw.co.jp/en/"
   },
   {
+   "id": "raw-jan-4",
+   "date": "2027-01-04",
+   "promotion": "wwe",
+   "name": "Raw",
+   "place": "Frost Bank Center, San Antonio",
+   "main": "Women’s World title: Liv Morgan vs. Bayley. Also Rey Mysterio’s last time in San Antonio",
+   "source": "https://www.wwe.com/event/monday-night-raw-91"
+  },
+  {
    "id": "new-year-dash-2027",
    "date": "2027-01-05",
    "promotion": "njpw",
@@ -556,7 +757,7 @@
    "promotion": "wwe",
    "name": "Raw",
    "place": "United Center, Chicago",
-   "main": "John Cena, Oba Femi and the Women’s Intercontinental ladder match",
+   "main": "John Cena, Oba Femi vs. Big Cass, Seth Rollins vs. Jacob Fatu and the Women’s Intercontinental ladder match",
    "source": "https://www.wwe.com/shows/raw"
   },
   {
@@ -594,6 +795,15 @@
    "big": true,
    "intro": "Two 30-person Rumbles. Each winner gets a title match at WrestleMania 43.",
    "source": "https://www.wwe.com/shows/royalrumble"
+  },
+  {
+   "id": "impact-san-antonio-2027",
+   "date": "2027-02-06",
+   "ends": "2027-02-07",
+   "promotion": "tna",
+   "name": "iMPACT! tapings",
+   "place": "San Antonio, Texas, February 6 and 7",
+   "source": "https://tnawrestling.com/news/tna-wrestling-kicks-off-its-celebrating-25-years-tour-with-major-live-events-in-dallas-san-antonio"
   },
   {
    "id": "dynasty-2027",
@@ -658,6 +868,33 @@
    "source": "https://www.nationalwrestlingalliance.com/post/nwa-returns-to-tampa-fl-for-nwa-powerrr-live-february-27th-2027"
   },
   {
+   "id": "victory-road-2027",
+   "date": "2027-03-18",
+   "promotion": "tna",
+   "name": "Victory Road",
+   "place": "Santander Arena, Reading, Pennsylvania",
+   "watch": "AMC",
+   "source": "https://tnawrestling.com/news/tna-wrestling-brings-three-live-events-to-pennsylvania-including-victory-road-airing-live-on-amc"
+  },
+  {
+   "id": "impact-philadelphia-2027",
+   "date": "2027-03-20",
+   "ends": "2027-03-21",
+   "promotion": "tna",
+   "name": "iMPACT! in Philadelphia",
+   "place": "2300 Arena, the old ECW Arena, March 20 and 21",
+   "source": "https://tnawrestling.com/news/tna-wrestling-brings-three-live-events-to-pennsylvania-including-victory-road-airing-live-on-amc"
+  },
+  {
+   "id": "mlw-greensboro-2027",
+   "date": "2027-03-27",
+   "promotion": "mlw",
+   "name": "MLW in Greensboro",
+   "place": "Special Events Center, Greensboro, North Carolina",
+   "main": "MLW’s first show in Greensboro",
+   "source": "https://mlw.com/2026/12/29/mlw-makes-greensboro-debut-saturday-march-27/"
+  },
+  {
    "id": "the-collective-2027",
    "date": "2027-04-08",
    "ends": "2027-04-10",
@@ -714,6 +951,48 @@
   }
  ],
  "results": [
+  {
+   "id": "nxt-2026-12-29",
+   "date": "2026-12-29",
+   "promotion": "nxt",
+   "name": "NXT",
+   "place": "The last NXT of 2026",
+   "lines": [
+    "Myles Borne beat Tony D’Angelo in a Last Man Standing match.",
+    "Noam Dar and Romeo Moreno kept the NXT Tag Team titles against The Vanity Project.",
+    "Kali Armstrong beat Zaria.",
+    "BirthRight beat Sean Legacy and Dorian Van Dux."
+   ],
+   "source": "https://www.wwe.com/shows/wwenxt/2026-12-29"
+  },
+  {
+   "id": "dream-queendom-2026-results",
+   "date": "2026-12-29",
+   "promotion": "stardom",
+   "name": "Dream Queendom",
+   "place": "Ryogoku Kokugikan, Tokyo",
+   "lines": [
+    "Rina beat Suzu Suzuki to win the World of STARDOM title.",
+    "Hazuki beat Hanan to win the Wonder of STARDOM title.",
+    "Ema Maishima beat Yuna Mizumori to win the High Speed title.",
+    "AZM and Miyu Amasaki kept the Goddesses of STARDOM titles."
+   ],
+   "source": "https://wwr-stardom.com/event/20261229_ryogoku/"
+  },
+  {
+   "id": "raw-2026-12-28",
+   "date": "2026-12-28",
+   "promotion": "wwe",
+   "name": "Raw",
+   "place": "Tampa, Florida",
+   "lines": [
+    "Carmelo Hayes and Cruz Montana beat Penta and Je’Von Evans to win the World Tag Team titles.",
+    "Sol Ruca beat Raquel Rodriguez, and Joe Hendry beat Ethan Page.",
+    "Bayley beat Roxanne Perez by disqualification when Liv Morgan attacked.",
+    "The Bloodline beat The 946 by disqualification. Jacob Fatu came back and attacked Seth Rollins."
+   ],
+   "source": "https://www.wwe.com/shows/raw/2026-12-28"
+  },
   {
    "id": "collision-2026-12-26",
    "date": "2026-12-26",

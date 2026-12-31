@@ -347,3 +347,4 @@ html[data-board=blue] .board .plogo-text { color: var(--neon-hi); }
 .n-more a, .n-done summary { padding: 6px 0; } .t-belt .belt-big a { display: inline-block; padding: 6px 10px; }
 .n-more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px !important; }
 @media (max-width: 560px) { .n-mill article { grid-template-columns: minmax(0, 1fr); } .n-faces { display: flex; } }
+.n-mill article:not(:has(> .n-faces)) { grid-template-columns: minmax(0, 1fr); }

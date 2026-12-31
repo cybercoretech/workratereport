@@ -10,4 +10,4 @@ The Mexican wrestler known as Pentagón Jr. began in 2007 and joined AAA in 2010
 
 He won the Impact World title in 2018 and worked for CMLL, PWG and MLW. In AEW from 2019 to 2024 the brothers, as the Lucha Brothers, won the World Tag Team titles, and with Pac, as Death Triangle, the World Trios titles. They won the ROH tag titles as well.
 
-WWE signed him in January 2025, and he won the Intercontinental title from Dominik Mysterio. He holds the men's Money in the Bank contract for 2026 and is one half of the World Tag Team champions with Je'Von Evans.
+WWE signed him in January 2025, and he won the Intercontinental title from Dominik Mysterio. He holds the men's Money in the Bank contract for 2026 and won the World Tag Team titles with Je'Von Evans that November. They lost them to The 946 on December 28.

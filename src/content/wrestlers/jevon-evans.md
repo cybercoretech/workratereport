@@ -10,4 +10,4 @@ Malachi Jeffers from Greensboro, North Carolina, wrestled on the independents as
 
 WWE signed him in November 2023. In NXT, as Je'Von Evans, "the Young OG", he stood out for his height, his spring and his fearlessness, and he won the men's Iron Survivor Challenge in 2025.
 
-He moved up to Raw, where he and Penta are the World Tag Team champions. It is his first title in WWE.
+He moved up to Raw, where he and Penta won the World Tag Team titles at Crown Jewel on November 7, 2026, his first title in WWE. They lost them to The 946 on December 28.
