@@ -1,0 +1,22 @@
+---
+// In Your House as a house: our own drawing, with one lit window for each of the 27 shows. The door opens the full list.
+import { showUrl, showsOf, shortName } from '../lib/ppv';
+import '../styles/ppv.css';
+const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="ih" data-house aria-labelledby="ih-title">
+  <div class="ih-sky">
+    <span class="ih-moon" aria-hidden="true"></span>
+    <div class="ih-roof" aria-hidden="true"><span class="ih-chimney"></span><span class="ih-gable"></span></div>
+    <h2 id="ih-title">In Your House</h2>
+    <div class="ih-front">
+      {showsOf('in-your-house').map((s, i) => (
+        <a class="ih-window" href={showUrl(s)} style={`--i:${i}`} aria-label={`${s.no}. ${shortName(s)}, ${when(s.date)}`}><b>{s.no}</b><span>{shortName(s)}</span></a>
+      ))}
+      <a class="ih-door" href="/ppv/in-your-house/">All 27 shows</a>
+    </div>
+    <span class="ih-lawn" aria-hidden="true"></span>
+  </div>
+  <div class="ih-story"><slot /></div>
+  <Fragment set:html="<!--/house-->" />
+</section>

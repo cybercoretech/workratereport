@@ -1,0 +1,24 @@
+---
+import BoardPage from '../../components/BoardPage.astro';
+import HouseOfShows from '../../components/HouseOfShows.astro';
+import { series, shows, showsOf } from '../../lib/ppv';
+const bouts = shows.reduce((n, s) => n + s.nights.flat().length, 0).toLocaleString('en-US');
+const GROUPS: [string, string[]][] = [['WWF and WWE', ['wwe', 'wwf']], ['Crockett and WCW', ['wcw']], ['ECW', ['ecw']], ['New Japan', ['njpw']], ['TNA', ['tna']], ['AEW', ['aew']]];
+---
+<BoardPage title="PPV and PLE" seo="Wrestling pay-per-views and premium live events" section="/ppv/" trail={[['PPV and PLE']]}
+  lede={`${shows.length} big shows with their full cards, ${bouts} matches in all. Pay-per-views, or premium live events if you came in late.`}
+  description={`Full cards and results for ${shows.length} wrestling pay-per-views and premium live events: In Your House, WrestleMania, Starrcade, ECW, Wrestle Kingdom, TNA and AEW.`}>
+  <HouseOfShows>
+    <p>In May 1995 the WWF started filling the months between its five big shows. Two hours instead of three, $14.95 instead of $29.95, and on the first night somebody won a real house in Orlando.</p>
+    <p>It ran 27 times, to February 1999. The first Hell in a Cell happened here. So did the Canadian Stampede, and the night a storm knocked the power out and they came back two days later to finish. Pick a window.</p>
+  </HouseOfShows>
+  <table class="b-table pv-list">
+    <thead><tr><th scope="col">Every series</th><th scope="col" class="b-num">Shows</th><th scope="col" class="b-last">Years</th></tr></thead>
+    {GROUPS.map(([name, ids]) => <tbody><tr class="b-group"><th scope="rowgroup" colspan="3">{name}</th></tr>
+      {series.filter((s) => ids.includes(s.promotion)).map((s) => (
+        <tr data-series={s.id}><td class="b-main"><h3><a href={`/ppv/${s.id}/`}>{s.name}</a></h3><p>{s.note}<span class="p-small pv-phone">{showsOf(s.id).length} shows, {s.years}</span></p></td>
+          <td class="b-num">{showsOf(s.id).length}</td><td class="b-last">{s.years}</td></tr>
+      ))}</tbody>)}
+  </table>
+  <p class="t-note">Cards and results come from Wikipedia, see the <a href="/credits/#match-facts">credits</a>. Spot a mistake? <a href="/contact/">Tell us</a>.</p>
+</BoardPage>

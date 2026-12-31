@@ -1,6 +1,7 @@
 // Names and links for the Ctrl K jump list (public/js/menu.js).
 // g = kind, n = name, a = other name to match, u = link, top = shown before typing.
 import { getCollection } from 'astro:content';
+import { shows, showUrl } from '../../lib/ppv';
 import { CURRENT, SECTIONS, matches, year } from '../../lib/site';
 
 interface Entry { g: string; n: string; a?: string; u: string; top?: true }
@@ -19,6 +20,7 @@ export async function GET() {
     ...pages.values(),
     ...promotions.map((p): Entry => ({ g: isCurrent(p.id) ? 'Current' : 'Promotion', n: p.data.name, a: p.data.short, u: `/promotions/${p.id}/` })),
     ...wrestlers.map((w): Entry => ({ g: 'Wrestler', n: w.data.name, u: `/wrestlers/${w.id}/` })),
+    ...shows.map((s): Entry => ({ g: 'Show', n: s.name, a: `${s.date.slice(0, 4)} ${s.city}`, u: showUrl(s) })),
     ...(await matches()).map((m): Entry => ({ g: 'Match', n: m.data.title, a: `${m.data.event} ${year(m)}`, u: `/matches/${m.id}/` })),
   ];
   return new Response(JSON.stringify(items), { headers: { 'content-type': 'application/json; charset=utf-8' } });

@@ -14,7 +14,7 @@ export const MAIL = { contact: 'contact@workratereport.com', support: 'support@w
 export const SUPPORT = 'https://buymeacoffee.com/cybercoretech';
 
 /** The promotions under CURRENT, in menu order (slugs in src/content/promotions). */
-export const CURRENT = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'tna', 'mlw', 'hog', 'nwa'] as const;
+export const CURRENT = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'tna', 'njpw', 'mlw', 'hog', 'nwa'] as const;
 
 export async function currentPromotions() {
   const all = await getCollection('promotions');
@@ -49,7 +49,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
     ['/matches/', 'Match Guide', 'Start here'], ['/matches/all/', 'All matches', 'Newest first'],
     ['/matches/modern/', 'Modern era', 'WWE, AEW, NJPW and more'], ['/matches/classic/', 'Classic era', 'NWA, WCW, WWF and ECW'],
     ['/matches/promotion/', 'By promotion', 'Pick a company'], ['/matches/year/', 'By year', 'Pick a year'],
-    ['/tapes/', 'The Tape Wall', 'Put one in the VCR'], ['/dream/', 'Dream matches', 'You vote, someone goes home'], ['/pickem/', 'Pick’em', 'Call the winners before the bell'], ['/watch/', 'Watch', 'Official video and where to stream'] ] },
+    ['/ppv/', 'PPV and PLE', 'Every big show, full cards'], ['/tapes/', 'The Tape Wall', 'Put one in the VCR'], ['/dream/', 'Dream matches', 'You vote, someone goes home'], ['/pickem/', 'Pick’em', 'Call the winners before the bell'], ['/watch/', 'Watch', 'Official video and where to stream'] ] },
   { id: 'current', label: 'Current', items: [['/now/', 'What’s happening', 'News, dates and results'], ['/now/#soon', 'Coming up', 'Every show, with its date'], ['/current/', 'All current promotions', 'Everyone on one page'], ['/titles/', 'Title history', 'Every champion, every belt']] },
   { id: 'rankings', label: 'Rankings', items: [
     ['/matches/top-rated/', 'Top rated matches', 'Best first'], ['/me-vs-meltzer/', 'Me vs. Meltzer', 'Where the ratings differ'],
@@ -77,9 +77,12 @@ export const SECTIONS = [
     ['/matches/all/', 'All matches'], ['/matches/top-rated/', 'Top rated'], ['/tapes/', 'The Tape Wall'], ['/dream/', 'Dream matches'], ['/pickem/', 'Pick’em'],
     ['/matches/modern/', 'Modern era'], ['/matches/classic/', 'Classic era'],
     ['/matches/promotion/', 'By promotion'], ['/matches/year/', 'By year'] ] },
+  { href: '/ppv/', label: 'PPV and PLE', sub: [
+    ['/ppv/in-your-house/', 'In Your House'], ['/ppv/wrestlemania/', 'WrestleMania'], ['/ppv/royal-rumble/', 'Royal Rumble'], ['/ppv/summerslam/', 'SummerSlam'], ['/ppv/survivor-series/', 'Survivor Series'],
+    ['/ppv/starrcade/', 'Starrcade'], ['/ppv/halloween-havoc/', 'Halloween Havoc'], ['/ppv/ecw-shows/', 'ECW'], ['/ppv/tokyo-dome/', 'Wrestle Kingdom'], ['/ppv/bound-for-glory/', 'Bound for Glory'], ['/ppv/forbidden-door/', 'Forbidden Door']] },
   { href: '/current/', label: 'Current', sub: [
     ['/now/', 'What’s happening'], ['/now/#soon', 'Coming up'],
-    ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'], ['/promotions/tna/', 'TNA'],
+    ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'], ['/promotions/tna/', 'TNA'], ['/promotions/njpw/', 'NJPW'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
   { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/titles/', 'WRW titles and ranks'], ['/forum/rules/', 'House rules']] },
   { href: '/outlaw/', label: 'Outlaw Territory', sub: [['/outlaw/roster/', 'The roster'], ['/outlaw/wall/', 'The wall'], ...OTW.titles.map((t) => [`/outlaw/${t.slug}/`, t.name] as const)] },

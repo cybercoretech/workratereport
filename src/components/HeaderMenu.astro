@@ -2,7 +2,7 @@
 // Desktop header menus (1180px and up). Opened by /js/menu.js, or by hover
 // and focus alone when JS is off. The drawer carries the same links on phones.
 import PromoLogo from './PromoLogo.astro';
-import { MENUS, currentPromotions } from '../lib/site';
+import { MENUS, currentPromotions, PROMO_COLOR } from '../lib/site';
 const promos = await currentPromotions();
 const path = Astro.url.pathname;
 const here = (href: string) => (path === href ? 'page' : undefined);
@@ -23,7 +23,7 @@ const GLOW: Record<string, string> = { wwe: '#d0142c', nxt: '#c9a227', evolve: '
         <div class:list={['mega', m.id === 'current' && 'is-wide']} id={`menu-${m.id}`}>
           <ul>
             {m.id === 'current' && promos.map((p, i) => (
-              <li style={`--n:${i};--c:${GLOW[p.id]}`}><a class="has-logo" href={`/promotions/${p.id}/`} aria-current={here(`/promotions/${p.id}/`)}>
+              <li style={`--n:${i};--c:${GLOW[p.id] ?? PROMO_COLOR[p.id]}`}><a class="has-logo" href={`/promotions/${p.id}/`} aria-current={here(`/promotions/${p.id}/`)}>
                 <span class="mega-logo" aria-hidden="true"><PromoLogo slug={p.id} short={p.data.short} size="xs" /></span><b>{p.data.name}</b><span class="mega-note">{p.data.years}</span>
               </a></li>
             ))}
