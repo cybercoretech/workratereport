@@ -8,8 +8,10 @@ const all = readdirSync('src/content/matches');
 const YEARS = ['2023', '2024', '2025', '2026'];
 const of = (y) => all.filter((f) => f.startsWith(`${y}-`));
 for (const y of YEARS) assert.ok(of(y).length >= 20, `the ${y} list`);
-const files = YEARS.flatMap(of);
 const src = (f) => readFileSync(`src/content/matches/${f}`, 'utf8');
+// The hand-picked ones, with the critics who chose them. Matches added in bulk have only their facts.
+const files = YEARS.flatMap(of).filter((f) => /^picked_by:/m.test(src(f)));
+assert.ok(files.length >= 80, String(files.length));
 
 test('Top rated groups matches by year, newest first, with a jump link to each year', () => {
   const h = page('/matches/top-rated/');
@@ -18,7 +20,7 @@ test('Top rated groups matches by year, newest first, with a jump link to each y
   assert.deepEqual(years, [...years].sort((a, b) => b - a));
   for (const y of years) assert.ok(h.includes(`href="#y${y}"`), String(y));
   const inYear = (y) => h.split(`id="y${y}"`)[1].split('</section>')[0];
-  for (const y of YEARS) for (const f of of(y)) assert.ok(inYear(y).includes(`/matches/${f.slice(0, -3)}/`), f);
+  for (const y of YEARS) for (const f of files.filter((x) => x.startsWith(y))) assert.ok(inYear(y).includes(`/matches/${f.slice(0, -3)}/`), f);
   const y26 = inYear('2026');
   assert.ok(y26.indexOf('ospreay-omega') < y26.indexOf('mason-latimer'), 'widest agreement first');
 });

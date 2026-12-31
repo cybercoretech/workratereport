@@ -59,7 +59,7 @@ test('nobody is listed as both now and before on a promotion page', () => {
 
 test('/current/ names every champion of the current promotions', () => {
   const html = main('/current/');
-  const current = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'mlw', 'hog', 'nwa'];
+  const current = ['wwe', 'nxt', 'evolve', 'aaa', 'aew', 'tna', 'mlw', 'hog', 'nwa'];
   for (const t of json('src/data/champions.json').titles.filter((x) => current.includes(x.promotion))) assert.ok(has(html, t.title), t.title);
 });
 

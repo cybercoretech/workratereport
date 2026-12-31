@@ -14,7 +14,7 @@ export interface MatchInput {
   my_rating: Rating; meltzer_rating: Rating; youtube: string | null;
   where_to_watch: string[]; dna: string[]; tags: string[]; featured: boolean;
   summary?: string; verify: string[];
-  other_ratings: OtherRating[]; picked_by: Pick[]; video_note?: string;
+  other_ratings: OtherRating[]; picked_by: Pick[]; also: string[]; video_note?: string;
 }
 
 export interface Catalog { wrestlers: string[]; promotions: string[]; dna: string[]; matches?: string[] }
@@ -77,7 +77,8 @@ export function validateMatch(raw: Record<string, unknown>, cat: Catalog) {
   const event = str(raw.event, 200);
   if (!event) errors.push('Event is required');
   const wrestlers = list(raw.wrestlers, 30);
-  if (!wrestlers.length) errors.push('Pick at least one wrestler');
+  const also = list(raw.also, 40); // people without a page yet
+  if (!wrestlers.length && !also.length) errors.push('Pick at least one wrestler');
   for (const w of wrestlers) if (!cat.wrestlers.includes(w)) errors.push(`Unknown wrestler "${w}" (add them first)`);
   const era = raw.era === 'classic' ? 'classic' : raw.era === 'modern' ? 'modern' : null;
   if (!era) errors.push('Era must be modern or classic');
@@ -96,7 +97,7 @@ export function validateMatch(raw: Record<string, unknown>, cat: Catalog) {
     youtube: yt ?? null, where_to_watch: list(raw.where_to_watch, 10), dna,
     tags: list(raw.tags, 20).map(slugify).filter(Boolean), featured: raw.featured === true,
     summary: str(raw.summary, 300) || undefined, verify: list(raw.verify, 10),
-    other_ratings: others(raw.other_ratings, errors), video_note: str(raw.video_note, 300) || undefined,
+    also, other_ratings: others(raw.other_ratings, errors), video_note: str(raw.video_note, 300) || undefined,
     picked_by: objects(raw.picked_by, 20).flatMap((x) => { const url = web(x.url); return url && str(x.who) ? [{ who: str(x.who), note: str(x.note), url: url.href }] : []; }),
   };
   if (data.duration && !/^\d{1,2}(:\d{2}){1,2}$/.test(data.duration)) errors.push('Time must look like 23:45 or 1:02:30');
@@ -111,7 +112,7 @@ const rv = (r: Rating) => (r === null ? 'null' : r === 'dud' ? 'dud' : String(r)
 export function matchFile(d: MatchInput, body: string) {
   const lines = [
     `title: ${q(d.title)}`, `date: ${d.date}`, `promotion: ${d.promotion}`, `event: ${q(d.event)}`,
-    d.venue && `venue: ${q(d.venue)}`, `wrestlers: ${arr(d.wrestlers, false)}`, `era: ${d.era}`, `type: ${d.type}`,
+    d.venue && `venue: ${q(d.venue)}`, `wrestlers: ${arr(d.wrestlers, false)}`, d.also.length && `also: ${arr(d.also)}`, `era: ${d.era}`, `type: ${d.type}`,
     d.title_match && `title_match: ${q(d.title_match)}`, d.duration && `duration: ${q(d.duration)}`,
     d.result && `result: ${q(d.result)}`, d.summary && `summary: ${q(d.summary)}`,
     `my_rating: ${rv(d.my_rating)}`, `meltzer_rating: ${rv(d.meltzer_rating)}`,

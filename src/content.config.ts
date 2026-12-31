@@ -24,7 +24,9 @@ const matches = defineCollection({
     promotion: reference('promotions'),
     event: z.string(),
     venue: z.string().optional(),
-    wrestlers: z.array(reference('wrestlers')).min(1),
+    wrestlers: z.array(reference('wrestlers')).default([]),
+    // Everyone in it who doesn't have a page here yet, by name.
+    also: z.array(z.string()).default([]),
     era: z.enum(['modern', 'classic']),
     type: z.string().default('singles'),
     title_match: z.string().optional(),

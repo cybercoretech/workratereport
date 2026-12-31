@@ -113,7 +113,7 @@
     form.elements.meltzer_rating.value = d.meltzer_rating ?? '';
     $$('[data-site]').forEach((i) => { const o = (d.other_ratings || []).find((x) => x.site === i.dataset.site); i.value = o?.score ?? ''; $(`[data-site-url="${i.dataset.site}"]`).value = o?.url ?? ''; });
     // The form has no boxes for these, so they ride along and publishing keeps them.
-    kept = { picked_by: d.picked_by || [], video_note: d.video_note };
+    kept = { picked_by: d.picked_by || [], also: d.also || [], video_note: d.video_note };
     form.elements.youtube.value = d.youtube ?? '';
     form.elements.where_to_watch.value = (d.where_to_watch || []).join('\n');
     form.elements.tags.value = (d.tags || []).join(', ');
