@@ -1,9 +1,9 @@
 // Pop-up alerts on the staff's phones, sent through their browser (Web Push).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createDecipheriv, createECDH, createPublicKey, hkdfSync, randomBytes, verify } from 'node:crypto';
+import { createDecipheriv, createECDH, createHash, createPublicKey, hkdfSync, randomBytes, verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ai, call, db, hold, lock, start } from './helpers/forum-api.mjs';
+import { ai, call, db, hold, later, lock, now, start } from './helpers/forum-api.mjs';
 
 const u = (b) => Buffer.from(b).toString('base64url');
 /** A pretend phone: it makes keys like a browser and reads alerts with them. */
@@ -97,6 +97,46 @@ test('someone who leaves the staff or is suspended gets nothing more', async (t)
 test('a device that said no more is forgotten', async (t) => { await on('boss', phone()); service(t, 410); await post('boss', { action: 'test' }); assert.equal(devices(), 0); });
 test('a broken push service never breaks a post', async (t) => {
   await on('boss', phone()); const id = await start(); service(t, 0); hold(true); assert.equal((await reply('bob', id, 'Hello')).status, 202);
+});
+/** Google says yes to this account; push alerts go to `got`. `answer` is what the push service does. */
+function google(t, answer = async () => new Response(null, { status: 201 })) {
+  const got = [], who = { sub: '', email: '' };
+  t.mock.method(globalThis, 'fetch', async (url, o) => {
+    if (String(url).includes('/token')) return Response.json({ access_token: 'a' });
+    if (String(url).includes('userinfo')) return Response.json({ ...who, email_verified: true });
+    got.push({ url: String(url), body: Buffer.from(o.body) }); return answer();
+  });
+  const signIn = async (sub) => {
+    Object.assign(who, { sub, email: `${sub}@private.test` });
+    db.prepare('INSERT INTO oauth_states VALUES (?, ?, ?, ?, ?)').run('st', createHash('sha256').update('br').digest('base64url'), 'v', '/forum/', now() + 60);
+    return (await call(null, 'callback', 'GET', { query: '?state=st&code=c', cookie: 'wr_oauth=br' })).status;
+  };
+  return { got, signIn };
+}
+test('a new member buzzes the owner only, without a name or email', async (t) => {
+  const mine = phone('mine'); await on('boss', mine); await on('mod', phone('mod')); await on('deputy', phone('deputy'));
+  const { got, signIn } = google(t); assert.equal(await signIn('secretfan'), 302); await Promise.all(later);
+  assert.deepEqual(got.map((x) => x.url), [mine.sub.endpoint]);
+  const said = mine.read(got[0].body); assert.match(said.title, /new member joined/);
+  const { handle } = db.prepare("SELECT handle FROM members WHERE google_sub = 'secretfan'").get();
+  assert.ok(!JSON.stringify(said).includes(handle)); assert.doesNotMatch(JSON.stringify(said), /secretfan|private\.test/);
+});
+test('someone signing in again doesn’t buzz', async (t) => {
+  await on('boss', phone()); const { got, signIn } = google(t);
+  assert.equal(await signIn('sub-ann'), 302); await Promise.all(later); assert.equal(got.length, 0);
+});
+test('a rush of sign-ups buzzes once, and the owner’s mail still gets through', async (t) => {
+  await on('boss', phone()); const { got, signIn } = google(t);
+  await signIn('one'); await signIn('two'); await Promise.all(later); assert.equal(got.length, 1);
+  assert.deepEqual(db.prepare("SELECT bucket FROM rate_limits WHERE bucket LIKE 'phone%'").all().map((r) => r.bucket), ['phone-signup']);
+});
+test('a slow or broken push service never holds up a sign-up', async (t) => {
+  await on('boss', phone()); let fail, sending; const sent = new Promise((ok) => { sending = ok; });
+  const { got, signIn } = google(t, () => new Promise((_, no) => { fail = no; sending(); }));
+  assert.equal(await signIn('patient'), 302); // answered while the alert is still on its way
+  await sent; assert.equal(got.length, 1);
+  fail(new Error('down')); await Promise.all(later);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM members WHERE google_sub = 'patient'").get().n, 1);
 });
 test('the alert worker opens the control page and leaves every other page alone', () => {
   const js = readFileSync('public/alerts.js', 'utf8'); assert.match(js, /\/forum\/mod\//); assert.doesNotMatch(js, /addEventListener\('fetch'/);

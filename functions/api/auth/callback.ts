@@ -3,13 +3,14 @@
 // account, then find or create the member and start a session.
 import type { Env } from '../../_lib/env';
 import { cookie, createMemberSession, now, randomToken, sha256 } from '../../_lib/members';
+import { buzz } from '../../_lib/phone';
 import { switches } from '../../_lib/switches';
 
 const page = (msg: string, status = 400) => new Response(
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign-in problem</title><body style="font:16px system-ui;background:#111014;color:#f3eee3;padding:40px"><h1>Sign-in didn't work</h1><p>${msg}</p><p><a style="color:#d4a537" href="/account/">Try again</a></p>`,
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 
-export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
   const url = new URL(request.url);
   if (url.searchParams.get('error')) return page('Google sign-in was cancelled.');
   const state = url.searchParams.get('state') ?? '', code = url.searchParams.get('code') ?? '';
@@ -55,6 +56,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       .bind(id, info.sub, info.email, handle || `fan-${id.slice(0, 8)}`, role, t).run();
     member = { id, banned: 0 };
     row.return_to = '/account/?welcome=1';
+    waitUntil(buzz(env, 'a new member joined', 'signup')); // after the answer, so signing in never waits for it
   } else {
     await env.DB.prepare('UPDATE members SET email = ?1, role = CASE WHEN ?2 THEN \'admin\' ELSE role END WHERE id = ?3')
       .bind(info.email, env.ADMIN_GOOGLE_SUB ? info.sub === env.ADMIN_GOOGLE_SUB : false, member.id).run();
