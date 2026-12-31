@@ -11,4 +11,4 @@ As Adrian Neville in NXT he was one of the first tag champions and then won the 
 
 He left WWE in 2018, went back to Dragon Gate and won its top title, the Open the Dream Gate. In 2019 he joined AEW at the very start. He won the World Trios titles with Penta and Rey Fenix as Death Triangle, and again with Claudio Castagnoli and Wheeler Yuta. In June 2022 he became the first champion of what is now the International title.
 
-PAC died on September 27, 2026, at 40, the day after wrestling at All Out. AEW announced his death, TNA dedicated a show to him, and Dragon Gate opened its next tour with a ten-bell salute while his old rivals came out to his music. [Read our tribute to PAC](/tributes/#pac).
+PAC died on September 27, 2026, at 40, the day after wrestling at All Out. AEW announced his death, TNA dedicated a show to him, and Dragon Gate opened its next tour with a ten-bell salute while his old rivals came out to his music. [Read our tribute to PAC](/tributes/pac/).

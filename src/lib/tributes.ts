@@ -18,4 +18,4 @@ export const tributePhoto = (id: string): Photo => {
 };
 export const allTributePhotos = () => Object.entries(all).map(([id, photo]) => ({ id, photo }));
 /** Wrestlers who have a full tribute page. */
-export const FEATURES: Record<string, string> = { 'bray-wyatt': '/tributes/bray-wyatt/' };
+export const FEATURES: Record<string, string> = { 'bray-wyatt': '/tributes/bray-wyatt/', pac: '/tributes/pac/' };

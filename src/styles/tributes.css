@@ -16,7 +16,8 @@
 .tdoor:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .pyro .tdoor img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
 .pyro .tdoor:hover img { transform: scale(1.04); }
-@media (min-width: 760px) { .tdoors { grid-template-columns: 1.5fr 1fr; } .tdoor { min-height: 440px; } }
+@media (min-width: 760px) { .tdoors { grid-template-columns: 1fr 1fr; } .tdoor { min-height: 440px; } .tdoor:first-child { grid-column: 1 / -1; } }
+@media (min-width: 1060px) { .tdoors { grid-template-columns: 1.5fr 1fr 1fr; } .tdoor:first-child { grid-column: auto; } }
 
 .tphoto { margin: 0; min-width: 0; }
 .tphoto img { display: block; width: 100%; height: auto; border-radius: 10px; background: #0b0c0e; }
@@ -91,3 +92,24 @@
 
 .wy-open p { font: clamp(22px, 2.8vw, 34px)/1.45 var(--prose); color: var(--text); max-width: 32em; margin: 0 0 .9em; }
 .wy-end { font: 400 clamp(38px, 6vw, 76px)/1.1 var(--display); text-transform: uppercase; color: var(--accent); margin: 56px 0 30px; }
+
+/* ---------- PAC ---------- */
+.pac-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: min(94vh, 900px); background: var(--ink); }
+.pac-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; }
+.pac-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--ink) 10%, color-mix(in srgb, var(--ink) 72%, transparent) 38%, transparent 62%); }
+.pac-title { margin-top: auto; padding-bottom: 22px; }
+.pac-title h1 { font-size: clamp(110px, 21vw, 280px); line-height: .84; margin: 0 0 18px; }
+.pac-known { font: 400 clamp(22px, 2.6vw, 34px)/1.25 var(--prose); color: var(--text); margin: 0 0 12px; }
+.pac-dates { font: 600 clamp(16px, 1.5vw, 19px)/1.5 var(--ui); color: var(--text); margin: 0 0 16px; }
+.pac-credit { font: 13px/1.5 var(--ui); color: var(--soft); margin: 0; }
+.pac-credit a { color: inherit; }
+/* Black and white, for Newcastle United. */
+.pac-stripes { height: 30px; background: repeating-linear-gradient(90deg, var(--text) 0 13px, var(--ink) 13px 26px); }
+.pac-words { display: grid; gap: 30px 44px; margin-bottom: 40px; }
+.pac-words blockquote { margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--line); }
+.pac-words blockquote p { font: clamp(20px, 2vw, 25px)/1.45 var(--prose); color: var(--text); margin: 0 0 10px; }
+.pac-words cite { font: 600 15px/1.5 var(--ui); }
+.pac-words cite small { font-weight: 400; font-size: 13px; margin-left: 8px; }
+.pac-words cite small a { color: var(--muted); }
+@media (min-width: 760px) { .pac-words { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 699px) { .pac-hero { min-height: 640px; } .pac-photo { top: 44px; height: 58%; object-position: 24% 0; } .pac-hero::after { background: linear-gradient(0deg, var(--ink) 38%, transparent 62%); } }
