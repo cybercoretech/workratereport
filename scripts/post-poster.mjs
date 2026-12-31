@@ -14,11 +14,12 @@ const roster = JSON.parse(readFileSync(new URL('../src/data/otw-roster.json', im
 
 // One a week, top to bottom. New people go at the END: moving anyone already posted would repeat or skip somebody.
 export const ORDER = `
-ace-sterling silas-crowe roxie-reign the-clockmaker hank-maddox jason-ellingson cronus tessa-morgan
-lucky-malone colt-rivers lexi-lavish the-collector alana-dolor jade-phoenix victor-sly erebus
-dominic-cross thad-worthington riley-hart ava-storm tommy-raines carter-kingsley miles-maverick hyperion
+ace-sterling silas-crowe roxie-reign the-clockmaker hank-maddox jason-ellingson stone-hayes tessa-morgan
+lucky-malone colt-rivers lexi-lavish the-collector alana-dolor jade-phoenix victor-sly blackout
+dominic-cross thad-worthington riley-hart ava-storm tommy-raines carter-kingsley miles-maverick ragin-red-stevens
 trixie-vandal solomon-graves the-conductor preston-vale zane-carter mortimer-pike vivienne-black jett-black
-sterling-vance tartarus evan-edwards jonathan-pierce jaxon-steele-davenport`.trim().split(/\s+/);
+sterling-vance tartarus evan-edwards jonathan-pierce jaxon-steele-davenport
+rebecca-hayes samantha-rivers walt-dempsey bobby-tate gil-pruitt`.trim().split(/\s+/);
 
 export const posterFor = (now) => roster.find((p) => p.slug === ORDER[Math.floor((now - Date.parse(START)) / WEEK)]);
 

@@ -43,7 +43,7 @@ test('you sign in, on our site, as yourself, and the form has to make sense', as
   db.prepare("UPDATE members SET muted_until = ? WHERE id = 'id-ann'").run(now() + DAY); assert.equal((await hang('ann')).status, 403);
 });
 test('no real wrestlers, nobody from our roster, and nobody passing for the staff', async () => {
-  cast(); for (const name of ['Randy Savage', 'R4ndy Savage', 'The Real Randy Savage', 'sting', 'Big Show', 'Ace Sterling', 'Darkstar', 'The Ref']) assert.equal((await act('ann', 'draft', { name })).status, 422, name);
+  cast(); for (const name of ['Randy Savage', 'R4ndy Savage', 'The Real Randy Savage', 'sting', 'Big Show', 'Ace Sterling', 'Stone Hayes', 'Darkstar', 'The Ref']) assert.equal((await act('ann', 'draft', { name })).status, 422, name);
   for (const name of ['Stinger Malloy', 'Savage Pete']) { join(name.replace(' ', '')); assert.equal((await act(name.replace(' ', ''), 'draft', { name })).status, 200, name); }
   assert.match((await hang('ann', { bio: `${BIO} Randy Savage was there.` })).error, /Randy Savage/); assert.equal((await hang('ann', { bio: `${BIO} It was a big show.` })).status, 200);
 });

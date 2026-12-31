@@ -12,18 +12,27 @@
 .o-pick button[aria-pressed=true] { border-color: var(--neon-hi); background: #2a1258; color: #fff; }
 .o-pick i { width: 13px; height: 18px; background: var(--dot); outline: 1px solid #fff5; }
 .o-belts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0 0 32px; padding: 0; }
-.o-belts li { padding: 20px 18px 16px; border: 1px solid #38353e; background: radial-gradient(70% 60% at 50% 32%, #34313a, #151419); color: #d5d0c6; text-align: center; }
+.o-belts li { padding: 20px 18px 16px; }
 .o-belts img { width: min(100%, 520px); height: auto; margin: auto; filter: drop-shadow(0 12px 14px #000b); }
 .o-belts a { display: block; color: #fff; text-decoration: none; }
 .board .o-belts h3 { margin: 14px 0 0; font: 400 25px/1.1 var(--display); text-transform: uppercase; color: inherit; }
 .o-belts a:hover h3 { color: var(--neon-hi); }
 .o-belts p { max-width: 44ch; margin: 6px auto 0; font-size: 15px; }
-.o-belts .o-vacant { color: var(--neon-hi); font-weight: 700; }
 .board .o-hero { background: radial-gradient(60% 60% at 50% 34%, #38343e, #131217); color: #d5d0c6; }
 .o-hero img { width: min(100%, 860px); }
 .w-next:has([data-otw-belt]) { grid-template-columns: 1fr auto 1fr; }
 @media (max-width: 860px) { .w-next:has([data-otw-belt]) { grid-template-columns: 1fr 1fr; } .w-next:has([data-otw-belt]) a:not(:first-child, :last-child) { grid-column: 1 / -1; } }
 @media (max-width: 700px) { .o-belts { grid-template-columns: minmax(0, 1fr); } .o-pick { gap: 12px; } .o-pick button { padding: 0 11px; font-size: 14px; } }
+/* The weekly shows, on the same dark boxes as the belts. */
+.o-shows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 14px 0 12px; padding: 0; }
+.o-belts li, .o-shows li { border: 1px solid #38353e; background: radial-gradient(70% 60% at 50% 32%, #34313a, #151419); color: #d5d0c6; text-align: center; }
+.o-shows li { display: flex; flex-direction: column; padding: 22px 18px 16px; }
+.board .o-shows h3 { margin: 0; font: 400 clamp(25px, 2.6vw, 32px)/1.1 var(--display); text-transform: uppercase; text-wrap: balance; color: white; }
+.o-shows p { max-width: 40ch; margin: 8px auto 0; font-size: 16px; line-height: 1.5; }
+.o-belts .o-vacant, .o-shows .o-vacant { color: var(--neon-hi); font-weight: 700; }
+.o-shows .o-call { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: none; margin-top: auto; padding-top: 16px; }
+.o-call a { color: white; font-weight: 700; } .o-call img { display: block; width: min(100%, 120px); height: auto; margin: 0 auto 6px; }
+@media (max-width: 860px) { .o-shows { grid-template-columns: minmax(0, 1fr); } }
 /* The roster: wanted posters. Paper stays paper in every theme. */
 .o-jump { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 10px; }
 .o-jump a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
