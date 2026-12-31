@@ -11,9 +11,11 @@ import { allTributePhotos } from '../../lib/tributes';
 import { allDreamPhotos } from '../../lib/dream';
 import { allEraPhotos } from '../../lib/eras';
 import { allFairLogos, allLogos } from '../../lib/promos';
+import columnPhotos from '../../data/column-photos.json';
 import { titlePhotos, allBelts } from '../../lib/titles';
 const fileName = (src: string) => decodeURIComponent(src.split('File:')[1]).replaceAll('_', ' ').replace(/\.\w+$/, '');
 const promos = await getCollection('promotions');
+const columnNames = Object.fromEntries((await getCollection('columns')).map((c) => [c.id, c.data.title]));
 const promoNames = Object.fromEntries(promos.map((p) => [p.id, p.data.name]));
 const promoPhotos = promos.flatMap((p) => p.data.photos.map((photo) => ({ ...photo, slug: p.id })));
 const LOGO_STYLE = 'object-fit:contain;height:40px;background:#fff1';
@@ -57,6 +59,13 @@ const officials = allOfficial().filter((p) => names[p.slug]).sort((a, b) => name
   <CreditList list={promoPhotos} name={(p) => fileName(p.source)}>{(photo: any) => (<>
       <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
       <div><b><a href={`/promotions/${photo.slug}/`}>{fileName(photo.source)}</a></b>{photo.credit} · {photo.license_url ? <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> : photo.license} · <a href={photo.source} rel="noopener" target="_blank">source</a></div>
+  </>)}</CreditList>
+  </Block>
+  <Block id="column-photos" title="Photos in our columns">
+  <p>Resized or cropped to fit the page. The same terms apply.</p>
+  <CreditList list={columnPhotos.filter((p) => columnNames[p.column])} name={(p) => fileName(p.source)}>{(photo: any) => (<>
+      <img src={photo.src} alt="" loading="lazy" width="64" height="80" />
+      <div><b><a href={`/columns/${photo.column}/`}>{fileName(photo.source)}</a></b>{photo.credit} · <a href={photo.license_url} rel="license noopener" target="_blank">{photo.license}</a> · <a href={photo.source} rel="noopener" target="_blank">source</a></div>
   </>)}</CreditList>
   </Block>
   <Block id="dream-photos" title="Dream match photos">
