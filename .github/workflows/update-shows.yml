@@ -71,6 +71,21 @@ jobs:
           git add src/data/shows-auto.json
           git commit -m 'chore: update the Coming up dates'
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+      # The site takes a minute or two to update after a push. Five minutes at most, then the alert goes out anyway.
+      - name: Wait for the live page
+        if: steps.publish.outcome == 'success' && steps.look.outputs.added != ''
+        continue-on-error: true
+        shell: bash
+        run: |
+          git show HEAD -- src/data/shows-auto.json | sed -n 's/^+ *"source": "\(.*\)".*/\1/p' > "$RUNNER_TEMP/new.txt"
+          for _ in $(seq 20); do
+            curl -fsS -m 20 "https://workratereport.com/now/?t=$(date +%s)" > "$RUNNER_TEMP/now.html" || true
+            missing=0
+            while read -r url; do grep -qF "$url\"" "$RUNNER_TEMP/now.html" || missing=1; done < "$RUNNER_TEMP/new.txt"
+            [ "$missing" = 1 ] || { echo 'The new dates are live.'; exit 0; }
+            sleep 15
+          done
+          echo 'The new dates were not seen on the live page.'
       # A pop-up on the phone, through the ntfy app. The address is a repository secret.
       - name: Tell the owner’s phone
         if: ${{ !cancelled() && github.event_name != 'pull_request' }}
@@ -86,5 +101,5 @@ jobs:
           if [ -z "$PHONE" ]; then echo 'No phone address set.'; exit 0; fi
           push() { curl -fsS -m 20 --retry 2 -H "Title: $1" -H "Click: $3" -d "$2" "$PHONE" > /dev/null || echo 'The notification did not go through.'; }
           [ -z "$ISSUE" ] || push 'WRW: new dates to approve' "$COUNT to look at. Tap to open the list and tick the ones you want." "$ISSUE"
-          [ "$PUBLISHED" != success ] || [ -z "$ADDED" ] || push 'WRW: new dates on the site' "$ADDED" 'https://workratereport.com/now/'
+          [ "$PUBLISHED" != success ] || [ -z "$ADDED" ] || push 'WRW: new dates on the site' "$ADDED" 'https://workratereport.com/now/#soon'
           [ "$FAILED" != true ] || push 'WRW: the Coming up bot stopped' 'Nothing was published. Tap to see why.' "$RUN"

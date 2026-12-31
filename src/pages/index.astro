@@ -90,7 +90,7 @@ const wyatt = pictureFor('bray-wyatt')!;
           <section data-following-box hidden><h3>Topics you follow</h3><div data-following></div></section>
         </section>
         <div class="hm-side">
-          <header class="hm-head"><h2>Coming up</h2><a href="/now/#soon">Every date</a></header>
+          <header class="hm-head"><h2>Coming up</h2><a href="/now/#soon">All upcoming shows</a></header>
           <Happening part="soon" limit={10} />
           <section class="hm-otd"><h2 id="otd">On this day</h2><div data-otd="small"><p><a href="/on-this-day/">Matches from today’s date</a></p></div><Fragment set:html="<!--/block-->" /></section>
         </div>
@@ -106,7 +106,7 @@ const wyatt = pictureFor('bray-wyatt')!;
       <section class="hm-sec">
         <ul class="hm-numbers" id="numbers" aria-label="WRW by the numbers" data-numbers>
           {numbers.map(([n, what, href]) => <li><b>{n}</b><span><a href={href}>{what}</a></span></li>)}
-          {bigShows.map((s) => <li data-show={s.date} hidden><b></b><span><span data-unit></span> <a href="/now/">{s.name}</a></span></li>)}
+          {bigShows.map((s) => <li data-show={s.date} hidden><b></b><span><span data-unit></span> <a href="/now/#soon">{s.name}</a></span></li>)}
           {['champion', 'votes'].map((k) => <li data-live={k} hidden><b></b><span></span></li>)}
           {Object.entries(BOARD.crowd).map(([k, from]) => <li data-crowd={k} data-from={from} hidden><b></b><span>{{ members: 'members', posts: 'forum posts', online: 'members online now' }[k]}</span></li>)}
         </ul><Fragment set:html="<!--/block-->" />
