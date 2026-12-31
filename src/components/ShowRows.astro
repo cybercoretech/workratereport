@@ -1,6 +1,6 @@
 ---
 // The shows of one series, each with its main event.
-import { day, mains, result, shortName, showUrl, type Show } from '../lib/ppv';
+import { mains, result, shortName, showUrl, storyOf, when, type Show } from '../lib/ppv';
 import '../styles/ppv.css';
 interface Props { list: Show[]; title: string }
 const { list, title } = Astro.props;
@@ -10,9 +10,10 @@ const { list, title } = Astro.props;
   <tbody>{list.map((s) => (
     <tr data-show={s.id}>
       <td class="b-main"><h3><a href={showUrl(s)}>{s.no && `${s.no}. `}{shortName(s)}</a></h3>
-        {mains(s).map(([who, stip], i, all) => { const [won, rest] = result(who); return <p>{all.length > 1 && `Night ${i + 1}: `}<b>{won}</b>{rest}{stip && <span class="p-small">{stip.split('; ')[0]}</span>}</p>; })}
-        <p class="pv-phone">{day(s.date)}, {s.city}</p></td>
-      <td class="b-last">{day(s.date)}<br />{s.venue}<br />{s.city}</td>
+        {storyOf(s) && <p>{storyOf(s)!.hook}</p>}
+        {s.places ? <p>{s.nights.length} nights</p> : mains(s).map(([who, stip], i, all) => { const [won, rest] = result(who); return <p>{all.length > 1 && `Night ${i + 1}: `}<b>{won}</b>{rest}{stip && <span class="p-small">{stip.split('; ')[0]}</span>}</p>; })}
+        <p class="pv-phone">{when(s)}{!s.places && `, ${s.city}`}</p></td>
+      <td class="b-last">{when(s)}{!s.places && <><br />{s.venue}<br />{s.city}</>}</td>
     </tr>
   ))}</tbody>
 </table>
