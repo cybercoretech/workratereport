@@ -32,6 +32,7 @@
 .p-small { display: none; }
 .p-matches small { color: var(--soft); font-size: 13px; }
 .b-table.p-matches .b-num { width: 92px; }
+.p-matches:not(.is-full) [data-mine]:not(:empty) + div { margin-top: 6px; }
 .b-table.p-matches .b-last { width: 25%; }
 
 @media (max-width: 1060px) {

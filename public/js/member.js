@@ -1,7 +1,8 @@
 /* The Workrate Report: member features on every page.
  * - Header account button (Sign in, or your avatar and handle)
  * - Fan ratings on match pages ([data-fan-rating="<match id>"])
- * Talks to /api/me and /api/ratings/<id>. Member pages are profile.js.
+ * - Darkstar's rating in every match list ([data-mine], [data-mine-text])
+ * Talks to /api/me and /api/ratings. Member pages are profile.js.
  */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -35,6 +36,24 @@
   /* ---------- fan ratings ---------- */
   // Past five, Darkstar's rating fills a sixth, purple star.
   const starRow = (r, size = 'lg') => `<span class="stars ${size} is-in" style="--r:${Math.min(5, r ?? 0) / 5}"><span class="stars-row"><i></i></span>${r > 5 ? `<span class="star-purple" style="--p:${r - 5}"><i></i></span>` : ''}</span>`;
+  /* Darkstar's ratings, in the match lists. They're in the database, so the page is built without them. */
+  let asked;
+  const darkstar = () => (asked ??= json('/api/ratings').then((r) => r.mine ?? {}, () => ({})));
+  async function fillMine(root = document) {
+    const spots = root.querySelectorAll('[data-mine], [data-mine-text]');
+    if (!spots.length) return;
+    const all = await darkstar();
+    for (const el of spots) {
+      const r = all[el.dataset.mine ?? el.dataset.mineText];
+      if (typeof r !== 'number') continue;
+      const row = el.closest('tr'), drawn = el.dataset.drawn !== undefined;
+      if (row?.dataset.rating !== undefined) row.dataset.rating = r;
+      if (el.dataset.mineText) el.textContent = `, ${r}★ from Darkstar`;
+      else if (drawn) el.innerHTML = `<span class="rating-who">Darkstar</span>${starRow(r, '').replace(/<\/span>$/, `<span class="stars-text">${r}★</span></span>`)}`;
+      else el.innerHTML = `${r}★<br><small>Darkstar</small>`;
+    }
+  }
+
   /* "Where our rating stands": best first, with Darkstar's and the fans' put in once they load. */
   function stand(who, n) {
     const row = $('[data-stand]'), ul = $('.m-stand');
@@ -94,5 +113,6 @@
     document.dispatchEvent(new CustomEvent('wr:member', { detail: me }));
     return me;
   });
-  window.WRMember = { json, avatar, esc, ready, starRow, get me() { return me; }, get switch() { return sw; } };
+  window.WRMember = { json, avatar, esc, ready, starRow, darkstar, fillMine, get me() { return me; }, get switch() { return sw; } };
+  fillMine();
 })();

@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import { build } from 'esbuild';
 import { call, db } from './helpers/forum-api.mjs';
 const ID = 'flair-steamboat', rate = (who, rating) => call(who, 'ratings', 'PUT', { params: { match: ID }, body: { rating } }), see = (who) => call(who, 'ratings', 'GET', { params: { match: ID } });
@@ -52,4 +53,24 @@ test('publishing from the desk keeps other ratings, critics’ picks and the vid
   const f = matchFile(data, 'Hi');
   for (const x of ['my_rating: 5.37', `picked_by: ${JSON.stringify(picks)}`, 'video_note: "Highlights"', 'other_ratings: [{"site":"cbs-sports"']) assert.ok(f.includes(x), x);
   assert.ok(validateMatch({ ...base, my_rating: 6.01 }, cat).errors.length);
+});
+
+test('the lists can ask for every rating of Darkstar’s at once, and get nobody else’s', async () => {
+  await rate('ann', 4); assert.deepEqual((await call(null, 'darkstar', 'GET')).mine, {});
+  await rate('boss', 5.82); assert.deepEqual((await call(null, 'darkstar', 'GET')).mine, { [ID]: 5.82 });
+  await call('boss', 'ratings', 'DELETE', { params: { match: ID } }); assert.deepEqual((await call(null, 'darkstar', 'GET')).mine, {});
+});
+test('every match row has a place for Darkstar’s rating next to Meltzer’s, long lists and short ones', () => {
+  for (const p of ['/matches/', '/matches/all/', '/matches/top-rated/', '/me-vs-meltzer/']) {
+    const rows = page(p).match(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*?href="\/matches\/\d{4}[\s\S]*?<\/tr>/g); assert.ok(rows.length, p);
+    for (const r of rows) { assert.match(r, /<div data-mine="[a-z0-9-]+"/, p); assert.match(r, /<span data-mine-text="[a-z0-9-]+"/, p); }
+  }
+  const row = page('/matches/all/').match(/<div data-mine="2017-01-04-okada-omega-wk11"[\s\S]*?<\/td>/)[0];
+  assert.match(row, /Meltzer/);
+});
+test('Me vs. Meltzer sorts by who rated it higher, and a quarter star apart is agreeing', () => {
+  const c = vm.createContext({}); vm.runInContext(readFileSync('public/js/versus.js', 'utf8'), c);
+  const r = c.WRVersus.split([{ id: 'a', mine: 4.95, dave: 5 }, { id: 'b', mine: 5.82, dave: 5 }, { id: 'c', mine: 4, dave: 5 }, { id: 'd', mine: null, dave: 5 }, { id: 'e', mine: 6, dave: 5 }]);
+  assert.deepEqual(['higher', 'lower', 'agree', 'waiting'].map((k) => r[k].map((x) => x.id).join('')), ['eb', 'c', 'a', 'd']);
+  assert.equal(r.score.join('|'), '4|1|2|1|+0.19'); assert.equal(c.WRVersus.split([]).score.join('|'), '0|0|0|0|—');
 });
