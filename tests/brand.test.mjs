@@ -6,7 +6,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 
 const html = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const png = (f) => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
-const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
+const AVATARS = ['mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
 
 test('header, drawer and footer show the WRW logo', () => {
   const home = html('/');

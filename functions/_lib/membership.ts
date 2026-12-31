@@ -2,7 +2,7 @@
 // subscription's state, and always asks Stripe for it: nothing in a browser or a message is taken at its word.
 import type { Env } from './env';
 import { freeSeat, running } from './five';
-import { FRONT_AVATARS, now, type Member } from './members';
+import { FIRST_AVATAR, FRONT_AVATARS, now, type Member } from './members';
 
 export const SEATS: Record<string, { name: string; prices: Record<string, number> }> = {
   ringside: { name: 'Ringside', prices: { month: 300 } },
@@ -105,8 +105,8 @@ export async function refresh(env: Env, id: string) {
       WHERE live < excluded.live OR (live = excluded.live AND checked <= excluded.checked AND (subscription = excluded.subscription OR excluded.status IN ${ALIVE}))`)
       .bind(member, live, s.customer, id, plan, item.price.recurring?.interval ?? 'month', item.price.unit_amount, s.status, item.current_period_end, s.cancel_at_period_end || s.cancel_at ? 1 : 0, asked),
     env.DB.prepare(`UPDATE memberships SET since = ?2, seat = (SELECT COALESCE(MAX(x.seat), 0) + 1 FROM memberships x WHERE x.live = memberships.live) WHERE member = ?1 AND seat IS NULL AND status IN ${ALIVE}`).bind(member, now()),
-    // No Front Row seat anymore: an avatar that came with it goes back to the belt.
-    env.DB.prepare(`UPDATE members SET avatar = 'preset:belt', updated = ?2 WHERE id = ?1 AND role != 'admin' AND avatar IN (${FRONT_AVATARS.map((a) => `'preset:${a}'`).join(', ')})
+    // No Front Row seat anymore: an avatar that came with it goes back to the emblem.
+    env.DB.prepare(`UPDATE members SET avatar = '${FIRST_AVATAR}', updated = ?2 WHERE id = ?1 AND role != 'admin' AND avatar IN (${FRONT_AVATARS.map((a) => `'preset:${a}'`).join(', ')})
       AND NOT EXISTS (SELECT 1 FROM memberships WHERE member = ?1 AND plan = 'front' AND status IN ${ALIVE})
       AND NOT EXISTS (SELECT 1 FROM free_seats y WHERE y.member = ?1 AND ${running()})`).bind(member, now()),
   ]);

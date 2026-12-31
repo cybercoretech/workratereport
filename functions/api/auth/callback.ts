@@ -2,7 +2,7 @@
 // swap the code (with the PKCE verifier) for tokens, read the verified
 // account, then find or create the member and start a session.
 import type { Env } from '../../_lib/env';
-import { cookie, createMemberSession, now, randomToken, sha256 } from '../../_lib/members';
+import { FIRST_AVATAR, cookie, createMemberSession, now, randomToken, sha256 } from '../../_lib/members';
 import { buzz } from '../../_lib/phone';
 import { switches } from '../../_lib/switches';
 
@@ -52,8 +52,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
       if (!(await env.DB.prepare('SELECT 1 FROM members WHERE handle = ?1').bind(candidate).first())) handle = candidate;
     }
     const role = env.ADMIN_GOOGLE_SUB && info.sub === env.ADMIN_GOOGLE_SUB ? 'admin' : 'member';
-    await env.DB.prepare('INSERT INTO members (id, google_sub, email, handle, role, created, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)')
-      .bind(id, info.sub, info.email, handle || `fan-${id.slice(0, 8)}`, role, t).run();
+    await env.DB.prepare('INSERT INTO members (id, google_sub, email, handle, role, avatar, created, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?7, ?6, ?6)')
+      .bind(id, info.sub, info.email, handle || `fan-${id.slice(0, 8)}`, role, t, FIRST_AVATAR).run();
     member = { id, banned: 0 };
     row.return_to = '/account/?welcome=1';
     waitUntil(buzz(env, 'a new member joined', 'signup')); // after the answer, so signing in never waits for it

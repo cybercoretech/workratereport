@@ -177,7 +177,7 @@ test('picking a preset or a moderator removing it deletes the upload', async () 
   assert.equal(rows(), 0);
   await upload('ann', jpeg());
   await call('mod', 'mod', 'POST', { body: { action: 'avatar', handle: 'ann' } });
-  assert.deepEqual([rows(), (await call('ann', 'me', 'GET')).member.avatar], [0, 'preset:belt']);
+  assert.deepEqual([rows(), (await call('ann', 'me', 'GET')).member.avatar], [0, 'preset:emblem']);
   assert.equal((await call('bob', 'me', 'PATCH', { body: { avatar: 'upload:somebody-elses-token00' } })).status, 422);
 });
 

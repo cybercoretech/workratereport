@@ -28,6 +28,7 @@
       $('#viewProfile').href = `/u/${encodeURIComponent(m.handle)}/`;
     };
     fill(me);
+    $('#beltAvatar').hidden = me.role !== 'admin'; // the belt says Darkstar on it
     if (me.front) { for (const i of document.querySelectorAll('#frontPick input')) i.disabled = false; $('#frontNote').textContent = 'From your Front Row seat:'; }
     const headerFace = (m) => {
       const slot = document.querySelector('[data-account] .account-btn');

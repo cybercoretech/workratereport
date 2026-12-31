@@ -126,7 +126,7 @@
   const signIn = () => `/account/?return=${encodeURIComponent(location.pathname + location.search)}`;
   const when = (t) => `<time datetime="${new Date(t * 1000).toISOString()}" title="${esc(new Date(t * 1000).toLocaleString())}">${ago(t)}</time>`;
   const count = (n, one, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
-  const face = (a, size) => `<img class="f-face" src="${a ? M.avatar(a.avatar) : '/avatars/belt.webp'}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
+  const face = (a, size) => `<img class="f-face" src="${a ? M.avatar(a.avatar) : '/avatars/emblem.webp'}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
   const problem = (r) => `<p class="placeholder">${esc(r.error || 'The forum didn’t answer. Reload the page to try again.')}</p>`;
   const tag = (word) => `<span class="f-tag">${word}</span>`;
   let rooms = JSON.parse(document.getElementById('forumRooms')?.textContent || '[]'); // as built; pages that need today's list ask for it
