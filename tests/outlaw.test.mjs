@@ -63,7 +63,7 @@ test('the last choice comes back, and a broken one is ignored', () => {
 const roster = JSON.parse(readFileSync('src/data/otw-roster.json', 'utf8')), cast = roster.flatMap((g) => g.people);
 test('the whole Season One cast is on the roster page, each with a poster and a reason', () => {
   const html = page('/outlaw/roster/'), text = words(html);
-  assert.equal(cast.length, 42); assert.equal(new Set(cast.map((p) => p.slug)).size, 42); assert.equal(new Set(cast.map((p) => p.why)).size, 42);
+  assert.equal(cast.length, 43); assert.equal(new Set(cast.map((p) => p.slug)).size, 43); assert.equal(new Set(cast.map((p) => p.why)).size, 43);
   for (const g of roster) assert.match(html, new RegExp(`id="${g.id}"`));
   for (const p of cast) {
     assert.ok(html.includes(`href="/outlaw/roster/${p.slug}/"`), p.slug); assert.ok(text.includes(p.why), p.slug);
@@ -109,7 +109,7 @@ test('the Primordials are The Workers now, and their old addresses still lead so
 });
 test('the shows have a full crew: two at the table, the interviews, the ring and the count', () => {
   const crew = roster.find((g) => g.id === 'announcers').people, has = (role) => crew.some((p) => p.role.includes(role));
-  assert.equal(crew.length, 7); for (const role of ['Play-by-play', 'Color commentary', 'Interviews', 'Ring announcer', 'Referee']) assert.ok(has(role), role);
+  assert.equal(crew.length, 8); for (const role of ['Play-by-play', 'Color commentary', 'Interviews', 'Ring announcer', 'Referee', 'Agent']) assert.ok(has(role), role);
 });
 test('three shows a week, each with its night and the people who call it', () => {
   assert.deepEqual(shows.map((s) => s.name), ['Monday Night Mayhem', 'Friday Frenzy', 'Saturday Morning Madness']);

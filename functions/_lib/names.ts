@@ -10,7 +10,7 @@ const LOOKALIKE: Record<string, string> = Object.fromEntries(Object.entries({
 /** A name reduced to what it looks like: "D4rk-Stár" becomes "darkstar". */
 export const shape = (name: string) => [...name.normalize('NFKD').toLowerCase()].map((c) => LOOKALIKE[c] ?? c).join('').replace(/[^\p{L}\p{N}]/gu, '');
 
-const INSIDE = ['darkstar', 'workratereport', 'moderator', 'supermod', 'administrator', 'wrwchampion', 'wrwstaff'].map(shape);
+const INSIDE = ['darkstar', 'workratereport', 'moderator', 'supermod', 'administrator', 'wrwchampion', 'wrwstaff', 'salmarchetti'].map(shape);
 const EXACT = ['ref', 'theref', 'thereferee', 'referee', 'bot', 'admin', 'mod', 'mods', 'staff', 'owner', 'founder', 'official', 'support', 'desk', 'wrw', 'workrate', 'meltzer', 'system'].map(shape);
 
 /** The label the site puts after a staff member's name. It comes from the role, never from what they typed. */

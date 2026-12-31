@@ -1,0 +1,35 @@
+name: Outlaw Territory signings
+
+# Monday evenings, after the offers are opened: who signed where, in the Discord channel. Quiet when there's no news.
+on:
+  schedule:
+    - cron: '20 0 * * 2'
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        options: [preview, post]
+        default: preview
+  # Changes to the bot itself: a preview that posts nothing.
+  pull_request:
+    paths: [scripts/post-signings.mjs, .github/workflows/otw-signings.yml]
+
+permissions:
+  contents: read
+
+concurrency: otw-signings
+
+jobs:
+  signings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/post-signings.mjs "$WHAT"
+        env:
+          WHAT: ${{ github.event_name == 'schedule' && 'post' || inputs.what || 'preview' }}
+          OTW_DISCORD_WEBHOOK: ${{ secrets.OTW_DISCORD_WEBHOOK }}

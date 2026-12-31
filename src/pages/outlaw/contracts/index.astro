@@ -40,6 +40,9 @@ const face = all.find((t) => t.slug === C.face)!, rest = all.filter((t) => t !==
       <p data-cost></p><p class="ct-bad" role="alert" data-bad></p>
       <p class="p-btns"><button class="btn" type="submit">Seal the offer</button><button class="btn ghost" type="button" data-withdraw hidden>Take it back</button><button class="btn ghost" type="button" data-close>Cancel</button></p></form></dialog>
   </div>
+  <section class="ct-sal" aria-labelledby="sal"><img src="/outlaw/roster/sal-marchetti.webp" alt="Sal Marchetti in clay, on two phones at once" width="640" height="640" loading="lazy" decoding="async" />
+    <div><h2 id="sal">Everybody’s agent</h2><p><a href="/outlaw/roster/sal-marchetti/">Sal Marchetti</a> takes the offers, opens them on Monday and posts who signed where <a href="/forum/r/booking/">in the forum</a>. He’ll also tell you when a deal is running out or you can’t cover payroll.</p>
+      <p>Sal is a bot. He follows the rules on this page, so he can’t play favorites and he never tells anybody what you offered.</p></div></section>
   <section aria-labelledby="want"><h2 id="want">What they care about</h2><p>Money talks, but it isn’t the only thing that does.</p>
     <dl class="ct-rules">{Object.values(wants).map(([name, note]) => <div><dt>{name}</dt><dd>{note}</dd></div>)}</dl></section>
   <section aria-labelledby="how"><h2 id="how">How it works</h2>
