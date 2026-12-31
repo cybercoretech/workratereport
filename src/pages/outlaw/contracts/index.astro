@@ -1,0 +1,54 @@
+---
+// Contracts: who's free, what they ask, and your sealed offers. public/js/contracts.js fills in the rest.
+// Prices, the salary cap and the season's first bell are in src/data/otw-contracts.json.
+import BoardPage from '../../../components/BoardPage.astro';
+import C from '../../../data/otw-contracts.json';
+import ROSTER from '../../../data/otw-roster.json';
+import '../../../styles/outlaw.css';
+import '../../../styles/contracts.css';
+const cash = (n: number) => `$${n.toLocaleString('en-US')}`;
+const wants = C.wants as Record<string, string[]>;
+const all = C.talent.map((t) => { const g = ROSTER.find((x) => x.people.some((p) => p.slug === t.slug))!; return { ...t, p: g.people.find((p) => p.slug === t.slug)!, group: g.stable ? g.name : '' }; }).sort((a, b) => b.asks - a.asks);
+const face = all.find((t) => t.slug === C.face)!, rest = all.filter((t) => t !== face);
+---
+<BoardPage title="Contracts" seo="Outlaw Territory contracts: sign wrestlers and build a stable" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['Contracts']]} scripts={['contracts.js']}
+  description="Everyone in Outlaw Territory is a free agent. Make a sealed offer with made-up money, sign up to four wrestlers and build your own stable.">
+  <header class="o-head"><h1>Contracts</h1><p class="o-line">Everybody here is a free agent</p>
+    <p>The Office won’t hire them, so you can. Make your offer, keep it quiet, and find out Monday who signed.</p></header>
+  <div data-contracts data-cap={C.cap} data-spots={C.spots}>
+    <section class="ct-mine" aria-labelledby="stable"><h2 id="stable">Your stable</h2>
+      <p class="ct-when" role="status" data-when>Checking the calendar…</p><noscript>Making an offer needs JavaScript.</noscript>
+      <p class="p-btns" data-todo hidden></p>
+      <div data-own hidden>
+        <dl class="ct-sums"><div><dt>In the bank</dt><dd data-balance></dd></div><div><dt>Weekly payroll</dt><dd data-payroll></dd></div><div><dt>Free next week</dt><dd data-open-spots></dd></div></dl>
+        <ul class="ct-stable" data-stable></ul>
+        <div data-offers hidden><h3>Your offers</h3><ul class="ct-lines"></ul></div>
+        <div data-results hidden><h3>How the last offers went</h3><ul class="ct-lines"></ul></div>
+      </div></section>
+    <section aria-labelledby="face"><h2 id="face">The face of Outlaw Territory</h2>
+      <article class="ct-face" data-who={face.slug} data-name={face.p.name} data-asks={face.asks}><img src={`/outlaw/roster/${face.slug}.webp`} alt="" width="640" height="640" decoding="async" />
+        <div><h3><a href={`/outlaw/roster/${face.slug}/`}>{face.p.name}</a></h3><p>{face.p.line} The fans love him, and he knows what that’s worth.</p>
+          <p class="ct-asks"><b>{cash(face.asks)}</b> a week</p><p class="ct-wants"><b>{wants[face.wants][0]}.</b> {wants[face.wants][1]}</p><p class="ct-state" data-state></p><button class="btn" type="button" data-offer hidden>Make an offer</button></div></article></section>
+    <section aria-labelledby="free"><h2 id="free">Everybody else</h2>
+      <ul class="ct-list">{rest.map((t) => <li data-who={t.slug} data-name={t.p.name} data-asks={t.asks}><img src={`/outlaw/roster/${t.slug}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" />
+        <div><h3><a href={`/outlaw/roster/${t.slug}/`}>{t.p.name}</a></h3>{t.group && <p class="ct-group">{t.group}</p>}<p class="ct-asks"><b>{cash(t.asks)}</b> a week</p><p class="ct-wants">Wants: {wants[t.wants][0].toLowerCase()}</p><p class="ct-state" data-state></p><button class="btn ghost" type="button" data-offer hidden>Make an offer</button></div></li>)}</ul></section>
+    <dialog class="f-dialog" aria-labelledby="offerTo"><form method="dialog" data-form>
+      <h2 id="offerTo" data-title></h2><p data-about></p>
+      <div class="ct-form"><label>Weekly pay<input class="t-area" name="weekly" type="number" inputmode="numeric" min="1" max={C.cap} step="1" required /></label>
+        <label>Signing bonus<input class="t-area" name="bonus" type="number" inputmode="numeric" min="0" step="1" value="0" required /></label>
+        <label>Weeks<select class="t-area" name="weeks"></select></label></div>
+      <p data-cost></p><p class="ct-bad" role="alert" data-bad></p>
+      <p class="p-btns"><button class="btn" type="submit">Seal the offer</button><button class="btn ghost" type="button" data-withdraw hidden>Take it back</button><button class="btn ghost" type="button" data-close>Cancel</button></p></form></dialog>
+  </div>
+  <section aria-labelledby="want"><h2 id="want">What they care about</h2><p>Money talks, but it isn’t the only thing that does.</p>
+    <dl class="ct-rules">{Object.values(wants).map(([name, note]) => <div><dt>{name}</dt><dd>{note}</dd></div>)}</dl></section>
+  <section aria-labelledby="how"><h2 id="how">How it works</h2>
+    <ul class="ct-how">
+      <li>Offers open on Saturday and close at Monday’s first bell. They’re sealed, so nobody can see what you offered.</li>
+      <li>An offer has to look at least as good as the asking price. The best one wins, and the first one in wins a tie.</li>
+      <li>You can sign up to {C.spots} wrestlers besides your own, for {cash(C.cap)} a week in all. Paid members get the same.</li>
+      <li>The bonus and the first week come out when they sign, then the pay comes out every Monday. If you can’t cover it, they walk.</li>
+      <li>The highest-priced wrestlers choose first. When a deal runs out, they’re free again.</li>
+    </ul></section>
+  <p class="o-soon">Your own wrestler can’t be signed away from you. The money comes from <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>. It’s made up, and so are the bank, The Office and everyone on this page.</p>
+</BoardPage>

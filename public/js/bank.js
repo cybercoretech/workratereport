@@ -9,7 +9,7 @@
     $('[data-balance]').textContent = cash(r.balance ?? 0);
     if (r.name && !r.owner) $('[data-name]').textContent = r.name;
     $('[data-sign]').hidden = r.signedIn !== false; $('[data-open]').hidden = !r.signedIn || r.open || r.owner;
-    told(r.signedIn === false ? 'Sign in to open an account. It’s free.' : r.owner ? 'You run the league, so you don’t get an account. Everybody else’s passbook shows here when they sign in.' : r.open ? 'Your newest deposits are at the top.' : 'You don’t have an account yet. Opening one is free.');
+    told(r.signedIn === false ? 'Sign in to open an account. It’s free.' : r.owner ? 'You run the league, so you don’t get an account. Everybody else’s passbook shows here when they sign in.' : r.open ? 'The newest lines are at the top.' : 'You don’t have an account yet. Opening one is free.');
     $('[data-book]').hidden = !book.length;
     $('tbody').innerHTML = book.map((l) => `<tr><td>${esc(l.what)}<small>${day(l.at)}</small></td><td>${cash(l.amount)}</td><td>${cash(l.balance)}</td></tr>`).join('');
     for (const s of document.querySelectorAll('[data-left]')) if (r.open && s.dataset.left in r.left) s.textContent = `. ${r.left[s.dataset.left] || 'None'} left this week.`;

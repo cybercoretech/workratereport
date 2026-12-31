@@ -1,6 +1,7 @@
 // Last Chance Savings & Loan: Outlaw Territory's own made-up money. Nobody can buy it, cash it in or send it to somebody.
 // The amounts are in src/data/otw-bank.json. What a member earned on the site is paid in when they look at their passbook.
 import BANK from '../../src/data/otw-bank.json';
+import ROSTER from '../../src/data/otw-roster.json';
 import type { Env } from './env';
 import { now, type Member } from './members';
 
@@ -10,13 +11,21 @@ const PAY = Object.fromEntries((BANK.pay as Pay[]).map((p) => [p.id, p]));
 export const weekOf = (t: number) => Math.floor((t - 4 * 86400) / 604800);
 const LINES = 60;
 
+/** Everybody on our roster, by slug. */
+export const NAMES: Record<string, string> = Object.fromEntries(ROSTER.flatMap((g) => g.people.map((p) => [p.slug, p.name])));
+/** Contract money is filed under season:week:slug. */
+const said = (kind: string, ref: string) => {
+  const [, week, slug] = ref.split(':');
+  return kind === 'open' ? 'Opened the account' : kind === 'bonus' ? `Signing bonus for ${NAMES[slug]}` : kind === 'salary' ? `Week ${week} pay for ${NAMES[slug]}` : PAY[kind]?.line ?? '';
+};
+
 /** Why this person can't have an account, or null. */
 export const barred = (me: Member) => (me.role === 'admin' ? 'You run the league, so you don’t get an account' : me.played_by ? 'Characters can’t have an account' : null);
 
 export const openAccount = (env: Env, me: Member) => env.DB.prepare("INSERT OR IGNORE INTO otw_bank (member, kind, ref, amount, week, at) VALUES (?1, 'open', '', ?2, ?3, ?4)").bind(me.id, BANK.open, weekOf(now()), now()).run();
 
 /** Pays for whatever they've done since the account opened and hasn't been paid for yet. Asking again changes nothing. */
-async function settle(env: Env, me: Member, opened: number) {
+async function settle(env: Env, me: Pick<Member, 'id'>, opened: number) {
   const t = now(), week = weekOf(t);
   // One statement counts what's left of the week and pays it, so two pages opening at once can't pay more.
   const weekly = (kind: string, from: string) => env.DB.prepare(`INSERT OR IGNORE INTO otw_bank (member, kind, ref, amount, week, at)
@@ -36,7 +45,7 @@ async function settle(env: Env, me: Member, opened: number) {
 }
 
 /** The member's passbook: what's in it, the newest lines with the balance after each, and what still pays this week. */
-export async function passbook(env: Env, me: Member) {
+export async function passbook(env: Env, me: Pick<Member, 'id'>) {
   const first = await env.DB.prepare("SELECT at FROM otw_bank WHERE member = ?1 AND kind = 'open'").bind(me.id).first<{ at: number }>();
   if (!first) return { open: false, balance: 0, book: [], left: {} };
   await settle(env, me, first.at);
@@ -46,7 +55,7 @@ export async function passbook(env: Env, me: Member) {
   ]);
   return {
     open: true, balance: book.results[0].balance,
-    book: book.results.map(({ kind, amount, at, balance }) => ({ kind, amount, at, balance, what: kind === 'open' ? 'Opened the account' : PAY[kind]?.line ?? '' })),
+    book: book.results.map(({ kind, ref, amount, at, balance }) => ({ kind, amount, at, balance, what: said(kind, ref) })),
     left: Object.fromEntries((BANK.pay as Pay[]).filter((p) => p.week).map((p) => [p.id, Math.max(0, p.week! - (paid.results.find((x) => x.kind === p.id)?.n ?? 0))])),
   };
 }
