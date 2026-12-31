@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-30",
  "rumors": [
   {
    "id": "rumor-bayley",
@@ -12,28 +12,28 @@
    ],
    "headline": "Is Bayley leaving WWE?",
    "firm": "Reporters disagree",
-   "text": "Bayley’s WWE contract is reported to run out within weeks, and no new one is known to be signed. Most reports say WWE still expects to keep Bayley, but AEW is said to be very interested.",
+   "text": "Bayley’s WWE contract is reported to run out around the end of the year, and no new one is known to be signed. Talks are said to be going on, and AEW is reported to be very interested. WWE has Bayley down for a title match against Liv Morgan on the January 4 Raw.",
    "said": [
+    {
+     "who": "Fightful Select",
+     "date": "2026-12-29",
+     "what": "The next deal, wherever it is, could be one of the richest ever for a woman in wrestling. AEW is expected to make a seven-figure offer.",
+     "via": "WrestleView",
+     "url": "https://www.wrestleview.com/top-story/400877-report-on-bayleys-negotiations-with-wwe-contract-offer-from-aew/"
+    },
+    {
+     "who": "Wrestling Observer",
+     "date": "2026-12-28",
+     "what": "Still negotiating with WWE. Coming off the December 26 title match had nothing to do with the contract.",
+     "via": "Sports Illustrated",
+     "url": "https://www.si.com/fannation/wrestling/wwe/bayley-and-wwe-reportedly-still-negotiating-despite-major-match-cancellation"
+    },
     {
      "who": "PWInsider",
      "date": "2026-12-22",
      "what": "No new deal is signed, the current one ends within weeks, and talks are still going on.",
      "via": "Wrestling Inc.",
      "url": "https://sports.yahoo.com/wrestling/articles/report-bayley-not-yet-signed-160845055.html"
-    },
-    {
-     "who": "Fightful Select",
-     "date": "2026-12-23",
-     "what": "AEW would put big money on the table. People in WWE say they want Bayley to stay.",
-     "via": "Wrestling Inc.",
-     "url": "https://www.wrestlinginc.com/2355956/aew-wwe-bayley-backstage-report-interest-contract-nears-expiration/"
-    },
-    {
-     "who": "Wrestling Observer",
-     "date": "2026-12-26",
-     "what": "Bayley may be open to leaving, but people in WWE don’t expect it.",
-     "via": "WrestleZone",
-     "url": "https://sports.yahoo.com/wrestling/articles/details-emerge-bayley-contract-situation-012923630.html"
     },
     {
      "who": "WrestleVotes",
@@ -44,6 +44,29 @@
     }
    ],
    "unknown": "Whether a new deal gets done. We found no public comment on it from Bayley, WWE or AEW."
+  },
+  {
+   "id": "rumor-orton",
+   "promotion": "wwe",
+   "who": [
+    "randy-orton"
+   ],
+   "names": [
+    "Randy Orton"
+   ],
+   "headline": "Is Randy Orton coming back around the Royal Rumble?",
+   "firm": "One report",
+   "text": "Randy Orton has been off TV, and one report says to look for a return around the Royal Rumble on February 6.",
+   "said": [
+    {
+     "who": "WrestleVotes",
+     "date": "2026-12-29",
+     "what": "Orton’s return is expected around the Royal Rumble.",
+     "via": "Bleacher Report",
+     "url": "https://bleacherreport.com/articles/25550227-wwe-rumors-randy-ortons-return-dom-mysterios-injury-bayley-addresses-booking-concerns"
+    }
+   ],
+   "unknown": "Whether that means the Rumble match itself or a show near it. WWE hasn’t announced a return date."
   },
   {
    "id": "rumor-okada",
@@ -68,6 +91,40 @@
    "unknown": "Whether AEW and Okada have started talking about a new deal. No offer from WWE or New Japan has been reported. The other stories we read all repeat this one report."
   },
   {
+   "id": "rumor-brookside",
+   "promotion": "tna",
+   "who": [],
+   "names": [
+    "Xia Brookside"
+   ],
+   "headline": "Is Xia Brookside leaving TNA?",
+   "firm": "Well sourced",
+   "text": "Two outlets agree that the former Knockouts World Champion’s TNA deal ends with the year and that TNA made an offer to stay. Only one of them reports talks with WWE.",
+   "said": [
+    {
+     "who": "Fightful Select",
+     "date": "2026-12-30",
+     "what": "Brookside has talked with WWE. It’s unclear if they’ve agreed on anything.",
+     "via": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/backstage-wwe-news-internal-reaction-to-recent-title-change-update-on-former-star-returning-tna-stars-coming-in/"
+    },
+    {
+     "who": "Fightful Select",
+     "date": "2026-11-26",
+     "what": "TNA made an offer, and Brookside had not accepted it.",
+     "url": "https://www.fightful.com/wrestling-news/xia-brookside-offered-new-contract-by-tna-wrestling"
+    },
+    {
+     "who": "PWInsider",
+     "date": "2026-11-23",
+     "what": "TNA offered a new contract, with no deal reached.",
+     "via": "WrestleZone",
+     "url": "https://sports.yahoo.com/articles/ex-wwe-star-draws-interest-161410056.html"
+    }
+   ],
+   "unknown": "Where Brookside signs, or if a deal is already done. We found no announcement from TNA or WWE."
+  },
+  {
    "id": "rumor-good-brothers",
    "promotion": "tna",
    "who": [
@@ -83,6 +140,13 @@
    "text": "Karl Anderson and Doc Gallows are reported to be leaving MLW for TNA, where they were tag team champions before.",
    "said": [
     {
+     "who": "Fightful Select",
+     "date": "2026-12-30",
+     "what": "They left MLW on good terms and are expected to start with TNA in February.",
+     "via": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/backstage-tna-news-update-on-rumors-surrounding-mustafa-alis-departure-former-wwe-stars-coming-in/"
+    },
+    {
      "who": "Wrestling Observer",
      "date": "2026-12-26",
      "what": "First to report that a TNA return looks likely.",
@@ -95,7 +159,49 @@
      "url": "https://www.fightful.com/wrestling-news/the-good-brothers-departing-mlw-returning-to-tna"
     }
    ],
-   "unknown": "When it happens. We found no announcement from TNA, MLW or the team."
+   "unknown": "The exact date. We found no announcement from TNA, MLW or the team."
+  },
+  {
+   "id": "rumor-purrazzo",
+   "promotion": "aew",
+   "who": [],
+   "names": [
+    "Deonna Purrazzo"
+   ],
+   "headline": "Is Deonna Purrazzo’s AEW deal almost up?",
+   "firm": "One report",
+   "text": "Purrazzo’s AEW and Ring of Honor contract is reported to be close to its end, and the two sides are said to have talked about a new one.",
+   "said": [
+    {
+     "who": "Fightful Select",
+     "date": "2026-12-30",
+     "what": "Still under contract for now. There have been talks about a new deal, but no word that one is done.",
+     "via": "TPWW",
+     "url": "https://www.tpww.net/2026/12/deonna-purrazzo-expiring-aew-contract-update/"
+    }
+   ],
+   "unknown": "The exact end date. Some stories say the end of 2026 and others say January 2027. AEW hasn’t commented that we could find."
+  },
+  {
+   "id": "rumor-spears",
+   "promotion": "nxt",
+   "who": [],
+   "names": [
+    "Shawn Spears"
+   ],
+   "headline": "Is Shawn Spears close to the end in WWE?",
+   "firm": "One report",
+   "text": "Spears posted a picture of a boot and a steel chair on December 29, and some fans took it as a goodbye. A report that same week says the contract is nearly up.",
+   "said": [
+    {
+     "who": "PWInsider",
+     "date": "2026-12-30",
+     "what": "The contract runs out in January 2027, and there’s no agreement on a new one.",
+     "via": "Wrestling Headlines",
+     "url": "https://wrestlingheadlines.com/backstage-update-on-wwe-status-of-longtime-superstar-following-recent-cryptic-tease/"
+    }
+   ],
+   "unknown": "What the picture meant. Spears hasn’t announced a retirement or said anything about leaving WWE."
   }
  ]
 }

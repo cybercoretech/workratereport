@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-30",
  "titles": [
   {
    "title": "World Heavyweight Champion",
@@ -61,9 +61,12 @@
    "title": "World Tag Team Champions",
    "promotion": "wwe",
    "holders": [
-    "penta",
-    "jevon-evans"
+    "carmelo-hayes"
    ],
+   "also": [
+    "Cruz Montana"
+   ],
+   "team": "The 946",
    "source": "https://www.wwe.com/superstars"
   },
   {

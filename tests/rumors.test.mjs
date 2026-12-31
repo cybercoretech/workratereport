@@ -35,3 +35,8 @@ test('rumors stay out of the news and off the main page', () => {
   assert.ok(html.indexOf('id="news"') < html.indexOf('id="rumors"'));
   assert.doesNotMatch(plain(html), /No rumors\./);
 });
+
+test('a rumor about someone we have no picture of still uses the whole width', () => {
+  const css = readFileSync('src/styles/portal.css', 'utf8');
+  assert.match(css, /\.n-mill article:not\(:has\(> \.n-faces\)\) \{ grid-template-columns: minmax\(0, ?1fr\)/);
+});
