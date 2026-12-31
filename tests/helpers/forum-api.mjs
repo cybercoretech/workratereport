@@ -35,12 +35,14 @@ const CARD = (id, name, date) => ({ id, name, promotion: 'AEW', date, place: 'So
   { id: 'world', title: 'World title', sides: [{ id: 'ann', name: 'Ann', champ: true }, { id: 'bo', name: 'Bo' }] }, { id: 'tag', title: 'Tag match', sides: [{ id: 'cy', name: 'Cy' }, { id: 'di', name: 'Di' }, { id: 'ed', name: 'Ed' }] }, { id: 'opener', title: 'Opener', sides: [{ id: 'flo', name: 'Flo' }, { id: 'gus', name: 'Gus' }] }] });
 /** The picture store. */
 export const bucket = new Map();
+/** Work a page left running after it answered (Cloudflare's waitUntil). */
+export const later = [];
 export let db, env;
 export const DAY = 86400, now = () => Math.floor(Date.now() / 1000);
 beforeEach(() => {
   db = new DatabaseSync(':memory:');
   for (const f of readdirSync('migrations').sort()) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
-  ai.say = 'safe'; ai.look = 'OK'; ai.asked = []; ai.vector = null; ai.matched = []; bucket.clear();
+  ai.say = 'safe'; ai.look = 'OK'; ai.asked = []; ai.vector = null; ai.matched = []; bucket.clear(); later.length = 0;
   cards.splice(0, 9, CARD('one', 'Show One', '2027-01-04'), CARD('two', 'Show Two', '2027-02-07'), CARD('spring', 'Spring Show', '2027-04-10'));
   cards.forEach((c, i) => { c.closes = new Date((now() + (i + 1) * DAY) * 1000).toISOString(); });
   env = {
@@ -74,7 +76,7 @@ export const lock = (handle) => db.prepare('UPDATE member_sessions SET staff_unt
 export async function call(who, route, method, { id, query = '', path = '/x', params, body, origin = SITE, type = 'application/json', raw, cookie, headers: extra } = {}) {
   const headers = { ...((who || cookie) && { cookie: cookie ?? `wr_member=token-${who}` }), ...(method !== 'GET' && { origin, 'content-type': type }), ...extra };
   const request = new Request(`${SITE}${path}${query}`, { method, headers, body: method === 'GET' ? undefined : raw ?? JSON.stringify(body ?? {}) });
-  const res = await api[route][`onRequest${method[0]}${method.slice(1).toLowerCase()}`]({ request, env, params: params ?? { match: String(id), id: String(id), token: String(id), handle: String(id) } });
+  const res = await api[route][`onRequest${method[0]}${method.slice(1).toLowerCase()}`]({ request, env, waitUntil: (job) => { later.push(job); }, params: params ?? { match: String(id), id: String(id), token: String(id), handle: String(id) } });
   if (!(res.headers.get('content-type') ?? '').includes('json')) return { status: res.status, headers: res.headers, bytes: new Uint8Array(await res.arrayBuffer()) };
   return { status: res.status, ...(await res.json()) };
 }

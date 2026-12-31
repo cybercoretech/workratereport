@@ -15,11 +15,11 @@ export async function test(env: Env, member: string): Promise<{ sent: number; wh
 }
 
 /** Tells every staff device, or only the owner's, at most once every ten minutes. Never stops what called it.
- * 'security' is for the owner too, but other mail can't use up its ten minutes. */
-export async function buzz(env: Env, title: string, owner: boolean | 'security' = false) {
+ * 'security' and 'signup' are for the owner too, each with its own ten minutes. */
+export async function buzz(env: Env, title: string, owner: boolean | 'security' | 'signup' = false) {
   try {
     const { results } = await env.DB.prepare(`SELECT d.endpoint, d.p256dh, d.auth FROM alert_devices d JOIN members m ON m.id = d.member WHERE m.role IN (${owner ? "'admin'" : "'moderator', 'supermod', 'admin'"}) AND m.banned = 0 LIMIT 40`).all<Device>();
-    if (!results.length || !(await allow(env, owner === 'security' ? 'phone-security' : owner ? 'phone-owner' : 'phone', 1, 600))) return;
+    if (!results.length || !(await allow(env, typeof owner === 'string' ? `phone-${owner}` : owner ? 'phone-owner' : 'phone', 1, 600))) return;
     const answers = await Promise.all(results.map((d) => push(env, d, { title: `WRW: ${title}`, body }))), bad = answers.filter((s) => s < 200 || s >= 300);
     if (bad.length) console.error('Phone alerts that failed:', bad.join(', '));
   } catch (e) { console.error('Phone alerts failed.', (e as Error).message); }
