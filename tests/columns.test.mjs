@@ -39,3 +39,13 @@ test('the Zayn and Owens column links the matches it talks about', () => {
   for (const m of ['2010-12-18-generico-steen-final-battle', '2012-03-30-steen-generico-showdown-in-the-sun', '2012-12-16-steen-generico-final-battle', '2015-02-11-owens-zayn-takeover-rival', '2016-05-01-owens-zayn-payback', '2016-07-24-zayn-owens-battleground', '2021-07-02-owens-zayn-smackdown', '2023-04-01-owens-zayn-usos-wrestlemania-39', '2025-03-01-owens-zayn-elimination-chamber'])
     assert.ok(h.split('id="matches"')[1].includes(`/matches/${m}/`), m);
 });
+test('the Danielson column argues both sides and links the matches it talks about', () => {
+  const h = main('/columns/2026-12-31-bryan-danielson-goat/');
+  assert.match(h, /<h3[^>]*>The case for/); assert.match(h, /<h3[^>]*>The case against/);
+  for (const m of ['2006-09-16-danielson-kenta-glory-by-honor', '2013-08-18-cena-bryan-summerslam', '2014-04-06-bryan-triple-h-wrestlemania-30', '2014-04-06-orton-batista-bryan-wrestlemania-30', '2019-04-07-bryan-kingston-wrestlemania-35', '2021-09-22-omega-danielson-grand-slam', '2024-04-21-ospreay-danielson-dynasty', '2024-08-25-danielson-strickland-all-in'])
+    assert.ok(h.split('id="matches"')[1].includes(`/matches/${m}/`), m);
+});
+test('tables in a column fit a phone: the first cell may wrap there', () => {
+  const css = readFileSync('src/styles/pages.css', 'utf8');
+  assert.match(css.split('@media (max-width: 560px) { .board .prose table')[1] ?? '', /td:first-child \{ min-width: 92px; white-space: normal/);
+});
