@@ -193,45 +193,38 @@
   ]
  },
  {
-  "id": "primordials",
-  "name": "The Primordials",
+  "id": "workers",
+  "name": "The Workers",
   "stable": true,
-  "note": "Older than the business. On nobody’s side.",
+  "note": "A quarry, a steel mill and a coal mine. They’ve all had worse bosses than The Office.",
   "people": [
    {
     "slug": "mortimer-pike",
     "name": "Mortimer Pike",
     "role": "Manager",
     "line": "Their mouthpiece: a loud jacket, a louder mouth and very large friends.",
-    "why": "Promised The Office four giants. Delivered."
+    "why": "Promised The Office three giants. Delivered."
    },
    {
-    "slug": "cronus",
-    "name": "Cronus",
+    "slug": "stone-hayes",
+    "name": "“The Foreman” Stone Hayes",
     "role": "Wrestler",
-    "line": "The oldest. Mountains are named after him, and he remembers them as gravel.",
-    "why": "Asked to leave the building. The building left first."
+    "line": "Twenty-six years running a granite quarry. The oldest man on the roster, near 400 pounds, and he’s never once been late.",
+    "why": "He did take it easy on the boss’s nephew."
    },
    {
-    "slug": "hyperion",
-    "name": "Hyperion",
+    "slug": "ragin-red-stevens",
+    "name": "Ragin’ Red Stevens",
     "role": "Wrestler",
-    "line": "The one who burns. The ring crew keeps a bucket of sand.",
-    "why": "Fire code."
+    "line": "Eleven years in a steel mill gave him the scars. The temper he brought from home.",
+    "why": "They asked him to calm down. In writing."
    },
    {
-    "slug": "erebus",
-    "name": "Erebus",
+    "slug": "blackout",
+    "name": "Blackout",
     "role": "Wrestler",
-    "line": "The dark between the lights. If you can see him, it’s too late.",
-    "why": "Never signed a contract. Keeps showing up on the card."
-   },
-   {
-    "slug": "tartarus",
-    "name": "Tartarus",
-    "role": "Wrestler",
-    "line": "The gate. Nobody has seen under the iron, and nobody has asked twice.",
-    "why": "Locked The Office in its own office."
+    "line": "Nineteen years on the night shift in a coal mine. He’ll talk when there’s something to say. There hasn’t been.",
+    "why": "Gave a ten-minute interview without saying a word. It ran over."
    }
   ]
  },
@@ -268,6 +261,13 @@
     "role": "Wrestler",
     "line": "She sends flowers after. Always after.",
     "why": "Nobody will say. They just cross the street."
+   },
+   {
+    "slug": "tartarus",
+    "name": "Tartarus",
+    "role": "Wrestler",
+    "line": "Worked the late shift at a state prison. He kept the mask, and he kept the keys.",
+    "why": "Locked the locker room from the outside and went home."
    }
   ]
  },
@@ -302,9 +302,9 @@
  },
  {
   "id": "announcers",
-  "name": "The announce table",
+  "name": "The announce table and the crew",
   "stable": false,
-  "note": "Two chairs, two headsets, no agreement on anything.",
+  "note": "Three shows a week. Somebody has to call it, ask about it, announce it and count to three.",
   "people": [
    {
     "slug": "jonathan-pierce",
@@ -319,6 +319,41 @@
     "role": "Color commentary",
     "line": "Twenty-two years in the ring, four working fingers and an opinion about everything.",
     "why": "Hit an executive with a chair, then again for asking why."
+   },
+   {
+    "slug": "walt-dempsey",
+    "name": "Walt Dempsey",
+    "role": "Play-by-play",
+    "line": "Thirty years of radio. He calls every match like you can’t see it.",
+    "why": "Read The Office’s memo on the air, typos and all."
+   },
+   {
+    "slug": "rebecca-hayes",
+    "name": "Rebecca Hayes",
+    "role": "Color commentary",
+    "line": "She’s watched more wrestling than anybody in the building, and she’ll tell you what you did wrong.",
+    "why": "Was right about the finish three weeks before it happened."
+   },
+   {
+    "slug": "samantha-rivers",
+    "name": "Samantha Rivers",
+    "role": "Interviews",
+    "line": "She asks the question everybody else was scared to ask, then she waits.",
+    "why": "Asked where the money went."
+   },
+   {
+    "slug": "bobby-tate",
+    "name": "Bobby Tate",
+    "role": "Ring announcer",
+    "line": "One tuxedo, one microphone, and he rolls every R he can find.",
+    "why": "Introduced the owner by his real weight."
+   },
+   {
+    "slug": "gil-pruitt",
+    "name": "Gil Pruitt",
+    "role": "Referee",
+    "line": "The senior referee. Knocked cold more times than any wrestler on the roster.",
+    "why": "Saw everything. Once."
    }
   ]
  }

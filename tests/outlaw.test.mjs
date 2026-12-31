@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { existsSync, readFileSync } from 'node:fs';
 
-const { titles, colors, leathers } = JSON.parse(readFileSync('src/data/otw.json', 'utf8'));
+const { titles, colors, leathers, shows } = JSON.parse(readFileSync('src/data/otw.json', 'utf8'));
 const page = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const words = (html) => html.replace(/<script.*?<\/script>|<[^>]+>/gs, ' ').replace(/\s+/g, ' ');
 
@@ -63,7 +63,7 @@ test('the last choice comes back, and a broken one is ignored', () => {
 const roster = JSON.parse(readFileSync('src/data/otw-roster.json', 'utf8')), cast = roster.flatMap((g) => g.people);
 test('the whole Season One cast is on the roster page, each with a poster and a reason', () => {
   const html = page('/outlaw/roster/'), text = words(html);
-  assert.equal(cast.length, 37); assert.equal(new Set(cast.map((p) => p.slug)).size, 37); assert.equal(new Set(cast.map((p) => p.why)).size, 37);
+  assert.equal(cast.length, 42); assert.equal(new Set(cast.map((p) => p.slug)).size, 42); assert.equal(new Set(cast.map((p) => p.why)).size, 42);
   for (const g of roster) assert.match(html, new RegExp(`id="${g.id}"`));
   for (const p of cast) {
     assert.ok(html.includes(`href="/outlaw/roster/${p.slug}/"`), p.slug); assert.ok(text.includes(p.why), p.slug);
@@ -94,4 +94,28 @@ test('the forum has a Fantasy League room with its own icon, at the same address
   const room = page('/forum/r/booking/'), text = words(room);
   assert.match(text, /Outlaw Territory Wrestling\. Every territory needs an outlaw\./); assert.doesNotMatch(text, /outlaw\.\./); assert.match(room, /href="\/outlaw\/roster\/"/); assert.match(text, /hasn’t opened yet/);
   assert.doesNotMatch(page('/forum/'), /fantasy booking/i);
+});
+
+/* Season One: the Workers, the crew and the three shows */
+const group = (id) => roster.find((g) => g.id === id)?.people.map((p) => p.name);
+test('the Primordials are The Workers now, and their old addresses still lead somewhere', () => {
+  assert.deepEqual(group('workers'), ['Mortimer Pike', '“The Foreman” Stone Hayes', 'Ragin’ Red Stevens', 'Blackout']);
+  assert.doesNotMatch(readFileSync('src/data/otw-roster.json', 'utf8'), /primordial|cronus|hyperion|erebus/i);
+  const lines = readFileSync('public/_redirects', 'utf8').split('\n');
+  for (const [old, now] of [['cronus', 'stone-hayes'], ['hyperion', 'ragin-red-stevens'], ['erebus', 'blackout']]) {
+    assert.ok(lines.includes(`/outlaw/roster/${old}/ /outlaw/roster/${now}/ 301`), old); assert.ok(existsSync(`dist/outlaw/roster/${now}/index.html`), now);
+    assert.ok(!existsSync(`public/outlaw/roster/${old}.webp`), `${old}: old picture still there`);
+  }
+});
+test('the shows have a full crew: two at the table, the interviews, the ring and the count', () => {
+  const crew = roster.find((g) => g.id === 'announcers').people, has = (role) => crew.some((p) => p.role.includes(role));
+  assert.equal(crew.length, 7); for (const role of ['Play-by-play', 'Color commentary', 'Interviews', 'Ring announcer', 'Referee']) assert.ok(has(role), role);
+});
+test('three shows a week, each with its night and the people who call it', () => {
+  assert.deepEqual(shows.map((s) => s.name), ['Monday Night Mayhem', 'Friday Frenzy', 'Saturday Morning Madness']);
+  const html = page('/outlaw/'), text = words(html);
+  for (const s of shows) {
+    assert.ok(text.includes(s.name) && text.includes(s.note) && text.includes(s.when), s.id);
+    assert.ok(s.crew.length >= 2, s.id); for (const slug of s.crew) assert.ok(cast.some((p) => p.slug === slug) && html.includes(`href="/outlaw/roster/${slug}/"`), slug);
+  }
 });

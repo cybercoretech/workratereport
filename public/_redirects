@@ -1,2 +1,6 @@
 # This match never happened. Danielson wrestled Okada that night.
 /matches/2023-06-25-ospreay-danielson-forbidden-door/ /matches/2023-06-25-danielson-okada-forbidden-door/ 301
+# The Primordials became The Workers.
+/outlaw/roster/cronus/ /outlaw/roster/stone-hayes/ 301
+/outlaw/roster/hyperion/ /outlaw/roster/ragin-red-stevens/ 301
+/outlaw/roster/erebus/ /outlaw/roster/blackout/ 301

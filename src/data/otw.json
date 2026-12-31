@@ -1,6 +1,11 @@
 {
   "leathers": [["black", "Black leather"], ["color", "Colored leather"]],
   "colors": [["blue", "Blue", "#2f55c4"], ["white", "Dirty white", "#d8cdb2"], ["red", "Dark red", "#8e1420"], ["purple", "Deep purple", "#5a2c9c"], ["green", "Neon green", "#4fd01c"], ["orange", "Bright orange", "#f07a1a"]],
+  "shows": [
+    { "id": "monday", "name": "Monday Night Mayhem", "when": "Monday nights", "note": "The big one. Title matches, and the feuds everybody’s talking about.", "crew": ["jonathan-pierce", "tommy-raines"] },
+    { "id": "friday", "name": "Friday Frenzy", "when": "Friday nights", "note": "Texas bullropes, steel cages and falls that count in the parking lot. Bring a coat.", "crew": ["walt-dempsey", "rebecca-hayes"] },
+    { "id": "saturday", "name": "Saturday Morning Madness", "when": "Saturday mornings", "note": "New faces and the members’ own wrestlers. Cereal is allowed at ringside.", "crew": ["walt-dempsey", "rebecca-hayes"] }
+  ],
   "titles": [
     { "slug": "territory-crown", "art": "G", "name": "Territory Crown", "champion": "Outlaw Territory Champion", "note": "The top title in the league. Whoever holds it is the best wrestler The Office won’t hire.", "belt": "Cracked glass, a steel star and letters somebody has tried to break" },
     { "slug": "hardcore", "art": "N1", "name": "Hardcore Title", "champion": "Hardcore Champion", "note": "Chairs are legal. So is most of the kitchen.", "belt": "A steel chair, broken glass and barbed wire" },

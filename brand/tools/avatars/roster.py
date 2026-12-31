@@ -60,7 +60,7 @@ def silas_crowe():
     blob([((.92,-.56,-1.02),(.17,.14,.18))]+[((.80+.075*i,-.76,-.93-.012*abs(i-1.5)),(.045,.06,.12),(0,(i-1.5)*.13,0)) for i in range(4)],sk,.022,5); blob([((1.02,-.34,-1.46),(.24,.24,.42),(0,.14,0))],bk,.03); ball((.95,-.48,-1.17),(.19,.17,.065),(.15,.1,0),clay((.80,.79,.76),.6,.2,.0)); ball((.80,-.66,-1.18),.032,mat=g,seg=20)
 
 def mortimer_pike():
-    """The Primordials' mouthpiece: a loud jacket, a louder mouth and very large friends."""
+    """The Workers' mouthpiece: a loud jacket, a louder mouth and very large friends."""
     set_(95,.0,-.06); sk=clay((.70,.38,.27)); head(sk,jaw=.50,chin=.01,cheek=.10,neck=.34,wide=1.02,extra=[((0,-.10,Z-.66),(.44,.34,.17))])
     gd=clay((.62,.36,.05),.34,.5,.0); gd.b.inputs['Sheen Weight'].default_value=.5; tl=clay((.010,.16,.17),.4,.3,.0); suit(gd,clay((.80,.78,.72),.6,.2,.0),1.04,tl); bt=clay((.012,.20,.21),.35,.2,.0)
     for s in(-1,1): ball((s*.17,-.45,-.90),(.165,.08,.105),(0,s*-.25,0),bt)
@@ -77,12 +77,11 @@ def mortimer_pike():
         if y<-.22 and u<.52: continue
         ball((x*.74,.16+y*.62,Z+.36+u*.66),rg.uniform(.085,.125),mat=br,seg=16)
     for i in range(70): q=rg.choice((-1,1)); ball((q*rg.uniform(.50,.70),rg.uniform(.12,.42),Z-rg.uniform(.0,.72)),rg.uniform(.08,.115),mat=br,seg=16)
-    # the monsters behind him: two huge shapes with glowing eyes
-    dk=clay((.030,.034,.040),.8,.8,.0)
-    for s,c in((-1,(1.,.10,.01)),(1,(.10,.75,1.))):
-        blob([((s*1.36,1.75,.62),(.60,.55,.66)),((s*1.36,1.55,.30),(.46,.44,.34)),((s*1.55,1.9,-1.0),(1.25,.72,1.05)),((s*1.10,1.8,-.32),(.55,.45,.40))]+[((s*1.36+q*.28,1.30,.80),(.24,.16,.10),(0,q*.35,0)) for q in(-1,1)],dk,.05)
-        e=Mat(c,0,.5); e.b.inputs['Emission Color'].default_value=(*c,1); e.b.inputs['Emission Strength'].default_value=4
-        for q in(-1,1): ball((s*1.36+q*.24,1.13,.62),(.105,.07,.055),(0,q*-.30,0),e)
+    # the friends behind him: two very large men in work shirts
+    for s,c,h in((-1,(.050,.085,.15),(.30,.29,.28)),(1,(.16,.055,.030),(.33,.045,.010))):
+        kk=clay((.50,.27,.19)); hr=clay(h,.7,.8,.0); x=s*1.36; blob([((x,1.75,.62),(.50,.50,.62)),((x,1.55,.26),(.44,.42,.32)),((x*.98,1.8,-.30),(.48,.42,.40)),((x,1.17,.56),(.10,.12,.13))]+[((x+q*.52,1.72,.58),(.08,.12,.16)) for q in(-1,1)],kk,.04)
+        blob([((s*1.55,1.9,-1.0),(1.25,.72,1.05))],clay(c,.8,.7,.0),.05); blob([((x,1.86,1.00),(.53,.52,.36))],hr,.04); blob([((x,1.30,.12),(.40,.26,.26))] if s<0 else [((x,1.10,.36),(.28,.10,.08))],hr,.03)
+        for q in(-1,1): ball((x+q*.20,1.20,.68),(.085,.06,.030),mat=clay((.03,.02,.015),.5)); roll([(x+q*.08,1.14,.76),(x+q*.32,1.18,.83)],.045,hr)
 
 def carter_kingsley():
     """The Growth Fund: young, rich, and he'd like to talk to you about your future."""

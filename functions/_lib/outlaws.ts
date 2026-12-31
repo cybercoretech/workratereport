@@ -38,7 +38,7 @@ async function realNames(env: Env, request: Request) {
 /** Why this can't be the ring name, or null. */
 export async function badName(env: Env, request: Request, me: Member, name: string) {
   if (await impersonates(env, me, name)) return 'That name passes for somebody on the staff. Pick another one.';
-  const s = shape(name), real = await realNames(env, request), ours = ROSTER.flatMap((g) => g.people.map((p) => p.name));
+  const s = shape(name), real = await realNames(env, request), ours = ROSTER.flatMap((g) => g.people.flatMap((p) => [p.name, p.name.replace(/“[^”]+” /, '')]));
   // One-word names have to match exactly, so "Stinger Malloy" is fine.
   const taken = [...real, ...ours].find((n) => shape(n) === s || (/\s/.test(n) && shape(n).length > 8 && s.includes(shape(n))));
   return taken ? `${taken} is already taken. Make up somebody new.` : null;
