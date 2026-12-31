@@ -124,4 +124,4 @@
 .board .prose figcaption { margin-top: 8px; font-size: 14px; color: var(--soft); } .board .prose figcaption .photo-credit { display: block; margin-top: 2px; }
 .board .prose table { width: 100%; margin: 8px 0 20px; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
 .board .prose :is(th, td) { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } .board .prose td:first-child { white-space: nowrap; }
-@media (max-width: 560px) { .board .prose table { font-size: 14px; } .board .prose :is(th, td) { padding: 8px 8px 8px 0; } .board .prose :is(th, td):last-child { padding-right: 0; } }
+@media (max-width: 560px) { .board .prose table { font-size: 14px; } .board .prose :is(th, td) { padding: 8px 8px 8px 0; } .board .prose :is(th, td):last-child { padding-right: 0; } .board .prose td:first-child { min-width: 92px; white-space: normal; } }
