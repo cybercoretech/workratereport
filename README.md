@@ -313,6 +313,10 @@ Cloudflare doesn't deploy these two with the site.
 
 From the Worker's folder: `npx wrangler deploy`, then `npx wrangler secret put <SECRET>` with an address verified in Email Routing, then point the routing rules at the Worker. `workers/mail` shares code with `functions/_lib`, so deploy it again after changing `phone`, `push`, `members` or `forum` there.
 
+### The contracts clock
+
+`workers/clock` rings `/api/clock` every fifteen minutes, so Outlaw Territory's offers are opened on time even when nobody is on the site. Everything it sets off lives in `functions/_lib/clock.ts` and deploys with the site; the Worker has no database and no secrets. Deploy it once, from its folder: `npx wrangler deploy`. Monday's signings go to Discord from `.github/workflows/otw-signings.yml`, with the same webhook as the posters.
+
 ### Outlaw Territory posters in Discord
 
 `.github/workflows/otw-poster.yml` posts one wanted poster every Friday, starting January 1, 2027, in the order listed in `scripts/post-poster.mjs`. New characters go at the end of that list. The channel's webhook address is the GitHub secret `OTW_DISCORD_WEBHOOK`; never put it in a file, an issue or a log. **Run workflow** can preview, send a test line, post this week's poster again, or post the welcome message to pin.

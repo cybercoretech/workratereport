@@ -19,7 +19,7 @@ lucky-malone colt-rivers lexi-lavish the-collector alana-dolor jade-phoenix vict
 dominic-cross thad-worthington riley-hart ava-storm tommy-raines carter-kingsley miles-maverick ragin-red-stevens
 trixie-vandal solomon-graves the-conductor preston-vale zane-carter mortimer-pike vivienne-black jett-black
 sterling-vance tartarus evan-edwards jonathan-pierce jaxon-steele-davenport
-rebecca-hayes samantha-rivers walt-dempsey bobby-tate gil-pruitt`.trim().split(/\s+/);
+rebecca-hayes samantha-rivers walt-dempsey bobby-tate gil-pruitt sal-marchetti`.trim().split(/\s+/);
 
 export const posterFor = (now) => roster.find((p) => p.slug === ORDER[Math.floor((now - Date.parse(START)) / WEEK)]);
 

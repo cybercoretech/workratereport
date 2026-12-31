@@ -24,14 +24,14 @@ export const barred = (me: Member) => (me.role === 'admin' ? 'You run the league
 
 export const openAccount = (env: Env, me: Member) => env.DB.prepare("INSERT OR IGNORE INTO otw_bank (member, kind, ref, amount, week, at) VALUES (?1, 'open', '', ?2, ?3, ?4)").bind(me.id, BANK.open, weekOf(now()), now()).run();
 
-/** Pays for whatever they've done since the account opened and hasn't been paid for yet. Asking again changes nothing. */
-async function settle(env: Env, me: Pick<Member, 'id'>, opened: number) {
+/** What pays for whatever they've done since the account opened and hasn't been paid for yet. Running it again changes nothing. */
+function earned(env: Env, me: Pick<Member, 'id'>, opened: number) {
   const t = now(), week = weekOf(t);
   // One statement counts what's left of the week and pays it, so two pages opening at once can't pay more.
   const weekly = (kind: string, from: string) => env.DB.prepare(`INSERT OR IGNORE INTO otw_bank (member, kind, ref, amount, week, at)
     SELECT ?1, '${kind}', x.ref, ?3, ?4, ?5 FROM (${from}) x WHERE NOT EXISTS (SELECT 1 FROM otw_bank b WHERE b.member = ?1 AND b.kind = '${kind}' AND b.ref = x.ref)
     ORDER BY x.at LIMIT MAX(0, ?6 - (SELECT COUNT(*) FROM otw_bank WHERE member = ?1 AND kind = '${kind}' AND week = ?4))`).bind(me.id, opened, PAY[kind].amount, week, t, PAY[kind].week!);
-  await env.DB.batch([
+  return [
     env.DB.prepare(`INSERT OR IGNORE INTO otw_bank (member, kind, ref, amount, week, at) SELECT ?1, 'poster', '', ?2, ?3, ?4 FROM outlaws WHERE member = ?1 AND state = 'up'`).bind(me.id, PAY.poster.amount, week, t),
     weekly('rating', 'SELECT match_id AS ref, created AS at FROM fan_ratings WHERE member = ?1 AND created >= ?2'),
     weekly('thanks', `SELECT p.id AS ref, p.created AS at FROM forum_posts p WHERE p.author = ?1 AND p.state = 'ok' AND p.created >= ?2
@@ -41,14 +41,21 @@ async function settle(env: Env, me: Pick<Member, 'id'>, opened: number) {
       SELECT ?1, 'pickem', e.show, e.got * ?3, ?4, ?5 FROM pickem_entries e JOIN pickem_results r ON r.show = e.show AND r.done = 1
       WHERE e.member = ?1 AND e.at >= ?2 AND (e.got > 0 OR EXISTS (SELECT 1 FROM otw_bank b WHERE b.member = ?1 AND b.kind = 'pickem' AND b.ref = e.show))
       ON CONFLICT(member, kind, ref) DO UPDATE SET amount = excluded.amount`).bind(me.id, opened, PAY.pickem.amount, week, t),
-  ]);
+  ];
+}
+/** What each of these members has right now, everything they've earned included. Three trips to the database however many there are. */
+export async function balances(env: Env, ids: string[]) {
+  const who = JSON.stringify(ids), { results: open } = await env.DB.prepare("SELECT member, at FROM otw_bank WHERE kind = 'open' AND member IN (SELECT value FROM json_each(?1))").bind(who).all<{ member: string; at: number }>();
+  if (open.length) await env.DB.batch(open.flatMap((o) => earned(env, { id: o.member }, o.at)));
+  const { results } = await env.DB.prepare('SELECT member, SUM(amount) AS n FROM otw_bank WHERE member IN (SELECT value FROM json_each(?1)) GROUP BY member').bind(who).all<{ member: string; n: number }>();
+  return new Map(ids.map((id) => [id, results.find((r) => r.member === id)?.n ?? 0]));
 }
 
 /** The member's passbook: what's in it, the newest lines with the balance after each, and what still pays this week. */
 export async function passbook(env: Env, me: Pick<Member, 'id'>) {
   const first = await env.DB.prepare("SELECT at FROM otw_bank WHERE member = ?1 AND kind = 'open'").bind(me.id).first<{ at: number }>();
   if (!first) return { open: false, balance: 0, book: [], left: {} };
-  await settle(env, me, first.at);
+  await env.DB.batch(earned(env, me, first.at));
   const [book, paid] = await env.DB.batch<{ kind: string; ref: string; amount: number; at: number; balance: number; n: number }>([
     env.DB.prepare('SELECT kind, ref, amount, at, SUM(amount) OVER (ORDER BY id) AS balance FROM otw_bank WHERE member = ?1 ORDER BY id DESC LIMIT ?2').bind(me.id, LINES),
     env.DB.prepare('SELECT kind, COUNT(*) AS n FROM otw_bank WHERE member = ?1 AND week = ?2 GROUP BY kind').bind(me.id, weekOf(now())),

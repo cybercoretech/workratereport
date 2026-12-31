@@ -2,7 +2,8 @@
 // The prices, the salary cap and the season's first bell are in src/data/otw-contracts.json. Round 3 is the offers for week 3.
 import C from '../../src/data/otw-contracts.json';
 import ROSTER from '../../src/data/otw-roster.json';
-import { NAMES, passbook, weekOf } from './bank';
+import { report } from './agent';
+import { balances, NAMES, passbook, weekOf } from './bank';
 import type { Env } from './env';
 import { now, type Member } from './members';
 import { notice } from './staff';
@@ -38,14 +39,14 @@ export function worth(t: Talent, b: Bid, stable: string[], side: string) {
 }
 
 /* ---------- opening the offers ---------- */
-const deals = async (env: Env, from: number) => (await env.DB.prepare(`SELECT c.id, c.member, c.who, c.weekly, c.first, c.last, m.handle, m.display_name, m.banned FROM otw_contracts c JOIN members m ON m.id = c.member
+export const deals = async (env: Env, from: number) => (await env.DB.prepare(`SELECT c.id, c.member, c.who, c.weekly, c.first, c.last, m.handle, m.display_name, m.banned FROM otw_contracts c JOIN members m ON m.id = c.member
   WHERE c.season = ?1 AND c.last >= ?2 AND c.walked IS NULL`).bind(S, from).all<Deal>()).results;
 
 /** Works out one week: payroll first, then the offers. Everything lands together or not at all, so it can't happen twice. */
 async function settleRound(env: Env, round: number) {
   const t = now(), todo: D1PreparedStatement[] = [env.DB.prepare('INSERT INTO otw_rounds (season, round, settled) VALUES (?1, ?2, ?3)').bind(S, round, t)];
-  const [running, { results: bids }] = await Promise.all([deals(env, round), env.DB.prepare(`SELECT b.*, COALESCE(o.side, '') AS side FROM otw_bids b JOIN members m ON m.id = b.member AND m.banned = 0 LEFT JOIN outlaws o ON o.member = b.member WHERE b.season = ?1 AND b.round = ?2`).bind(S, round).all<Bid & { side: string }>()]);
-  const members = [...new Set([...running, ...bids].map((x) => x.member))], bank = new Map(await Promise.all(members.map(async (id) => [id, (await passbook(env, { id })).balance] as const)));
+  const [running, { results: bids }] = await Promise.all([deals(env, round), env.DB.prepare(`SELECT b.*, COALESCE(o.side, '') AS side, COALESCE(NULLIF(m.display_name, ''), m.handle) AS name FROM otw_bids b JOIN members m ON m.id = b.member AND m.banned = 0 LEFT JOIN outlaws o ON o.member = b.member WHERE b.season = ?1 AND b.round = ?2`).bind(S, round).all<Bid & { side: string; name: string }>()]);
+  const members = [...new Set([...running, ...bids].map((x) => x.member))], bank = await balances(env, members), signings: { who: string; by: string; last: number }[] = [];
   const stable = new Map<string, { who: string; weekly: number }[]>(members.map((id) => [id, []])), told = new Map<string, string[]>();
   const tell = (id: string, text: string) => told.set(id, [...(told.get(id) ?? []), text]);
   const pay = (id: string, kind: string, who: string, amount: number) => {
@@ -71,12 +72,13 @@ async function settleRound(env: Env, round: number) {
       if (!why) {
         gone = true; mine.push({ who: w.slug, weekly: b.weekly }); pay(b.member, 'bonus', w.slug, b.bonus); pay(b.member, 'salary', w.slug, b.weekly);
         todo.push(env.DB.prepare('INSERT INTO otw_contracts (season, member, who, weekly, first, last, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)').bind(S, b.member, w.slug, b.weekly, round, round + b.weeks - 1, t));
-        tell(b.member, `${name} signed with you through week ${round + b.weeks - 1}.`);
+        signings.push({ who: w.slug, by: b.name, last: round + b.weeks - 1 }); tell(b.member, `${name} signed with you through week ${round + b.weeks - 1}.`);
       } else tell(b.member, why.includes(name) ? why : `${name} didn’t sign. ${why}`);
       todo.push(env.DB.prepare('UPDATE otw_bids SET won = ?5, why = ?6 WHERE season = ?1 AND round = ?2 AND member = ?3 AND who = ?4').bind(S, round, b.member, w.slug, why ? 0 : 1, why));
     }
   }
-  for (const [id, lines] of told) todo.push(notice(env, id, 'outlaw', lines.join(' ')));
+  for (const [id, lines] of told) todo.push(notice(env, id, 'sal', lines.join(' ')));
+  if (signings.length) todo.push(...report(env, S, round, signings));
   await env.DB.batch(todo);
 }
 /** Opens every round whose bell has rung, in order. Whoever looks first sets it off. */

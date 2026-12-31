@@ -92,7 +92,7 @@ export const publicMember = (m: Member) => ({
   ...(m.player && { player: m.player }),
 });
 
-// The bot's own face, the-ref, isn't here: nobody else may wear it.
+// The bots' own faces, the-ref and sal, aren't here: nobody else may wear them.
 export const AVATARS = ['mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
 
 /** What everybody starts with, and goes back to. The belt says "Darkstar Champion", so that one is only the owner's. */
