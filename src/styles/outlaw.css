@@ -4,7 +4,7 @@
 .o-head p { max-width: 60ch; margin: 12px auto 0; font-size: 17px; line-height: 1.6; }
 .o-head .o-line { margin-top: 10px; font: 400 clamp(18px, 2.4vw, 26px)/1.15 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--neon-hi); }
 .o-soon { max-width: none; margin: 18px 0; padding: 12px 16px; border-left: 4px solid var(--neon); background: var(--b-row-2); }
-.o-cta { align-items: center; gap: 8px 16px; margin: 0 0 22px; }
+.o-cta { align-items: center; gap: 8px 16px; margin: 0 0 22px; } .o-head + .o-cta { margin-top: 18px; }
 .o-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 20px 0 26px; }
 .o-pick > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; }
 .o-pick button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #56525c; border-bottom: 2px solid #56525c; background: #1b1a20; color: #ddd8cf; font: 400 15px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transform: skewX(-12deg); }

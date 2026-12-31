@@ -1,4 +1,5 @@
 // Get Blackballed. GET is your own outlaw; ?id= is anybody's that's up;
+// ?wall=1 is everybody's, newest first (&before= for the next part);
 // ?waiting=1 is the staff's list. POST { action }:
 //   draft  { …form }                 the AI writes a bio and a promo
 //   hang   { …form, bio, promo }     The Ref checks it, then it goes up
@@ -14,6 +15,8 @@ import { isFirst, judge } from '../_lib/ref';
 import { isMod, logged, notice, outranks, staffOnly } from '../_lib/staff';
 import { switches } from '../_lib/switches';
 
+/** Posters in one part of the wall. */
+const WALL = 24;
 const one = (env: Env, id: number) => env.DB.prepare(`${ROW} AND o.id = ?1`).bind(id).first<Row>();
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
@@ -23,6 +26,15 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     if (no) return no;
     const { results } = await env.DB.prepare(`${ROW} AND o.state = 'waiting' ORDER BY o.updated LIMIT 50`).all<Row>();
     return json({ ok: true, waiting: results.map((o) => ({ ...out(o), note: o.note, updated: o.updated })) });
+  }
+  if (q.has('wall')) {
+    const at = q.get('before')?.match(/^(\d{1,12})\.(\d{1,12})$/), from = at ? [Number(at[1]), Number(at[2])] : [Number.MAX_SAFE_INTEGER, 0];
+    const [list, count] = await Promise.all([
+      env.DB.prepare(`${ROW} AND o.state = 'up' AND (o.hung, o.id) < (?1, ?2) ORDER BY o.hung DESC, o.id DESC LIMIT ?3`).bind(...from, WALL + 1).all<Row>(),
+      env.DB.prepare("SELECT COUNT(*) AS n FROM outlaws o JOIN members m ON m.id = o.member WHERE m.banned = 0 AND o.state = 'up'").first<{ n: number }>(),
+    ]);
+    const part = list.results.slice(0, WALL), last = part.at(-1);
+    return json({ ok: true, total: count?.n ?? 0, next: list.results.length > WALL && last ? `${last.hung}.${last.id}` : null, wall: part.map((o) => { const { id, name, style, face, why, by } = out(o); return { id, name, style, face, why, by }; }) });
   }
   if (q.has('id')) {
     const o = await one(env, idOf(q.get('id'))), mine = o && me?.id === o.member, staff = isMod(me);
