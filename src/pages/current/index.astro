@@ -11,7 +11,7 @@ import { titlesOf, checked } from '../../lib/champions';
 import { fmtFactDate } from '../../lib/facts';
 const promos = await currentPromotions();
 ---
-<BoardPage title="Current promotions" h1={false} section="/current/" trail={[['Current']]} description="The wrestling companies running shows today: WWE, NXT, Evolve, AAA, AEW, TNA, MLW, House of Glory and the NWA.">
+<BoardPage title="Current promotions" h1={false} section="/current/" trail={[['Current']]} description="The wrestling companies running shows today: WWE, NXT, Evolve, AAA, AEW, TNA, NJPW, MLW, House of Glory and the NWA.">
   <Titantron matches={(await matches()).length} wrestlers={(await getCollection('wrestlers')).length} />
   <PromoRows id="companies" title="The companies" base="/promotions/" groups={[{ list: promos }]} />
   <Block id="current-champions" title="Current champions">

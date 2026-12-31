@@ -1,0 +1,37 @@
+---
+import BoardPage from '../../../components/BoardPage.astro';
+import { matches } from '../../../lib/site';
+import { day, matchFor, result, series, shortName, shows, showsOf, showUrl } from '../../../lib/ppv';
+import '../../../styles/ppv.css';
+export const getStaticPaths = () => shows.map((show) => ({ params: { series: show.series, show: show.id }, props: { show } }));
+const { show } = Astro.props, of = series.find((s) => s.id === show.series)!, all = await matches();
+const list = showsOf(show.series), at = list.indexOf(show), before = list[at - 1], after = list[at + 1];
+const title = /\d{4}/.test(show.name) ? show.name : `${show.name} (${show.date.slice(0, 4)})`;
+const NOTE: Record<string, string> = { pre: 'Before the main show', dark: 'Not on the broadcast' };
+---
+<BoardPage title={title} seo={`${title}: full card and results`} h1={false} section="/ppv/" trail={[['PPV and PLE', '/ppv/'], [of.name, `/ppv/${of.id}/`], [shortName(show)]]} search="Event"
+  description={`${show.name}, ${day(show.date)}, ${show.venue}, ${show.city}. The full card with every result and match time.`}>
+  <header class="m-tape">
+    <p class="m-kind">{of.by}</p>
+    <h1>{show.name}</h1>
+    <p><time datetime={show.date}>{day(show.date)}</time><br />{show.venue}<br />{show.city}</p>
+    {show.attendance && <p>Attendance {show.attendance}</p>}
+  </header>
+  {show.nights.map((bouts, n) => (
+    <table class="b-table pv-card">
+      <thead><tr><th scope="col"><h2>{show.nights.length > 1 ? `Night ${n + 1}${show.dates ? `, ${day(show.dates[n]!)}` : ''}` : 'The card'}</h2></th><th scope="col" class="b-num">Time</th></tr></thead>
+      <tbody>{bouts.map((b) => { const [who, stip, time, when] = b, [won, rest] = result(who), page = matchFor(b, all); return (
+        <tr data-bout><td class="b-main">
+          <p class="pv-who"><b>{won}</b>{rest}</p>
+          {(stip || when) && <p class="pv-stip">{[stip, NOTE[when]].filter(Boolean).join('. ')}</p>}
+          {page && <p><a href={`/matches/${page}/`}>Ratings and more for this match</a></p>}
+        </td><td class="b-num">{time || '–'}</td></tr>
+      ); })}</tbody>
+    </table>
+  ))}
+  <p class="t-note">(c) marks who walked in as champion.</p>
+  <nav class="pv-next" aria-label={`More ${of.name}`}>
+    {before && <a class="btn ghost" href={showUrl(before)}>Before: {shortName(before)}</a>}
+    {after && <a class="btn ghost" href={showUrl(after)}>Next: {shortName(after)}</a>}
+  </nav>
+</BoardPage>

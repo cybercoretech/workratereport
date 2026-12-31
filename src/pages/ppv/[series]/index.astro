@@ -1,0 +1,16 @@
+---
+import BoardPage from '../../../components/BoardPage.astro';
+import HouseOfShows from '../../../components/HouseOfShows.astro';
+import ShowRows from '../../../components/ShowRows.astro';
+import { series, showsOf } from '../../../lib/ppv';
+export const getStaticPaths = () => series.map((s) => ({ params: { series: s.id }, props: { s } }));
+const { s } = Astro.props, list = showsOf(s.id), house = s.id === 'in-your-house';
+---
+<BoardPage title={s.name} seo={`${s.name}: every card and result`} h1={house ? 'In Your House, all 27 shows' : s.name} section="/ppv/" trail={[['PPV and PLE', '/ppv/'], [s.name]]} lede={s.note}
+  description={`${s.name}, ${s.by}, ${s.years}. Full cards, results and times for ${list.length} shows. ${s.note}`} search="Event">
+  {house && <HouseOfShows>
+    <p>The idea was simple: a cheaper pay-per-view for the months with no big one. WCW was adding shows, so the WWF did too. The price went up to $19.95 by the fifth show, and from Ground Zero in September 1997 they ran the full three hours.</p>
+    <p>After the St. Valentine’s Day Massacre in February 1999 the name was retired. Backlash and the rest took those months over.</p>
+  </HouseOfShows>}
+  <ShowRows title={house ? 'First to last' : 'Newest first'} list={house ? list : [...list].reverse()} />
+</BoardPage>

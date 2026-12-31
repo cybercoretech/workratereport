@@ -50,7 +50,7 @@ test('the calendar and its Next buttons only lead to days with a match', () => {
   const cal = main('on-this-day/').split('class="otd-cal"')[1];
   assert.deepEqual([...cal.matchAll(/href="\/on-this-day\/(\d\d-\d\d)\/"/g)].map((m) => m[1]).sort(), days);
   assert.equal([...cal.matchAll(/class="otd-day/g)].length, 366);
-  assert.doesNotMatch(cal, /0 matches/);
+  assert.doesNotMatch(cal, /\b0 matches/);
   for (const d of [days[0], days.at(-1), '02-29', '12-25']) {
     assert.ok(existsSync(`dist/on-this-day/${d}/index.html`), d);
     const links = [...main(`on-this-day/${d}/`).split('aria-label="Other days"')[1].split('</nav>')[0].matchAll(/on-this-day\/(\d\d-\d\d)\//g)].map((m) => m[1]);

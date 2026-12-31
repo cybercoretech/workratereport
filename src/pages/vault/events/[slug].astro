@@ -7,6 +7,7 @@ import ForumScripts from '../../../components/ForumScripts.astro';
 import MatchRows from '../../../components/MatchRows.astro';
 import { pictureFor } from '../../../lib/facts';
 import { matches } from '../../../lib/site';
+import { series } from '../../../lib/ppv';
 import { editionsOf } from '../../../lib/vault';
 import '../../../styles/portal.css';
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 const { e } = Astro.props;
 const promos = await getEntries(e.data.promotions);
 const list = editionsOf(e, await matches()).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+const cards = series.find((s) => s.id === ({ 'wrestle-kingdom': 'tokyo-dome', 'barely-legal': 'ecw-shows', 'november-to-remember': 'ecw-shows' } as Record<string, string>)[e.id]) ?? series.find((s) => s.id === e.id);
 const faces = [...new Set(list.flatMap((m) => m.data.wrestlers.map((w) => w.id)))].flatMap((id) => pictureFor(id) ?? []).slice(0, 8);
 ---
 <Base title={e.data.name} section="/vault/" vault description={e.data.summary} search="Event">
@@ -23,7 +25,7 @@ const faces = [...new Set(list.flatMap((m) => m.data.wrestlers.map((w) => w.id))
     <header class="m-tape">
       <p class="m-kind">{promos.map((p) => p.data.short).join(', ')}</p>
       {faces.length > 0 && <div class="m-crowd">{faces.map((p) => <img src={p.src} width={p.width} height={p.height} alt="" />)}</div>}
-      <h1>{e.data.name}</h1><p>{e.data.years}</p><p>{e.data.summary}</p>
+      <h1>{e.data.name}</h1><p>{e.data.years}</p><p>{e.data.summary}</p>{cards && <p><a href={`/ppv/${cards.id}/`}>Full cards: {cards.name}</a></p>}
     </header>
     <MatchRows id="matches" title="Matches, oldest first" list={list} ratings empty={`No ${e.data.name} matches on the site yet.`} />
   </Board>

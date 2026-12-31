@@ -10,6 +10,7 @@ import MatchRows from '../../components/MatchRows.astro';
 import { pictureFor } from '../../lib/facts';
 import ForumScripts from '../../components/ForumScripts.astro';
 import { fmtDate, matches } from '../../lib/site';
+import { showOf, showUrl } from '../../lib/ppv';
 import { isFiveStar } from '../../lib/ratings';
 import SITES from '../../data/rating-sites.json';
 
@@ -33,7 +34,7 @@ const stand = [['Darkstar', m.my_rating], ['Dave Meltzer', m.meltzer_rating], ..
 
 const all = await matches();
 const related = all.filter((o) => o.id !== match.id && o.data.wrestlers.some((w) => m.wrestlers.some((x) => x.id === w.id))).slice(0, 3);
-const vault = m.era === 'classic';
+const vault = m.era === 'classic', show = showOf(match.id, all);
 const typeLabel = m.type.replace(/-/g, ' ');
 const event = m.event + (/\b(?:19|20)\d\d\b/.test(m.event) ? '' : ` ${m.date.getUTCFullYear()}`);
 ---
@@ -105,7 +106,7 @@ const event = m.event + (/\b(?:19|20)\d\d\b/.test(m.event) ? '' : ` ${m.date.get
           <table class="facts">
             <tbody>
               <tr><th scope="row">Promotion</th><td><a href={`/matches/promotion/${m.promotion.id}/`}>{promo?.data.name}</a></td></tr>
-              <tr><th scope="row">Event</th><td>{m.event}</td></tr>
+              <tr><th scope="row">Event</th><td>{show ? <a href={showUrl(show)}>{m.event}</a> : m.event}</td></tr>
               <tr><th scope="row">Date</th><td><a href={`/matches/year/${m.date.getUTCFullYear()}/`}>{fmtDate(m.date)}</a></td></tr>
               {m.venue && <tr><th scope="row">Venue</th><td>{m.venue}</td></tr>}
               {m.title_match && <tr><th scope="row">Stakes</th><td>{m.title_match}</td></tr>}
