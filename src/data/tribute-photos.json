@@ -62,6 +62,69 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Pac,_June_2022.jpg"
   },
+  "pac-2025": {
+    "src": "/tributes/pac-2025.jpg",
+    "width": 900,
+    "height": 1200,
+    "credit": "Feniin",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Benjamin_%22Pac%22_Satterley,_November_26,_2025.jpg"
+  },
+  "pac-arrow": {
+    "src": "/tributes/pac-arrow.jpg",
+    "width": 1800,
+    "height": 1238,
+    "credit": "Miguel Discart",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neville_Red_Arrow.jpg"
+  },
+  "pac-cruiserweight": {
+    "src": "/tributes/pac-cruiserweight.jpg",
+    "width": 800,
+    "height": 942,
+    "credit": "Shared Account",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neville_as_Cruiser_Champion.jpg"
+  },
+  "pac-death-triangle": {
+    "src": "/tributes/pac-death-triangle.jpg",
+    "width": 900,
+    "height": 1200,
+    "credit": "All Elite Wrestling",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AEW_World_Trios_Champions_Death_Triangle,_2022.jpg"
+  },
+  "pac-dragon-gate": {
+    "src": "/tributes/pac-dragon-gate.jpg",
+    "width": 1100,
+    "height": 825,
+    "credit": "Simon",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PAC_posing.jpg"
+  },
+  "pac-nxt": {
+    "src": "/tributes/pac-nxt.jpg",
+    "width": 800,
+    "height": 1439,
+    "credit": "Miguel Discart from Bruxelles, Belgique",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NXT_Champion_Adrian_Neville.jpg"
+  },
+  "pac-wembley": {
+    "src": "/tributes/pac-wembley.jpg",
+    "width": 1200,
+    "height": 900,
+    "credit": "McPhail",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pac,_Claudio_Castagnoli,_and_Wheeler_Yuta_as_AEW_World_Trios_Champions_02.jpg"
+  },
   "reed-2013": {
     "src": "/tributes/reed-2013.jpg",
     "width": 712,

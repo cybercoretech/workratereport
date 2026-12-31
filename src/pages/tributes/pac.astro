@@ -1,0 +1,125 @@
+---
+// PAC: the man that gravity forgot. The photo at the top is the whole idea: he's in the air and nobody else is.
+import '../../styles/tributes.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import TributePhoto from '../../components/TributePhoto.astro';
+import Timeline from '../../components/Timeline.astro';
+import Video from '../../components/Video.astro';
+import { tributePhoto } from '../../lib/tributes';
+const arrow = tributePhoto('pac-arrow');
+const items: [string, string, string][] = [
+  ['August 22, 1986', 'Newcastle upon Tyne', 'Benjamin Satterley is born in the north east of England. His dad calls him Six Pack, because of his stomach muscles. That’s where PAC comes from.'],
+  ['March 27, 2004', 'The first match', 'After a couple of years of backyard wrestling, he starts training at St Joseph’s Hall in Gateshead, across the river from home. He is 17 when he has his first real match. He loses.'],
+  ['November 2006', 'Reseda finds out', 'He makes his first trip to Pro Wrestling Guerrilla in California and wrestles A.J. Styles one night and El Generico the next. The Generico match is voted the best in Southern California that year. The next spring he and Roderick Strong win PWG’s tag titles.'],
+  ['2007', 'Dragon Gate', 'Japan’s fastest company brings him over, and it becomes his full-time living. CIMA, one of its biggest stars, called him part of the Dragon Gate family.'],
+  ['August 29, 2010', '447 days', 'He wins the Open the Brave Gate title and keeps it through eleven defenses. It takes Ricochet to beat him, in Osaka on November 19, 2011.'],
+  ['February 2013', 'Adrian Neville', 'WWE signs him and sends him to NXT. Within weeks he and Oliver Grey are the first NXT Tag Team Champions.'],
+  ['February 27, 2014', 'NXT Champion', 'He climbs a ladder and takes the title from Bo Dallas at NXT Arrival. He keeps it for 287 days, a record then, and loses it to Sami Zayn, one of his best friends, in one of the best matches NXT ever had.'],
+  ['January 29, 2017', 'King of the Cruiserweights', 'On Raw he had been the smiling high-flyer in a cape. Then he turned mean, and it was the best thing he did in WWE. He beats Rich Swann for the Cruiserweight title and holds it for 197 days, then wins it back at SummerSlam.'],
+  ['October 2, 2018', 'The Bastard', 'He walks away from WWE and sits out a year. Then he comes home to Dragon Gate as PAC and pins Shingo Takagi on his first night back. On December 4 he beats Masato Yoshino for the Open the Dream Gate title, his first world championship.'],
+  ['August 31, 2019', 'All Out', 'Jon Moxley is hurt, and AEW needs somebody to face Kenny Omega. PAC steps in, and Omega passes out in the Brutalizer.'],
+  ['March 4, 2020', 'Death Triangle', 'He joins up with Penta and Rey Fénix. They win the World Trios titles on September 7, 2022. He was already the first ever All-Atlantic Champion by then, so for a while he had two belts.'],
+  ['August 25, 2024', 'Wembley', 'He climbs the ladder and pulls down the trios titles for himself, Claudio Castagnoli and Wheeler Yuta, in front of a home crowd at Wembley Stadium. He says yes to the Blackpool Combat Club soon after, and that fall they become the Death Riders.'],
+  ['September 26, 2026', 'The last one', 'He opens All Out against Andrade El Idolo for the National title. It’s his last match.'],
+];
+const matches: [string, string, string, string?][] = [
+  ['WQCNrD12Dd0', 'PAC vs. El Generico, PWG, 2006', 'The one everybody passed around. He’s 20 years old.', '2006-11-18-pac-generico-pwg'],
+  ['cDOJRZjJi6k', 'Bryan Danielson vs. PAC, Ring of Honor, 2007', 'Two friends, years before AEW brought them back together.'],
+  ['abZV6hJf6zc', 'Adrian Neville vs. Sami Zayn, NXT TakeOver: R Evolution, 2014', 'The title against Zayn’s career. If you only watch one, watch this one.', '2014-12-11-zayn-neville-takeover'],
+  ['Se2xpIRI9uk', 'Kenny Omega vs. PAC, AEW Dynamite, 2019', 'PAC won their first. The next one after this was a 30-minute Iron Man match.'],
+  ['7W63y_mCcg0', 'PAC vs. Orange Cassidy, AEW Revolution, 2020', 'He could make you laugh without ever cracking a smile.', '2020-02-29-pac-cassidy-revolution'],
+  ['uOcQrGygjcA', 'Will Ospreay vs. PAC, AEW All Out, 2024', 'Two of the best flyers England ever had. Dave Meltzer gave it five and a half stars.', '2024-09-07-ospreay-pac-all-out'],
+];
+const WZ = 'https://www.wrestlezone.com/news/1665882-wwe-sami-zayn-kevin-owens-remember-wwe-pac-tribute-video', YH = 'https://sports.yahoo.com/articles/wwe-stars-kevin-owens-sami-190322931.html', TP = 'https://www.tpww.net/2026/09/wrestling-world-pays-tribute-to-pac-benjamin-satterley/';
+const words: [string, string, string, string][] = [
+  ['I’ll never forget meeting you for the first time on some wrestling mats in the basement of a church in Newcastle when we were just kids.', 'Finn Bálor', '/wrestlers/finn-balor/', WZ],
+  ['You knew and I knew, and that’s what matters.', 'Sami Zayn', '/wrestlers/sami-zayn/', WZ],
+  ['From that moment on, he was pretty much my favorite wrestler.', 'Kevin Owens, on their first match, in 2006', '/wrestlers/kevin-owens/', WZ],
+  ['Our big brother. Thank you for everything, bro.', 'Rey Fénix', '/wrestlers/rey-fenix/', YH],
+  ['I only have words of gratitude for a great person, a great friend, and a great wrestler.', 'Penta', '/wrestlers/penta/', YH],
+  ['The greatest export from our country. Also the greatest human being.', 'Will Ospreay', '/wrestlers/will-ospreay/', TP],
+];
+---
+<Base quiet title="PAC, 1986–2026" section="/wrestlers/" search="Tribute" description="A tribute to PAC, Benjamin Satterley: Newcastle, Dragon Gate, NXT, Death Triangle and the Death Riders, his best matches and the friends who loved him.">
+  <section class="pac-hero" aria-labelledby="pacName">
+    <img class="pac-photo" src={arrow.src} alt="PAC spinning through the air, high above the top rope, while another wrestler lies on the mat below" width={arrow.width} height={arrow.height} fetchpriority="high" />
+    <Crumbs trail={[['Wrestlers', '/wrestlers/'], ['In memory', '/tributes/'], ['PAC']]} />
+    <div class="wrap pac-title">
+      <h1 id="pacName">PAC</h1>
+      <p class="pac-known">The man that gravity forgot</p>
+      <p class="pac-dates">Benjamin Satterley<br />August 22, 1986 – September 27, 2026</p>
+      <p class="pac-credit">Photo: the Red Arrow at an NXT show, March 2015. {arrow.credit} · <a href={arrow.license_url!} rel="license noopener" target="_blank">{arrow.license}</a> · <a href={arrow.source} rel="noopener" target="_blank">Wikimedia Commons</a></p>
+    </div>
+    <div class="pac-stripes" aria-hidden="true"></div>
+  </section>
+
+  <section class="section wrap wy-open">
+    <p>Look at the picture. Everybody else in that building is on the ground.</p>
+    <p>Lots of wrestlers can fly. PAC did it with no wasted motion, as if he’d worked out something about falling that the rest of us never will. Then he’d land, get up scowling, and wrestle you like you owed him money.</p>
+  </section>
+
+  <section class="section wrap">
+    <SectionHead eyebrow="His story" title="Newcastle to everywhere" />
+    <Timeline items={items} />
+  </section>
+
+  <section class="section wrap">
+    <SectionHead eyebrow="His drive" title="Nothing about it was easy" />
+    <div class="prose tprose">
+      <p>He made it look like a gift. It was work. The people who trained with him in the north east remember church halls, leisure centers and crash pads, and a kid who kept trying things until he had them right.</p>
+      <p>The move everyone knows him for is a shooting star press with a full corkscrew in the middle. WWE called it the Red Arrow. Everywhere else it was the Black Arrow. When Will Ospreay, one of the best flyers alive, practiced it for the tribute show, he couldn’t bring himself to do it off the top rope at first. “I was too scared,” he said. PAC had been doing it for years, in the middle of matches, already tired.</p>
+      <p>Ricochet says PAC taught him how to eat, how to train, and how to treat wrestling as a job. Friends called him a perfectionist who couldn’t take a compliment. In a 2012 interview he talked openly about being afraid to fail. You’d never have guessed it from watching him.</p>
+      <p>He was tough, too. He broke his nose early in Death Triangle’s seven-match series with The Elite, put on a mask, and kept going. And he had limits on what he’d do for money. When he stopped being happy in WWE, he left, and gave up a year of his career to do it.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <SectionHead eyebrow="Faces" title="Neville, The Bastard, a Death Rider" />
+    <div class="tgallery">
+      <TributePhoto id="pac-dragon-gate" alt="A young PAC in a white hooded top, arms spread wide on the ropes" caption="With Dragon Gate in Oxford, England, November 1, 2009" focus="50% 30%" />
+      <TributePhoto id="pac-nxt" alt="Adrian Neville on the ropes with the NXT title over his shoulder" caption="NXT Champion, New Orleans, April 2014" focus="50% 0" />
+      <TributePhoto id="pac-cruiserweight" alt="Neville walking past fans with the purple Cruiserweight title in his hand" caption="King of the Cruiserweights, May 2017" />
+      <TributePhoto id="pac-death-triangle" alt="PAC, Rey Fénix and Penta posing with the trios titles, with Alex Abrahantes behind them" caption="Death Triangle, trios champions, September 7, 2022. PAC has two belts" focus="50% 45%" />
+      <TributePhoto id="pac-wembley" alt="PAC in the ring holding up a title belt while Claudio Castagnoli and Wheeler Yuta celebrate on a ladder" caption="Champions at Wembley, August 25, 2024" focus="50% 100%" />
+      <TributePhoto id="pac-2025" alt="PAC in black, staring at someone off to the side" caption="November 26, 2025" />
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <SectionHead eyebrow="Watch" title="His greatest matches" />
+    <div class="tvideos">
+      {matches.map(([id, title, note, page]) => <div><Video id={id} title={title} /><p><b>{title}</b><br />{note}{page && <> <a href={`/matches/${page}/`}>More about it</a></>}</p></div>)}
+    </div>
+    <p class="tlinks">All full matches, from Highspots, Ring of Honor, WWE and AEW. Also worth finding: his Osaka match with Ricochet, November 19, 2011.</p>
+  </section>
+
+  <section class="section wrap">
+    <SectionHead eyebrow="His friends" title="What they said" />
+    <div class="pac-words">
+      {words.map(([q, who, page, src]) => <blockquote><p>“{q}”</p><cite><a href={page}>{who}</a> <small><a href={src} rel="noopener" target="_blank">Source</a></small></cite></blockquote>)}
+    </div>
+    <div class="prose tprose">
+      <p>The friendships went back a long way. Bálor knew him from the mats in that church. Zayn, who had been in that Generico match in 2006, said they’d had twenty years, and that it was more than most people get. Owens met him in England the same year, and told him right then he was the best wrestler he’d ever worked with.</p>
+      <p>Penta and Fénix were his brothers in Death Triangle. With the Death Riders it was Moxley, Castagnoli, Yuta and Marina Shafir. Moxley said the fans will remember what he did, and the people who shared a locker room with him will remember who he was.</p>
+    </div>
+    <div class="tvideos">
+      <div><Video id="UkEKIjb2k9o" title="AEW stars remember PAC" /><p>AEW’s stars remember him, in their own words</p></div>
+      <div><Video id="XS-ujHCbCtY" title="WWE Superstars remember Benjamin Satterley" /><p>His friends in WWE do the same</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <SectionHead eyebrow="September 27, 2026" title="Ben" />
+    <div class="prose tprose">
+      <p>He died the day after All Out, a month after his 40th birthday. The medical examiner found the cause was bronchial asthma.</p>
+      <p>AEW gave him all of Dynamite on September 30. Ten bells rang, with his empty chair and his towel in the spotlight. Bryan Danielson came back to wrestle for the first time in nearly two years, on the Death Riders’ side. Marina Shafir won with his Brutalizer. Ospreay went to the top rope, hit the Black Arrow, and won with it. WWE opened its shows with his picture, TNA dedicated a night to him, and in Japan his old Dragon Gate rivals walked out to his music.</p>
+      <p>His wife Natalie and his parents wrote a letter that Renee Paquette read on the show. They called him “an honorable man with principles.” They said he loved Newcastle United, reggae and hip-hop, dancing, his family, and his dog, Wolfie.</p>
+      <p>He played a man who didn’t care about anybody. The people who knew him describe somebody else entirely.</p>
+    </div>
+    <p class="wy-end">Rest easy, Ben.</p>
+    <p class="tsources">Sources: <a href="https://www.postwrestling.com/2026/10/06/the-life-career-of-ben-satterley-a-k-a-pac-1986-2026/" rel="noopener" target="_blank">POST Wrestling</a> and its <a href="https://www.postwrestling.com/2026/10/16/medical-examiner-determines-ben-satterleys-cause-of-death-as-bronchial-asthma/" rel="noopener" target="_blank">October 16 report</a>, <a href="https://www.allelitewrestling.com/news/a-tribute-to-pac-show-recap-match-results" rel="noopener" target="_blank">AEW</a>, <a href="https://nodq.com/news/transcript-of-statement-from-pacs-family-that-was-read-on-aew-dynamite/" rel="noopener" target="_blank">his family’s statement</a>, <a href={WZ} rel="noopener" target="_blank">WrestleZone</a>, <a href={YH} rel="noopener" target="_blank">Yahoo Sports</a>, <a href="https://www.wrestlinginc.com/2300653/aew-world-champion-will-ospreay-looks-back-performing-black-arrow-pac/" rel="noopener" target="_blank">Wrestling Inc.</a>, <a href="https://en.wikipedia.org/wiki/Pac_(wrestler)" rel="noopener" target="_blank">Wikipedia</a>. Written for The Workrate Report.</p>
+    <p><a class="btn" href="/wrestlers/pac/">His profile</a> <a class="btn" href="/tributes/">In memory</a></p>
+  </section>
+</Base>
