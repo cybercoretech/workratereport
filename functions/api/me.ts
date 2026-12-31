@@ -4,6 +4,7 @@ import { line } from '../_lib/forum';
 import { impersonates, unlabelled } from '../_lib/names';
 import { hasRole, isMod } from '../_lib/staff';
 import { AVATARS, FRONT_AVATARS, allow, currentMember, now, publicMember, signedIn } from '../_lib/members';
+import { tidyAvatar } from '../_lib/five';
 import { frontRow } from '../_lib/membership';
 import { limitsOf } from '../_lib/pictures';
 import { enforceProfile, judge } from '../_lib/ref';
@@ -23,8 +24,10 @@ async function switchOf(env: Env, request: Request) {
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const m = await currentMember(env, request), sw = await switchOf(env, request);
   if (!m) return json({ ok: true, member: null, google: Boolean(env.GOOGLE_CLIENT_ID), ...sw });
+  const front = await frontRow(env, m);
+  if (!front && await tidyAvatar(env, m)) m.avatar = 'preset:belt';
   const { results: notices } = await env.DB.prepare('SELECT id, kind, text, created FROM member_notices WHERE member = ?1 AND seen IS NULL ORDER BY id LIMIT 10').bind(m.id).all();
-  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility, notices, media: await limitsOf(env, m), front: await frontRow(env, m), muted_until: m.muted_until > now() ? m.muted_until : 0, ...(hasRole(m) && { unlocked: isMod(m) }) }, ...sw });
+  return json({ ok: true, member: { ...publicMember(m), visibility: m.visibility, notices, media: await limitsOf(env, m), front, muted_until: m.muted_until > now() ? m.muted_until : 0, ...(hasRole(m) && { unlocked: isMod(m) }) }, ...sw });
 };
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {

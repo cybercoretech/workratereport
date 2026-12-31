@@ -2,6 +2,7 @@
 // POST { action }: join { plan, per, agree, sale }, paid { session }, manage, shown { on }. Paying happens on Stripe's own page.
 import { fail, json, type Env } from '../_lib/env';
 import { allow, currentMember, now } from '../_lib/members';
+import { freeSeat } from '../_lib/five';
 import { writer } from '../_lib/forum';
 import { FOUNDERS, SEATS, couponOf, holds, isLive, isPublic, nextPayment, openTo, priceOf, refresh, saleFor, seatOf, shownSeat, stripe } from '../_lib/membership';
 
@@ -14,7 +15,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   }
   const used = (await env.DB.prepare('SELECT MAX(seat) AS n FROM memberships WHERE live = ?1').bind(Number(isLive(env))).first<{ n: number | null }>())?.n ?? 0;
   const member = shownSeat(seat), next = seat && member?.active && !seat.ending && new URL(request.url).searchParams.has('next') ? await nextPayment(env, seat) : null;
-  return json({ ok: true, open, sale: open ? saleFor(env, seat) : null, test: open && !isLive(env), early: open && isLive(env) && !isPublic(env), signedIn: Boolean(me), name: me ? me.display_name || me.handle : null, member: member && { ...member, next }, founders: Math.max(0, FOUNDERS - used) });
+  return json({ ok: true, open, sale: open ? saleFor(env, seat) : null, test: open && !isLive(env), early: open && isLive(env) && !isPublic(env), signedIn: Boolean(me), name: me ? me.display_name || me.handle : null, member: member && { ...member, next }, free: me && await freeSeat(env, me.id), founders: Math.max(0, FOUNDERS - used) });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {

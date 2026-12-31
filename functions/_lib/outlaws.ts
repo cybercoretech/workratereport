@@ -74,8 +74,8 @@ export const save = (env: Env, me: Member, f: Form, story: { bio: string; promo:
 export const wasTakenDown = async (env: Env, member: string) => (await env.DB.prepare("SELECT action FROM staff_log WHERE about = ?1 AND action IN ('outlaw-up', 'outlaw-down') ORDER BY id DESC LIMIT 1").bind(member).first<{ action: string }>())?.action === 'outlaw-down';
 
 /* ---------- what we send out ---------- */
-export type Row = Outlaw & { handle: string; display_name: string; role: string };
-export const ROW = 'SELECT o.*, m.handle, m.display_name, m.role FROM outlaws o JOIN members m ON m.id = o.member WHERE m.banned = 0';
+export type Row = Outlaw & { handle: string; display_name: string; role: string; five?: number };
+export const ROW = 'SELECT o.*, m.handle, m.display_name, m.role, EXISTS(SELECT 1 FROM free_seats f WHERE f.member = o.member AND f.given IS NOT NULL) AS five FROM outlaws o JOIN members m ON m.id = o.member WHERE m.banned = 0';
 export const out = (o: Row) => ({
-  id: o.id, name: o.name, home: o.home, style: STYLES[o.style][0], side: SIDES[o.side][0], face: o.face, why: o.why, bio: o.bio, promo: o.promo, hung: o.hung, by: { handle: o.handle, name: o.display_name || o.handle },
+  id: o.id, name: o.name, home: o.home, style: STYLES[o.style][0], side: SIDES[o.side][0], face: o.face, why: o.why, bio: o.bio, promo: o.promo, hung: o.hung, by: { handle: o.handle, name: o.display_name || o.handle }, ...(o.five && { five: true }),
 });
