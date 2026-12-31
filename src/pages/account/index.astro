@@ -5,9 +5,9 @@ import '../../styles/profile.css';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const v = createHash('sha256').update(readFileSync('public/js/account.js')).digest('hex').slice(0, 10);
-const avatars = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
+const avatars = ['mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
 const front = { rocker: 'The Rocker', cowboy: 'The Cowboy', ghoul: 'The Ghoul', queen: 'The Queen', punk: 'The Punk', beast: 'The Beast' };
-const labels: Record<string, string> = { belt: 'Title belt', mask: 'Luchador mask', bell: 'Ring bell', mic: 'Promo microphone', chair: 'Steel chair', ropes: 'Ring ropes', boots: 'Wrestling boots', turnbuckle: 'Turnbuckle', emblem: 'Workrate Report emblem', ladder: 'Ladder match', ref: 'Referee whistle', stars: 'Five-star rating', luchador: 'The Luchador', announcer: 'The Ring Announcer', manager: 'The Shady Manager', fan: 'The Superfan' };
+const labels: Record<string, string> = { mask: 'Luchador mask', bell: 'Ring bell', mic: 'Promo microphone', chair: 'Steel chair', ropes: 'Ring ropes', boots: 'Wrestling boots', turnbuckle: 'Turnbuckle', emblem: 'Workrate Report emblem', ladder: 'Ladder match', ref: 'Referee whistle', stars: 'Five-star rating', luchador: 'The Luchador', announcer: 'The Ring Announcer', manager: 'The Shady Manager', fan: 'The Superfan' };
 ---
 <BoardPage title="Your account" h1={false} noindex section="/account/" scripts={['mypage.js']} trail={[['Your account']]} description="Sign in to rate matches and join the conversation.">
     <div id="signedOut" hidden class="p-block p-form account-signin">
@@ -35,7 +35,7 @@ const labels: Record<string, string> = { belt: 'Title belt', mask: 'Luchador mas
             <label class="field">Handle (your profile address)<input name="handle" required maxlength="24" autocomplete="off" /></label>
             <label class="field">Display name<input name="display_name" maxlength="40" /></label>
             <fieldset class="field wide"><legend>Avatar</legend>
-              <div class="avatar-pick">{avatars.map((a) => <label><input type="radio" name="avatar" value={a} /><img src={`/avatars/${a}.webp`} alt={labels[a]} width="64" height="64" /></label>)}<label id="ownAvatar" hidden><input type="radio" name="avatar" value="" /><img src="/avatars/belt.webp" alt="Your own picture" width="64" height="64" /></label></div>
+              <div class="avatar-pick">{avatars.map((a) => <label><input type="radio" name="avatar" value={a} /><img src={`/avatars/${a}.webp`} alt={labels[a]} width="64" height="64" /></label>)}<label id="beltAvatar" hidden><input type="radio" name="avatar" value="belt" /><img src="/avatars/belt.webp" alt="WRW title belt" width="64" height="64" /></label><label id="ownAvatar" hidden><input type="radio" name="avatar" value="" /><img src="/avatars/emblem.webp" alt="Your own picture" width="64" height="64" /></label></div>
               <p class="desk-hint" id="frontNote">These six come with a <a href="/membership/">Front Row seat</a>.</p>
               <div class="avatar-pick avatar-front" id="frontPick">{Object.entries(front).map(([a, name]) => <label><input type="radio" name="avatar" value={a} disabled /><img src={`/avatars/${a}.webp`} alt={name} width="64" height="64" /></label>)}</div>
               <div class="avatar-own">

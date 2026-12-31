@@ -2,7 +2,7 @@
 // GET ?member=<handle> is one member's record. POST takes an action.
 import { keepBelts } from '../../_lib/belts';
 import { fail, json, type Env } from '../../_lib/env';
-import { allow, currentMember, now } from '../../_lib/members';
+import { FIRST_AVATAR, allow, currentMember, now } from '../../_lib/members';
 import { idOf, line, writer } from '../../_lib/forum';
 import { level, logged, longest, notice, outranks, staffOnly } from '../../_lib/staff';
 import { MONTH } from '../../_lib/pictures';
@@ -65,7 +65,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const log = (detail = '') => logged(env, me, String(action), { about: m.id, detail });
   const done = async (...jobs: D1PreparedStatement[]) => { await env.DB.batch(jobs); return json({ ok: true }); };
 
-  if (action === 'avatar') return done(env.DB.prepare("UPDATE members SET avatar = 'preset:belt' WHERE id = ?1").bind(m.id), env.DB.prepare('DELETE FROM member_avatars WHERE member = ?1').bind(m.id), log());
+  if (action === 'avatar') return done(env.DB.prepare('UPDATE members SET avatar = ?2 WHERE id = ?1').bind(m.id, FIRST_AVATAR), env.DB.prepare('DELETE FROM member_avatars WHERE member = ?1').bind(m.id), log());
   if (action === 'signature') return done(env.DB.prepare("UPDATE members SET signature = '' WHERE id = ?1").bind(m.id), log());
   if (action === 'unmute') return done(env.DB.prepare('UPDATE members SET muted_until = 0, media_off_until = 0 WHERE id = ?1').bind(m.id), log());
   if (action === 'unwarn') return done(env.DB.prepare("DELETE FROM member_notices WHERE id = (SELECT MAX(id) FROM member_notices WHERE member = ?1 AND kind = 'warn')").bind(m.id), log());

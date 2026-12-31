@@ -257,7 +257,7 @@ test('the extra avatar goes back when the seat does, and nobody else’s changes
   assert.equal(face('ann'), 'preset:queen', 'canceled, but still paid for');
   await hook(sub('sub_1', 'ann', { status: 'canceled' }), 'customer.subscription.deleted');
   await hook(sub('sub_2', 'bob', { items: { data: [{ current_period_end: now() + 30 * DAY, price: stripe.prices[0] }] } }));
-  assert.deepEqual([face('ann'), face('bob'), face('boss')], ['preset:belt', 'preset:belt', 'preset:beast']);
+  assert.deepEqual([face('ann'), face('bob'), face('boss')], ['preset:emblem', 'preset:emblem', 'preset:beast']);
 });
 test('an avatar you picked yourself stays when a seat ends', async () => {
   await hook(sub('sub_1', 'ann')); await wear('ann', 'fan');

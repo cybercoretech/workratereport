@@ -93,7 +93,10 @@ export const publicMember = (m: Member) => ({
 });
 
 // The bot's own face, the-ref, isn't here: nobody else may wear it.
-export const AVATARS = ['belt', 'mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
+export const AVATARS = ['mask', 'bell', 'mic', 'chair', 'ropes', 'boots', 'turnbuckle', 'emblem', 'ladder', 'ref', 'stars', 'luchador', 'announcer', 'manager', 'fan'];
+
+/** What everybody starts with, and goes back to. The belt says "Darkstar Champion", so that one is only the owner's. */
+export const FIRST_AVATAR = 'preset:emblem';
 
 /** The extra ones that come with a Front Row seat. */
 export const FRONT_AVATARS = ['rocker', 'cowboy', 'ghoul', 'queen', 'punk', 'beast'];

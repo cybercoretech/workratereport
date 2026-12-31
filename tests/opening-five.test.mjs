@@ -44,9 +44,9 @@ test('a winner gets Front Row for three months, is told, and it’s written down
   assert.equal((await call(null, 'outlaw', 'GET', { query: '?wall=1' })).wall[0].five, true);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM memberships').get().n, 0, 'no founding spot is used');
 });
-test('it ends by itself, and a Front Row avatar goes back to the belt', async () => {
+test('it ends by itself, and a Front Row avatar goes back to the emblem', async () => {
   await win(); db.prepare("UPDATE members SET avatar = 'preset:punk' WHERE id IN ('id-ann', 'id-bob')").run(); assert.equal((await me('ann')).avatar, 'preset:punk');
-  at(row().until * 1000 + 1000); const m = await me('ann'); assert.equal(m.front, false); assert.equal(m.avatar, 'preset:belt'); assert.equal((await call('ann', 'membership', 'GET')).free, null);
+  at(row().until * 1000 + 1000); const m = await me('ann'); assert.equal(m.front, false); assert.equal(m.avatar, 'preset:emblem'); assert.equal((await call('ann', 'membership', 'GET')).free, null);
   assert.equal((await me('bob')).avatar, 'preset:punk', 'nobody else’s picture is touched');
 });
 test('five seats, one each, for people whose poster is up', async () => {

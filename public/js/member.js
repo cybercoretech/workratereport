@@ -7,7 +7,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   // "preset:<name>" is one of ours; "upload:<token>" is the member's own picture.
-  const avatar = (a) => (/^upload:[\w-]+$/.test(a || '') ? `/media/avatar/${a.slice(7)}` : `/avatars/${esc(String(a || 'preset:belt').replace(/^preset:/, ''))}.webp`);
+  const avatar = (a) => (/^upload:[\w-]+$/.test(a || '') ? `/media/avatar/${a.slice(7)}` : `/avatars/${esc(String(a || 'preset:emblem').replace(/^preset:/, ''))}.webp`);
   const json = async (url, opts = {}) => {
     const res = await fetch(url, { credentials: 'same-origin', ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
     let body = {}; try { body = await res.json(); } catch {}

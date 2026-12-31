@@ -170,3 +170,16 @@ test('the titles page has a champion and a history for every belt, and the rules
   assert.match(page, /id="how"/);
   assert.ok(page.includes(`${contest.ratings} ratings`) && page.includes(`${contest.raters} different`));
 });
+test('only the owner can wear the WRW title belt as an avatar', async () => {
+  const wear = (who) => call(who, 'me', 'PATCH', { body: { avatar: 'belt' } });
+  for (const who of ['ann', 'mod', 'deputy']) assert.equal((await wear(who)).status, 422, who);
+  assert.equal((await wear('boss')).member.avatar, 'preset:belt');
+  const page = readFileSync('dist/account/index.html', 'utf8');
+  assert.match(page, /<label id="beltAvatar" hidden/);
+});
+test('the update takes the belt off everyone but the owner', () => {
+  db.exec("UPDATE members SET avatar = 'preset:belt'"); db.exec("UPDATE members SET avatar = 'preset:mask' WHERE handle = 'bob'");
+  db.exec(readFileSync('migrations/0020_belt_avatar.sql', 'utf8'));
+  const face = (h) => db.prepare('SELECT avatar FROM members WHERE handle = ?').get(h).avatar;
+  assert.deepEqual(['ann', 'mod', 'bob', 'boss'].map(face), ['preset:emblem', 'preset:emblem', 'preset:mask', 'preset:belt']);
+});

@@ -141,3 +141,7 @@ test('a slow or broken push service never holds up a sign-up', async (t) => {
 test('the alert worker opens the control page and leaves every other page alone', () => {
   const js = readFileSync('public/alerts.js', 'utf8'); assert.match(js, /\/forum\/mod\//); assert.doesNotMatch(js, /addEventListener\('fetch'/);
 });
+test('a new member starts with the WRW emblem, never the owner’s title belt', async (t) => {
+  await google(t).signIn('new-face');
+  assert.equal(db.prepare("SELECT avatar FROM members WHERE google_sub = 'new-face'").get().avatar, 'preset:emblem');
+});
