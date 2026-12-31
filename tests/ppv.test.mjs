@@ -61,3 +61,53 @@ test('the section is in the Matches menu, the drawer and the jump list, and the 
   const jump = JSON.parse(readFileSync('dist/data/jump.json', 'utf8')); for (const s of shows) assert.ok(jump.some((j) => j.u === url(s)), s.id);
   assert.match(page('/credits/').split('id="match-facts"')[1].split('</section>')[0], /href="\/ppv\/"/);
 });
+
+const notes = existsSync('src/data/ppv-notes.json') ? JSON.parse(readFileSync('src/data/ppv-notes.json', 'utf8')) : {};
+const show = (id) => shows.find((s) => s.id === id);
+
+test('the shows we were missing are in: Starrcade 85, King of the Ring 2006 and Wrestlepalooza 2000', () => {
+  for (const [id, date, n] of [['starrcade-85-the-gathering', '1985-11-28', 12], ['king-of-the-ring-2006', '2006-04-14', 7], ['wrestlepalooza-2000', '2000-04-16', 8]]) {
+    assert.ok(show(id), id); assert.equal(show(id).date, date); assert.equal(show(id).nights.flat().length, n, id);
+  }
+  assert.match(show('king-of-the-ring-2006').nights.at(-1)[0][0], /^Booker T defeated Bobby Lashley/);
+});
+
+test('the Great American Bash tours list every night with its own city', () => {
+  const y86 = show('the-great-american-bash-1986'), y87 = show('the-great-american-bash-1987');
+  assert.equal(y86.nights.length, 14); assert.equal(y86.dates[0], '1986-07-01'); assert.equal(y86.dates.at(-1), '1986-08-02');
+  assert.equal(y87.nights.length, 4); assert.equal(y87.dates.at(-1), '1987-07-31');
+  for (const s of shows.filter((x) => x.places)) {
+    assert.equal(s.places.length, s.nights.length, s.id); assert.deepEqual(s.dates, [...s.dates].sort(), s.id);
+    const h = main(url(s)); for (const p of s.places) assert.ok(has(h, p), `${s.id}: ${p}`);
+  }
+  assert.ok(main('/ppv/great-american-bash/').includes('14 nights'), 'a long tour is one short row, not 14 lines');
+});
+
+test('all 27 In Your House shows tell the story: before, the matches, and after', () => {
+  for (const s of of('in-your-house')) {
+    const x = notes[s.id], h = main(url(s)), flat = s.nights.flat();
+    assert.ok(x, `${s.id}: no story`); assert.ok(x.hook && x.buys && x.call, `${s.id}: hook, buys or announcers`);
+    for (const p of [...x.before, ...x.after, ...x.know, ...Object.values(x.bouts), x.hook]) assert.ok(has(h, p) || p === x.hook, `${s.id}: ${p.slice(0, 50)}`);
+    assert.ok(x.before.length && x.after.length && x.know.length, s.id);
+    const aired = flat.map((b, i) => [b, i]).filter(([b]) => !b[3]);
+    assert.ok(x.bouts[aired.at(-1)[1]], `${s.id}: the main event needs its story`);
+    assert.ok(aired.filter(([, i]) => x.bouts[i]).length >= aired.length / 2, `${s.id}: half the matches need a story`);
+  }
+});
+
+test('each match story sits under the right match', () => {
+  for (const [id, x] of Object.entries(notes)) for (const [i, text] of Object.entries(x.bouts)) {
+    const b = show(id).nights.flat()[i]; assert.ok(b, `${id} ${i}`);
+    assert.ok(b[0].split(/[^\p{L}\d']+/u).some((w) => w.length > 2 && !['The', 'and', 'defeated', 'ended'].includes(w) && text.includes(w)), `${id} ${i}: ${text.slice(0, 60)}`);
+  }
+});
+
+test('every In Your House show has at least one match page of its own', () => {
+  let n = 0;
+  for (const s of of('in-your-house')) { const k = (main(url(s)).match(/href="\/matches\/\d{4}-/g) ?? []).length; assert.ok(k > 0, s.id); n += k; }
+  assert.ok(n >= 40, `${n} pages`);
+});
+
+test('the credits name the site the tour results came from', () => {
+  assert.match(page('/credits/').split('id="match-facts"')[1].split('</section>')[0], /href="https:\/\/thehistoryofwwe\.com\/"/);
+});

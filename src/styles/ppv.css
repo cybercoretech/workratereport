@@ -27,4 +27,9 @@
 .board .pv-card .pv-who { margin: 0; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
 .board .pv-card .pv-stip { margin: 2px 0 0; color: var(--soft); font-size: 14px; }
 .board .b-table.pv-card :is(td, th).b-num { display: table-cell; width: 76px; }
+.board .pv-card .pv-told { max-width: 74ch; margin: 6px 0 0; font-size: 15px; line-height: 1.6; }
+.board .pv-story :is(p, li) { max-width: 74ch; margin: 0 0 10px; line-height: 1.6; }
+.board .pv-story :is(p, li):last-child { margin-bottom: 0; }
+.board .pv-card thead .pv-stip { color: var(--text); font: 400 14px/1.4 var(--read); letter-spacing: 0; text-transform: none; }
+.pv-tag { font-style: italic; }
 .pv-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 0 0 18px; }
