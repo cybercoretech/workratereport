@@ -1,0 +1,19 @@
+{
+  "parts": {
+    "head": [["broad", "Broad"], ["fine", "Narrow"], ["soft", "Soft"]],
+    "face": [["calm", "Calm"], ["mean", "Mean"], ["grin", "Grinning"], ["loud", "Shouting"]],
+    "build": [["lean", "Lean"], ["solid", "Solid"], ["big", "Big"], ["giant", "Giant"]],
+    "hair": [["none", "Bald"], ["crew", "Crew cut"], ["flat", "Flat top"], ["slick", "Slicked back"], ["spiky", "Spiky"], ["curls", "Curls"], ["afro", "Afro"], ["mullet", "Mullet"], ["mohawk", "Mohawk"], ["long", "Long and straight"], ["wild", "Long and wild"], ["feather", "Feathered"], ["bangs", "Long with bangs"], ["pony", "Ponytail"], ["braids", "Braids"]],
+    "beard": [["none", "None"], ["tash", "Mustache"], ["horseshoe", "Horseshoe"], ["goatee", "Goatee"], ["burns", "Sideburns"], ["full", "Full beard"], ["long", "Long beard"]],
+    "paint": [["none", "None"], ["black", "Under the eyes"], ["stripe", "Across the eyes"], ["half", "Half the face"], ["bars", "Cheek stripes"], ["shadow", "Eye shadow"]],
+    "mask": [["none", "None"], ["eyes", "Eye mask"], ["full", "Full mask"]],
+    "gear": [["none", "No shirt"], ["singlet", "Singlet"], ["strap", "One strap"], ["tank", "Tank top"], ["tee", "T-shirt"], ["vest", "Vest"], ["jacket", "Ring jacket"]]
+  },
+  "beards": { "tash": ["tash"], "horseshoe": ["tash"], "goatee": ["beard", "tash"], "burns": ["beard"], "full": ["beard", "tash"], "long": ["beard", "tash"] },
+  "colors": {
+    "skin": [["porcelain", "Porcelain", "efc4a8"], ["fair", "Fair", "e3ae8b"], ["tan", "Tan", "cf9268"], ["olive", "Olive", "b98257"], ["bronze", "Bronze", "a0673f"], ["brown", "Brown", "7f4b2f"], ["dark", "Dark brown", "5f3622"], ["deep", "Deep", "432518"]],
+    "hair": [["black", "Black", "1d1a1c"], ["dark", "Dark brown", "3a2318"], ["brown", "Brown", "65402a"], ["auburn", "Auburn", "7c2f1a"], ["red", "Red", "b5401a"], ["blond", "Blond", "d9ad5b"], ["platinum", "Platinum", "e8dcc0"], ["gray", "Gray", "9d9a96"], ["white", "White", "e6e3dc"]],
+    "cloth": [["black", "Black", "1c1b20"], ["white", "White", "e9e4d8"], ["red", "Red", "a3101c"], ["orange", "Orange", "dd6b17"], ["gold", "Gold", "e0a21c"], ["green", "Green", "1f7a4a"], ["teal", "Teal", "128086"], ["blue", "Blue", "1d3f8f"], ["purple", "Purple", "5b2a9d"], ["pink", "Pink", "d8397f"], ["brown", "Leather brown", "6b3d20"]]
+  },
+  "tints": { "skin": "skin", "hairColor": "hair", "main": "cloth", "trim": "cloth" }
+}
