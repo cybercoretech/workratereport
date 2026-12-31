@@ -4,6 +4,8 @@
  */
 (() => {
   let c = null; // the canvas being drawn on; every picture and font is ready before it's set
+  /** A hometown in the middle of a sentence: "from parts unknown", but "from Texas". */
+  const from = (home) => (/^parts unknown$/i.test(home) ? 'parts unknown' : home);
   const pics = {}, pic = (src) => (pics[src] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete pics[src]; no(new Error(src)); }; i.src = src; }));
 
   function fit(text, max, size, font) { do c.font = font(size); while (c.measureText(text).width > max && (size -= 2) > 14); return size; }
@@ -26,7 +28,7 @@
     c.font = body(31); c.fillText('BY EVERY CROWD. BY NO PROMOTER.', 540, 388);
     c.save(); c.filter = 'grayscale(1) sepia(.35) contrast(1.12) brightness(1.5)'; c.drawImage(face, 325, 412, 430, 430); c.restore(); c.lineWidth = 7; c.strokeRect(325, 412, 430, 430);
     const s = fit(m.name.toUpperCase(), 740, 92, anton); c.fillText(m.name.toUpperCase(), 540, 866 + s * .84);
-    c.font = body(29); c.fillText(`${m.style}. From ${m.home}.`, 540, 990); c.fillRect(190, 1010, 700, 4);
+    c.font = body(29); c.fillText(`${m.style}. From ${from(m.home)}.`, 540, 990); c.fillRect(190, 1010, 700, 4);
     para(`“${m.why}”`, 540, 1058, 700, 118, 35, body, 1.22);
     c.font = body(23); c.fillText('LAST SEEN HEADED FOR OUTLAW TERRITORY', 540, 1190);
     stamp('BLACKBALLED', 742, 772, -.16, 66);
@@ -54,10 +56,10 @@
     c = canvas.getContext('2d');
     c.globalCompositeOperation = 'source-over'; c.drawImage(plate, 0, 0, 1080, 1350); c.globalCompositeOperation = 'multiply'; (look === 'poster' ? wanted : letter)(o, face); c.globalCompositeOperation = 'source-over';
     c.textAlign = 'right'; c.font = body(24); c.fillStyle = '#ffffffd9'; c.fillText('workratereport.com', 1050, 1326);
-    canvas.setAttribute('aria-label', look === 'poster' ? `Wanted poster: ${o.name}, ${o.style}, from ${o.home}. Blackballed: ${o.why}` : `A letter from The Office to every promoter: do not book ${o.name}. What they did: ${o.why}`);
+    canvas.setAttribute('aria-label', look === 'poster' ? `Wanted poster: ${o.name}, ${o.style}, from ${from(o.home)}. Blackballed: ${o.why}` : `A letter from The Office to every promoter: do not book ${o.name}. What they did: ${o.why}`);
   }
   const save = (canvas, name) => canvas.toBlob((blob) => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'outlaw'}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }, 'image/jpeg', .92);
-  window.WROutlaw = { draw, save };
+  window.WROutlaw = { draw, save, from };
 })();

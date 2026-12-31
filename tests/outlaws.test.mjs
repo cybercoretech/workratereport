@@ -101,6 +101,13 @@ test('Get Blackballed is on the Outlaw Territory pages, and says who writes and 
 test('the poster only uses fonts we serve, so it looks the same on every computer', () => {
   const js = readFileSync('public/js/outlaw-poster.js', 'utf8'); assert.doesNotMatch(js, /cursive|Segoe|Chancery/); assert.match(js, /anton, body, type, typeBold, marker\]/, 'every font is loaded before drawing');
 });
+test('"parts unknown" has a small p in the middle of a sentence, and real places keep their capitals', () => {
+  const window = {}; new Function('window', readFileSync('public/js/outlaw-poster.js', 'utf8'))(window);
+  const { from } = window.WROutlaw;
+  for (const home of ['Parts unknown', 'Parts Unknown', 'PARTS UNKNOWN', 'parts unknown']) assert.equal(from(home), 'parts unknown');
+  for (const home of ['Brattleboro, Vermont', 'Parts of Texas', 'Hell’s Kitchen']) assert.equal(from(home), home);
+  assert.doesNotMatch(readFileSync('public/js/outlaw-poster.js', 'utf8') + readFileSync('public/js/blackballed.js', 'utf8'), /[Ff]rom \$\{\w+\.home\}/);
+});
 
 /* ---------- the wall ---------- */
 const wall = (before) => call(null, 'outlaw', 'GET', { query: `?wall=1${before ? `&before=${before}` : ''}` });

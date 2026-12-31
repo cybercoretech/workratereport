@@ -2,7 +2,7 @@
  * Talks to /api/outlaw. The poster itself is drawn by outlaw-poster.js.
  */
 (() => {
-  const { json, esc } = window.WRMember, { draw, save } = window.WROutlaw ?? {};
+  const { json, esc } = window.WRMember, { draw, save, from } = window.WROutlaw ?? {};
   const send = (body) => json('/api/outlaw', { method: 'POST', body: JSON.stringify(body) }).catch(() => ({ error: 'No connection. Try again.' }));
   const say = (el, text, bad = false) => { el.textContent = text; el.classList.toggle('warn', bad); };
   /** A second press before anything is thrown away. */
@@ -67,7 +67,7 @@
     if (!o) { h1.textContent = 'No poster here'; box.innerHTML = '<p>Somebody tore it down, or it was never up. <a href="/outlaw/blackballed/">Make your own</a> or <a href="/outlaw/roster/">see the roster</a>.</p>'; return; }
     h1.textContent = o.name;
     const text = (t) => esc(t).split(/\n+/).map((p) => `<p>${p}</p>`).join('');
-    root.querySelector('[data-line]').textContent = `${o.style}. ${o.side}. From ${o.home}.`;
+    root.querySelector('[data-line]').textContent = `${o.style}. ${o.side}. From ${from(o.home)}.`;
     box.innerHTML = `${o.state && o.state !== 'up' ? `<p class="o-soon"><b>${o.state === 'waiting' ? 'Waiting for the staff.' : 'Taken down.'}</b> Only ${o.mine ? 'you and the staff' : 'the staff and its maker'} can see this page. ${esc(o.note)}</p>` : ''}
       <div class="bb-pair"><figure><canvas data-draw="poster" width="1080" height="1350" role="img"></canvas><button class="btn" type="button" data-save="poster">Save the poster</button></figure><figure><canvas data-draw="letter" width="1080" height="1350" role="img"></canvas><button class="btn ghost" type="button" data-save="letter">Save the letter</button></figure></div>
       <div class="bb-words"><section aria-labelledby="bio"><h2 id="bio">The story so far</h2>${text(o.bio)}</section><section aria-labelledby="promo"><h2 id="promo">First promo</h2><blockquote>${text(o.promo)}</blockquote></section></div>
