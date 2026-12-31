@@ -131,10 +131,10 @@ test('a rush of sign-ups buzzes once, and the owner’s mail still gets through'
   assert.deepEqual(db.prepare("SELECT bucket FROM rate_limits WHERE bucket LIKE 'phone%'").all().map((r) => r.bucket), ['phone-signup']);
 });
 test('a slow or broken push service never holds up a sign-up', async (t) => {
-  await on('boss', phone()); let fail; const { got, signIn } = google(t, () => new Promise((_, no) => { fail = no; }));
+  await on('boss', phone()); let fail, sending; const sent = new Promise((ok) => { sending = ok; });
+  const { got, signIn } = google(t, () => new Promise((_, no) => { fail = no; sending(); }));
   assert.equal(await signIn('patient'), 302); // answered while the alert is still on its way
-  for (let i = 0; i < 200 && !fail; i++) await new Promise(setImmediate);
-  assert.equal(got.length, 1);
+  await sent; assert.equal(got.length, 1);
   fail(new Error('down')); await Promise.all(later);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM members WHERE google_sub = 'patient'").get().n, 1);
 });
