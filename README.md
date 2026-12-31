@@ -26,7 +26,7 @@ A pro wrestling fan site: current champions, wrestler profiles, promotions, hist
 - 📼 **Classic Vault:** NWA/Crockett, WCW and WWF history pages plus the territories.
 - 🎥 **Video on the page:** official YouTube embeds only (click-to-load), or links to licensed services.
 - 🥊 **Dream matches:** a monthly 16-wrestler bracket, Modern against Classic. Members vote, the winners go into a random draw every Sunday, and ties go to the owner.
-- 🎆 **Grand Opening party:** on the main page for 24 hours on January 1, 2027 (Pacific), then gone by itself. See it early with `/?party=1`.
+- 🎆 **Grand Opening party:** on the main page from New Year's Eve through January 7, 2027 (Pacific), then gone by itself. Front Row's extras are free for every member that week (`src/data/opening-week.json`). See it early with `/?party=1`.
 - 🔥 **Pyro effects:** entrance spotlights, pyro bursts on 5-star matches, filling stars, holo-foil cards, a tale-of-the-tape VS intro, camera flashes, a rope scroll bar, VHS scanlines in the Vault. All of it can be switched off and respects reduced-motion.
 - 🎨 **Our own theme chooser:** 21 themes, twelve of them named for great nights in wrestling, from Shea Stadium in 1980 to Las Vegas in 1997.
 

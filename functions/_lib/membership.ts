@@ -2,6 +2,7 @@
 // subscription's state, and always asks Stripe for it: nothing in a browser or a message is taken at its word.
 import type { Env } from './env';
 import { freeSeat, running } from './five';
+import { freeWeek } from './week';
 import { FIRST_AVATAR, FRONT_AVATARS, now, type Member } from './members';
 
 export const SEATS: Record<string, { name: string; prices: Record<string, number> }> = {
@@ -115,9 +116,9 @@ export async function refresh(env: Env, id: string) {
 export interface Seat { customer: string; subscription: string; plan: string; per: string; amount: number; status: string; until: number; ending: number; seat: number | null; since: number | null; shown: number }
 export const seatOf = (env: Env, me: Member) => env.DB.prepare('SELECT * FROM memberships WHERE member = ?1 AND live = ?2').bind(me.id, Number(isLive(env))).first<Seat>();
 export const holds = (s: Seat | null) => Boolean(s && alive(s.status) && s.until > now() - GRACE);
-/** Front Row's extras. The owner has them all. */
+/** Front Row's extras. The owner has them all, and in opening week so does everybody. */
 export const frontRow = async (env: Env, me: Member) => {
-  if (me.role === 'admin') return true;
+  if (me.role === 'admin' || freeWeek(env)) return true;
   const s = await seatOf(env, me);
   return (holds(s) && s?.plan === 'front') || Boolean(await freeSeat(env, me.id));
 };

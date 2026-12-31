@@ -29,8 +29,8 @@ export const leave = (env: Env, member: string) => env.DB.prepare('DELETE FROM f
 /** When a seat given now ends. */
 export const endOf = () => { const d = new Date(now() * 1000); d.setUTCMonth(d.getUTCMonth() + MONTHS); return Math.floor(d.getTime() / 1000); };
 
-/** The free seat ran out: a Front Row avatar goes back to the emblem. True when it did. */
+/** For a member without Front Row's extras: the free seat or opening week ran out, so a Front Row avatar goes back to the emblem. True when it did. */
 export async function tidyAvatar(env: Env, m: Member) {
   if (!FRONT_AVATARS.some((a) => m.avatar === `preset:${a}`)) return false;
-  return Boolean(await env.DB.prepare(`UPDATE members SET avatar = '${FIRST_AVATAR}', updated = ?2 WHERE id = ?1 AND EXISTS (SELECT 1 FROM free_seats WHERE member = ?1 AND given IS NOT NULL AND until <= ?2) RETURNING id`).bind(m.id, now()).first());
+  return Boolean(await env.DB.prepare(`UPDATE members SET avatar = '${FIRST_AVATAR}', updated = ?2 WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM memberships WHERE member = ?1 AND plan = 'front' AND status IN ('active', 'trialing', 'past_due')) RETURNING id`).bind(m.id, now()).first());
 }
