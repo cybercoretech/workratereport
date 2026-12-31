@@ -1,0 +1,6 @@
+---
+// The colors public/js/outlaw-look.js paints the clay with, and which beards sit where. One list: src/data/otw-look.json.
+import LOOKS from '../data/otw-look.json';
+const data = { beards: LOOKS.beards, tints: Object.fromEntries(Object.entries(LOOKS.tints).map(([k, set]) => [k, Object.fromEntries(LOOKS.colors[set as keyof typeof LOOKS.colors].map(([id, , hex]) => [id, hex]))])) };
+---
+<script type="application/json" id="otw-colors" is:inline set:html={JSON.stringify(data)} />

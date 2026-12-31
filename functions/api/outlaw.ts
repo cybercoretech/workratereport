@@ -10,7 +10,8 @@ import { fail, json, type Env } from '../_lib/env';
 import { enter, isOpen, leave, rowOf } from '../_lib/five';
 import { idOf, line, writer } from '../_lib/forum';
 import { allow, currentMember, now } from '../_lib/members';
-import { badName, draftsLeft, giveBack, mentions, mineOf, out, readForm, readStory, ROW, save, SITE_DRAFTS, DRAFTS, wasTakenDown, write, type Row } from '../_lib/outlaws';
+import { badName, draftsLeft, giveBack, mentions, mineOf, out, readForm, readStory, ROW, save, SITE_DRAFTS, DRAFTS, typed, wasTakenDown, write, type Row } from '../_lib/outlaws';
+import { parsed } from '../_lib/outlaw-sheet';
 import { buzz } from '../_lib/phone';
 import { isFirst, judge } from '../_lib/ref';
 import { isMod, logged, notice, outranks, staffOnly } from '../_lib/staff';
@@ -35,7 +36,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       env.DB.prepare("SELECT COUNT(*) AS n FROM outlaws o JOIN members m ON m.id = o.member WHERE m.banned = 0 AND o.state = 'up'").first<{ n: number }>(),
     ]);
     const part = list.results.slice(0, WALL), last = part.at(-1);
-    return json({ ok: true, total: count?.n ?? 0, next: list.results.length > WALL && last ? `${last.hung}.${last.id}` : null, wall: part.map((o) => { const { home: _h, side: _s, bio: _b, promo: _p, hung: _u, ...card } = out(o); return card; }) });
+    return json({ ok: true, total: count?.n ?? 0, next: list.results.length > WALL && last ? `${last.hung}.${last.id}` : null, wall: part.map((o) => { const { id, name, style, face, look, why, by, five } = out(o); return { id, name, style, face, look, why, by, ...(five && { five }) }; }) });
   }
   if (q.has('id')) {
     const o = await one(env, idOf(q.get('id'))), mine = o && me?.id === o.member, staff = isMod(me);
@@ -45,7 +46,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!me) return json({ ok: true, signedIn: false, left: DRAFTS, mine: null, five: { open: isOpen(), entered: false } });
   const [o, f] = await Promise.all([mineOf(env, me.id), rowOf(env, me.id)]);
   const { member: _, ...mine } = o ?? { member: '' };
-  return json({ ok: true, signedIn: true, left: await draftsLeft(env, me.id), mine: o ? mine : null, five: { open: isOpen() && me.role === 'member', entered: Boolean(f) } });
+  return json({ ok: true, signedIn: true, left: await draftsLeft(env, me.id), mine: o ? { ...mine, look: parsed(o.look), skills: parsed(o.skills) } : null, five: { open: isOpen() && me.role === 'member', entered: Boolean(f) } });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -79,7 +80,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (typeof form === 'string') return fail(422, form);
   const bad = await badName(env, request, me, form.name);
   if (bad) return fail(422, bad);
-  const words = [form.name, form.home, form.why], mine = await mineOf(env, me.id);
+  const words = typed(form), mine = await mineOf(env, me.id);
 
   if (action === 'draft') {
     if (!(await draftsLeft(env, me.id))) return fail(429, 'That was your last draft today. You can still write it yourself.', { left: 0 });

@@ -1,6 +1,6 @@
 /* Draws an outlaw's wanted poster and The Office's letter on a canvas.
  * Used by /outlaw/blackballed/ and each /outlaw/wanted/<id>/ page:
- *   WROutlaw.draw(canvas, 'poster' | 'letter', { name, home, style, face, why })
+ *   WROutlaw.draw(canvas, 'poster' | 'letter', { name, home, style, look, why }; `face` is the picture on one made before there was a look)
  */
 (() => {
   let c = null; // the canvas being drawn on; every picture and font is ready before it's set
@@ -51,7 +51,7 @@
   const turn = new WeakMap();
   async function draw(canvas, look, o) {
     const mine = (turn.get(canvas) ?? 0) + 1; turn.set(canvas, mine);
-    const [plate, face] = await Promise.all([pic(`/outlaw/blackballed/${look}.webp`), pic(`/avatars/${o.face}.webp`), ...[anton, body, type, typeBold, marker].map((f) => document.fonts.load(f(20)))]);
+    const [plate, face] = await Promise.all([pic(`/outlaw/blackballed/${look}.webp`), o.look ? window.WRLook.make(o.look, 560) : pic(`/avatars/${o.face}.webp`), ...[anton, body, type, typeBold, marker].map((f) => document.fonts.load(f(20)))]);
     if (turn.get(canvas) !== mine) return; // something newer was asked for
     c = canvas.getContext('2d');
     c.globalCompositeOperation = 'source-over'; c.drawImage(plate, 0, 0, 1080, 1350); c.globalCompositeOperation = 'multiply'; (look === 'poster' ? wanted : letter)(o, face); c.globalCompositeOperation = 'source-over';

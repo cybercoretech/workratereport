@@ -1,10 +1,11 @@
 ---
 // The wall: every outlaw our members made, apart from our own roster. public/js/blackballed.js loads it.
 import BoardPage from '../../../components/BoardPage.astro';
+import OtwColors from '../../../components/OtwColors.astro';
 import '../../../styles/outlaw.css';
 import '../../../styles/blackballed.css';
 ---
-<BoardPage title="The wall" seo="The wall: outlaws made by our members" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The wall']]} scripts={['blackballed.js']}
+<BoardPage title="The wall" seo="The wall: outlaws made by our members" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The wall']]} scripts={['outlaw-look.js', 'blackballed.js']}
   description="Wanted posters for the outlaws our members made for Outlaw Territory Wrestling, and what each one did to get blackballed.">
   <header class="o-head"><h1>The wall</h1><p class="o-line">Blackballed by The Office. Made by our members.</p>
     <p>Everybody up here did something. Pick a poster to read the whole story.</p></header>
@@ -12,4 +13,5 @@ import '../../../styles/blackballed.css';
   <section data-wall aria-labelledby="posters"><h2 id="posters">Wanted</h2><p role="status" data-told>Finding the posters…</p><noscript>The wall needs JavaScript.</noscript>
     <ul class="o-posters"></ul><p class="bb-more"><button class="btn ghost" type="button" data-more hidden>Show more</button></p></section>
   <p class="o-soon">Outlaw Territory, The Office and everyone in them are made up.</p>
+  <OtwColors />
 </BoardPage>

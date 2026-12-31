@@ -3,16 +3,12 @@
 @font-face { font-family: 'Office Type'; src: url('../fonts/courier-prime.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Office Type'; src: url('../fonts/courier-prime-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 .bb { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-.bb-form { display: grid; gap: 14px; min-width: 0; } .bb-side { position: sticky; top: 12px; min-width: 0; }
+.bb-form { display: grid; gap: 14px; min-width: 0; } .bb-side { position: sticky; top: 82px; min-width: 0; }
 .bb-set { display: grid; gap: 20px; }
 .bb-f { display: grid; gap: 4px; font-size: 16px; } .bb-f span, .bb-note { font-size: 14px; color: var(--soft); } .bb-note { margin: 0; }
 .bb-f .t-area { margin-top: 4px; field-sizing: content; }
 .bb-l { padding: 0; margin: 0 0 10px; font-size: 16px; font-weight: 700; }
 .bb .t-opts small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); } .bb-3 { grid-template-columns: repeat(3, 1fr); }
-.bb-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.bb-faces label { position: relative; display: block; border: 2px solid var(--line); background: var(--b-cat); font-size: 14px; text-align: center; cursor: pointer; }
-.bb-faces input { position: absolute; inset: 0; opacity: 0; margin: 0; } .bb-faces img { display: block; width: 100%; height: auto; } .bb-faces span { display: block; padding: 7px 4px; }
-.bb-faces label:has(:checked) { border-color: var(--hot); background: color-mix(in oklab, var(--panel), var(--hot) 24%); font-weight: 700; } .bb-faces label:has(:focus-visible) { outline: 2px solid var(--hot); outline-offset: 2px; }
 .bb-ideas { display: grid; gap: 8px; margin: 0; font-size: 15px; }
 .bb-ideas button, .bb-look button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); background: var(--b-cat); color: var(--text); font: 500 15px/1.35 var(--ui); text-align: left; cursor: pointer; }
 .bb-ideas button:hover, .bb-look button:hover { border-color: var(--hot); }
@@ -25,4 +21,28 @@
 .bb-old { filter: sepia(.85) contrast(1.05); } .o-posters .bb-made a { display: inline; color: inherit; font-weight: 700; text-decoration: underline; } .bb-enter { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--accent); background: var(--b-row-2); line-height: 1.5; } .bb-enter[hidden] { display: none; } .bb-enter input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); } .bb-more { text-align: center; }
 @media (max-width: 700px) { .bb-pair, .bb-words { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .bb { grid-template-columns: minmax(0, 1fr); } .bb-side { position: static; } }
-@media (max-width: 480px) { .bb-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bb-3 { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .bb-3 { grid-template-columns: 1fr; } }
+/* Building the wrestler. Names start with lk-. */
+.bb-wide { grid-column: 1 / -1; } .lk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
+.lk-see { position: sticky; top: 82px; display: grid; gap: 10px; } .bb .lk-see canvas { margin: 0; border: 1px solid var(--line); background: var(--b-cat); aspect-ratio: 1; }
+.lk-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.lk-tabs button { min-height: 48px; padding: 6px 10px; border: 1px solid var(--line); border-bottom-width: 3px; background: var(--b-cat); color: var(--text); font: 400 17px/1.1 var(--display); letter-spacing: .03em; text-transform: uppercase; cursor: pointer; }
+.lk-tabs button:hover { border-color: var(--hot); } .lk-tabs [aria-pressed=true] { border-color: var(--hot); background: color-mix(in oklab, var(--panel), var(--hot) 24%); }
+.lk .bb-set[hidden], .lk-chips label[hidden] { display: none; }
+.lk-chips, .lk-colors { display: flex; flex-wrap: wrap; gap: 8px; }
+.lk-chips label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 6px 15px; border: 1px solid var(--line); background: var(--b-cat); font-size: 15px; cursor: pointer; }
+.lk-chips input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .lk-chips label:hover { border-color: var(--soft); }
+.lk-chips label:has(:checked) { border-color: var(--hot); background: color-mix(in oklab, var(--panel), var(--hot) 24%); font-weight: 700; } .lk-chips label:has(:focus-visible) { outline: 2px solid var(--hot); outline-offset: 2px; }
+.lk-colors input { appearance: none; display: block; width: 46px; height: 46px; margin: 0; border: 1px solid var(--soft); background: var(--c); cursor: pointer; }
+.lk-colors input:checked { outline: 3px solid var(--hot); outline-offset: 2px; } .lk-colors input:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; } .bb-l span { font-weight: 400; color: var(--soft); }
+.lk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; } .lk-two .t-area, select.t-area { min-height: 48px; }
+.lk-skills { display: grid; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; }
+.lk-skills li { display: grid; grid-template-columns: minmax(0, 1fr) 46px 34px 46px; gap: 4px 8px; align-items: center; } .lk-skills small { display: block; font-size: 13px; color: var(--soft); }
+.lk-skills button { width: 46px; height: 46px; border: 1px solid var(--line); background: var(--b-cat); color: var(--text); font: 700 22px/1 var(--ui); cursor: pointer; } .lk-skills button:hover:enabled { border-color: var(--hot); } .lk-skills button:disabled { opacity: .4; cursor: default; }
+.lk-skills output { font: 400 24px/1 var(--display); text-align: center; }
+.lk-skills meter { grid-column: 1 / -1; width: 100%; height: 8px; border: 0; background: var(--b-cat); } .lk-skills meter::-webkit-meter-bar { height: 8px; border: 0; border-radius: 0; background: var(--b-cat); } .lk-skills meter::-webkit-meter-optimum-value { background: var(--accent); } .lk-skills meter::-moz-meter-bar { background: var(--accent); }
+.lk-left { margin: 12px 0 0; font-weight: 700; }
+.lk-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 26px; margin: 28px 0; } .lk-card canvas { display: block; width: 100%; height: auto; } .lk-card h2 { margin-top: 0; }
+.lk-card dl { display: grid; gap: 10px; margin: 0 0 18px; font-size: 17px; } .lk-card dt { font-size: 14px; color: var(--soft); } .lk-card dd { margin: 0; font-weight: 700; } .lk-card dd small { font-weight: 400; color: var(--soft); } .lk-read li { grid-template-columns: minmax(0, 1fr) 34px; }
+.o-posters canvas { display: block; width: 100%; height: auto; margin: 6px 0 12px; border: 3px solid currentColor; }
+@media (max-width: 700px) { .lk, .lk-card { grid-template-columns: minmax(0, 1fr); } .lk-see { z-index: 2; top: 68px; grid-template-columns: auto 1fr; align-items: center; margin: 0 -4px; padding: 6px 4px; background: var(--panel); } .bb .lk-see canvas { width: 168px; } .lk-tabs button { font-size: 15px; } }

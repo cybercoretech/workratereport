@@ -2,33 +2,68 @@
 // Get Blackballed: make your own Outlaw Territory wrestler. public/js/blackballed.js runs it.
 import Block from '../../../components/Block.astro';
 import BoardPage from '../../../components/BoardPage.astro';
-import { BIO, FACES, PROMO, SIDES, STYLES } from '../../../../functions/_lib/outlaw-writer';
+import OtwColors from '../../../components/OtwColors.astro';
+import LOOKS from '../../../data/otw-look.json';
+import { ENTRANCE, HEAVY, HIGHEST, LIGHT, LOWEST, MOVES, POINTS, SHORT, SKILLS, STARTS, TALL, TERRITORIES } from '../../../../functions/_lib/outlaw-sheet';
+import { BIO, PROMO, SIDES, STYLES } from '../../../../functions/_lib/outlaw-writer';
 import '../../../styles/outlaw.css';
 import '../../../styles/help.css';
 import '../../../styles/tryout.css';
 import '../../../styles/blackballed.css';
 const HOW: Record<string, string> = { brawler: 'Punches first', flyer: 'Off the top rope', tech: 'A hold for everything', power: 'Lifts what won’t move', showman: 'Lives for the crowd', wild: 'Nobody knows, including them' };
+/** The look, in three drawers. [choice, its name, its colors when it's a color] */
+const DRAWERS = [
+  ['Body and face', [['build', 'Build'], ['skin', 'Skin', 'skin'], ['head', 'Head'], ['face', 'Expression']]],
+  ['Hair', [['hair', 'Hair'], ['hairColor', 'Hair color', 'hair'], ['beard', 'Beard and mustache']]],
+  ['Gear', [['gear', 'Ring gear'], ['main', 'Main color', 'cloth'], ['trim', 'Second color', 'cloth'], ['paint', 'Face paint, in your second color'], ['mask', 'Mask']]],
+] as [string, [string, string, string?][]][];
+const FIRST: Record<string, string> = { build: 'solid', skin: 'tan', head: 'broad', face: 'mean', hair: 'mullet', hairColor: 'brown', beard: 'horseshoe', gear: 'singlet', main: 'red', trim: 'gold', paint: 'none', mask: 'none' };
+const feet = (n: number) => `${Math.floor(n / 12)}′${n % 12}″`;
 const SAY = [['he', 'He'], ['she', 'She'], ['they', 'They']];
 const IDEAS = ['Told the boss his toupee was on backwards. On live TV.', 'Won a match I was paid to lose, then kept the money.', 'Asked to see where the gate money went.', 'Parked in the promoter’s spot. Twice.'];
 ---
-<BoardPage title="Get Blackballed" h1={false} section="/outlaw/" scripts={['outlaw-poster.js', 'blackballed.js']} trail={[['Outlaw Territory', '/outlaw/'], ['Get Blackballed']]} description="Make your own outlaw, tell us what you did to get blackballed, and get your wanted poster.">
+<BoardPage title="Get Blackballed" h1={false} section="/outlaw/" scripts={['outlaw-look.js', 'outlaw-poster.js', 'blackballed.js']} trail={[['Outlaw Territory', '/outlaw/'], ['Get Blackballed']]} description="Create your own wrestler: pick the look, the finisher and the skills, tell us what you did to get blackballed, and get your wanted poster.">
   <header class="o-head"><h1>Get Blackballed</h1><p class="o-line">Everybody here did something. What did you do?</p>
-    <p>It’s 1985 and The Office runs professional wrestling. Make your own outlaw, tell us how you got thrown out, and hang your poster on <a href="/outlaw/wall/">the wall</a>.</p></header>
-  <p class="o-soon"><b>How it works:</b> you answer the questions, an AI writes the first draft, and you have the final say. Everything here is made up, so keep real people out of it.</p>
+    <p>It’s 1985 and The Office runs professional wrestling. Create your own wrestler, tell us how you got thrown out, and hang your poster on <a href="/outlaw/wall/">the wall</a>.</p></header>
+  <p class="o-soon"><b>How it works:</b> you build your wrestler and answer the questions, an AI writes the first draft, and you have the final say. Everything here is made up, so keep real people out of it.</p>
   <div class="bb" data-bb>
     <p class="o-soon bb-mine" data-mine hidden></p>
+    <Block id="look" title="1. Build your wrestler" class="bb-wide">
+      <form class="lk" data-look-form>
+        <div class="lk-see"><canvas data-wrestler width="560" height="560" role="img" aria-label="Your wrestler"></canvas><button class="btn ghost" type="button" data-random>Surprise me</button></div>
+        <div class="lk-pick">
+          <div class="lk-tabs" role="group" aria-label="What to change">{DRAWERS.map(([n], i) => <button type="button" data-drawer={i} aria-pressed={i ? "false" : "true"}>{n}</button>)}</div>
+          {DRAWERS.map(([, sets], i) => <div class="bb-set" data-in={i} hidden={Boolean(i)}>{sets.map(([k, n, colors]) => <fieldset class="t-set"><legend class="bb-l">{n}{colors && <span data-named={k}></span>}</legend>
+            <div class={colors ? 'lk-colors' : 'lk-chips'}>{colors
+              ? LOOKS.colors[colors as keyof typeof LOOKS.colors].map(([v, name, hex]) => <label title={name} style={`--c:#${hex}`}><input type="radio" name={k} value={v} checked={v === FIRST[k]} aria-label={name} data-name={name} /></label>)
+              : LOOKS.parts[k as keyof typeof LOOKS.parts].map(([v, name]) => <label><input type="radio" name={k} value={v} checked={v === FIRST[k]} /><span>{name}</span></label>)}</div></fieldset>)}</div>)}
+        </div>
+      </form>
+    </Block>
     <div class="bb-form">
-      <Block id="who" title="1. Who are you?">
+      <Block id="who" title="2. Who are you?">
         <form class="bb-set" data-form>
           <label class="bb-f"><b>Ring name</b><input class="t-area" name="name" maxlength="26" placeholder="Mack Brannigan" autocomplete="off" /></label>
           <label class="bb-f"><b>From</b><span>Real or made up</span><input class="t-area" name="home" maxlength="32" placeholder="Parts Unknown" autocomplete="off" /></label>
           <fieldset class="t-set"><legend class="bb-l">What should we call your wrestler?</legend><div class="t-opts bb-3">{SAY.map(([v, n]) => <label><input type="radio" name="say" value={v} checked={v === 'they'} /><span>{n}</span></label>)}</div></fieldset>
-          <fieldset class="t-set"><legend class="bb-l">How do you wrestle?</legend><div class="t-opts">{Object.entries(STYLES).map(([v, [n]], i) => <label><input type="radio" name="style" value={v} data-word={n} checked={!i} /><span>{n}<small>{HOW[v]}</small></span></label>)}</div></fieldset>
+          <div class="lk-two"><label class="bb-f"><b>Height</b><select class="t-area" name="height">{Array.from({ length: TALL - SHORT + 1 }, (_, i) => SHORT + i).map((n) => <option value={n} selected={n === 73}>{feet(n)}</option>)}</select></label>
+            <label class="bb-f"><b>Weight in pounds</b><input class="t-area" name="weight" type="number" inputmode="numeric" min={LIGHT} max={HEAVY} value="235" /></label></div>
+          <label class="bb-f"><b>Home territory</b><span>Where the crowd knows you best</span><select class="t-area" name="territory">{Object.entries(TERRITORIES).map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
           <fieldset class="t-set"><legend class="bb-l">Whose side are you on?</legend><div class="t-opts bb-3">{Object.entries(SIDES).map(([v, [n]], i) => <label><input type="radio" name="side" value={v} checked={!i} /><span>{n}</span></label>)}</div></fieldset>
-          <fieldset class="t-set"><legend class="bb-l">What do you look like?</legend><div class="bb-faces">{Object.entries(FACES).map(([v, n], i) => <label><input type="radio" name="face" value={v} checked={!i} /><img src={`/avatars/${v}.webp`} alt="" width="640" height="640" /><span>{n}</span></label>)}</div></fieldset>
         </form>
       </Block>
-      <Block id="what" title="2. What did you do to get blackballed?">
+      <Block id="ring" title="3. What can you do?">
+        <form class="bb-set" data-ring>
+          <fieldset class="t-set"><legend class="bb-l">How do you wrestle?</legend><div class="t-opts">{Object.entries(STYLES).map(([v, [n]], i) => <label><input type="radio" name="style" value={v} data-word={n} checked={!i} /><span>{n}<small>{HOW[v]}</small></span></label>)}</div></fieldset>
+          <fieldset class="t-set"><legend class="bb-l">Your skills</legend><p class="bb-note">Everybody gets the same {POINTS} points, members with a paid seat included. Your style gives you a start.</p>
+            <ul class="lk-skills" data-starts={JSON.stringify(STARTS)} data-points={POINTS} data-low={LOWEST} data-high={HIGHEST}>{Object.entries(SKILLS).map(([k, [n, d]]) => <li data-skill={k}><span><b>{n}</b><small>{d}</small></span><button type="button" data-less aria-label={`Less ${n.toLowerCase()}`}>−</button><output aria-label={n}>{STARTS.brawler[k]}</output><button type="button" data-plus aria-label={`More ${n.toLowerCase()}`}>+</button><meter min="0" max={HIGHEST} value={STARTS.brawler[k]} aria-hidden="true"></meter></li>)}</ul>
+            <p class="lk-left" role="status" data-points-left></p></fieldset>
+          <div class="lk-two"><label class="bb-f"><b>Your finisher</b><input class="t-area" name="finisher" maxlength="32" placeholder="The Last Call" autocomplete="off" /></label>
+            <label class="bb-f"><b>What kind of move is it?</b><select class="t-area" name="move">{Object.entries(MOVES).map(([v, n]) => <option value={v}>{n}</option>)}</select></label></div>
+          <label class="bb-f"><b>Your entrance</b><span>How you come to the ring. You can leave this empty.</span><input class="t-area" name="entrance" maxlength={ENTRANCE} placeholder="Walks out slow, carrying a lunch box" autocomplete="off" /></label>
+        </form>
+      </Block>
+      <Block id="what" title="4. What did you do to get blackballed?">
         <div class="bb-set">
           <label class="bb-f"><b>Your side of the story</b><span>One or two lines. Make it up.</span><textarea class="t-area" data-why maxlength="140" rows="3" placeholder={IDEAS[0]}></textarea></label>
           <p class="bb-ideas"><b>Stuck? Try one of these.</b>{IDEAS.slice(1).map((t) => <button type="button" data-idea={t}>{t}</button>)}</p>
@@ -36,7 +71,7 @@ const IDEAS = ['Told the boss his toupee was on backwards. On live TV.', 'Won a 
           <p class="bb-note" role="status" data-wrote></p><p class="bb-note" data-left></p>
         </div>
       </Block>
-      <Block id="story" title="3. Your story" class="bb-story">
+      <Block id="story" title="5. Your story" class="bb-story">
         <div class="bb-set">
           <p class="bb-note">Let the writer start it, or write it yourself.</p>
           <label class="bb-f"><b>Your bio</b><span>Change anything you like. It’s your wrestler.</span><textarea class="t-area" data-bio rows="5" maxlength={BIO}></textarea></label>
@@ -55,6 +90,7 @@ const IDEAS = ['Told the boss his toupee was on backwards. On live TV.', 'Won a 
       </Block>
     </div>
   </div>
+  <OtwColors />
   <Block id="rules" title="Before you hang it"><ul class="t-roles">
     <li><b>You have the final say</b>Nothing goes up until you’ve read it and pressed the button.</li>
     <li><b>The Ref checks it</b>Same rules as the forum. If it isn’t sure, a person on the staff looks first.</li>
