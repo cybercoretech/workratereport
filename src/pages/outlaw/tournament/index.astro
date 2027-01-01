@@ -2,6 +2,8 @@
 // The OTW Heavyweight Title Tournament. public/js/tournament.js fills the bracket in from /api/tournament.
 // The seeds, the rounds and what each kind of match favors are in src/data/otw-tournament.json.
 import BoardPage from '../../../components/BoardPage.astro';
+import BANK from '../../../data/otw-bank.json';
+import { bucks } from '../../../lib/bucks';
 import OtwNote from '../../../components/OtwNote.astro';
 import OtwColors from '../../../components/OtwColors.astro';
 import ROSTER from '../../../data/otw-roster.json';
@@ -10,6 +12,7 @@ import '../../../styles/outlaw.css';
 import '../../../styles/tournament.css';
 const name = (slug: string) => ROSTER.flatMap((g) => g.people).find((p) => p.slug === slug)!.name;
 const types = T.types as Record<string, { name: string; note: string }>, rounds = T.rounds.map((r, i) => ({ ...r, spots: Array.from({ length: 8 >> i }, (_, s) => [s * 2, s * 2 + 1]) }));
+const pays = (id: string) => bucks(BANK.pay.find((p) => p.id === id)!.amount);
 ---
 <BoardPage title={T.name} seo={`${T.name}: the bracket and results`} h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The tournament']]} scripts={['outlaw-look.js', 'tournament.js']}
   description="Sixteen wrestlers, one loss and you’re out. Follow the bracket as Outlaw Territory Wrestling crowns its first champion.">
@@ -34,7 +37,7 @@ const types = T.types as Record<string, { name: string; note: string }>, rounds 
       <li>Paying for a membership doesn’t change your odds.</li>
       <li>The result is locked before the story is written. Darkstar posts it, and can’t change who won. An AI writes the first draft of the story, and Darkstar reads it before it goes up.</li>
       <li>Your wrestler goes in as they were on the day of the draw. Changes you make after that don’t count here.</li>
-      <li>Winning pays $500 and losing pays $150 at <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>, for your own wrestler or anybody you’ve signed. The Crown pays $2,500 more. You need an account to get paid.</li>
+      <li>Winning pays {pays('win')} and losing pays {pays('loss')} at <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>, for your own wrestler or anybody you’ve signed. The Crown pays {pays('title')} more. You need an account to get paid.</li>
     </ul></section>
   <OtwNote />
   <OtwColors />

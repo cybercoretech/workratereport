@@ -11,7 +11,7 @@ const ago = (who, days = 1) => db.prepare("UPDATE otw_bank SET at = at - ? WHERE
 const rate = (who, n, from = 0) => { for (let i = from; i < from + n; i++) db.prepare('INSERT INTO fan_ratings (member, match_id, rating, created, updated) VALUES (?1, ?2, 4, ?3, ?3)').run(`id-${who}`, `match-${i}`, now() - 60 + i); };
 const poster = (who, state = 'up') => db.prepare(`INSERT INTO outlaws (member, name, home, say, style, side, face, why, bio, promo, state, note, created, updated, hung) VALUES (?1, 'Mack', 'Ohio', 'they', 'brawler', 'hero', '', 'why', 'bio', 'promo', ?2, '', 1, 1, 1)`).run(`id-${who}`, state);
 
-test('you open an account yourself, once, and it starts with $5,000', async () => {
+test('you open an account yourself, once, and it starts with 5,000 Bucks', async () => {
   assert.equal((await open(null)).status, 401); assert.equal((await open('ann', { origin: 'https://evil.test' })).status, 403);
   const before = await bank('ann'); assert.deepEqual([before.signedIn, before.open, before.balance], [true, false, 0]); assert.equal(db.prepare('SELECT COUNT(*) AS n FROM otw_bank').get().n, 0);
   assert.equal((await open('ann')).balance, 5000); assert.equal((await open('ann')).balance, 5000, 'pressing it twice pays once');
@@ -29,7 +29,7 @@ test('hanging your wrestler’s poster pays once, even if you take it down and s
   db.prepare("UPDATE outlaws SET state = 'up'").run(); assert.equal((await bank('ann')).balance, 6000); assert.equal((await bank('ann')).balance, 6000);
   db.prepare('DELETE FROM outlaws').run(); poster('ann'); assert.equal((await bank('ann')).balance, 6000);
 });
-test('rating matches pays $25 each, five a week, and the rest wait for next week', async () => {
+test('rating matches pays 25 Bucks each, five a week, and the rest wait for next week', async () => {
   await open('ann'); ago('ann'); rate('ann', 7); const r = await bank('ann'); assert.equal(r.balance, 5125); assert.equal(r.left.rating, 0);
   assert.equal((await bank('ann')).balance, 5125); db.prepare('UPDATE otw_bank SET week = week - 1').run(); assert.equal((await bank('ann')).balance, 5175); assert.equal((await bank('ann')).left.rating, 3);
 });
@@ -43,7 +43,7 @@ test('a thanked post pays once however many people thank it, and you can’t tha
   await open('ann'); ago('ann'); await start('ann'); const post = db.prepare("SELECT id FROM forum_posts WHERE author = 'id-ann'").get().id, thank = (who) => db.prepare('INSERT INTO forum_thanks (post, member) VALUES (?, ?)').run(post, `id-${who}`);
   thank('ann'); assert.equal((await bank('ann')).balance, 5000); thank('bob'); assert.equal((await bank('ann')).balance, 5020); join('cat'); thank('cat'); assert.equal((await bank('ann')).balance, 5020);
 });
-test('right picks pay $100 each once the show is finished, and a corrected result corrects the money', async () => {
+test('right picks pay 100 Bucks each once the show is finished, and a corrected result corrects the money', async () => {
   await open('ann'); ago('ann'); db.prepare("INSERT INTO pickem_entries (show, member, picks, got, points, at) VALUES ('s1', 'id-ann', '{}', 3, 3, ?)").run(now());
   db.prepare("INSERT INTO pickem_results (show, season, winners, decided, done, at) VALUES ('s1', '2027-1', '{}', 5, 0, ?)").run(now()); assert.equal((await bank('ann')).balance, 5000, 'not while it’s still going');
   db.prepare('UPDATE pickem_results SET done = 1').run(); assert.equal((await bank('ann')).balance, 5300); db.prepare('UPDATE pickem_entries SET got = 2').run(); assert.equal((await bank('ann')).balance, 5200);
@@ -59,6 +59,6 @@ test('paying for a seat never pays you here, and deleting your account closes th
 });
 test('the page has the bank’s name, every way to earn, and says the money isn’t real', () => {
   const html = readFileSync('dist/outlaw/bank/index.html', 'utf8'), B = JSON.parse(readFileSync('src/data/otw-bank.json', 'utf8'));
-  assert.match(html, /Last Chance Savings &(amp;|#38;)? Loan/); for (const p of B.pay) assert.ok(html.includes(`$${p.amount.toLocaleString('en-US')}`), p.id);
+  assert.match(html, /Last Chance Savings &(amp;|#38;)? Loan/); for (const p of B.pay) assert.ok(html.includes(`${p.amount.toLocaleString('en-US')} Bucks`), p.id);
   assert.match(html, /can’t be bought/); assert.match(html, /made up/); assert.ok(existsSync('public/js/bank.js')); assert.match(readFileSync('dist/outlaw/index.html', 'utf8'), /href="\/outlaw\/bank\/"/); assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /Last Chance Savings/);
 });

@@ -1,9 +1,9 @@
 /* Outlaw Territory contracts ([data-contracts]). Talks to /api/contracts. */
 (() => {
-  const root = document.querySelector('[data-contracts]'), { json, esc } = window.WRMember ?? {};
+  const root = document.querySelector('[data-contracts]'), { json, esc } = window.WRMember ?? {}, { say: cash } = window.WRBucks;
   if (!root || !json) return;
   const $ = (s) => root.querySelector(s), cards = [...root.querySelectorAll('[data-who]')], nameOf = (slug) => cards.find((c) => c.dataset.who === slug)?.dataset.name ?? '';
-  const cash = (n) => `${n < 0 ? '−' : ''}$${Math.abs(n).toLocaleString('en-US')}`, weeks = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`, cap = Number(root.dataset.cap), spots = Number(root.dataset.spots);
+  const weeks = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`, cap = Number(root.dataset.cap), spots = Number(root.dataset.spots);
   const when = (t) => new Date(t * 1000).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const box = $('dialog'), form = $('[data-form]'), F = form.elements; let now = null, on = null;
   const send = (body) => json('/api/contracts', body ? { method: 'POST', body: JSON.stringify(body) } : undefined).catch(() => ({ error: 'No connection. Try again.' }));
@@ -15,7 +15,7 @@
     $('[data-todo]').hidden = !todo.length; $('[data-todo]').innerHTML = todo.map(([to, t]) => `<a class="btn" href="${to}">${t}</a>`).join('');
     $('[data-own]').hidden = !m || r.owner || Boolean(todo.length);
     if (m) {
-      $('[data-balance]').textContent = cash(m.balance); $('[data-payroll]').textContent = `${cash(m.payroll)} of ${cash(cap)}`; $('[data-open-spots]').textContent = `${m.spots} of ${spots}`;
+      $('[data-balance]').textContent = cash(m.balance); $('[data-payroll]').textContent = `${m.payroll.toLocaleString('en-US')} of ${cash(cap)}`; $('[data-open-spots]').textContent = `${m.spots} of ${spots}`;
       $('[data-stable]').innerHTML = m.stable.map((d) => `<li><img src="/outlaw/roster/${esc(d.who)}.webp" alt="" width="640" height="640"><b>${esc(nameOf(d.who))}</b>${cash(d.weekly)} a week, through week ${d.last}</li>`).join('') + '<li><span class="ct-spot">Open spot</span></li>'.repeat(Math.max(0, spots - m.stable.length));
       const list = (at, rows) => { $(at).hidden = !rows.length; $(`${at} ul`).innerHTML = rows.join(''); };
       list('[data-offers]', m.bids.map((b) => `<li><b>${esc(nameOf(b.who))}</b><span>${cash(b.weekly)} a week for ${weeks(b.weeks)}${b.bonus ? `, ${cash(b.bonus)} bonus` : ''}</span></li>`));

@@ -317,6 +317,10 @@ From the Worker's folder: `npx wrangler deploy`, then `npx wrangler secret put <
 
 `/outlaw/tournament/` shows the bracket, and the owner runs it from the **OTW Tournament** tab on the control page: make the draw, run each match, read the story, post it. The seeds, skills, rounds and odds are in `src/data/otw-tournament.json`, and `functions/_lib/match.ts` decides who wins. A result is saved before the AI writes about it and nothing can change it. It needs migration `0024_otw_tournament.sql`.
 
+### Outlaw Bucks
+
+Outlaw Territory runs on play money. It's always written "900 Bucks", never with a dollar sign: `src/lib/bucks.ts` on the pages and the server, `public/js/bucks.js` in the browser. Real prices keep theirs. The bills are in `public/outlaw/bucks`, drawn by `python3 brand/tools/bucks/make_bucks.py` (needs Blender, Chromium, numpy and Pillow).
+
 ### The house stables
 
 Four managers from the roster bid against members while the crowd is small (`functions/_lib/houses.ts`). Their offers are locked in when bidding opens, and the code never reads a member's offer. Who they are, how many wrestlers each can sign and how many members make one step back are under `houses` in `src/data/otw-contracts.json`. The season's first bell is `starts` in the same file.

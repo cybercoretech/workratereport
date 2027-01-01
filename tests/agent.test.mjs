@@ -34,7 +34,7 @@ test('when offers open, everybody with a wrestler and an account hears it once',
 });
 test('he warns you about a deal that’s running out, and about payroll you can’t cover', async () => {
   await ready('ann'); at(1, 5); await bid('ann', 'hank-maddox', 400, 2); await bid('ann', 'zane-carter', 400, 4); at(1, -1); await tick(); later_(); at(2, 5); await tick(); assert.doesNotMatch(told('ann')[0], /runs out|payroll/);
-  at(2, -1); await tick(); later_(); db.prepare("UPDATE otw_bank SET amount = 0").run(); at(3, 5); await tick(); const last = told('ann').at(-1); assert.match(last, /Hank Maddox.*(runs|ran) out/); assert.match(last, /\$400.*\$0/);
+  at(2, -1); await tick(); later_(); db.prepare("UPDATE otw_bank SET amount = 0").run(); at(3, 5); await tick(); const last = told('ann').at(-1); assert.match(last, /Hank Maddox.*(runs|ran) out/); assert.match(last, /400 Bucks.*0 Bucks/);
 });
 test('if the clock breaks, the owner hears about it once a day and nothing is half done', async () => {
   await ready('ann'); at(1, 5); await bid('ann', 'hank-maddox', 400); at(1, -1); db.exec('ALTER TABLE otw_contracts RENAME TO broken'); const log = console.error; console.error = () => {};

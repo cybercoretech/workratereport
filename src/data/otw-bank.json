@@ -2,6 +2,13 @@
   "name": "Last Chance Savings & Loan",
   "slogan": "Everybody else turned you down.",
   "open": 5000,
+  "bills": [
+    { "worth": 100, "face": "ace-sterling", "color": "purple and gold" },
+    { "worth": 50, "face": "silas-crowe", "color": "red" },
+    { "worth": 20, "face": "stone-hayes", "color": "blue" },
+    { "worth": 10, "face": "lexi-lavish", "color": "pink" },
+    { "worth": 5, "face": "miles-maverick", "color": "orange" }
+  ],
   "pay": [
     { "id": "poster", "amount": 1000, "what": "Hang your wrestler’s poster", "note": "Once", "line": "Hung your wrestler’s poster", "href": "/outlaw/blackballed/" },
     { "id": "rating", "amount": 25, "week": 5, "what": "Rate a match on the site", "note": "Up to 5 a week", "line": "Rated a match", "href": "/matches/" },
