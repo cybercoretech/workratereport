@@ -1,6 +1,7 @@
 // The OTW Heavyweight Title Tournament: sixteen wrestlers, one loss and you're out. The weekly shows run its matches
 // (shows.ts), and the owner can also run one by hand. A result is saved before anybody writes about it, and nothing here can change one.
 import C from '../../src/data/otw-contracts.json';
+import ODD from '../../src/data/otw-odd.json';
 import ROSTER from '../../src/data/otw-roster.json';
 import T from '../../src/data/otw-tournament.json';
 import BANK from '../../src/data/otw-bank.json';
@@ -60,24 +61,39 @@ export async function draw(env: Env, me: Member | null) {
 }
 
 /* ---------- the story ---------- */
+const VOICE = `Voice: a small-town sportswriter who has seen everything and reports it with a straight face. Short, plain sentences. Never say I, my or we. The wrestlers take it all seriously. Nobody winks at the reader. End on a small, dry fact, not a summary.
+The notes about each wrestler are background for you. Show them in what somebody does. Never copy their wording or repeat a slogan.
+Don't open with the name of the show, and don't say what kind of story this is. Never write: clashed, emerged victorious, in the end, signature, showcased, seesawed, back and forth, intense, secured the win, highly anticipated, the crowd went wild.
+Plain American English a 13-year-old can read. No real people, companies or places. Use no pronouns for somebody unless the notes give them.`;
 const RULES = `You write up matches for Outlaw Territory Wrestling, a made-up wrestling league set in 1985, for a small-town newspaper.
-Write 70 to 110 words about the match below, in one paragraph. Tell it with a straight face: the wrestlers take it seriously, and the funny part is what happens around them.
-Rules: The result is final. The winner wins, by the finisher given, and you say so by name near the end. Use every name below exactly as written, and no other wrestler's name. Say what each one did, with one small, odd, specific detail. No blood, no injuries, no real people, companies or places. Use no pronouns for somebody unless they are given. Plain American English a 13-year-old can read. Answer with the paragraph and nothing else.`;
+Write 80 to 115 words about the match below, in one paragraph.
+Rules: The result is final. The winner wins, with the finisher if one is given, and you say so by name near the end. Use every name below exactly as written, and no other wrestler's name. Say what each one actually did, move by move, the way their game plans say they'd fight, but never mention game plans. Work in what's going on around the ring partway through, in your own words, and come back to it in the last line. Don't add any other odd objects or people. No blood, no injuries.
+${VOICE}
+Here are two write-ups in the right voice. Never reuse their names, objects or jokes.
+First: Gentleman Roy Pickering asked for a clean towel before the bell, and Moose Delancey handed over one that wasn't. Pickering went to work on the left arm and stayed there ten minutes, like a man with a stuck drawer. Delancey looked at the clock. Around then the snack bar ran out of mustard, and half the north side missed Delancey walking Pickering into the corner post, twice, politely. Pickering got one good dropkick in and seemed surprised by it. At 16 minutes Delancey picked him up, thought about it, and gave him The Long Haul. That was three. Moose Delancey kept the towel.
+Second: The bell rope broke, so a janitor started this one by hitting a pipe. Nell Tarbox came out swinging and the Duke of Elm Street backed up politely until there was no more ring. The Duke tried a headlock. Tarbox walked to the other side of the ring with the Duke still attached. A chair got involved, and then the chair's owner, who wanted it back. At 12 minutes Tarbox landed The Overdue Notice, and the Duke lay down like somebody who'd been meaning to. Nell Tarbox is the new champion. The janitor hit the pipe again and went back to the boiler room.
+Answer with the paragraph and nothing else.`;
 const clean = (s: string) => s.replace(/[\r\n<>|]+/g, ' ');
 const about = (e: Person) => clean(e.who ? LINES[e.who] : [STYLES[e.style]?.[1] && `Somebody who ${STYLES[e.style][1]}.`, SIDES[e.side]?.[1]].filter(Boolean).join(' '));
 const typeOf = (round: number) => T.rounds[round - 1].type as Kind;
 export const plainStory = (minutes: number, w: Person, l: Person, round?: number) => `${w.name} beat ${l.name} in ${minutes} minutes with ${w.finisher}.${!round ? '' : round === T.rounds.length ? ` ${w.name} is the new Outlaw Territory Champion.` : ` ${w.name} moves on, and ${l.name} is out of the tournament.`}`;
-const tidy = (said: unknown) => (typeof said === 'string' ? said.replace(/\*+|^#+ /gm, '').replace(/\s*—\s*/g, ', ').replace(/\s+/g, ' ').trim() : '');
+/** The odd thing that happens around the ring. The AI repeats itself when it picks its own. Without a turn, any one will do. */
+const around = (turn = Math.floor(luck() * ODD.length)) => `\nAround the ring: ${ODD[turn % ODD.length]}`;
+const tidy = (said: unknown) => (typeof said === 'string' ? said.replace(/\*+|^#+ /gm, '').replace(/\s*—\s*/g, ', ').replace(/\s+/g, ' ')
+  .replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’').trim() : ''); // names are spelled with curly marks, like Ragin’ Red Stevens
 const usable = async (env: Env, request: Request, s: string, names: string[]) => (s.length >= 80 && s.length <= STORY && names.every((n) => s.includes(n)) && !(await mentions(env, request, s)) ? s : null);
 const TALK = `You write about Outlaw Territory Wrestling, a made-up wrestling league set in 1985, for a small-town newspaper.
-Write 70 to 110 words, in one paragraph, about two wrestlers standing face to face in the ring and talking, the week before their title match in a steel cage. Tell it with a straight face: they take it seriously, and the funny part is what happens around them.
-Rules: There is no match and no fight tonight, nobody wins and nobody is touched. Give each of them one short line to say. Don't say who will win the cage match. Use both names exactly as written, and no other wrestler's name. One small, odd, specific detail. No real people, companies or places. Use no pronouns for somebody unless they are given. Plain American English a 13-year-old can read. Answer with the paragraph and nothing else.`;
+Write 80 to 115 words, in one paragraph, about two wrestlers standing face to face in the ring and talking, the week before their title match in a steel cage.
+Rules: There is no match and no fight tonight, nobody wins and nobody is touched. Give each of them one short line to say. It should be something only that wrestler would say, about something real in their life, and not a threat or a boast. Don't say who will win the cage match. Use both names exactly as written, and no other wrestler's name. Work in what's going on around the ring partway through, in your own words, and come back to it in the last line. Don't add any other odd objects or people.
+${VOICE}
+Here is one in the right voice. Never reuse its names, objects or jokes: They gave Moose Delancey and Nell Tarbox one microphone, and it took them a minute to agree on who'd hold it. Delancey went first. “I drove six hours and I didn't stop once,” Delancey said. Tarbox thought that over. “I sold my good boots to get here,” Tarbox said, and everybody looked down. She was in her bowling shoes. Nobody said anything for a while. A vendor came down the aisle with one bag of peanuts left, saw the two of them, and went back up. They stood there eight minutes by the big clock, which is four minutes slow. Delancey left first. Somebody in the second row bought the peanuts.
+Answer with the paragraph and nothing else.`;
 /** The two finalists, face to face. Null for the same reasons as a match. */
-export const talkUp = async (env: Env, request: Request, a: Person, b: Person) => usable(env, request, tidy(await runWriter(env, { messages: [{ role: 'system', content: TALK }, { role: 'user', content: [a, b].map((p) => `Name: ${clean(p.name)}\n${clean(p.name)} is: ${about(p)}`).join('\n') }], temperature: 0.8, max_tokens: 320 })), [a.name, b.name]);
+export const talkUp = async (env: Env, request: Request, a: Person, b: Person, turn?: number) => usable(env, request, tidy(await runWriter(env, { messages: [{ role: 'system', content: TALK }, { role: 'user', content: [a, b].map((p) => `Name: ${clean(p.name)}\n${clean(p.name)} is: ${about(p)}`).join('\n') + around(turn) }], temperature: 0.8, max_tokens: 320 })), [a.name, b.name]);
 /** The AI's write-up, or null when it's down, too short, skips the winner or brings in somebody real. */
-export async function writeUp(env: Env, request: Request, m: { where: string; type: Kind; minutes: number; round?: number; more?: string; also?: string[] }, w: Person, l: Person) {
+export async function writeUp(env: Env, request: Request, m: { where: string; type: Kind; minutes: number; round?: number; more?: string; also?: string[]; turn?: number }, w: Person, l: Person) {
   const type = TYPES[m.type], said = await runWriter(env, {
-    messages: [{ role: 'system', content: RULES }, { role: 'user', content: `Match: ${m.where}\nKind of match: ${type.name}. ${type.note}\nWinner: ${clean(w.name)}\nThe winner is: ${about(w)}\nThe winner's finisher: ${clean(w.finisher)}\nLoser: ${clean(l.name)}\nThe loser is: ${about(l)}\nLength: ${m.minutes} minutes${m.more ?? ''}${m.round === T.rounds.length ? '\nThe winner is the first Outlaw Territory Champion and gets the belt, the Territory Crown.' : ''}` }],
+    messages: [{ role: 'system', content: RULES }, { role: 'user', content: `Match: ${m.where}\nKind of match: ${type.name}. ${type.note}\nWinner: ${clean(w.name)}\nThe winner is: ${about(w)}${m.type === 'royal' ? '\nThere is no finisher in this one. Do not name a move.' : `\nThe winner's finisher: ${clean(w.finisher)}`}\nLoser: ${clean(l.name)}\nThe loser is: ${about(l)}\nLength: ${m.minutes} minutes${m.more ?? ''}${m.round === T.rounds.length ? '\nThe winner is the first Outlaw Territory Champion and gets the belt, the Territory Crown.' : ''}${around(m.turn)}` }],
     temperature: 0.8, max_tokens: 320,
   });
   return usable(env, request, tidy(said), [w.name, l.name, ...(m.also ?? [])]);
