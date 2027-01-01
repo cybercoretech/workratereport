@@ -58,3 +58,12 @@ test('no night has two matches that somebody could have earned a place in both o
   const nights = {}, add = (w, d, what) => { (nights[`${w}-${d}`] ??= []).push(what); }, W = S.titles.womens.card, TAG = S.titles['tag-team'].card;
   S.cups.forEach((c, i) => c.forEach((n, d) => n && add(i + 1, d, 'crown'))); add(...S.faceoff, 'crown'); for (const [w, d, r] of W) if (r > 1) add(w, d, 'womens'); for (const [w, d, r] of TAG) if (r > 1) add(w, d, 'tag'); for (const [k, list] of Object.entries(nights)) assert.equal(new Set(list).size, 1, `${k}: ${list}`);
 });
+test('a story that types a name with plain quote marks is still used, and tidied up', async () => {
+  const straight = (t) => t.replace(/[’‘]/g, "'").replace(/[“”]/g, '"'); ai.say = (t) => { const last = (re) => [...t.matchAll(re)].at(-1)?.[1]; return straight(`${last(/^Winner: (.+)$/gm)} beat ${last(/^Loser: (.+)$/gm)}, and the man at the snack bar said "I'd have paid double" to nobody in particular, twice, before closing up.`); };
+  db.exec('DELETE FROM otw_shows'); const all = []; for (let d = 0; d < 3; d++) all.push(...(await post(await make(1, d))).bouts); const named = all.filter((b) => b.sides.some((x) => /[’“]/.test(x.name))); assert.ok(named.length, 'somebody with a mark in their name worked'); for (const b of all) { assert.match(b.story, /snack bar said “I’d have paid double”/); assert.doesNotMatch(b.story, /["']/); }
+});
+test('every story gets its own odd detail, and none comes back for ten shows', async () => {
+  const asked = []; ai.say = (t) => { asked.push(t); return 'No.'; }; const nights = []; for (let w = 1; w <= 6; w++) for (let d = 0; d < 3; d++) { asked.length = 0; await post(await make(w, d)); nights.push(asked.flatMap((t) => t.match(/^Around the ring: (.+)$/m)?.[1] ?? [])); if (nights.length === 1) assert.equal(nights[0].length, S.size[0]); }
+  nights.forEach((n, i) => { const near = nights.slice(Math.max(0, i - 10), i + 1).flat(); assert.equal(new Set(near).size, near.length, `show ${i}`); }); assert.ok(nights[12].length === S.size[0] + 1, 'the face-off has one too');
+});
+test('a battle royal ends over the top rope, not with a finisher', async () => { const asked = []; ai.say = (t) => { asked.push(t); return 'No.'; }; await season(2, 1); const t = asked.find((x) => /Kind of match: Battle Royal/.test(x)); assert.ok(t); assert.doesNotMatch(t, /^The winner's finisher/m); assert.match(t, /no finisher in this one/); });

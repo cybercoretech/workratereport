@@ -181,16 +181,16 @@ const out = (b: Loaded, owner: boolean) => ({
 });
 
 /* ---------- the stories ---------- */
-const tell = (env: Env, request: Request, show: number, b: Loaded) => {
+const tell = (env: Env, request: Request, show: number, b: Loaded, turn?: number) => {
   if (b.sides.some((s, i) => s.gone && (b.type !== 'royal' || i < 2))) return null;
-  if (b.type === 'faceoff') return talkUp(env, request, person(b.sides[0]), person(b.sides[1]));
+  if (b.type === 'faceoff') return talkUp(env, request, person(b.sides[0]), person(b.sides[1]), turn);
   const tag = b.type === 'tag', w = b.sides[b.winner], l = b.sides[tag ? (b.winner ? 0 : 2) : b.winner ? 0 : 1], w2 = tag ? b.sides[b.winner + 1].name : '', l2 = tag ? b.sides[b.winner ? 1 : 3].name : '', how = (s: Side, who: string) => (s.approach ? `\n${who} game plan: ${APPROACH[s.approach].name}, ${ATTITUDE[s.attitude].name}` : '');
-  return writeUp(env, request, { where: b.cup_round ? `${T.rounds[b.cup_round - 1].name} of the ${T.name}, on ${showName(show)}` : b.title ? `${label(b)}, on ${showName(show)}` : showName(show), type: b.type, minutes: b.minutes, also: tag ? [w2, l2] : [], round: b.cup_round ?? undefined, more: `${how(w, 'The winner\'s')}${how(l, 'The loser\'s')}${b.rivals ? '\nThese two have a grudge.' : ''}${b.title ? `\n${meant(b, tag ? `${w.name} and ${w2}` : w.name)}` : ''}${tag ? `\nThis is two against two. ${w.name}'s partner is ${w2}. ${l.name}'s partner is ${l2}. Use all four names.` : ''}${b.type === 'royal' ? `\n${b.sides.length} wrestlers were in it. The winner threw the loser over the top rope to end it. Call the rest “the others”.` : ''}` }, person(w), person(l));
+  return writeUp(env, request, { where: b.cup_round ? `${T.rounds[b.cup_round - 1].name} of the ${T.name}, on ${showName(show)}` : b.title ? `${label(b)}, on ${showName(show)}` : showName(show), type: b.type, minutes: b.minutes, turn, also: tag ? [w2, l2] : [], round: b.cup_round ?? undefined, more: `${how(w, 'The winner\'s')}${how(l, 'The loser\'s')}${b.rivals ? '\nThese two have a grudge.' : ''}${b.title ? `\n${meant(b, tag ? `${w.name} and ${w2}` : w.name)}` : ''}${tag ? `\nThis is two against two. ${w.name}'s partner is ${w2}. ${l.name}'s partner is ${l2}. Use all four names.` : ''}${b.type === 'royal' ? `\n${b.sides.length} wrestlers were in it. The winner threw the loser over the top rope to end it. Call the rest “the others”.` : ''}` }, person(w), person(l));
 };
 const keep = (env: Env, week: number, show: number, spot: number, story: string) => env.DB.prepare(`UPDATE otw_bouts SET story = ?5 WHERE season = ?1 AND week = ?2 AND show = ?3 AND spot = ?4
   AND EXISTS (SELECT 1 FROM otw_shows WHERE season = ?1 AND week = ?2 AND show = ?3 AND posted IS NULL)`).bind(N, week, show, spot, story);
 async function writeShow(env: Env, request: Request, s: ShowRow) {
-  const bouts = await load(env, s.week, s.show), stories = await Promise.all(bouts.map((b) => tell(env, request, s.show, b)));
+  const bouts = await load(env, s.week, s.show), stories = await Promise.all(bouts.map((b) => tell(env, request, s.show, b, ((s.week - 1) * SHOWS + s.show) * 7 + b.spot))); // seven apart, so a show never uses the same odd detail twice
   await env.DB.batch([...stories.flatMap((x, i) => (x ? [keep(env, s.week, s.show, bouts[i].spot, x)] : [])),
     env.DB.prepare('UPDATE otw_shows SET ready = ?4 WHERE season = ?1 AND week = ?2 AND show = ?3').bind(N, s.week, s.show, now())]);
   await buzz(env, `${showName(s.show)} is ready to post`, true);
