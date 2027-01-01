@@ -17,6 +17,13 @@ export function chance(a: Fighter, b: Fighter, kind: Kind, n: Nudge = NONE) {
 }
 /** A fair number from 0 up to 1, from Cloudflare's own source of randomness. */
 export const luck = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+/** A battle royal: everybody's place from the winner to the first one out, and the winner's chance going in. */
+export function royal(field: Record<string, number>[]) {
+  const might = field.map((skills) => Math.exp(Object.entries(TYPES.royal.weights).reduce((n, [skill, w]) => n + w * skills[skill], 0) / T.luck)), sum = (list: number[]) => list.reduce((n, i) => n + might[i], 0);
+  const left = field.map((_, i) => i), order: number[] = [], all = sum(left);
+  while (left.length) { let at = luck() * sum(left); const k = left.findIndex((i) => (at -= might[i]) < 0); order.push(...left.splice(k < 0 ? left.length - 1 : k, 1)); }
+  return { order, chance: Math.max(1, Math.round((might[order[0]] / all) * 100)), minutes: Math.round(18 + luck() * 14) };
+}
 /** One match. The closer it is on paper, the longer it tends to go. */
 export function wrestle(a: Fighter, b: Fighter, kind: Kind, n: Nudge = NONE) {
   const p = chance(a, b, kind, n), first = luck() < p, close = 1 - Math.abs(p - 0.5) * 2;

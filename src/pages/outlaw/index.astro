@@ -12,7 +12,7 @@ const FACES = ['ace-sterling', 'lexi-lavish', 'silas-crowe', 'carter-kingsley', 
 const groups = [['titles', 'The titles', OTW.titles.filter((t) => !t.territory)], ['territories', 'The territories', OTW.titles.filter((t) => t.territory)]] as const;
 const bell = new Date(C.starts).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 ---
-<BoardPage title="Outlaw Territory Wrestling" seo="Outlaw Territory Wrestling: our own fantasy league" h1={false} section="/outlaw/" scripts={['outlaw.js']} trail={[['Outlaw Territory']]}
+<BoardPage title="Outlaw Territory Wrestling" seo="Outlaw Territory Wrestling: our own fantasy league" h1={false} section="/outlaw/" scripts={['outlaw.js', 'titles.js']} trail={[['Outlaw Territory']]}
   description="Outlaw Territory Wrestling is The Workrate Report’s own fantasy league, set in 1985. See all eight titles and pick the leather and color you like.">
   <header class="o-head"><h1>Outlaw Territory Wrestling</h1><p class="o-line">Every territory needs an outlaw</p>
     <p>It’s 1985. The Office runs professional wrestling, and everyone on our roster has been blackballed. So they went out and started their own.</p></header>
@@ -29,5 +29,5 @@ const bell = new Date(C.starts).toLocaleDateString('en-US', { timeZone: 'America
       <p class="o-call">{s.crew.map((c) => ALL.find((p) => p.slug === c)!).map((p) => <a href={`/outlaw/roster/${p.slug}/`}><img src={`/outlaw/roster/${p.slug}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" />{p.name}</a>)}</p></li>)}</ul>
     <p>On all three, <a href="/outlaw/roster/samantha-rivers/">Samantha Rivers</a> does the interviews, <a href="/outlaw/roster/bobby-tate/">Bobby Tate</a> works the microphone and <a href="/outlaw/roster/gil-pruitt/">Gil Pruitt</a> counts to three.</p></section>
   <OtwPicker />
-  {groups.map(([id, name, list]) => <section aria-labelledby={id}><h2 id={id}>{name}</h2><ul class="o-belts">{list.map((t) => <li><a href={`/outlaw/${t.slug}/`}><img src={`/outlaw/belts/${t.slug}-black-blue-small.webp`} data-otw-belt={t.slug} data-otw-small alt="" width="560" height="278" decoding="async" /><h3>{t.name}</h3></a><p>{t.note}</p><p class="o-vacant">Vacant</p></li>)}</ul></section>)}
+  {groups.map(([id, name, list]) => <section aria-labelledby={id}><h2 id={id}>{name}</h2><ul class="o-belts">{list.map((t) => <li><a href={`/outlaw/${t.slug}/`}><img src={`/outlaw/belts/${t.slug}-black-blue-small.webp`} data-otw-belt={t.slug} data-otw-small alt="" width="560" height="278" decoding="async" /><h3>{t.name}</h3></a><p>{t.note}</p><p class="o-vacant" data-champ-of={t.slug}>Vacant</p></li>)}</ul></section>)}
 </BoardPage>

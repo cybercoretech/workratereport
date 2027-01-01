@@ -17,9 +17,10 @@ const people = ROSTER.flatMap((g) => g.people), rivals = C.talent.map((t) => peo
 const first = Date.parse(C.starts), et = (opts: object, t: number) => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', ...opts });
 const bell = et({ weekday: 'long', month: 'long', day: 'numeric' }, first), hour = (i: number) => et({ hour: 'numeric' }, first + S.airs[i] * 3600_000);
 const pays = (id: string) => bucks(BANK.pay.find((p) => p.id === id)!.amount), types = { ...T.types, ...S.types };
+const belts = ['territory-crown', 'womens', 'hardcore'].map((s) => OTW.titles.find((t) => t.slug === s)!);
 const asks = [['approach', 'How do you fight?', S.plans.approach], ['attitude', 'How do you behave?', S.plans.attitude]] as const;
 ---
-<BoardPage title="The weekly shows" seo="Outlaw Territory’s weekly shows: results and game plans" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The shows']]} scripts={['outlaw-look.js', 'shows.js']}
+<BoardPage title="The weekly shows" seo="Outlaw Territory’s weekly shows: results and game plans" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The shows']]} scripts={['outlaw-look.js', 'shows.js', 'titles.js']}
   description="Three Outlaw Territory shows a week for six weeks. Read the results, set your wrestler’s game plan and pick a fight.">
   <header class="o-head"><h1>The weekly shows</h1><p class="o-line">Three a week, and somebody always loses</p>
     <p>Monday Night Mayhem, Friday Frenzy and Saturday Morning Madness run for six weeks, starting {bell}.</p></header>
@@ -37,6 +38,14 @@ const asks = [['approach', 'How do you fight?', S.plans.approach], ['attitude', 
           <p>If you get the match you asked for, you have a small edge in it.</p></div>
         <p class="p-btns"><button class="btn" type="submit">Save the plan</button> <span data-saved role="status"></span></p></form></section>
   </div>
+  <section aria-labelledby="belts"><h2 id="belts">The titles</h2>
+    <ul class="sh-belts">{belts.map((t) => <li><a href={`/outlaw/${t.slug}/`}><img src={`/outlaw/belts/${t.slug}-black-purple-small.webp`} alt="" width="560" height="278" loading="lazy" decoding="async" /><b>{t.name}</b></a><p data-champ-of={t.slug}>Vacant</p></li>)}</ul>
+    <ul class="sh-how">
+      <li>The Women’s Title is an eight-woman tournament, with the final in week 6. Up to four spots go to members’ wrestlers, drawn at random.</li>
+      <li>The Hardcore Title starts with a battle royal on Friday in week 2, for the men and anybody who goes by “they”. It’s defended every Friday after that.</li>
+      <li>To get a shot at the Hardcore Champion, ask for them in your game plan. You go to the front of the line, unless you just had a shot or you’re still in the big tournament.</li>
+      <li>Winning a title pays {pays('title')} on top of the win, and defending one pays {pays('defense')}.</li>
+    </ul></section>
   <section aria-labelledby="week"><h2 id="week">What’s on</h2>
     <dl class="sh-rules">{OTW.shows.map((s, i) => <div><dt>{s.name}</dt><dd><b>{s.when}, {hour(i)} Eastern.</b> {s.note}</dd></div>)}</dl>
     <p>The stories go up once Darkstar has read them, so a show can run a little late. Matches from <a href="/outlaw/tournament/">the title tournament</a> are on these shows too.</p></section>

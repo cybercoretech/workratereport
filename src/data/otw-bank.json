@@ -18,6 +18,6 @@
     { "id": "win", "amount": 500, "what": "Win a match", "note": "Your wrestler, or anybody in your stable", "line": "Won a match", "href": "/outlaw/tournament/" },
     { "id": "loss", "amount": 150, "what": "Lose a match", "note": "Everybody who works gets paid", "line": "Worked a match", "href": "/outlaw/tournament/" },
     { "id": "title", "amount": 2500, "what": "Win a title", "note": "On top of the pay for the win", "line": "Won a title", "href": "/outlaw/tournament/" },
-    { "id": "defense", "amount": 1000, "what": "Defend a title", "note": "On top of the pay for the win", "soon": true }
+    { "id": "defense", "amount": 1000, "what": "Defend a title", "note": "On top of the pay for the win", "line": "Defended a title", "href": "/outlaw/hardcore/" }
   ]
 }
