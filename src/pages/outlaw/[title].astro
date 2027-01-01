@@ -17,6 +17,7 @@ const small = (slug: string) => ({ src: `/outlaw/belts/${slug}-black-blue-small.
   <dl class="w-facts"><div><dt>{t.champion}</dt><dd data-champ-of={live ? t.slug : undefined}>Vacant</dd></div><div><dt>First champion</dt><dd data-first-champ>{live ? 'Crowned this season' : 'When the league opens'}</dd></div><div><dt>On the belt</dt><dd>{t.belt}</dd></div></dl>
   {t.slug === 'womens' && <p>Eight women, seven matches. Up to four spots go to members’ wrestlers, and the final is in week 6. It’s all on <a href="/outlaw/shows/">the weekly shows</a>.</p>}
   {t.slug === 'hardcore' && <p>An eight-way battle royal on Friday Frenzy in week 2 crowns the first champion. After that it’s defended every Friday on <a href="/outlaw/shows/">the weekly shows</a>.</p>}
+  {t.slug === 'tag-team' && <p>Four teams, three matches: the semifinals are in weeks 3 and 4 and the final is in week 5, all on Saturdays. Pick a partner in your game plan on <a href="/outlaw/shows/">the weekly shows</a>. If they pick you too, you’re a team.</p>}
   {t.slug === 'territory-crown' && <p>Sixteen wrestlers are after this one. <a href="/outlaw/tournament/">See the tournament bracket</a>.</p>}
   <section class="o-road" data-road={t.slug} aria-labelledby="road" hidden><h2 id="road">How it was won</h2><ol></ol></section>
   <OtwNote />

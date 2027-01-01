@@ -2,7 +2,7 @@
 //   GET                                       the newest show that's up, the schedule, and your own game plan
 //   GET ?week=2&show=1                        another one (0 Monday, 1 Friday, 2 Saturday); ?desk=1 is the one only the owner has seen
 //   GET ?titles=1                             who holds each title, and every title match so far
-//   POST { action: 'plan', approach, attitude, rival }   your game plan for next week; rival is a slug, '@handle' or ''
+//   POST { action: 'plan', approach, attitude, rival, partner }   your game plan for next week; rival is a slug, '@handle' or ''; partner is '@handle' or ''
 //   POST { action: 'write', week, show, spot }           another story for one match (owner)
 //   POST { action: 'post', week, show, stories }         puts the show up (owner). The words can change, never the winners.
 import { fail, json, type Env } from '../_lib/env';

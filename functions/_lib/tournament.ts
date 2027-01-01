@@ -62,19 +62,25 @@ export async function draw(env: Env, me: Member | null) {
 /* ---------- the story ---------- */
 const RULES = `You write up matches for Outlaw Territory Wrestling, a made-up wrestling league set in 1985, for a small-town newspaper.
 Write 70 to 110 words about the match below, in one paragraph. Tell it with a straight face: the wrestlers take it seriously, and the funny part is what happens around them.
-Rules: The result is final. The winner wins, by the finisher given, and you say so by name near the end. Use both names exactly as written. Do not use any other wrestler's name. Say what each one did, with one small, odd, specific detail. No blood, no injuries, no real people, companies or places. Use no pronouns for somebody unless they are given. Plain American English a 13-year-old can read. Answer with the paragraph and nothing else.`;
+Rules: The result is final. The winner wins, by the finisher given, and you say so by name near the end. Use every name below exactly as written, and no other wrestler's name. Say what each one did, with one small, odd, specific detail. No blood, no injuries, no real people, companies or places. Use no pronouns for somebody unless they are given. Plain American English a 13-year-old can read. Answer with the paragraph and nothing else.`;
 const clean = (s: string) => s.replace(/[\r\n<>|]+/g, ' ');
 const about = (e: Person) => clean(e.who ? LINES[e.who] : [STYLES[e.style]?.[1] && `Somebody who ${STYLES[e.style][1]}.`, SIDES[e.side]?.[1]].filter(Boolean).join(' '));
 const typeOf = (round: number) => T.rounds[round - 1].type as Kind;
 export const plainStory = (minutes: number, w: Person, l: Person, round?: number) => `${w.name} beat ${l.name} in ${minutes} minutes with ${w.finisher}.${!round ? '' : round === T.rounds.length ? ` ${w.name} is the new Outlaw Territory Champion.` : ` ${w.name} moves on, and ${l.name} is out of the tournament.`}`;
+const tidy = (said: unknown) => (typeof said === 'string' ? said.replace(/\*+|^#+ /gm, '').replace(/\s*—\s*/g, ', ').replace(/\s+/g, ' ').trim() : '');
+const usable = async (env: Env, request: Request, s: string, names: string[]) => (s.length >= 80 && s.length <= STORY && names.every((n) => s.includes(n)) && !(await mentions(env, request, s)) ? s : null);
+const TALK = `You write about Outlaw Territory Wrestling, a made-up wrestling league set in 1985, for a small-town newspaper.
+Write 70 to 110 words, in one paragraph, about two wrestlers standing face to face in the ring and talking, the week before their title match in a steel cage. Tell it with a straight face: they take it seriously, and the funny part is what happens around them.
+Rules: There is no match and no fight tonight, nobody wins and nobody is touched. Give each of them one short line to say. Don't say who will win the cage match. Use both names exactly as written, and no other wrestler's name. One small, odd, specific detail. No real people, companies or places. Use no pronouns for somebody unless they are given. Plain American English a 13-year-old can read. Answer with the paragraph and nothing else.`;
+/** The two finalists, face to face. Null for the same reasons as a match. */
+export const talkUp = async (env: Env, request: Request, a: Person, b: Person) => usable(env, request, tidy(await runWriter(env, { messages: [{ role: 'system', content: TALK }, { role: 'user', content: [a, b].map((p) => `Name: ${clean(p.name)}\n${clean(p.name)} is: ${about(p)}`).join('\n') }], temperature: 0.8, max_tokens: 320 })), [a.name, b.name]);
 /** The AI's write-up, or null when it's down, too short, skips the winner or brings in somebody real. */
-export async function writeUp(env: Env, request: Request, m: { where: string; type: Kind; minutes: number; round?: number; more?: string }, w: Person, l: Person) {
+export async function writeUp(env: Env, request: Request, m: { where: string; type: Kind; minutes: number; round?: number; more?: string; also?: string[] }, w: Person, l: Person) {
   const type = TYPES[m.type], said = await runWriter(env, {
     messages: [{ role: 'system', content: RULES }, { role: 'user', content: `Match: ${m.where}\nKind of match: ${type.name}. ${type.note}\nWinner: ${clean(w.name)}\nThe winner is: ${about(w)}\nThe winner's finisher: ${clean(w.finisher)}\nLoser: ${clean(l.name)}\nThe loser is: ${about(l)}\nLength: ${m.minutes} minutes${m.more ?? ''}${m.round === T.rounds.length ? '\nThe winner is the first Outlaw Territory Champion and gets the belt, the Territory Crown.' : ''}` }],
     temperature: 0.8, max_tokens: 320,
   });
-  const s = typeof said === 'string' ? said.replace(/\*+|^#+ /gm, '').replace(/\s*—\s*/g, ', ').replace(/\s+/g, ' ').trim() : '';
-  return s.length >= 80 && s.length <= STORY && s.includes(w.name) && s.includes(l.name) && !(await mentions(env, request, s)) ? s : null;
+  return usable(env, request, tidy(said), [w.name, l.name, ...(m.also ?? [])]);
 }
 const write = (env: Env, request: Request, m: Match, w: Person, l: Person) => writeUp(env, request, { where: `${T.rounds[m.round - 1].name} of the ${T.name}`, type: typeOf(m.round), minutes: m.minutes, round: m.round }, w, l);
 /** Writes a decided match up again. The result doesn't move. */

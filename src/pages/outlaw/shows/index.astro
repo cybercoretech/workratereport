@@ -17,7 +17,7 @@ const people = ROSTER.flatMap((g) => g.people), rivals = C.talent.map((t) => peo
 const first = Date.parse(C.starts), et = (opts: object, t: number) => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', ...opts });
 const bell = et({ weekday: 'long', month: 'long', day: 'numeric' }, first), hour = (i: number) => et({ hour: 'numeric' }, first + S.airs[i] * 3600_000);
 const pays = (id: string) => bucks(BANK.pay.find((p) => p.id === id)!.amount), types = { ...T.types, ...S.types };
-const belts = ['territory-crown', 'womens', 'hardcore'].map((s) => OTW.titles.find((t) => t.slug === s)!);
+const belts = ['territory-crown', 'womens', 'hardcore', 'tag-team'].map((s) => OTW.titles.find((t) => t.slug === s)!);
 const asks = [['approach', 'How do you fight?', S.plans.approach], ['attitude', 'How do you behave?', S.plans.attitude]] as const;
 ---
 <BoardPage title="The weekly shows" seo="Outlaw Territory’s weekly shows: results and game plans" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The shows']]} scripts={['outlaw-look.js', 'shows.js', 'titles.js']}
@@ -36,6 +36,8 @@ const asks = [['approach', 'How do you fight?', S.plans.approach], ['attitude', 
         {asks.map(([id, title, list]) => <fieldset><legend>{title}</legend>{Object.entries(list).map(([k, x]) => <label><input type="radio" name={id} value={k} /><span><b>{x.name}</b>{x.note}</span></label>)}</fieldset>)}
         <div class="sh-rival"><label>Who do you want?<select name="rival"><option value="">Anybody</option><optgroup label="Members’ wrestlers" data-foes hidden></optgroup><optgroup label="Our roster">{rivals.map((p) => <option value={p.slug}>{p.name}</option>)}</optgroup></select></label>
           <p>If you get the match you asked for, you have a small edge in it.</p></div>
+        <div class="sh-rival" data-partner hidden><label>Who do you want as a tag team partner?<select name="partner"><option value="">Nobody</option></select></label>
+          <p>If you pick each other, you’re a team and you can go after the Tag Team Titles. They can see that you picked them. <b data-picked></b></p></div>
         <p class="p-btns"><button class="btn" type="submit">Save the plan</button> <span data-saved role="status"></span></p></form></section>
   </div>
   <section aria-labelledby="belts"><h2 id="belts">The titles</h2>
@@ -44,7 +46,9 @@ const asks = [['approach', 'How do you fight?', S.plans.approach], ['attitude', 
       <li>The Women’s Title is an eight-woman tournament, with the final in week 6. Up to four spots go to members’ wrestlers, drawn at random.</li>
       <li>The Hardcore Title starts with a battle royal on Friday in week 2, for the men and anybody who goes by “they”. It’s defended every Friday after that.</li>
       <li>To get a shot at the Hardcore Champion, ask for them in your game plan. You go to the front of the line, unless you just had a shot or you’re still in the big tournament.</li>
-      <li>Winning a title pays {pays('title')} on top of the win, and defending one pays {pays('defense')}.</li>
+      <li>Four teams go after the Tag Team Titles on Saturdays in weeks 3, 4 and 5: two of ours and two made of members who picked each other. If there are more, they’re drawn at random. If there aren’t enough, our roster fills in.</li>
+      <li>In week 5, the two finalists for the Territory Crown go face to face on Monday Night Mayhem. There’s no match that night, just talking.</li>
+      <li>Winning a title pays {pays('title')} on top of the win (to each partner, for a team), and defending one pays {pays('defense')}.</li>
     </ul></section>
   <section aria-labelledby="week"><h2 id="week">What’s on</h2>
     <dl class="sh-rules">{OTW.shows.map((s, i) => <div><dt>{s.name}</dt><dd><b>{s.when}, {hour(i)} Eastern.</b> {s.note}</dd></div>)}</dl>
