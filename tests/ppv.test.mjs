@@ -1,7 +1,7 @@
 // PPV and PLE: every big show with its full card, and the In Your House spotlight. Run `npm run build` first.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 const page = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const main = (p) => page(p).split('<main')[1].split('</main>')[0];
 const { series, shows } = JSON.parse(readFileSync('src/data/ppv.json', 'utf8'));
@@ -110,4 +110,9 @@ test('every In Your House show has at least one match page of its own', () => {
 
 test('the credits name the site the tour results came from', () => {
   assert.match(page('/credits/').split('id="match-facts"')[1].split('</section>')[0], /href="https:\/\/thehistoryofwwe\.com\/"/);
+});
+test('no stray wiki or page code in a show, a match or a wrestler’s facts', () => {
+  const stray = /\{\{[a-z]|'''|<\/?(s|ref|small|span|sup|br)\b/;
+  for (const d of ['ppv', 'wrestler-facts']) for (const line of readFileSync(`src/data/${d}.json`, 'utf8').split('\n')) assert.doesNotMatch(line, stray, line.slice(0, 90));
+  for (const f of readdirSync('src/content/matches')) assert.doesNotMatch(readFileSync(`src/content/matches/${f}`, 'utf8').split('\n---')[0], stray, f);
 });
