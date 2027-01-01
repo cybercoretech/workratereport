@@ -15,7 +15,7 @@ test('the short version comes first, and every promise is true of the site', () 
 });
 test('none of the details got lost', () => {
   const names = [...main('privacy').matchAll(/<summary[^>]*><b[^>]*>([^<]+)</g)].map((m) => m[1]);
-  assert.deepEqual(names.sort(), ['Automatic checks', 'Browsing', 'Buy Me a Coffee', 'Contact form', 'Contracts', 'Counting visits', 'Dream match votes', 'Emails to support', 'Emails to the staff', 'Forum posts and avatars', 'Leaving', 'Memberships', 'Pick’em picks', 'Post ratings and belts', 'Profile visibility', 'Sign-in cookie', 'Signing in', 'Staff logins', 'Staff records', 'The Manager', 'The Opening Five', 'Tryouts', 'YouTube', 'Your outlaw', 'Your page', 'Your passbook']);
+  assert.deepEqual(names.sort(), ['Automatic checks', 'Browsing', 'Buy Me a Coffee', 'Contact form', 'Contracts', 'Counting visits', 'Dream match votes', 'Emails to support', 'Emails to the staff', 'Forum posts and avatars', 'Leaving', 'Memberships', 'Pick’em picks', 'Post ratings and belts', 'Profile visibility', 'Sign-in cookie', 'Signing in', 'Staff logins', 'Staff records', 'The Manager', 'The Opening Five', 'Tryouts', 'YouTube', 'Your game plan', 'Your outlaw', 'Your page', 'Your passbook']);
   const t = words('privacy');
   for (const w of ['up to 90 days', 'after about two days', 'at least five people', '180 days', 'within five minutes', '13 or older', 'Last updated', 'a person can always overrule it', 'never what you paid']) assert.ok(t.includes(w), w);
 });

@@ -1,0 +1,56 @@
+---
+// The weekly shows: the newest results, the schedule and a member's game plan. public/js/shows.js fills it in from /api/shows.
+// What's on each show, the kinds of match and what a plan does are in src/data/otw-shows.json.
+import BoardPage from '../../../components/BoardPage.astro';
+import OtwColors from '../../../components/OtwColors.astro';
+import OtwNote from '../../../components/OtwNote.astro';
+import BANK from '../../../data/otw-bank.json';
+import C from '../../../data/otw-contracts.json';
+import OTW from '../../../data/otw.json';
+import ROSTER from '../../../data/otw-roster.json';
+import S from '../../../data/otw-shows.json';
+import T from '../../../data/otw-tournament.json';
+import { bucks } from '../../../lib/bucks';
+import '../../../styles/outlaw.css';
+import '../../../styles/shows.css';
+const people = ROSTER.flatMap((g) => g.people), rivals = C.talent.map((t) => people.find((p) => p.slug === t.slug)!).sort((a, b) => a.name.localeCompare(b.name));
+const first = Date.parse(C.starts), et = (opts: object, t: number) => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', ...opts });
+const bell = et({ weekday: 'long', month: 'long', day: 'numeric' }, first), hour = (i: number) => et({ hour: 'numeric' }, first + S.airs[i] * 3600_000);
+const pays = (id: string) => bucks(BANK.pay.find((p) => p.id === id)!.amount), types = { ...T.types, ...S.types };
+const asks = [['approach', 'How do you fight?', S.plans.approach], ['attitude', 'How do you behave?', S.plans.attitude]] as const;
+---
+<BoardPage title="The weekly shows" seo="Outlaw Territory’s weekly shows: results and game plans" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The shows']]} scripts={['outlaw-look.js', 'shows.js']}
+  description="Three Outlaw Territory shows a week for six weeks. Read the results, set your wrestler’s game plan and pick a fight.">
+  <header class="o-head"><h1>The weekly shows</h1><p class="o-line">Three a week, and somebody always loses</p>
+    <p>Monday Night Mayhem, Friday Frenzy and Saturday Morning Madness run for six weeks, starting {bell}.</p></header>
+  <div data-shows data-names={JSON.stringify(OTW.shows.map((s) => s.name))}>
+    <section aria-labelledby="results"><h2 id="results" data-title tabindex="-1">Results</h2>
+      <p class="sh-told" role="status" data-told>The first show is on {bell}.</p>
+      <div class="sh-pick" data-pick hidden><label>See another show<select data-which></select></label></div>
+      <ol class="sh-card" data-card hidden></ol></section>
+    <section aria-labelledby="plan"><h2 id="plan">Your game plan</h2>
+      <p data-plan-told role="status">Members with a wrestler can set a plan for each week.</p>
+      <p class="p-btns" data-todo hidden></p>
+      <form class="sh-plan" data-form hidden novalidate>
+        {asks.map(([id, title, list]) => <fieldset><legend>{title}</legend>{Object.entries(list).map(([k, x]) => <label><input type="radio" name={id} value={k} /><span><b>{x.name}</b>{x.note}</span></label>)}</fieldset>)}
+        <div class="sh-rival"><label>Who do you want?<select name="rival"><option value="">Anybody</option><optgroup label="Members’ wrestlers" data-foes hidden></optgroup><optgroup label="Our roster">{rivals.map((p) => <option value={p.slug}>{p.name}</option>)}</optgroup></select></label>
+          <p>If you get the match you asked for, you have a small edge in it.</p></div>
+        <p class="p-btns"><button class="btn" type="submit">Save the plan</button> <span data-saved role="status"></span></p></form></section>
+  </div>
+  <section aria-labelledby="week"><h2 id="week">What’s on</h2>
+    <dl class="sh-rules">{OTW.shows.map((s, i) => <div><dt>{s.name}</dt><dd><b>{s.when}, {hour(i)} Eastern.</b> {s.note}</dd></div>)}</dl>
+    <p>The stories go up once Darkstar has read them, so a show can run a little late. Matches from <a href="/outlaw/tournament/">the title tournament</a> are on these shows too.</p></section>
+  <section aria-labelledby="how"><h2 id="how">How a match is decided</h2>
+    <ul class="sh-how">
+      <li>Everybody has the same 25 skill points. Your skills and the kind of match set the odds, and luck does the rest.</li>
+      <li>Your game plan nudges the odds. It can’t decide a match, and no plan is always the right one.</li>
+      <li>If you don’t set a plan, you still wrestle, and nobody can outguess you.</li>
+      <li>The result is locked before the story is written. An AI writes the first draft, and Darkstar can change the words but not who won.</li>
+      <li>Paying for a membership doesn’t change your odds or your pay.</li>
+      <li>A win pays {pays('win')}, a loss pays {pays('loss')}, and setting a plan pays {pays('plan')} a week at <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>. You’re paid for your own wrestler and anybody <a href="/outlaw/contracts/">you’ve signed</a>.</li>
+    </ul></section>
+  <section aria-labelledby="kinds"><h2 id="kinds">The kinds of match</h2>
+    <dl class="sh-rules">{Object.values(types).map((t) => <div><dt>{t.name}</dt><dd>{t.note}</dd></div>)}</dl></section>
+  <OtwNote />
+  <OtwColors />
+</BoardPage>

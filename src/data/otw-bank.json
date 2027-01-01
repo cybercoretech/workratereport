@@ -14,7 +14,7 @@
     { "id": "rating", "amount": 25, "week": 5, "what": "Rate a match on the site", "note": "Up to 5 a week", "line": "Rated a match", "href": "/matches/" },
     { "id": "pickem", "amount": 100, "what": "Get a pick right in Pick’em", "note": "Each right pick, once the show is over", "line": "Right picks in Pick’em", "href": "/pickem/" },
     { "id": "thanks", "amount": 20, "week": 5, "what": "Write a post somebody thanks", "note": "Up to 5 posts a week", "line": "Somebody thanked your post", "href": "/forum/" },
-    { "id": "plan", "amount": 200, "what": "Set your wrestler’s plan for the week", "note": "Every week of the season", "soon": true },
+    { "id": "plan", "amount": 200, "what": "Set your wrestler’s game plan", "note": "Every week of the season", "line": "Set a game plan", "href": "/outlaw/shows/" },
     { "id": "win", "amount": 500, "what": "Win a match", "note": "Your wrestler, or anybody in your stable", "line": "Won a match", "href": "/outlaw/tournament/" },
     { "id": "loss", "amount": 150, "what": "Lose a match", "note": "Everybody who works gets paid", "line": "Worked a match", "href": "/outlaw/tournament/" },
     { "id": "title", "amount": 2500, "what": "Win a title", "note": "On top of the pay for the win", "line": "Won a title", "href": "/outlaw/tournament/" },

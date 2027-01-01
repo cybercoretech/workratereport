@@ -36,7 +36,13 @@ export const readStory = (b: Record<string, unknown>) => {
 
 /* ---------- names ---------- */
 const plain = (n: string) => n.replace(/["“][^"”]*["”]\s*/g, '').trim();
-async function realNames(env: Env, request: Request) {
+const read = new WeakMap<Request, Promise<string[]>>();
+/** The list is a big file, and a whole show checks it once for each story, so it's read once per request. */
+function realNames(env: Env, request: Request) {
+  if (!read.has(request)) read.set(request, readNames(env, request));
+  return read.get(request)!;
+}
+async function readNames(env: Env, request: Request) {
   const { wrestlers = [] } = await (await env.ASSETS.fetch(new URL('/data/catalog.json', request.url))).json() as { wrestlers?: { name: string }[] };
   return wrestlers.map((w) => plain(w.name));
 }

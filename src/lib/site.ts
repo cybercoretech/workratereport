@@ -65,7 +65,7 @@ export const MENUS: { id: string; label: string; items: [string, string, string]
   { id: 'forum', label: 'Forum', items: [
     ['/forum/', 'All rooms', 'The forum index'], ['/forum/titles/', 'WRW titles', 'Our belts and who holds them'], ...ROOMS.map((r): [string, string, string] => [`/forum/r/${r.id}/`, r.name, r.note])] },
   { id: 'more', label: 'More', items: ready<[string, string, string]>([
-    ['/outlaw/', 'Outlaw Territory', 'Our own league, coming later'], ['/outlaw/roster/', 'Outlaw Territory roster', 'Wanted posters for the whole cast'], ['/outlaw/wall/', 'The wall', 'Outlaws made by our members'], ['/outlaw/contracts/', 'Contracts', 'Sign wrestlers and build a stable'], ['/outlaw/bank/', 'Last Chance Savings & Loan', 'Save up to sign wrestlers'],
+    ['/outlaw/', 'Outlaw Territory', 'Our own league, coming later'], ['/outlaw/roster/', 'Outlaw Territory roster', 'Wanted posters for the whole cast'], ['/outlaw/wall/', 'The wall', 'Outlaws made by our members'], ['/outlaw/shows/', 'The weekly shows', 'Results and game plans'], ['/outlaw/contracts/', 'Contracts', 'Sign wrestlers and build a stable'], ['/outlaw/bank/', 'Last Chance Savings & Loan', 'Save up to sign wrestlers'],
     ['/dna/', 'Territory DNA', 'Then meets now'], ['/on-this-day/', 'On this day', 'Matches from today’s date'],
     ['/promotions/', 'All promotions', 'Past and present'], ['/lists/', 'Lists', 'Ranked and themed'], ['/columns/', 'Columns', 'Longer reads'],
     ['/about/', 'About', 'Who writes this'], ['/join/', 'Join the team', 'Try out with The Ref'], ['/help/', 'Help', 'Ask The Manager'], ['/membership/', 'Membership', 'A seat closer to the ring'], ['/support/', 'Support the site', 'Help keep it running'] ]) },
@@ -85,7 +85,7 @@ export const SECTIONS = [
     ['/promotions/wwe/', 'WWE'], ['/promotions/nxt/', 'NXT'], ['/promotions/evolve/', 'Evolve'], ['/promotions/aaa/', 'AAA'], ['/promotions/aew/', 'AEW'], ['/promotions/tna/', 'TNA'], ['/promotions/njpw/', 'NJPW'],
     ['/promotions/mlw/', 'MLW'], ['/promotions/hog/', 'House of Glory'], ['/promotions/nwa/', 'NWA'] ] },
   { href: '/forum/', label: 'Forum', sub: [...ROOMS.map((r) => [`/forum/r/${r.id}/`, r.name] as const), ['/forum/titles/', 'WRW titles and ranks'], ['/forum/rules/', 'House rules']] },
-  { href: '/outlaw/', label: 'Outlaw Territory', sub: [['/outlaw/roster/', 'The roster'], ['/outlaw/wall/', 'The wall'], ['/outlaw/tournament/', 'The tournament'], ['/outlaw/contracts/', 'Contracts'], ['/outlaw/bank/', 'The bank'], ...OTW.titles.map((t) => [`/outlaw/${t.slug}/`, t.name] as const)] },
+  { href: '/outlaw/', label: 'Outlaw Territory', sub: [['/outlaw/roster/', 'The roster'], ['/outlaw/wall/', 'The wall'], ['/outlaw/shows/', 'The shows'], ['/outlaw/tournament/', 'The tournament'], ['/outlaw/contracts/', 'Contracts'], ['/outlaw/bank/', 'The bank'], ...OTW.titles.map((t) => [`/outlaw/${t.slug}/`, t.name] as const)] },
   { href: '/matches/top-rated/', label: 'Rankings', sub: [
     ['/me-vs-meltzer/', 'Me vs. Meltzer'], ['/ratings/', 'How we rate'] ] },
   { href: '/wrestlers/', label: 'Wrestlers', sub: [
