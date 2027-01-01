@@ -1,6 +1,6 @@
 {
   "season": 1,
-  "starts": null,
+  "starts": "2027-01-18T23:00:00Z",
   "weeks": 6,
   "cap": 1500,
   "spots": 4,
@@ -11,6 +11,17 @@
   ],
   "opensHoursBefore": 54,
   "face": "ace-sterling",
+  "houses": {
+    "signings": 2,
+    "membersEach": 3,
+    "over": 0.2,
+    "managers": [
+      { "slug": "carter-kingsley", "side": "heel" },
+      { "slug": "silas-crowe", "side": "heel" },
+      { "slug": "lexi-lavish", "side": "hero" },
+      { "slug": "mortimer-pike", "side": "hero" }
+    ]
+  },
   "wants": {
     "money": [
       "Cash up front",

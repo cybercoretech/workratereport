@@ -2,6 +2,7 @@
 // The OTW Heavyweight Title Tournament. public/js/tournament.js fills the bracket in from /api/tournament.
 // The seeds, the rounds and what each kind of match favors are in src/data/otw-tournament.json.
 import BoardPage from '../../../components/BoardPage.astro';
+import OtwNote from '../../../components/OtwNote.astro';
 import OtwColors from '../../../components/OtwColors.astro';
 import ROSTER from '../../../data/otw-roster.json';
 import T from '../../../data/otw-tournament.json';
@@ -35,6 +36,6 @@ const types = T.types as Record<string, { name: string; note: string }>, rounds 
       <li>Your wrestler goes in as they were on the day of the draw. Changes you make after that don’t count here.</li>
       <li>Winning pays $500 and losing pays $150 at <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>, for your own wrestler or anybody you’ve signed. The Crown pays $2,500 more. You need an account to get paid.</li>
     </ul></section>
-  <p class="o-soon">Outlaw Territory, its money and everyone in it are made up.</p>
+  <OtwNote />
   <OtwColors />
 </BoardPage>

@@ -1,6 +1,7 @@
 ---
 // One Outlaw Territory character's wanted poster. The link shares its own picture (src/lib/share.ts).
 import BoardPage from '../../../components/BoardPage.astro';
+import OtwNote from '../../../components/OtwNote.astro';
 import ROSTER from '../../../data/otw-roster.json';
 import '../../../styles/outlaw.css';
 export const getStaticPaths = () => ROSTER.flatMap((g) => g.people.map((p) => ({ p, g }))).map(({ p, g }, i, all) => ({ params: { wrestler: p.slug }, props: { p, g, before: all.at(i - 1)!.p, after: all[(i + 1) % all.length].p } }));
@@ -11,7 +12,7 @@ const face = (slug: string) => ({ src: `/outlaw/roster/${slug}.webp`, alt: '', w
   description={`Wanted: ${p.name} of Outlaw Territory Wrestling, our own made-up league. Blackballed by The Office: ${p.why}`}>
   <article class="o-poster"><p class="o-wanted">Wanted</p><img src={`/outlaw/roster/${p.slug}.webp`} alt={`${p.name} as a clay figure`} width="640" height="640" decoding="async" />
     <h1>{p.name}</h1><p class="o-role">{p.tag ?? p.role}</p><p class="o-quip">{p.line}</p><p class="o-why"><b>Blackballed:</b> {p.why}</p></article>
-  <p class="o-soon"><b>The league hasn’t opened yet.</b> {p.name}, The Office and Outlaw Territory are made up by The Workrate Report.</p>
+  <OtwNote />
   <section aria-labelledby="group"><h2 id="group">{g.name}</h2><p>{g.note}</p>
     <ul class="o-faces">{g.people.filter((x) => x !== p).map((x) => <li><a href={`/outlaw/roster/${x.slug}/`}><img {...face(x.slug)} /><b>{x.name}</b></a></li>)}</ul></section>
   <nav class="w-next o-next" aria-label="More of the roster"><a href={`/outlaw/roster/${before.slug}/`}><img {...face(before.slug)} /><span>{before.name}</span></a><a href="/outlaw/roster/">The whole roster</a><a href={`/outlaw/roster/${after.slug}/`}><img {...face(after.slug)} /><span>{after.name}</span></a></nav>

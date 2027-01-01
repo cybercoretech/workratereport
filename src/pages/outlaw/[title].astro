@@ -1,6 +1,7 @@
 ---
 // One Outlaw Territory title: the belt in every leather and color. Vacant until the league opens.
 import BoardPage from '../../components/BoardPage.astro';
+import OtwNote from '../../components/OtwNote.astro';
 import OtwPicker from '../../components/OtwPicker.astro';
 import OTW from '../../data/otw.json';
 import '../../styles/outlaw.css';
@@ -12,6 +13,6 @@ const small = (slug: string) => ({ src: `/outlaw/belts/${slug}-black-blue-small.
   description={`The ${t.name} in Outlaw Territory Wrestling, our own fantasy league. ${t.note} See the belt in black or colored leather and six colors.`}>
   <header class="w-hero o-hero"><img src={`/outlaw/belts/${t.slug}-black-blue.webp`} data-otw-belt={t.slug} alt={`The ${t.name} belt`} width="960" height="476" decoding="async" /><OtwPicker /><h1>OTW {t.name}</h1><p>{t.note}</p></header>
   <dl class="w-facts"><div><dt>{t.champion}</dt><dd>Vacant</dd></div><div><dt>First champion</dt><dd>When the league opens</dd></div><div><dt>On the belt</dt><dd>{t.belt}</dd></div></dl>
-  <p class="o-soon"><b>The league hasn’t opened yet.</b> Outlaw Territory, The Office and everyone in them are made up by The Workrate Report.</p>
+  <OtwNote />
   <nav class="w-next" aria-label="More OTW titles"><a href={`/outlaw/${before.slug}/`}><img {...small(before.slug)} /><span>{before.name}</span></a><a href="/outlaw/">All OTW titles</a><a href={`/outlaw/${after.slug}/`}><img {...small(after.slug)} /><span>{after.name}</span></a></nav>
 </BoardPage>

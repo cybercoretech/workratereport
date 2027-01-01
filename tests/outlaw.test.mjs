@@ -15,10 +15,10 @@ test('every belt has a picture in every leather and color, in both sizes', () =>
     const f = `public/outlaw/belts/${t.slug}-${l}-${c}${s}.webp`; assert.ok(existsSync(f), f);
   }
 });
-test('the league page shows all eight titles and says it is made up and coming later', () => {
+test('the league page shows all eight titles and says it is made up and when it starts', () => {
   const html = page('/outlaw/'), text = words(html);
   for (const t of titles) assert.ok(html.includes(`href="/outlaw/${t.slug}/"`), t.slug);
-  assert.match(text, /Every territory needs an outlaw/); assert.match(text, /made up/); assert.match(text, /hasn’t opened yet/); assert.match(text, /1985/);
+  assert.match(text, /Every territory needs an outlaw/); assert.match(text, /made up/); assert.match(text, /The first bell is Monday, January 18, 2027/); assert.match(text, /1985/);
 });
 test('each title has its own page: vacant, with the buttons', () => {
   for (const t of titles) {
@@ -69,7 +69,7 @@ test('the whole Season One cast is on the roster page, each with a poster and a 
     assert.ok(html.includes(`href="/outlaw/roster/${p.slug}/"`), p.slug); assert.ok(text.includes(p.why), p.slug);
     assert.ok(existsSync(`public/outlaw/roster/${p.slug}.webp`), p.slug); assert.ok(existsSync(`public/outlaw/roster/${p.slug}-share.jpg`), p.slug);
   }
-  assert.match(text, /made up/); assert.match(text, /hasn’t opened yet/);
+  assert.match(text, /made up/); assert.match(text, /Nobody here is based on a real person/);
 });
 test('each of them has a wanted poster page with its own share picture', () => {
   for (const p of cast) {
@@ -118,4 +118,7 @@ test('three shows a week, each with its night and the people who call it', () =>
     assert.ok(text.includes(s.name) && text.includes(s.note) && text.includes(s.when), s.id);
     assert.ok(s.crew.length >= 2, s.id); for (const slug of s.crew) assert.ok(cast.some((p) => p.slug === slug) && html.includes(`href="/outlaw/roster/${slug}/"`), slug);
   }
+});
+test('every Outlaw Territory page ends with the same line: it’s all made up', () => {
+  for (const p of ['', 'bank/', 'contracts/', 'roster/', 'roster/ace-sterling/', 'tournament/', 'wall/', 'territory-crown/']) assert.match(words(page(`/outlaw/${p}`)), /Outlaw Territory, its money and everyone in it are made up\. We hope you enjoy our fantasy promotion and its stars\./, p);
 });

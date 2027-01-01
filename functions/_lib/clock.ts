@@ -1,8 +1,9 @@
 // The contracts clock. workers/clock rings it every fifteen minutes. It does what's due and nothing twice, so ringing it early or often is harmless.
 import C from '../../src/data/otw-contracts.json';
 import { balances, NAMES } from './bank';
-import { calendar, catchUp, deals } from './contracts';
+import { bringUpToDate, calendar, deals } from './contracts';
 import type { Env } from './env';
+import { houseDeals, nameOf } from './houses';
 import { now } from './members';
 
 const cash = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -12,7 +13,7 @@ const MANY = 200;
 export async function tick(env: Env) {
   const cal = calendar(env);
   if (cal.state === 'none') return;
-  await catchUp(env, cal.done);
+  await bringUpToDate(env, cal);
   if (cal.state !== 'open') return;
   // Everybody with an account and a poster up who hasn't heard since these offers opened.
   const { results } = await env.DB.prepare(`SELECT m.id FROM members m JOIN otw_bank b ON b.member = m.id AND b.kind = 'open' JOIN outlaws o ON o.member = m.id AND o.state = 'up'
@@ -33,5 +34,6 @@ export async function latest(env: Env) {
   const r = await env.DB.prepare('SELECT round, settled FROM otw_rounds WHERE season = ?1 ORDER BY round DESC LIMIT 1').bind(C.season).first<{ round: number; settled: number }>();
   if (!r) return { round: null, settled: null, signings: [] };
   const { results } = await env.DB.prepare(`SELECT c.who, c.last, COALESCE(NULLIF(m.display_name, ''), m.handle) AS name FROM otw_contracts c JOIN members m ON m.id = c.member AND m.banned = 0 WHERE c.season = ?1 AND c.first = ?2 ORDER BY c.id`).bind(C.season, r.round).all<{ who: string; last: number; name: string }>();
-  return { ...r, signings: results.map((s) => ({ name: NAMES[s.who], by: s.name, last: s.last })) };
+  const houses = (await houseDeals(env, r.round)).filter((d) => d.first === r.round).map((d) => ({ who: d.who, last: d.last, name: nameOf(d.house) }));
+  return { ...r, signings: [...results, ...houses].map((s) => ({ name: NAMES[s.who], by: s.name, last: s.last })) };
 }

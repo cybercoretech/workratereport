@@ -25,8 +25,8 @@ export interface Env {
   STRIPE_OPEN?: string;
   /** Only in the tests: other dates for opening week. */
   WEEK?: { opens: string; closes: string };
-  /** Only in the tests: another start for the Outlaw Territory season. */
-  SEASON?: { starts: string | null };
+  /** Only in the tests: another start for the Outlaw Territory season, with the house stables only if it says so. */
+  SEASON?: { starts: string | null; houses?: boolean };
   /** The last day of the opening sale, like 2027-03-31 (Pacific time). Empty means no sale. */
   STRIPE_SALE?: string;
   /** Test-only stand-in for src/data/early.json. */
