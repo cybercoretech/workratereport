@@ -148,7 +148,7 @@
 
   /* ---------- the desk ---------- */
   const WHAT = { 'mail-reply': 'answered mail about', 'mail-done': 'finished mail about', 'mail-pass': 'passed on mail about', 'mail-delete': 'deleted mail about', 'ref-draw': 'announced a dream match draw', 'ref-belts': 'reported the title changes', 'sal-deals': 'posted who signed where, as Sal,', room: 'worked on the rooms:', dream: 'ran the dream matches:', pickem: 'entered pick’em results:', switch: 'switched to', login: 'unlocked the staff tools', '2fa-add': 'added a sign-in method', '2fa-remove': 'removed a sign-in method', '2fa-codes': 'made new backup codes', '2fa-reset': 'reset the staff login of', role: 'changed the role of', warn: 'warned', unwarn: 'took back the warning to', mute: 'muted', unmute: 'lifted the mute on', ban: 'suspended', unban: 'lifted the suspension of',
-    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-hold': 'held the first post of', setting: 'changed a switch:', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'otw-draw': 'made the draw for the OTW tournament', 'otw-run': 'ran an OTW match:', 'otw-post': 'posted an OTW result:', 'five-give': 'gave an Opening Five seat to', 'five-take': 'took back the free seat of', 'outlaw-up': 'put up the outlaw of', 'outlaw-down': 'took down the outlaw of', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
+    avatar: 'reset the avatar of', signature: 'cleared the signature of', edit: 'edited a post by', hide: 'removed a post by', restore: 'restored a post by', topic: 'changed a topic by', resolve: 'closed a report', 'ref-hide': 'hid a post by', 'ref-hold': 'held the first post of', setting: 'changed a switch:', 'ref-flag': 'asked the staff to look at', 'ref-refuse': 'refused a profile change by', 'ref-picture': 'refused a picture from', pictures: 'approved the pictures in a post by', 'otw-draw': 'made the draw for the OTW tournament', 'otw-run': 'ran an OTW match:', 'otw-post': 'posted an OTW result:', 'otw-show': 'posted an OTW show:', 'five-give': 'gave an Opening Five seat to', 'five-take': 'took back the free seat of', 'outlaw-up': 'put up the outlaw of', 'outlaw-down': 'took down the outlaw of', 'tryout-offer': 'offered a contract to', 'tryout-decline': 'turned down the tryout of', 'tryout-drop': 'took off the team', 'tryout-sign': 'signed a contract and joined the team', media: 'allowed links and pictures for', 'media-off': 'turned off links and pictures for' };
   const at = (h) => (h ? `<a href="/u/${encodeURIComponent(h)}/">@${esc(h)}</a>` : 'a former member');
   const KIND = (x) => (x.first ? 'First post' : x.ref && x.state === 'hidden' ? 'Held post' : x.ref ? 'Check this' : 'Report');
   function reports(r) {
@@ -173,6 +173,16 @@
     return `<h2>OTW Heavyweight Title Tournament</h2><p>${r.champion ? `It’s over. ${esc(who(r.champion))} won the Territory Crown.` : 'Running a match locks the result. You can change the story, but not who won.'} <a href="/outlaw/tournament/">See the bracket</a></p>${begun ? '' : drawing}
       <ul class="f-reports">${left.map((m) => `<li class="panel f-report" ${at_(m)}><p>${tag('Only you can see this')} <b>${esc(who(m.winner))}</b> beat ${esc(who(m.winner === m.a ? m.b : m.a))}</p><p>${esc(m.round)}, ${m.minutes} minutes. The winner had a ${m.chance}% chance going in.</p><label class="field">The story<textarea class="t-area" data-story maxlength="900" rows="7">${esc(m.story)}</textarea></label>
         <div class="f-send"><button type="button" class="btn" data-tn="post">Post the result</button><button type="button" class="btn ghost" data-tn="write">Write it again</button><span class="desk-msg" role="status"></span></div></li>`).join('')}${ready.map((m) => `<li class="panel f-report" ${at_(m)}><p><b>${esc(who(m.a))}</b> against <b>${esc(who(m.b))}</b></p><p>${esc(m.round)}, seeds ${m.a} and ${m.b}</p><div class="f-send"><button type="button" class="btn" data-tn="run">Run the match</button><span class="desk-msg" role="status"></span></div></li>`).join('')}</ul>`;
+  }
+  /** The weekly shows: read the one that's waiting and post all of it at once. */
+  function weekly(r) {
+    const s = r.show, N = ['Monday Night Mayhem', 'Friday Frenzy', 'Saturday Morning Madness'], title = (x) => `${N[x.show]}, week ${x.week}`, head = '<h2>OTW Shows</h2>', see = ' <a href="/outlaw/shows/">See the shows page</a>';
+    if (!s) return `${head}<p class="placeholder">${r.next ? `Nothing to post. Next is ${title(r.next)}${r.next.at ? `, ${new Date(r.next.at * 1000).toLocaleString([], { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : ''}. Your phone will tell you when it’s ready.` : 'The season is over. All eighteen shows are up.'}${see}</p>`;
+    if (!s.ready) return `${head}<p class="placeholder">${title(s)} is being written. Look again in fifteen minutes.</p>`;
+    return `<div data-show="${s.show}" data-week="${s.week}">${head}<p>${tag('Only you can see this')} <b>${title(s)}</b></p><p>The results are locked. Change any words you like, then post the whole show.${see}</p>
+      <ul class="f-reports">${s.bouts.map((b, i) => { const [w, l] = b.winner ? [b.sides[1], b.sides[0]] : b.sides; return `<li class="panel f-report" data-spot="${i}"><p><b>${esc(w.name)}</b> beat ${esc(l.name)}</p><p>${esc(b.type)}${b.cup ? `, ${esc(b.cup)} of the tournament` : ''}, ${b.minutes} minutes. The winner had a ${b.chance}% chance going in.</p><label class="field">The story<textarea class="t-area" data-story maxlength="900" rows="7">${esc(b.story)}</textarea></label>
+        <div class="f-send"><button type="button" class="btn ghost" data-sh="write">Write it again</button><span class="desk-msg" role="status"></span></div></li>`; }).join('')}</ul>
+      <section><div class="f-send"><button type="button" class="btn" data-sh="post">Post the show</button><span class="desk-msg" role="status"></span></div></section></div>`;
   }
   function team(t) {
     const roles = (v) => [['moderator', 'Moderator'], ['supermod', 'SuperMod']].map(([k, w]) => `<option value="${k}"${k === v ? ' selected' : ''}>${w}</option>`).join('');
@@ -301,13 +311,14 @@
     const r = await api('/mod');
     if (r.locked || !M.me) { el.innerHTML = `<p>${M.me ? 'Your staff tools are locked.' : 'This page is for the staff.'}</p><button type="button" class="btn" data-staff-link>Staff login</button>`; login(); return; }
     if (!r.ok) { el.innerHTML = problem(r); return; }
-    const owner = r.role === 'admin', [t, l, s, tr, c, rm, found, ml, ol, fv, tn] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, api('/rooms?manage=1'), M.json('/api/staff/find?members='), M.json('/api/staff/mail'), M.json('/api/outlaw?waiting=1'), owner ? M.json('/api/staff/five') : null, owner ? M.json('/api/tournament?desk=1') : null]), again = () => desk(el);
+    const owner = r.role === 'admin', [t, l, s, tr, c, rm, found, ml, ol, fv, tn, sh] = await Promise.all([owner ? M.json('/api/staff/team') : null, r.role === 'moderator' ? null : M.json('/api/staff/log'), M.json('/api/staff'), owner ? M.json('/api/staff/tryouts') : null, owner ? M.json('/api/staff/control') : null, api('/rooms?manage=1'), M.json('/api/staff/find?members='), M.json('/api/staff/mail'), M.json('/api/outlaw?waiting=1'), owner ? M.json('/api/staff/five') : null, owner ? M.json('/api/tournament?desk=1') : null, owner ? M.json('/api/shows?desk=1') : null]), again = () => desk(el);
     if (rm.ok) ROOMS = rm.rooms;
     const rep = reports(r), tries = tr?.ok ? tryouts(tr) : { cards: '', team: '' }, count = r.reports.length + (tr?.waiting?.length ?? 0) + (rm.asked?.length ?? 0) + (ol.waiting?.length ?? 0);
     const tabs = [
       ['needs', `Needs you <em${count ? '' : ' hidden'}>${count}</em>`, `<ul class="f-reports">${rep.cards}${window.WRRooms.asked(rm)}${outlaws(ol.waiting ?? [])}${tries.cards}</ul><p class="k-done"${count ? ' hidden' : ''}>All caught up. Nothing needs you.</p>${owner ? '<div data-updates></div>' : ''}`],
       ...(ml?.ok ? [['mail', `Mail <em${ml.mail.length ? '' : ' hidden'}>${ml.mail.length}</em>`, mailbox(ml.mail, owner)]] : []),
       ...(fv?.ok ? [['five', 'Opening Five', five(fv)]] : []),
+      ...(sh?.ok ? [['weekly', `OTW Shows <em${sh.show?.ready ? '' : ' hidden'}>1</em>`, weekly(sh)]] : []),
       ...(tn?.ok ? [['tourney', 'OTW Tournament', tourney(tn)]] : []),
       ['live', 'Live', '<div data-live><p class="placeholder">Looking…</p></div>'],
       ['forum', 'Forum', topicTools()],
@@ -345,6 +356,14 @@
         return;
       }
       if (d.five) { if (sure(d.five === 'give' ? 'Really give it to them?' : 'Really take it back?') && await run(() => M.json('/api/staff/five', { method: 'POST', body: JSON.stringify({ action: d.five, handle: li.dataset.handle }) }))) again(); return; }
+      if (d.sh) {
+        const box = b.closest('[data-show]'), words = [...box.querySelectorAll('[data-story]')], about = { action: d.sh, week: Number(box.dataset.week), show: Number(box.dataset.show) }, send = (more) => run(() => M.json('/api/shows', { method: 'POST', body: JSON.stringify({ ...about, ...more }) }).catch(() => ({ error: 'No connection. Try again.' })));
+        if (d.sh === 'post') { if (await send({ stories: words.map((w) => w.value) })) again(); return; }
+        msg.className = 'desk-msg'; msg.textContent = 'Writing the story…';
+        const x = await send({ spot: Number(li.dataset.spot) }); // only this story changes, so the words typed in the others stay
+        if (x) { li.querySelector('[data-story]').value = x.story; msg.textContent = 'Here’s another one.'; b.disabled = false; }
+        return;
+      }
       if (d.tn) {
         if (d.tn === 'draw' && !sure('Really draw again?')) return;
         if (msg && (d.tn === 'run' || d.tn === 'write')) { msg.className = 'desk-msg'; msg.textContent = 'Writing the story…'; }

@@ -18,11 +18,13 @@ const GROUPS = ROSTER.filter((g) => g.stable).map((g) => new Set(g.people.map((p
 const groupOf = (slug: string) => GROUPS.find((g) => g.has(slug));
 
 /* ---------- the calendar ---------- */
+/** The season's first bell, in seconds, or null while it has no date. */
+export const firstBell = (env: Env) => { const starts = (env.SEASON ?? C).starts as string | null; return starts ? Math.floor(Date.parse(starts) / 1000) : null; };
 /** Which round is next, when it opens and closes, and how many are behind us. No date yet: round is null. */
 export function calendar(env: Env) {
-  const starts = (env.SEASON ?? C).starts as string | null, t = now();
-  if (!starts) return { state: 'none' as const, round: null, done: 0, opens: null, closes: null, lengths: [] };
-  const first = Math.floor(Date.parse(starts) / 1000), done = Math.min(C.weeks, Math.max(0, Math.floor((t - first) / WEEK) + 1));
+  const first = firstBell(env), t = now();
+  if (first === null) return { state: 'none' as const, round: null, done: 0, opens: null, closes: null, lengths: [] };
+  const done = Math.min(C.weeks, Math.max(0, Math.floor((t - first) / WEEK) + 1));
   if (done >= C.weeks) return { state: 'over' as const, round: null, done, opens: null, closes: null, lengths: [] };
   const round = done + 1, closes = first + done * WEEK, opens = closes - C.opensHoursBefore * 3600, left = C.weeks - done, fit = C.lengths.filter((n) => n <= left);
   return { state: t >= opens ? ('open' as const) : ('waiting' as const), round, done, opens, closes, lengths: fit.length ? fit : [1] };
@@ -89,17 +91,20 @@ async function settleRound(env: Env, round: number) {
   if (signings.length) todo.push(...report(env, S, round, signings));
   await env.DB.batch(todo);
 }
-/** Opens every round whose bell has rung, in order. Whoever looks first sets it off. */
+/** Opens every round whose bell has rung, in order. Whoever looks first sets it off. True if there was one to open. */
 async function catchUp(env: Env, done: number) {
   const behind = async () => (await env.DB.prepare('SELECT MAX(round) AS n FROM otw_rounds WHERE season = ?1').bind(S).first<{ n: number | null }>())?.n ?? 0;
-  for (let n = (await behind()) + 1; n <= done; n++) {
+  const from = (await behind()) + 1;
+  for (let n = from; n <= done; n++) {
     try { await settleRound(env, n); } catch (e) { if ((await behind()) < n) throw e; } // somebody else got there first
   }
+  return from <= done;
 }
 /** Everything that's due: the rounds whose bell has rung, then the house stables' offers if bidding is open. */
 export async function bringUpToDate(env: Env, cal: ReturnType<typeof calendar>) {
-  await catchUp(env, cal.done);
+  const opened = await catchUp(env, cal.done);
   if (cal.state === 'open') await lock(env, cal.round, cal.lengths, (who, offer, stable, side) => worth(talent(who)!, offer, stable, side));
+  return opened;
 }
 
 /* ---------- what the page shows ---------- */

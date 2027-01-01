@@ -6,14 +6,16 @@ import { bringUpToDate, calendar, deals } from './contracts';
 import type { Env } from './env';
 import { houseDeals, nameOf } from './houses';
 import { now } from './members';
+import { showTime } from './shows';
 
 /** Members told in one ring. The rest hear it on the next. */
 const MANY = 200;
 
-export async function tick(env: Env) {
+export async function tick(env: Env, request: Request) {
   const cal = calendar(env);
   if (cal.state === 'none') return;
-  await bringUpToDate(env, cal);
+  // The offers and the shows are never worked out in the same ring: each is a lot of trips to the database.
+  if (!(await bringUpToDate(env, cal))) await showTime(env, request);
   if (cal.state !== 'open') return;
   // Everybody with an account and a poster up who hasn't heard since these offers opened.
   const { results } = await env.DB.prepare(`SELECT m.id FROM members m JOIN otw_bank b ON b.member = m.id AND b.kind = 'open' JOIN outlaws o ON o.member = m.id AND o.state = 'up'

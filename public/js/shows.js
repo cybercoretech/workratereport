@@ -1,0 +1,40 @@
+/* Outlaw Territory's weekly shows ([data-shows]). Talks to /api/shows: the results, and the member's own game plan. */
+(() => {
+  const root = document.querySelector('[data-shows]'), { json, esc } = window.WRMember ?? {};
+  if (!root || !json) return;
+  const $ = (s) => root.querySelector(s), NAMES = JSON.parse(root.dataset.names), form = $('[data-form]'), which = $('[data-which]');
+  const title = (s) => `${NAMES[s.show]}, week ${s.week}`, when = (t) => new Date(t * 1000).toLocaleString([], { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const face = (x) => (x.look ? `<canvas width="320" height="320" data-look-of="${esc(JSON.stringify(x.look))}" aria-hidden="true"></canvas>` : x.slug ? `<img src="/outlaw/roster/${esc(x.slug)}.webp" alt="" width="640" height="640" loading="lazy">` : '<span class="sh-blank"></span>');
+  const name = (x) => (x.slug ? `<a href="/outlaw/roster/${esc(x.slug)}/">${esc(x.name)}</a>` : x.by ? `<a href="/u/${encodeURIComponent(x.by.handle)}/">${esc(x.name)}</a>` : esc(x.name));
+  const side = (x, won) => `<div class="sh-side ${won ? 'is-in' : 'is-out'}">${face(x)}<p><b>${name(x)}</b><span class="sh-won">${won ? 'Winner' : '<span class="visually-hidden">Lost</span>'}</span>${x.approach ? `<small>${esc(x.approach)}<br>${esc(x.attitude)}</small>` : ''}</p></div>`;
+  const bout = (b) => `<li><h3>${esc(b.type)}</h3><p class="sh-meta">${b.cup ? `${esc(b.cup)} of the title tournament, ` : ''}${b.minutes} minutes${b.rivals ? '. Somebody asked for this one' : ''}</p><div class="sh-sides">${side(b.sides[0], b.winner === 0)}<span class="sh-vs" aria-hidden="true">vs.</span>${side(b.sides[1], b.winner === 1)}</div><p class="sh-story">${esc(b.story)}</p></li>`;
+  function results(r) {
+    const s = r.show, next = r.next ? `${s ? 'Next up: ' : ''}${title(r.next)}${!r.next.at ? '' : r.next.at * 1000 < Date.now() ? '. The story is being written' : `, ${when(r.next.at)}`}.` : 'The season is over.';
+    $('[data-told]').textContent = next;
+    $('[data-pick]').hidden = r.shows.length < 2; $('[data-card]').hidden = !s;
+    if (!s) return;
+    $('[data-title]').textContent = title(s);
+    which.innerHTML = [...r.shows].reverse().map((x) => `<option value="week=${x.week}&amp;show=${x.show}"${x.week === s.week && x.show === s.show ? ' selected' : ''}>${esc(title(x))}</option>`).join('');
+    $('[data-card]').innerHTML = s.bouts.map(bout).join('');
+    for (const c of root.querySelectorAll('[data-look-of]')) window.WRLook?.draw(c, JSON.parse(c.dataset.lookOf)).catch(() => {});
+  }
+  function plan(r) {
+    const m = r.mine, todo = !r.signedIn ? ['/account/?return=%2Foutlaw%2Fshows%2F', 'Sign in with Google'] : m && !m.poster ? ['/outlaw/blackballed/', 'Create your wrestler'] : null, open = Boolean(m?.poster && m.week);
+    $('[data-todo]').hidden = !todo; if (todo) $('[data-todo]').innerHTML = `<a class="btn" href="${todo[0]}">${todo[1]}</a>`;
+    form.hidden = !open;
+    $('[data-plan-told]').textContent = !r.signedIn ? 'Sign in to set a plan for your wrestler. It’s free.' : !m?.poster ? 'You need a wrestler with a poster up first.' : !m.week ? 'The season is over, so there’s nothing left to plan.' : `${m.plan ? 'You have a plan' : 'Set a plan'} for ${m.name} in week ${m.week}.${m.locks ? ` You can change it until ${when(m.locks)}.` : ''} Nobody sees it before the show.`;
+    if (!open) return;
+    const foes = $('[data-foes]'); foes.hidden = !m.foes.length; foes.innerHTML = m.foes.map((f) => `<option value="@${esc(f.handle)}">${esc(f.name)}</option>`).join('');
+    if (m.plan) { for (const k of ['approach', 'attitude']) form.elements[k].value = m.plan[k]; form.elements.rival.value = m.plan.rival; if (form.elements.rival.selectedIndex < 0) form.elements.rival.value = ''; }
+  }
+  const FAIL = { error: 'No connection. Try again.' };
+  which.addEventListener('change', async () => { const r = await json(`/api/shows?${which.value}`).catch(() => FAIL); if (r.ok) { results(r); $('[data-title]').focus(); } else $('[data-told]').textContent = r.error || 'That show didn’t load. Try again in a minute.'; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); const b = form.querySelector('[type=submit]'), said = $('[data-saved]'), { approach, attitude, rival } = Object.fromEntries(new FormData(form));
+    if (!approach || !attitude) { said.textContent = 'Pick one of each first.'; return; }
+    b.disabled = true; said.textContent = 'Saving…';
+    const r = await json('/api/shows', { method: 'POST', body: JSON.stringify({ action: 'plan', approach, attitude, rival }) }).catch(() => FAIL);
+    if (r.ok) plan(r); said.textContent = r.ok ? 'Saved.' : r.error || 'That didn’t save. Try again.'; b.disabled = false;
+  });
+  json('/api/shows').then((r) => (r.ok ? (results(r), plan(r)) : Promise.reject())).catch(() => { $('[data-told]').textContent = 'The shows didn’t load. Try again in a minute.'; });
+})();

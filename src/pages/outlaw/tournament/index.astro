@@ -37,6 +37,7 @@ const pays = (id: string) => bucks(BANK.pay.find((p) => p.id === id)!.amount);
       <li>Paying for a membership doesn’t change your odds.</li>
       <li>The result is locked before the story is written. Darkstar posts it, and can’t change who won. An AI writes the first draft of the story, and Darkstar reads it before it goes up.</li>
       <li>Your wrestler goes in as they were on the day of the draw. Changes you make after that don’t count here.</li>
+      <li>The matches are part of <a href="/outlaw/shows/">the weekly shows</a>. If you’ve set a game plan for that week, it counts here too.</li>
       <li>Winning pays {pays('win')} and losing pays {pays('loss')} at <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>, for your own wrestler or anybody you’ve signed. The Crown pays {pays('title')} more. You need an account to get paid.</li>
     </ul></section>
   <OtwNote />

@@ -1,0 +1,48 @@
+{
+  "season": 1,
+  "size": [5, 4, 5],
+  "airs": [0, 98, 112],
+  "cupRound": [1, 1, 2, 3, 0, 4],
+  "cups": [[2, 2, 0], [2, 2, 0], [2, 2, 0], [1, 1, 0], [0, 0, 0], [0, 1, 0]],
+  "kinds": [
+    ["standard", "standard", "two", "standard", "iron"],
+    ["bullrope", "street", "last", "cage", "falls"],
+    ["standard", "standard", "lumber", "standard", "standard"]
+  ],
+  "types": {
+    "bullrope": { "name": "Texas Bullrope", "note": "Tied together at the wrist. Touch all four corners and you win. Power and toughness count more.", "weights": { "power": 1.2, "speed": 0.8, "tech": 0.9, "tough": 1.3, "talk": 0.8 } },
+    "street": { "name": "Street Fight", "note": "No rules, and the building is the ring. Power and toughness count more.", "weights": { "power": 1.2, "speed": 1, "tech": 0.6, "tough": 1.2, "talk": 1 } },
+    "last": { "name": "Last Man Standing", "note": "No pins. Stay down for a count of ten and you lose. Toughness counts the most.", "weights": { "power": 1.2, "speed": 0.8, "tech": 0.7, "tough": 1.5, "talk": 0.8 } },
+    "lumber": { "name": "Lumberjack", "note": "The rest of the locker room stands around the ring and throws you back in. Talking counts more.", "weights": { "power": 1, "speed": 0.8, "tech": 0.9, "tough": 1.1, "talk": 1.2 } },
+    "iron": { "name": "Iron Man", "note": "Thirty minutes, and the most falls wins. Technique and toughness count more.", "minutes": 30, "weights": { "power": 0.7, "speed": 1.1, "tech": 1.2, "tough": 1.2, "talk": 0.8 } }
+  },
+  "plans": {
+    "approach": {
+      "brawl": { "name": "Throw hands", "note": "Beats taking to the air.", "beats": "fly" },
+      "fly": { "name": "Take to the air", "note": "Beats going to the mat.", "beats": "mat" },
+      "mat": { "name": "Go to the mat", "note": "Beats throwing hands.", "beats": "brawl" }
+    },
+    "attitude": {
+      "book": { "name": "By the book", "note": "Beats bending the rules.", "beats": "dirty" },
+      "dirty": { "name": "Bend the rules", "note": "Beats going for broke.", "beats": "broke" },
+      "broke": { "name": "Go for broke", "note": "Brings the odds closer to even. Good if you’re the underdog." }
+    },
+    "edge": 1,
+    "rival": 0.5,
+    "broke": 0.6
+  },
+  "women": ["trixie-vandal", "roxie-reign", "ava-storm", "riley-hart", "jade-phoenix", "tessa-morgan", "vivienne-black"],
+  "roster": [
+    { "slug": "trixie-vandal", "finisher": "The Wet Paint", "skills": { "power": 3, "speed": 7, "tech": 3, "tough": 6, "talk": 6 } },
+    { "slug": "roxie-reign", "finisher": "The Second Amplifier", "skills": { "power": 4, "speed": 4, "tech": 3, "tough": 5, "talk": 9 } },
+    { "slug": "ava-storm", "finisher": "The Fallout", "skills": { "power": 5, "speed": 7, "tech": 4, "tough": 4, "talk": 5 } },
+    { "slug": "riley-hart", "finisher": "The Sugar Rush", "skills": { "power": 7, "speed": 8, "tech": 2, "tough": 5, "talk": 3 } },
+    { "slug": "jade-phoenix", "finisher": "The Flashpoint", "skills": { "power": 4, "speed": 6, "tech": 5, "tough": 7, "talk": 3 } },
+    { "slug": "tessa-morgan", "finisher": "The Lug Wrench", "skills": { "power": 7, "speed": 3, "tech": 5, "tough": 8, "talk": 2 } },
+    { "slug": "vivienne-black", "finisher": "The Sympathy Card", "skills": { "power": 3, "speed": 5, "tech": 8, "tough": 4, "talk": 5 } },
+    { "slug": "jett-black", "finisher": "The Joyride", "skills": { "power": 3, "speed": 9, "tech": 4, "tough": 4, "talk": 5 } },
+    { "slug": "preston-vale", "finisher": "The Man Overboard", "skills": { "power": 4, "speed": 5, "tech": 7, "tough": 3, "talk": 6 } },
+    { "slug": "evan-edwards", "finisher": "The Closing Argument", "skills": { "power": 3, "speed": 3, "tech": 8, "tough": 3, "talk": 8 } },
+    { "slug": "thad-worthington", "finisher": "The Eviction Notice", "skills": { "power": 6, "speed": 3, "tech": 5, "tough": 4, "talk": 7 } }
+  ]
+}

@@ -33,6 +33,8 @@ function earned(env: Env, me: Pick<Member, 'id'>, opened: number) {
     ORDER BY x.at LIMIT MAX(0, ?6 - (SELECT COUNT(*) FROM otw_bank WHERE member = ?1 AND kind = '${kind}' AND week = ?4))`).bind(me.id, opened, PAY[kind].amount, week, t, PAY[kind].week!);
   return [
     env.DB.prepare(`INSERT OR IGNORE INTO otw_bank (member, kind, ref, amount, week, at) SELECT ?1, 'poster', '', ?2, ?3, ?4 FROM outlaws WHERE member = ?1 AND state = 'up'`).bind(me.id, PAY.poster.amount, week, t),
+    // One deposit for each week they set a game plan.
+    env.DB.prepare(`INSERT OR IGNORE INTO otw_bank (member, kind, ref, amount, week, at) SELECT ?1, 'plan', season || ':' || week, ?2, ?3, ?4 FROM otw_plans WHERE member = ?1 AND at >= ?5`).bind(me.id, PAY.plan.amount, week, t, opened),
     weekly('rating', 'SELECT match_id AS ref, created AS at FROM fan_ratings WHERE member = ?1 AND created >= ?2'),
     weekly('thanks', `SELECT p.id AS ref, p.created AS at FROM forum_posts p WHERE p.author = ?1 AND p.state = 'ok' AND p.created >= ?2
       AND EXISTS (SELECT 1 FROM forum_thanks k JOIN members m ON m.id = k.member WHERE k.post = p.id AND k.member <> ?1 AND m.banned = 0 AND m.played_by IS NULL)`),
