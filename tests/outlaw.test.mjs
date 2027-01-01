@@ -29,10 +29,10 @@ test('each title has its own page: vacant, with the buttons', () => {
     assert.match(html, new RegExp(`data-otw-belt="${t.slug}"`));
   }
 });
-test('the league keeps its own name: no WRW titles, and “Outlaw” never stands alone', () => {
+test('the league keeps its own name: no WRW titles, and “Outlaw” never stands alone, except on the money', () => {
   for (const p of ['/outlaw/', ...titles.map((t) => `/outlaw/${t.slug}/`)]) {
     const main = words(page(p).match(/<div class="b-page">.*<\/main>/s)[0]);
-    assert.doesNotMatch(main, /WRW [\w’ ]*(?:Title|Champion)/, p); assert.doesNotMatch(main, /\bOutlaw (?!Territory)/, p);
+    assert.doesNotMatch(main, /WRW [\w’ ]*(?:Title|Champion)/, p); assert.doesNotMatch(main, /\bOutlaw (?!Territory|Bucks)/, p);
   }
 });
 test('the menus lead to it', () => assert.match(page('/'), /href="\/outlaw\/"/));

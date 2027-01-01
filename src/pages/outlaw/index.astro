@@ -18,7 +18,7 @@ const bell = new Date(C.starts).toLocaleDateString('en-US', { timeZone: 'America
     <p>It’s 1985. The Office runs professional wrestling, and everyone on our roster has been blackballed. So they went out and started their own.</p></header>
   <OtwNote><b>The first bell is {bell}.</b> You can <a href="/outlaw/roster/">meet the roster</a> now.</OtwNote>
   <p class="p-btns o-cta"><a class="btn" href="/outlaw/blackballed/">Create your wrestler</a> <span>Pick the look, the finisher and the skills, then hang your poster, or <a href="/outlaw/wall/">see the wall</a>.</span></p>
-  <p class="p-btns o-cta"><a class="btn ghost" href="/outlaw/bank/">Open a bank account</a> <span>Save up at Last Chance Savings &amp; Loan, then <a href="/outlaw/contracts/">sign wrestlers and build a stable</a>. The money is made up, and so is the bank.</span></p>
+  <p class="p-btns o-cta"><a class="btn ghost" href="/outlaw/bank/">Open a bank account</a> <span>Save up at Last Chance Savings &amp; Loan, then <a href="/outlaw/contracts/">sign wrestlers and build a stable</a>. It all runs on Outlaw Bucks, our own play money.</span></p>
   <p class="p-btns o-cta"><a class="btn ghost" href="/outlaw/tournament/">See the title tournament</a> <span>Sixteen wrestlers and one belt. Hang your poster before the draw to be in it.</span></p>
   <section aria-labelledby="roster"><h2 id="roster">The most wanted</h2>
     <ul class="o-faces">{FACES.map((p) => <li><a href={`/outlaw/roster/${p.slug}/`}><img src={`/outlaw/roster/${p.slug}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" /><b>{p.name}</b></a></li>)}</ul>

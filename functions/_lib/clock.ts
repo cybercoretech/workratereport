@@ -1,12 +1,12 @@
 // The contracts clock. workers/clock rings it every fifteen minutes. It does what's due and nothing twice, so ringing it early or often is harmless.
 import C from '../../src/data/otw-contracts.json';
+import { bucks } from '../../src/lib/bucks';
 import { balances, NAMES } from './bank';
 import { bringUpToDate, calendar, deals } from './contracts';
 import type { Env } from './env';
 import { houseDeals, nameOf } from './houses';
 import { now } from './members';
 
-const cash = (n: number) => `$${n.toLocaleString('en-US')}`;
 /** Members told in one ring. The rest hear it on the next. */
 const MANY = 200;
 
@@ -24,7 +24,7 @@ export async function tick(env: Env) {
     const mine = running.filter((d) => d.member === id), ending = mine.filter((d) => d.last < cal.round).map((d) => NAMES[d.who]), owed = mine.filter((d) => d.last >= cal.round).reduce((n, d) => n + d.weekly, 0), has = have.get(id)!;
     const text = [`Offers for week ${cal.round} are open until Monday’s bell.`,
       ending.length && `Your deal with ${ending.join(' and ')} runs out, so make a new offer if you want to keep them.`,
-      owed > has && `You owe ${cash(owed)} in payroll on Monday and you have ${cash(has)}. If you can’t cover it, somebody walks.`].filter(Boolean).join(' ');
+      owed > has && `You owe ${bucks(owed)} in payroll on Monday and you have ${bucks(has)}. If you can’t cover it, somebody walks.`].filter(Boolean).join(' ');
     return env.DB.prepare(`INSERT INTO member_notices (member, kind, text, created) SELECT ?1, 'sal-open', ?2, ?3 WHERE NOT EXISTS (SELECT 1 FROM member_notices WHERE member = ?1 AND kind = 'sal-open' AND created >= ?4)`).bind(id, text, now(), cal.opens);
   }));
 }

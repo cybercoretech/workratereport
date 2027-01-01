@@ -3,13 +3,15 @@
 import BoardPage from '../../../components/BoardPage.astro';
 import OtwNote from '../../../components/OtwNote.astro';
 import BANK from '../../../data/otw-bank.json';
+import ROSTER from '../../../data/otw-roster.json';
+import { bucks } from '../../../lib/bucks';
 import '../../../styles/outlaw.css';
 import '../../../styles/bank.css';
-const cash = (n: number) => `$${n.toLocaleString('en-US')}`;
+const nameOf = (slug: string) => ROSTER.flatMap((g) => g.people).find((p) => p.slug === slug)!.name;
 const parts = [['Pays now', BANK.pay.filter((p) => !p.soon)], ['Pays once the season starts', BANK.pay.filter((p) => p.soon)]] as const;
 ---
-<BoardPage title={BANK.name} seo={`${BANK.name}: the bank of Outlaw Territory`} h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The bank']]} scripts={['bank.js']}
-  description="Open a free account at Last Chance Savings & Loan, earn made-up money and get ready to sign wrestlers in Outlaw Territory Wrestling.">
+<BoardPage title={BANK.name} seo={`${BANK.name}: the bank of Outlaw Territory`} h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The bank']]} scripts={['bucks.js', 'bank.js']}
+  description="Open a free account at Last Chance Savings & Loan, earn Outlaw Bucks, our own play money, and get ready to sign wrestlers in Outlaw Territory Wrestling.">
   <header class="o-head"><h1>{BANK.name}</h1><p class="o-line">{BANK.slogan}</p>
     <p>The Office got everyone on our roster cut off by the regular banks. This one takes anybody. Save up here, then <a href="/outlaw/contracts/">sign wrestlers and build a stable</a>.</p></header>
   <section class="bk" data-bank aria-label="Your passbook">
@@ -19,18 +21,22 @@ const parts = [['Pays now', BANK.pay.filter((p) => !p.soon)], ['Pays once the se
       <p class="bk-name"><span>Account of</span><b data-name>&nbsp;</b></p>
     </div>
     <div class="bk-page">
-      <p class="bk-total"><span>Balance</span><b data-balance>$0</b></p>
+      <p class="bk-total"><span>Balance</span><b data-balance>0 Bucks</b></p>
+      <ul class="bk-pile" data-pile hidden></ul>
       <p data-told role="status">Getting your passbook…</p><noscript>The passbook needs JavaScript.</noscript>
-      <p class="p-btns"><button class="btn" type="button" data-open hidden>Open an account with {cash(BANK.open)}</button><a class="btn" href={`/account/?return=${encodeURIComponent('/outlaw/bank/')}`} data-sign hidden>Sign in with Google</a></p>
-      <div class="bk-scroll" data-book hidden tabindex="0" role="region" aria-label="Money in and out"><table><thead><tr><th scope="col">For</th><th scope="col">In or out</th><th scope="col">Balance</th></tr></thead><tbody></tbody></table></div>
+      <p class="p-btns"><button class="btn" type="button" data-open hidden>Open an account with {bucks(BANK.open)}</button><a class="btn" href={`/account/?return=${encodeURIComponent('/outlaw/bank/')}`} data-sign hidden>Sign in with Google</a></p>
+      <div class="bk-scroll" data-book hidden tabindex="0" role="region" aria-label="Money in and out"><table><thead><tr><th scope="col">For</th><th scope="col">Bucks in or out</th><th scope="col">Balance</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
+  <section aria-labelledby="bucks"><h2 id="bucks">Outlaw Bucks</h2>
+    <p class="bk-note">The only money this bank takes. It’s play money, like in a board game, and it isn’t worth a dime anywhere else.</p>
+    <ul class="bk-bills">{BANK.bills.map((b) => <li><img src={`/outlaw/bucks/${b.worth}.webp`} alt={`The ${b.color} ${b.worth}, with ${nameOf(b.face)} on it`} width="1200" height="552" loading="lazy" decoding="async" /></li>)}<li><img src="/outlaw/bucks/back.webp" alt="The back: the bank, with an Out to Lunch sign on the door" width="1200" height="552" loading="lazy" decoding="async" /></li></ul></section>
   <section aria-labelledby="earn"><h2 id="earn">How to earn</h2>
-    <div class="bk-pay">{parts.map(([name, list]) => <div><h3>{name}</h3><ul>{list.map((p) => <li><div>{p.href ? <a href={p.href}>{p.what}</a> : <b>{p.what}</b>}<small>{p.note}{p.week && <span data-left={p.id} />}</small></div><strong>{cash(p.amount)}</strong></li>)}</ul></div>)}</div>
+    <div class="bk-pay">{parts.map(([name, list]) => <div><h3>{name}</h3><ul>{list.map((p) => <li><div>{p.href ? <a href={p.href}>{p.what}</a> : <b>{p.what}</b>}<small>{p.note}{p.week && <span data-left={p.id} />}</small></div><strong>{bucks(p.amount)}</strong></li>)}</ul></div>)}</div>
   </section>
   <section aria-labelledby="fair"><h2 id="fair">The fine print</h2>
     <ul class="bk-fine">
-      <li>The money is made up. It can’t be bought, cashed in or sent to anybody.</li>
+      <li>Outlaw Bucks are made up. They can’t be bought, cashed in or sent to anybody.</li>
       <li>Paid members earn exactly what free members earn.</li>
       <li>Only what you do after you open the account counts. If you go over a weekly limit, the rest is paid the next week.</li>
       <li>Weeks start on Monday. Only you can see your passbook.</li>
