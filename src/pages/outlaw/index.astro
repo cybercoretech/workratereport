@@ -16,6 +16,7 @@ const groups = [['titles', 'The titles', OTW.titles.filter((t) => !t.territory)]
   <p class="o-soon"><b>The league hasn’t opened yet.</b> You can <a href="/outlaw/roster/">meet the roster</a> now. Outlaw Territory, The Office and everyone in them are made up by The Workrate Report.</p>
   <p class="p-btns o-cta"><a class="btn" href="/outlaw/blackballed/">Create your wrestler</a> <span>Pick the look, the finisher and the skills, then hang your poster, or <a href="/outlaw/wall/">see the wall</a>.</span></p>
   <p class="p-btns o-cta"><a class="btn ghost" href="/outlaw/bank/">Open a bank account</a> <span>Save up at Last Chance Savings &amp; Loan, then <a href="/outlaw/contracts/">sign wrestlers and build a stable</a>. The money is made up, and so is the bank.</span></p>
+  <p class="p-btns o-cta"><a class="btn ghost" href="/outlaw/tournament/">See the title tournament</a> <span>Sixteen wrestlers and one belt. Hang your poster before the draw to be in it.</span></p>
   <section aria-labelledby="roster"><h2 id="roster">The most wanted</h2>
     <ul class="o-faces">{FACES.map((p) => <li><a href={`/outlaw/roster/${p.slug}/`}><img src={`/outlaw/roster/${p.slug}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" /><b>{p.name}</b></a></li>)}</ul>
     <p class="o-all"><a href="/outlaw/roster/">See all {ALL.length} wanted posters</a></p></section>

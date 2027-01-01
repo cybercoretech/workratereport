@@ -1,0 +1,40 @@
+---
+// The OTW Heavyweight Title Tournament. public/js/tournament.js fills the bracket in from /api/tournament.
+// The seeds, the rounds and what each kind of match favors are in src/data/otw-tournament.json.
+import BoardPage from '../../../components/BoardPage.astro';
+import OtwColors from '../../../components/OtwColors.astro';
+import ROSTER from '../../../data/otw-roster.json';
+import T from '../../../data/otw-tournament.json';
+import '../../../styles/outlaw.css';
+import '../../../styles/tournament.css';
+const name = (slug: string) => ROSTER.flatMap((g) => g.people).find((p) => p.slug === slug)!.name;
+const types = T.types as Record<string, { name: string; note: string }>, rounds = T.rounds.map((r, i) => ({ ...r, spots: Array.from({ length: 8 >> i }, (_, s) => [s * 2, s * 2 + 1]) }));
+---
+<BoardPage title={T.name} seo={`${T.name}: the bracket and results`} h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The tournament']]} scripts={['outlaw-look.js', 'tournament.js']}
+  description="Sixteen wrestlers, one loss and you’re out. Follow the bracket as Outlaw Territory Wrestling crowns its first champion.">
+  <header class="o-head tn-head"><img src="/outlaw/belts/territory-crown-black-purple.webp" alt="The Territory Crown belt" width="1100" height="545" decoding="async" /><h1>{T.name}</h1><p class="o-line">Lose once and you go home</p>
+    <p>Sixteen wrestlers want the <a href="/outlaw/territory-crown/">Territory Crown</a>. Only one of them gets to wear it.</p></header>
+  <div data-tournament>
+    <div class="tn-champ" data-champ hidden></div>
+    <p class="o-soon" data-told role="status">Our eight are seeded. The other eight spots go to members’ wrestlers, by random draw.</p>
+    <p class="p-btns o-cta" data-join><a class="btn" href="/outlaw/blackballed/">Create your wrestler</a> <span>Hang your poster before the draw and you’re in the hat.</span></p>
+    <section aria-labelledby="bracket"><h2 id="bracket">The bracket</h2>
+      <div class="tn-tree">{rounds.map((r, i) => <section aria-label={r.name}><h3>{r.name}</h3><p class="tn-when">{r.when}. {types[r.type].name}.</p>
+        <ol>{r.spots.map((pair) => <li><div class="tn-match">{pair.map((at) => { const seed = i ? null : T.order[at], ours = seed && seed <= 8 ? T.roster[seed - 1].slug : null;
+          return <div class="tn-side" data-slot={`${i + 1}-${at}`}>{ours ? <><img src={`/outlaw/roster/${ours}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" /><span class="tn-seed">{seed}</span><a href={`/outlaw/roster/${ours}/`}>{name(ours)}</a></> : <><span class="tn-blank" />{seed && <span class="tn-seed">{seed}</span>}<span class="tn-open">{seed ? 'Open spot' : 'Not decided yet'}</span></>}</div>; })}</div></li>)}</ol></section>)}</div></section>
+    <section aria-labelledby="results" data-results hidden><h2 id="results">Results</h2><div class="tn-results"></div></section>
+  </div>
+  <section aria-labelledby="kinds"><h2 id="kinds">Every round is a different match</h2>
+    <dl class="tn-kinds">{T.rounds.map((r) => <div><dt>{r.name}<b>{types[r.type].name}</b></dt><dd>{types[r.type].note}</dd></div>)}</dl></section>
+  <section aria-labelledby="how"><h2 id="how">How it works</h2>
+    <ul class="tn-how">
+      <li>Eight of ours are seeded 1 to 8. Up to eight members’ wrestlers are drawn at random for 9 to 16. If there aren’t enough, our roster fills in.</li>
+      <li>Everybody has the same 25 skill points. Your skills, the kind of match and your seed set the odds, and luck does the rest. A low seed can win.</li>
+      <li>Paying for a membership doesn’t change your odds.</li>
+      <li>The result is locked before the story is written. Darkstar posts it, and can’t change who won. An AI writes the first draft of the story, and Darkstar reads it before it goes up.</li>
+      <li>Your wrestler goes in as they were on the day of the draw. Changes you make after that don’t count here.</li>
+      <li>Winning pays $500 and losing pays $150 at <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>, for your own wrestler or anybody you’ve signed. The Crown pays $2,500 more. You need an account to get paid.</li>
+    </ul></section>
+  <p class="o-soon">Outlaw Territory, its money and everyone in it are made up.</p>
+  <OtwColors />
+</BoardPage>
