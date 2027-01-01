@@ -8,7 +8,7 @@ import { bucks } from '../../../lib/bucks';
 import '../../../styles/outlaw.css';
 import '../../../styles/bank.css';
 const nameOf = (slug: string) => ROSTER.flatMap((g) => g.people).find((p) => p.slug === slug)!.name;
-const parts = [['Pays now', BANK.pay.filter((p) => !p.soon)], ['Pays once the season starts', BANK.pay.filter((p) => p.soon)]] as const;
+const parts = [['Pays now', BANK.pay.filter((p) => !('soon' in p))], ['Pays once the season starts', BANK.pay.filter((p) => 'soon' in p)]].filter(([, list]) => list.length) as [string, typeof BANK.pay][];
 ---
 <BoardPage title={BANK.name} seo={`${BANK.name}: the bank of Outlaw Territory`} h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['The bank']]} scripts={['bucks.js', 'bank.js']}
   description="Open a free account at Last Chance Savings & Loan, earn Outlaw Bucks, our own play money, and get ready to sign wrestlers in Outlaw Territory Wrestling.">

@@ -4,15 +4,21 @@ import BoardPage from '../../components/BoardPage.astro';
 import OtwNote from '../../components/OtwNote.astro';
 import OtwPicker from '../../components/OtwPicker.astro';
 import OTW from '../../data/otw.json';
+import S from '../../data/otw-shows.json';
 import '../../styles/outlaw.css';
 export const getStaticPaths = () => OTW.titles.map((t, i, all) => ({ params: { title: t.slug }, props: { t, before: all.at(i - 1)!, after: all[(i + 1) % all.length] } }));
 const { t, before, after } = Astro.props;
+const live = t.slug in S.titles || t.slug === 'territory-crown'; // decided on this season's shows
 const small = (slug: string) => ({ src: `/outlaw/belts/${slug}-black-blue-small.webp`, 'data-otw-belt': slug, 'data-otw-small': '', alt: '', width: 560, height: 278, loading: 'lazy' as const });
 ---
-<BoardPage title={`OTW ${t.name}`} h1={false} section="/outlaw/" scripts={['outlaw.js']} trail={[['Outlaw Territory', '/outlaw/'], [t.name]]}
+<BoardPage title={`OTW ${t.name}`} h1={false} section="/outlaw/" scripts={live ? ['outlaw.js', 'titles.js'] : ['outlaw.js']} trail={[['Outlaw Territory', '/outlaw/'], [t.name]]}
   description={`The ${t.name} in Outlaw Territory Wrestling, our own fantasy league. ${t.note} See the belt in black or colored leather and six colors.`}>
   <header class="w-hero o-hero"><img src={`/outlaw/belts/${t.slug}-black-blue.webp`} data-otw-belt={t.slug} alt={`The ${t.name} belt`} width="960" height="476" decoding="async" /><OtwPicker /><h1>OTW {t.name}</h1><p>{t.note}</p></header>
-  <dl class="w-facts"><div><dt>{t.champion}</dt><dd>Vacant</dd></div><div><dt>First champion</dt><dd>When the league opens</dd></div><div><dt>On the belt</dt><dd>{t.belt}</dd></div></dl>
+  <dl class="w-facts"><div><dt>{t.champion}</dt><dd data-champ-of={live ? t.slug : undefined}>Vacant</dd></div><div><dt>First champion</dt><dd data-first-champ>{live ? 'Crowned this season' : 'When the league opens'}</dd></div><div><dt>On the belt</dt><dd>{t.belt}</dd></div></dl>
+  {t.slug === 'womens' && <p>Eight women, seven matches. Up to four spots go to members’ wrestlers, and the final is in week 6. It’s all on <a href="/outlaw/shows/">the weekly shows</a>.</p>}
+  {t.slug === 'hardcore' && <p>An eight-way battle royal on Friday Frenzy in week 2 crowns the first champion. After that it’s defended every Friday on <a href="/outlaw/shows/">the weekly shows</a>.</p>}
+  {t.slug === 'territory-crown' && <p>Sixteen wrestlers are after this one. <a href="/outlaw/tournament/">See the tournament bracket</a>.</p>}
+  <section class="o-road" data-road={t.slug} aria-labelledby="road" hidden><h2 id="road">How it was won</h2><ol></ol></section>
   <OtwNote />
   <nav class="w-next" aria-label="More OTW titles"><a href={`/outlaw/${before.slug}/`}><img {...small(before.slug)} /><span>{before.name}</span></a><a href="/outlaw/">All OTW titles</a><a href={`/outlaw/${after.slug}/`}><img {...small(after.slug)} /><span>{after.name}</span></a></nav>
 </BoardPage>
