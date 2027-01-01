@@ -9,7 +9,9 @@ const { titles } = JSON.parse(readFileSync(new URL('../functions/_lib/board.json
 const DAY = 86400, day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
 
 /** Everything wrong with the answer, in plain words. An empty list is good news. */
-export function problems(answer, now) {
+export function problems(answer, now, status) {
+  if (status === 0) return ['The site could not be reached, so no title was checked.'];
+  if (status >= 400) return [`The site turned the check away (${status}), so no title was checked.`];
   if (!answer?.ok || !answer.belts) return ['The titles page did not answer.'];
   const out = [];
   for (const [slug, reigns] of Object.entries(answer.belts)) {
@@ -33,8 +35,8 @@ export function problems(answer, now) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const answer = await fetch('https://workratereport.com/api/forum/titles', { signal: AbortSignal.timeout(30000) }).then((r) => r.json()).catch(() => null);
-  const wrong = problems(answer, Math.floor(Date.now() / 1000));
+  const r = await fetch('https://workratereport.com/api/forum/titles', { signal: AbortSignal.timeout(30000) }).catch(() => null);
+  const wrong = problems(await r?.json().catch(() => null), Math.floor(Date.now() / 1000), r?.status ?? 0);
   console.log(wrong.length ? wrong.map((x) => `- ${x}`).join('\n') : 'Every WRW title is right.');
   process.exitCode = wrong.length ? 1 : 0;
 }

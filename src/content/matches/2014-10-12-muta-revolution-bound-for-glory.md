@@ -2,7 +2,7 @@
 title: "The Great Muta & Tajiri vs. The Revolution"
 date: 2014-10-12
 promotion: tna
-event: "Bound for Glory 2014 {{small|}}"
+event: "Bound for Glory 2014"
 venue: "Korakuen Hall, Tokyo, Japan"
 wrestlers: [keiji-mutoh]
 also: ["Tajiri", "The Great Sanada", "James Storm"]

@@ -31,4 +31,4 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           [ -n "$PHONE" ] || exit 0
-          curl -fsS -m 20 --retry 2 -H 'Title: WRW: a title record looks wrong' -H "Click: $RUN" -d 'Tap to see which belt and why.' "$PHONE" > /dev/null || echo 'The notification did not go through.'
+          curl -fsS -m 20 --retry 2 -H 'Title: WRW: the titles check needs a look' -H "Click: $RUN" -d 'Tap to see what it found.' "$PHONE" > /dev/null || echo 'The notification did not go through.'

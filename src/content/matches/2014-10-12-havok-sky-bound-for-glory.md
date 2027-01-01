@@ -2,7 +2,7 @@
 title: "Havok vs. Velvet Sky"
 date: 2014-10-12
 promotion: tna
-event: "Bound for Glory 2014 {{small|}}"
+event: "Bound for Glory 2014"
 venue: "Korakuen Hall, Tokyo, Japan"
 wrestlers: []
 also: ["Havok", "Velvet Sky"]
