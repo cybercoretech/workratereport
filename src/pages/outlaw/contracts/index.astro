@@ -2,6 +2,7 @@
 // Contracts: who's free, what they ask, and your sealed offers. public/js/contracts.js fills in the rest.
 // Prices, the salary cap and the season's first bell are in src/data/otw-contracts.json.
 import BoardPage from '../../../components/BoardPage.astro';
+import OtwNote from '../../../components/OtwNote.astro';
 import C from '../../../data/otw-contracts.json';
 import ROSTER from '../../../data/otw-roster.json';
 import '../../../styles/outlaw.css';
@@ -9,6 +10,7 @@ import '../../../styles/contracts.css';
 const cash = (n: number) => `$${n.toLocaleString('en-US')}`;
 const wants = C.wants as Record<string, string[]>;
 const all = C.talent.map((t) => { const g = ROSTER.find((x) => x.people.some((p) => p.slug === t.slug))!; return { ...t, p: g.people.find((p) => p.slug === t.slug)!, group: g.stable ? g.name : '' }; }).sort((a, b) => b.asks - a.asks);
+const houses = C.houses.managers.map((m) => { const g = ROSTER.find((x) => x.people.some((p) => p.slug === m.slug))!; return { ...g.people.find((p) => p.slug === m.slug)!, group: g.name }; });
 const face = all.find((t) => t.slug === C.face)!, rest = all.filter((t) => t !== face);
 ---
 <BoardPage title="Contracts" seo="Outlaw Territory contracts: sign wrestlers and build a stable" h1={false} section="/outlaw/" trail={[['Outlaw Territory', '/outlaw/'], ['Contracts']]} scripts={['contracts.js']}
@@ -43,6 +45,15 @@ const face = all.find((t) => t.slug === C.face)!, rest = all.filter((t) => t !==
   <section class="ct-sal" aria-labelledby="sal"><img src="/outlaw/roster/sal-marchetti.webp" alt="Sal Marchetti in clay, on two phones at once" width="640" height="640" loading="lazy" decoding="async" />
     <div><h2 id="sal">Everybody’s agent</h2><p><a href="/outlaw/roster/sal-marchetti/">Sal Marchetti</a> takes the offers, opens them on Monday and posts who signed where <a href="/forum/r/booking/">in the forum</a>. He’ll also tell you when a deal is running out or you can’t cover payroll.</p>
       <p>Sal is a bot. He follows the rules on this page, so he can’t play favorites and he never tells anybody what you offered.</p></div></section>
+  <section aria-labelledby="houses"><h2 id="houses">House stables</h2>
+    <p class="ct-note">These four managers are run by the site, so there’s always somebody to bid against while the crowd is small.</p>
+    <ul class="ct-houses">{houses.map((p) => <li><a href={`/outlaw/roster/${p.slug}/`}><img src={`/outlaw/roster/${p.slug}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" /><b>{p.name}</b></a>{p.group}</li>)}</ul>
+    <ul class="ct-how">
+      <li>They make their offers when bidding opens on Saturday, and then they can’t change them. They never see yours.</li>
+      <li>They have the same {cash(C.cap)} cap as you and start with the same money, but they never earn any more.</li>
+      <li>Each one signs {C.houses.signings} wrestlers at most, and they leave {face.p.name} to you. If you tie with one, you win.</li>
+      <li>For every {C.houses.membersEach} members with a poster up and a bank account, one of them stops bidding. At {C.houses.membersEach * houses.length}, they all do.</li>
+    </ul></section>
   <section aria-labelledby="want"><h2 id="want">What they care about</h2><p>Money talks, but it isn’t the only thing that does.</p>
     <dl class="ct-rules">{Object.values(wants).map(([name, note]) => <div><dt>{name}</dt><dd>{note}</dd></div>)}</dl></section>
   <section aria-labelledby="how"><h2 id="how">How it works</h2>
@@ -53,5 +64,5 @@ const face = all.find((t) => t.slug === C.face)!, rest = all.filter((t) => t !==
       <li>The bonus and the first week come out when they sign, then the pay comes out every Monday. If you can’t cover it, they walk.</li>
       <li>The highest-priced wrestlers choose first. When a deal runs out, they’re free again.</li>
     </ul></section>
-  <p class="o-soon">Your own wrestler can’t be signed away from you. The money comes from <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>. It’s made up, and so are the bank, The Office and everyone on this page.</p>
+  <OtwNote>Your own wrestler can’t be signed away from you. The money comes from <a href="/outlaw/bank/">Last Chance Savings &amp; Loan</a>.</OtwNote>
 </BoardPage>

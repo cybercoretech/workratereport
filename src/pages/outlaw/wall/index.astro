@@ -1,6 +1,7 @@
 ---
 // The wall: every outlaw our members made, apart from our own roster. public/js/blackballed.js loads it.
 import BoardPage from '../../../components/BoardPage.astro';
+import OtwNote from '../../../components/OtwNote.astro';
 import OtwColors from '../../../components/OtwColors.astro';
 import '../../../styles/outlaw.css';
 import '../../../styles/blackballed.css';
@@ -12,6 +13,6 @@ import '../../../styles/blackballed.css';
   <p class="p-btns o-cta"><a class="btn" href="/outlaw/blackballed/">Get blackballed</a> <span>Hang yours next to these, or <a href="/outlaw/roster/">meet our own roster</a>.</span></p>
   <section data-wall aria-labelledby="posters"><h2 id="posters">Wanted</h2><p role="status" data-told>Finding the posters…</p><noscript>The wall needs JavaScript.</noscript>
     <ul class="o-posters"></ul><p class="bb-more"><button class="btn ghost" type="button" data-more hidden>Show more</button></p></section>
-  <p class="o-soon">Outlaw Territory, The Office and everyone in them are made up.</p>
+  <OtwNote />
   <OtwColors />
 </BoardPage>

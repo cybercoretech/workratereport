@@ -1,6 +1,7 @@
 ---
 // Last Chance Savings & Loan: a member's passbook. public/js/bank.js fills it in; the amounts are in src/data/otw-bank.json.
 import BoardPage from '../../../components/BoardPage.astro';
+import OtwNote from '../../../components/OtwNote.astro';
 import BANK from '../../../data/otw-bank.json';
 import '../../../styles/outlaw.css';
 import '../../../styles/bank.css';
@@ -34,5 +35,5 @@ const parts = [['Pays now', BANK.pay.filter((p) => !p.soon)], ['Pays once the se
       <li>Only what you do after you open the account counts. If you go over a weekly limit, the rest is paid the next week.</li>
       <li>Weeks start on Monday. Only you can see your passbook.</li>
     </ul></section>
-  <p class="o-soon">You don’t need an account to <a href="/outlaw/blackballed/">create a wrestler</a> or win a title. Outlaw Territory, its bank and everyone in them are made up.</p>
+  <OtwNote>You don’t need an account to <a href="/outlaw/blackballed/">create a wrestler</a> or win a title.</OtwNote>
 </BoardPage>

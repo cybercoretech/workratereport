@@ -23,7 +23,7 @@
     }
     for (const t of r.talent) for (const c of cards.filter((x) => x.dataset.who === t.slug)) {
       const mineToo = m?.bids.some((b) => b.who === t.slug), b = c.querySelector('[data-offer]');
-      c.querySelector('[data-state]').innerHTML = t.signed ? `Signed with <a href="/u/${encodeURIComponent(t.signed.handle)}/">${esc(t.signed.name)}</a> through week ${t.signed.last}` : mineToo ? 'Your offer is in' : '';
+      c.querySelector('[data-state]').innerHTML = t.signed ? `Signed with <a href="${t.signed.house ? `/outlaw/roster/${esc(t.signed.house)}/` : `/u/${encodeURIComponent(t.signed.handle)}/`}">${esc(t.signed.name)}</a>${t.signed.house ? ' (house stable)' : ''} through week ${t.signed.last}` : mineToo ? 'Your offer is in' : '';
       b.hidden = !(can && t.free); b.textContent = mineToo ? 'Change your offer' : 'Make an offer'; b.setAttribute('aria-label', `${b.textContent}: ${c.dataset.name}`);
     }
   }
