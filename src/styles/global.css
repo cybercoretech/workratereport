@@ -130,9 +130,10 @@ p { margin: 0 0 1em; }
   --cut: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 12px 100%, 0 calc(100% - 12px));
   position: absolute; top: 100%; left: -12px; width: 320px; padding: 17px 14px 18px; visibility: hidden; opacity: 0;
   background: var(--panel); clip-path: var(--cut);
+  max-height: calc(100vh - var(--header-h) - 12px); max-height: calc(100dvh - var(--header-h) - 12px); overflow-y: auto; overscroll-behavior: contain;
 }
 .mega.is-wide { width: 700px; }
-.mega::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--red), var(--hot), var(--blue), var(--red)); background-size: 200%; }
+.mega::before { content: ''; display: block; position: sticky; top: -17px; z-index: 1; height: 3px; margin: -17px -14px 14px; background: linear-gradient(90deg, var(--red), var(--hot), var(--blue), var(--red)); background-size: 200%; }
 .mi.open .mega, html:not(.js) .mi:hover .mega, html:not(.js) .mi:focus-within .mega { visibility: visible; opacity: 1; }
 .mega ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .mega.is-wide ul { grid-template-columns: 1fr 1fr; }
