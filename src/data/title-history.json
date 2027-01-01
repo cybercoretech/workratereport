@@ -681,7 +681,8 @@
 {"no":101,"champion":"Baka No Jidai (Hideki Suzuki and Kengo Mashimo)","date":"2025-08-03","reign":1,"event":"AJPW Nettou Summer Action Wars 2025","place":"Tokyo, Japan","days":51},
 {"no":102,"champion":"Havoc (Odyssey and Xyon)","date":"2025-09-23","reign":1,"event":"AJPW Giant Dream 2025","place":"Tokyo, Japan","days":101},
 {"no":103,"champion":"Titans Of Calamity (Ren Ayabe and Talos)","date":"2026-01-02","reign":1,"event":"AJPW New Year Wars 2026","place":"Tokyo, Japan","days":155},
-{"no":104,"champion":"Saito Brothers (Jun Saito and Rei Saito)","date":"2026-06-06","reign":3,"event":"AJPW Super Power Series 2026","place":"Kakuda, Japan","days":null}]},"ajpw-triple-crown":{"page":"Triple Crown Heavyweight Championship","revision":1390411690,"reigns":[
+{"no":104,"champion":"Saito Brothers (Jun Saito and Rei Saito)","date":"2026-06-06","reign":3,"event":"AJPW Super Power Series 2026","place":"Kakuda, Japan","days":208},
+{"no":105,"champion":"Suwama and Go Shiozaki","date":"2026-12-31","reign":1,"event":"Zennichi Omisoka 2026","place":"Tokyo, Japan","days":null}]},"ajpw-triple-crown":{"page":"Triple Crown Heavyweight Championship","revision":1390411690,"reigns":[
 {"no":1,"champion":"Jumbo Tsuruta","date":"1989-04-18","reign":1,"event":"Champion Carnival tour","place":"Tokyo, Japan","days":48},
 {"no":2,"champion":"Genichiro Tenryu","date":"1989-06-05","reign":1,"event":"Super Power Series tour","place":"Tokyo, Japan","days":128},
 {"no":3,"champion":"Jumbo Tsuruta","date":"1989-10-11","reign":2,"event":"October Giant Series tour","place":"Yokohama, Japan","days":237},
@@ -766,7 +767,8 @@
 {"no":73,"champion":"Yuma Aoyagi","date":"2024-08-17","reign":2,"event":"Summer Action Wars 2024","place":"Tokyo, Japan","days":79},
 {"no":74,"champion":"Davey Boy Smith, Jr.","date":"2024-11-04","reign":1,"event":"Giant Series 2024","place":"Sapporo, Japan","days":57},
 {"no":75,"champion":"Jun Saito","date":"2024-12-31","reign":1,"event":"New Year's Eve 2024","place":"Tokyo, Japan","days":266},
-{"no":76,"champion":"Kento Miyahara","date":"2025-09-23","reign":7,"event":"Giant Dream","place":"Tokyo, Japan","days":null}]},"awa-tag":{"page":"AWA World Tag Team Championship","revision":1389962185,"reigns":[
+{"no":76,"champion":"Kento Miyahara","date":"2025-09-23","reign":7,"event":"Giant Dream","place":"Tokyo, Japan","days":464},
+{"no":77,"champion":"Yuma Aoyagi","date":"2026-12-31","reign":3,"event":"Zennichi Omisoka 2026","place":"Tokyo, Japan","days":null}]},"awa-tag":{"page":"AWA World Tag Team Championship","revision":1389962185,"reigns":[
 {"no":1,"champion":"Murder, Inc. (Stan Kowalski and Tiny Mills)","date":"1960-08-10","reign":1,"event":null,"place":"N/A","days":55},
 {"no":2,"champion":"Hard Boiled Haggerty and Len Montana / Gene Kiniski","date":"1960-10-04","reign":1,"event":null,"place":"Minneapolis, Minnesota","days":231},
 {"no":3,"champion":"Leo Nomellini and Wilbur Snyder","date":"1961-05-23","reign":1,"event":null,"place":"Minneapolis, Minnesota","days":57},
@@ -1753,7 +1755,8 @@
 {"no":48,"champion":"Kenta","date":"2025-07-20","reign":2,"event":"New Departure 2025 (Night 2)","place":"Tokyo, Japan","days":111},
 {"no":49,"champion":"Yoshiki Inamura","date":"2025-11-08","reign":1,"event":"Star Navigation 2025 (Night 3)","place":"Tokyo, Japan","days":175},
 {"no":50,"champion":"Shane Haste","date":"2026-05-02","reign":1,"event":"Spring Mayhem","place":"Tokyo, Japan","days":99},
-{"no":51,"champion":"Tetsuya Naito","date":"2026-08-09","reign":1,"event":"Legacy Rise (Night 3)","place":"Tokyo, Japan","days":null}]},"hardcore":{"page":"List of WWE Hardcore Champions","revision":1356271349,"reigns":[
+{"no":51,"champion":"Tetsuya Naito","date":"2026-08-09","reign":1,"event":"Legacy Rise (Night 3)","place":"Tokyo, Japan","days":144},
+{"no":52,"champion":"Kaito Kiyomiya","date":"2026-12-31","reign":4,"event":"The New Year Eve 2026","place":"Yokohama, Japan","days":null}]},"hardcore":{"page":"List of WWE Hardcore Champions","revision":1356271349,"reigns":[
 {"no":1,"champion":"Mankind","date":"1998-11-02","reign":1,"event":"Raw is War","place":"Houston, Texas","days":28},
 {"no":2,"champion":"Big Boss Man","date":"1998-11-30","reign":1,"event":"Raw is War","place":"Baltimore, Maryland","days":15},
 {"no":3,"champion":"Road Dogg","date":"1998-12-15","reign":1,"event":"Raw is War","place":"Spokane, Washington","days":61},

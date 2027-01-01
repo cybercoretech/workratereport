@@ -37,7 +37,11 @@ FIX = {('ajpw-gaora', 35): '2026-11-03'}  # all-japan.co.jp/champ/
 # Changes Wikipedia's table is missing, added after its last row when that row is older.
 EXTRA = {'czw-tag': [  # czwrestling.com/roster/ (vacant) and Wikipedia's "2026 in professional wrestling"
     {'no': 74, 'champion': 'Post Game (Mike Walker and Vinny Tallota)', 'date': '2026-02-28', 'reign': 3, 'event': 'CZW Blacklight', 'place': None, 'days': 119},
-    {'no': None, 'champion': 'Vacant', 'date': '2026-06-27'}]}
+    {'no': None, 'champion': 'Vacant', 'date': '2026-06-27'}],
+    # New Year's Eve 2026, from all-japan.co.jp/champ/ and noah.co.jp. Skipped once Wikipedia has them.
+    'ajpw-tag': [{'no': 105, 'champion': 'Suwama and Go Shiozaki', 'date': '2026-12-31', 'reign': 1, 'event': 'Zennichi Omisoka 2026', 'place': 'Tokyo, Japan', 'days': None}],
+    'ajpw-triple-crown': [{'no': 77, 'champion': 'Yuma Aoyagi', 'date': '2026-12-31', 'reign': 3, 'event': 'Zennichi Omisoka 2026', 'place': 'Tokyo, Japan', 'days': None}],
+    'ghc-heavy': [{'no': 52, 'champion': 'Kaito Kiyomiya', 'date': '2026-12-31', 'reign': 4, 'event': 'The New Year Eve 2026', 'place': 'Yokohama, Japan', 'days': None}]}
 
 # Rows Wikipedia has wrong or missing, checked against wrestling-titles.com, Cagematch and the page's own
 # day counts: title -> {(date, champion): new values, or None to add the row}.

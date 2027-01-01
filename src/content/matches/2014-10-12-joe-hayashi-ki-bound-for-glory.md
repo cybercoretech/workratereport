@@ -2,7 +2,7 @@
 title: "Samoa Joe vs. Kaz Hayashi vs. Low Ki"
 date: 2014-10-12
 promotion: tna
-event: "Bound for Glory 2014 {{small|}}"
+event: "Bound for Glory 2014"
 venue: "Korakuen Hall, Tokyo, Japan"
 wrestlers: [samoa-joe]
 also: ["Kaz Hayashi", "Low Ki"]

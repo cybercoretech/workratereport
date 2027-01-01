@@ -132,6 +132,11 @@ test('the nightly check is happy with the real thing', async () => {
   const g = good(); g.belts.wrw[0].days = Math.round((now() - 1000) / 86400);
   assert.deepEqual(problems(g, now()), []);
 });
+test('being turned away is not the same as a wrong title', () => {
+  assert.deepEqual(problems(null, now(), 403), ['The site turned the check away (403), so no title was checked.']);
+  assert.deepEqual(problems(null, now(), 0), ['The site could not be reached, so no title was checked.']);
+  const job = readFileSync('.github/workflows/check-titles.yml', 'utf8'); assert.doesNotMatch(job, /a title record looks wrong/); assert.match(job, /the titles check needs a look/);
+});
 test('the nightly check catches what can go wrong', () => {
   const bad = (change, what) => { const g = good(); g.belts.wrw[0].days = Math.round((now() - 1000) / 86400); change(g); assert.match(problems(g, now()).join('\n'), what); };
   bad((g) => { g.ok = false; }, /did not answer/);

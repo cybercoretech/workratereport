@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "titles": [
   {
    "title": "World Heavyweight Champion",
@@ -383,16 +383,18 @@
   {
    "title": "GHC Heavyweight Champion",
    "promotion": "noah",
-   "holders": [
-    "tetsuya-naito"
+   "holders": [],
+   "also": [
+    "Kaito Kiyomiya"
    ],
    "source": "https://www.noah.co.jp/"
   },
   {
    "title": "Triple Crown Heavyweight Champion",
    "promotion": "ajpw",
-   "holders": [
-    "kento-miyahara"
+   "holders": [],
+   "also": [
+    "Yuma Aoyagi"
    ],
    "source": "https://www.all-japan.co.jp/champ/"
   },
@@ -410,10 +412,9 @@
    "promotion": "ajpw",
    "holders": [],
    "also": [
-    "Jun Saito",
-    "Rei Saito"
+    "Suwama",
+    "Go Shiozaki"
    ],
-   "team": "Saito Brothers",
    "source": "https://www.all-japan.co.jp/champ/"
   },
   {

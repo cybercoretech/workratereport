@@ -32,8 +32,10 @@ test('On this day draws ratings as they are written, and one table', async () =>
   const block = { dataset: { otd: 'page' }, innerHTML: '' }, heading = { textContent: '' };
   globalThis.document = { querySelectorAll: () => [block], querySelector: () => heading };
   globalThis.fetch = async () => ({ ok: true, json: async () => data });
-  (0, eval)(readFileSync('public/js/onthisday.js', 'utf8'));
-  await new Promise((r) => setTimeout(r, 50));
+  // Always the same day, one with a rating: some days only have matches nobody has rated yet.
+  const [rated] = Object.entries(data).find(([, list]) => list.some((m) => m.meltzer ?? m.mine)), Real = Date;
+  globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [`2027-${rated}T12:00:00`])); } };
+  try { (0, eval)(readFileSync('public/js/onthisday.js', 'utf8')); await new Promise((r) => setTimeout(r, 50)); } finally { globalThis.Date = Real; }
   assert.match(block.innerHTML, /<table class="b-table/);
   assert.match(block.innerHTML, /★/);
   assert.doesNotMatch(block.innerHTML, /NaN|undefined/);

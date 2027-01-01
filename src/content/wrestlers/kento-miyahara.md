@@ -12,4 +12,4 @@ He signed with All Japan in January 2014. Two years later he beat Zeus for the v
 
 He calls himself "the best man, by unanimous decision", and he has carried All Japan as its ace for a decade: loud, cocky and very hard to beat once he has the Shutdown German suplex locked in.
 
-He is the Triple Crown Heavyweight champion for a seventh time, since beating Jun Saito in September 2025.
+His seventh Triple Crown reign began when he beat Jun Saito in September 2025 and ended on New Year's Eve 2026, when Yuma Aoyagi beat him.
