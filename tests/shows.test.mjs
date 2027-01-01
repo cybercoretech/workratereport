@@ -53,9 +53,9 @@ test('two bells at once still make one show', async () => { air(1, 0); await tic
 test('a whole season: eighteen shows, every tournament match, one champion, and nobody works twice in a night', async () => {
   for (let i = 0; i < 9; i++) { join(`m${i}`); poster(`m${i}`, { say: ['he', 'she', 'they'][i % 3] }); }
   for (let w = 1; w <= 6; w++) { const week = new Map(); for (let d = 0; d < 3; d++) {
-    const s = await run(w, d), who = ids(s); assert.equal(s.bouts.length, S.size[d]); assert.equal(new Set(who).size, who.length, 'once a night'); who.forEach((x) => week.set(x, (week.get(x) ?? 0) + 1)); for (const b of s.bouts) assert.ok(b.minutes >= 6 && b.story.length > 20 && b.type);
+    const s = await run(w, d), who = ids(s); assert.equal(s.bouts.filter((b) => !['tag', 'faceoff'].includes(b.kind)).length, S.size[d]); assert.equal(new Set(who).size, who.length, 'once a night'); who.forEach((x) => week.set(x, (week.get(x) ?? 0) + 1)); for (const b of s.bouts) assert.ok(b.minutes >= 5 && b.story.length > 20 && b.type);
     for (const no of ['the-conductor', 'the-clockmaker', 'the-collector', 'lexi-lavish']) assert.ok(!who.includes(no));
-    for (const b of s.bouts.filter((x) => !x.cup)) { const div = (x) => x.slug ? (S.women.includes(x.slug) ? 'she' : 'he') : ['he', 'she', 'they'][Number(x.by.handle.slice(1)) % 3], [p, q] = b.sides.map(div); assert.ok(p === q || p === 'they' || q === 'they', `${p} ${q}`); }
+    for (const b of s.bouts.filter((x) => !x.cup && !['tag', 'faceoff'].includes(x.kind))) { const div = (x) => x.slug ? (S.women.includes(x.slug) ? 'she' : 'he') : ['he', 'she', 'they'][Number(x.by.handle.slice(1)) % 3], [p, q] = b.sides.map(div); assert.ok(p === q || p === 'they' || q === 'they', `${p} ${q}`); }
   } for (let i = 0; i < 9; i++) assert.ok(week.get(`m${i}`) >= 1, `m${i} works every week (${w})`); }
   const cup = await call(null, 'tournament', 'GET'); assert.ok(cup.champion); assert.ok(cup.rounds.flatMap((r) => r.matches).every((m) => m.winner)); at(7, 1); await tick(3); assert.equal(db.prepare('SELECT COUNT(*) AS n FROM otw_shows').get().n, 18); assert.equal((await get()).shows.length, 18);
 });
@@ -68,7 +68,7 @@ test('ask for a rival and you get them, and the page says so', async () => {
 });
 test('a member who hasn’t wrestled by Saturday gets a match, however busy they were before', async () => {
   for (const w of ['ann', 'bob']) { poster(w, { say: 'he' }); db.exec(`WITH RECURSIVE n(i) AS (SELECT 0 UNION SELECT i + 1 FROM n WHERE i < 29) INSERT INTO otw_sides (season, week, show, spot, side, who, member, name, finisher) SELECT 1, 1, i % 3, 10 + i, ${w === 'ann' ? 0 : 1}, '', 'id-${w}', 'x', 'y' FROM n`); }
-  db.exec('INSERT INTO otw_shows (season, week, show, made, ready, posted) VALUES (1,1,0,1,1,1), (1,1,1,1,1,1), (1,1,2,1,1,1), (1,2,0,1,1,1), (1,2,1,1,1,1)'); const s = await make(2, 2), who = ids(s); for (const w of ['ann', 'bob']) assert.ok(who.includes(w), w);
+  db.exec("INSERT INTO otw_bouts (season, week, show, spot, type, winner, minutes, chance, story) SELECT 1, week, show, spot, 'standard', 0, 9, 50, 'x' FROM otw_sides WHERE side = 0"); db.exec('INSERT INTO otw_shows (season, week, show, made, ready, posted) VALUES (1,1,0,1,1,1), (1,1,1,1,1,1), (1,1,2,1,1,1), (1,2,0,1,1,1), (1,2,1,1,1,1)'); const s = await make(2, 2), who = ids(s); for (const w of ['ann', 'bob']) assert.ok(who.includes(w), w);
   assert.ok(!s.bouts.some((b) => b.sides.every((x) => x.by)), 'and not against the one they just fought, when there’s room');
 });
 test('a poster that’s down, unfinished or banned isn’t booked', async () => {

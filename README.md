@@ -321,9 +321,9 @@ From the Worker's folder: `npx wrangler deploy`, then `npx wrangler secret put <
 
 `/outlaw/shows/` has three shows a week for six weeks. The clock decides each one when it's due (`functions/_lib/shows.ts`), writes the stories and alerts the owner's phone. The owner reads it in the **OTW Shows** tab on the control page and posts all of it with one button; the words can change, the winners can't. The next show waits until that one is posted. Members set a game plan each week (`functions/_lib/plans.ts`), which nudges the odds. Tournament matches are on the shows too, and if the draw hasn't been made, the first show makes it. The card sizes, times, kinds of match and plans are in `src/data/otw-shows.json`. It needs migration `0026_otw_shows.sql`.
 
-### The Women's and Hardcore titles
+### The Women's, Hardcore and Tag Team titles
 
-Both are won on the weekly shows (`functions/_lib/titles.ts`). The Women's Title is an eight-woman tournament whose nights are under `titles` in `src/data/otw-shows.json`. The Hardcore Title starts with a battle royal and is defended every Friday. A champion who leaves the site leaves the title empty, and the next Friday fills it. It needs migration `0027_otw_titles.sql`, which can only be run once.
+All three are won on the weekly shows (`functions/_lib/titles.ts`). The Women's Title is an eight-woman tournament whose nights are under `titles` in `src/data/otw-shows.json`. The Hardcore Title starts with a battle royal and is defended every Friday. A champion who leaves the site leaves the title empty, and the next Friday fills it. Four teams go after the Tag Team Titles: members become a team by picking each other in their game plans, and our stablemates fill the rest. The Crown's two finalists go face to face on the night in `faceoff`. They need migrations `0027_otw_titles.sql` and `0028_otw_partners.sql`, which can only be run once each.
 
 ### Outlaw Bucks
 
